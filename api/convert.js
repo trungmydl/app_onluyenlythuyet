@@ -1,12 +1,25 @@
-// Vercel Serverless Function: Chuyển đổi ảnh chụp đề cương / PDF / Word sang JSON câu hỏi chuẩn
+// Vercel Serverless Function: Chuyển đổi ảnh chụp đề cương / PDF / Word / Văn bản sang JSON câu hỏi chuẩn
 // Sử dụng Gemini API MIỄN PHÍ từ Google AI Studio (không cần tài khoản Pro)
-// Hỗ trợ tự động dò model Flash mới nhất nếu model cũ thay đổi tên
+// Tích hợp: Làm sạch API Key (chống dư dấu cách/ngoặc kép), gửi qua header x-goog-api-key,
+// tự động dò model Flash mới nhất, fallback JSON khi schema không tương thích, và nút test_key cho Admin.
 
 const DEFAULT_MODELS = [
   process.env.GEMINI_MODEL || 'gemini-2.5-flash',
   'gemini-2.5-flash-lite',
   'gemini-2.0-flash'
 ];
+
+function getCleanGeminiKey() {
+  const raw = String(process.env.GEMINI_API_KEY || '');
+  // Loại bỏ khoảng trắng, xuống dòng, dấu ngoặc kép/đơn vô tình copy nhầm vào Vercel
+  return raw.replace(/[\s"'`]/g, '').trim();
+}
+
+function maskKey(k) {
+  if (!k) return '(trống)';
+  if (k.length <= 8) return k.slice(0, 3) + '***';
+  return k.slice(0, 6) + '...' + k.slice(-4);
+}
 
 const RESPONSE_SCHEMA = {
   type: "OBJECT",
@@ -64,23 +77,33 @@ const RESPONSE_SCHEMA = {
   required: ["questions"]
 };
 
-function buildPrompt(aiSuggest) {
+function buildPrompt(aiSuggest, includeSchemaHint = false) {
   const answerRule = aiSuggest
     ? `3. VỀ ĐÁP ÁN (Chế độ: Ưu tiên đề cương, AI tự gợi ý câu chưa có đáp án):
-   - Trước hết, hãy kiểm tra kỹ xem trong ảnh/tài liệu có dấu hiệu đáp án sẵn không: khoanh tròn, gạch chân, in đậm (<b>/<strong>), tô màu, dấu tích, chữ đỏ, hoặc bảng đáp án ở cuối.
+   - Trước hết, kiểm tra thật kỹ xem trong ảnh/tài liệu có dấu hiệu đáp án sẵn không: khoanh tròn, gạch chân, in đậm (<b>/<strong>), tô màu, dấu tích, chữ đỏ, hoặc bảng đáp án ở cuối.
    - Nếu CÓ dấu hiệu đáp án sẵn -> lấy đúng đáp án đó và đặt "source": "paper".
-   - Nếu CHƯA có dấu hiệu đáp án sẵn -> dùng kiến thức chuẩn SGK phổ thông để chọn đáp án chính xác nhất và đặt "source": "ai".`
+   - Nếu CHƯA có dấu hiệu đáp án sẵn -> dùng kiến thức chuẩn SGK THPT Việt Nam (CT 2018) chọn đáp án chính xác nhất và đặt "source": "ai".`
     : `3. VỀ ĐÁP ÁN (Chế độ: CHỈ lấy đáp án đã có sẵn trên tài liệu, KHÔNG tự đoán):
-   - Kiểm tra kỹ xem trong ảnh/tài liệu có dấu hiệu đáp án sẵn không: khoanh tròn, gạch chân, in đậm (<b>/<strong>), tô màu, dấu tích, chữ đỏ, hoặc bảng đáp án.
+   - Kiểm tra thật kỹ xem trong ảnh/tài liệu có dấu hiệu đáp án sẵn không: khoanh tròn, gạch chân, in đậm (<b>/<strong>), tô màu, dấu tích, chữ đỏ, hoặc bảng đáp án.
    - Nếu CÓ dấu hiệu đáp án sẵn -> lấy đúng đáp án đó và đặt "source": "paper".
    - Nếu KHÔNG thấy dấu hiệu đáp án rõ ràng -> tuyệt đối KHÔNG tự đoán: đặt "answer": null (với mcq) hoặc từng ý "answer": null (với tf), và đặt "source": "none".`;
+
+  const schemaReminder = includeSchemaHint
+    ? `\n6. ĐỊNH DẠNG JSON BẮT BUỘC:
+{
+  "questions": [
+    { "type": "mcq", "question": "...", "options": ["...", "...", "...", "..."], "answer": 0, "statements": [], "source": "paper", "hint": "..." },
+    { "type": "tf", "question": "...", "options": [], "answer": null, "statements": [{"text":"...","answer":true},{"text":"...","answer":false},{"text":"...","answer":true},{"text":"...","answer":false}], "source": "paper", "hint": "..." }
+  ]
+}`
+    : `\n5. CHỈ TRẢ VỀ JSON HỢP LỆ THEO ĐÚNG SCHEMA ĐÃ ĐỊNH NGHĨA.`;
 
   return `Bạn là chuyên gia số hóa đề cương ôn tập THPT Việt Nam với độ chính xác OCR tuyệt đối.
 Hãy đọc kỹ từng dòng trong ảnh hoặc tài liệu được gửi kèm và trích xuất ĐẦY ĐỦ, CHÍNH XÁC TẤT CẢ các câu hỏi trắc nghiệm.
 
 QUY TẮC BẮT BUỘC:
 1. CHÍNH XÁC NGUYÊN VĂN 100%:
-   - Sao chép nguyên văn từng chữ tiếng Việt có dấu, tên riêng, địa danh, mốc năm lịch sử, số liệu, đơn vị, công thức (công thức toán/lý/hóa đặt trong cặp dấu $...$).
+   - Giữ nguyên từng chữ tiếng Việt có dấu, tên riêng, địa danh, mốc năm lịch sử, số liệu, đơn vị, công thức (công thức toán/lý/hóa đặt trong cặp dấu $...$).
    - TUYỆT ĐỐI KHÔNG tự ý rút gọn, không diễn đạt lại câu hỏi, không bỏ sót câu nào, không bịa thêm câu hỏi không có trong ảnh/tài liệu.
    - Nếu câu hỏi có đoạn tư liệu hoặc bảng số liệu ngắn, giữ nguyên đầy đủ nội dung trong trường "question".
    - Bỏ qua tiêu đề trường, số trang, lời chào không phải câu hỏi.
@@ -95,48 +118,80 @@ ${answerRule}
 4. TẠO GỢI Ý HỌC BÀI ("hint"):
    - Với MỖI câu hỏi, viết 1 gợi ý ngắn gọn (1-2 câu) nhắc lại từ khóa, mốc sự kiện, quy luật hoặc khái niệm cốt lõi để học sinh tự suy luận.
    - KHÔNG viết lộ đáp án kiểu "Đáp án đúng là A" hay "Chọn C".
-
-5. CHỈ TRẢ VỀ JSON HỢP LỆ THEO ĐÚNG SCHEMA ĐÃ ĐỊNH NGHĨA.`;
+${schemaReminder}`;
 }
 
 async function discoverFlashModels(apiKey) {
   try {
-    const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
-    if (!resp.ok) return [];
-    const data = await resp.json();
+    const resp = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
+      headers: { 'x-goog-api-key': apiKey }
+    });
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok) {
+      const err = new Error(data?.error?.message || `HTTP ${resp.status}`);
+      err.status = resp.status;
+      throw err;
+    }
     const list = (data.models || [])
       .filter(m =>
         Array.isArray(m.supportedGenerationMethods) &&
         m.supportedGenerationMethods.includes('generateContent') &&
         /flash/i.test(m.name || '') &&
-        !/audio|tts|image-generation|live|thinking-exp/i.test(m.name || '')
+        !/audio|tts|image-generation|live|embedding/i.test(m.name || '')
       )
       .map(m => String(m.name).replace(/^models\//, ''))
       .sort()
       .reverse();
-    return list.slice(0, 4);
+    return list;
   } catch (e) {
-    return [];
+    throw e;
   }
 }
 
-async function callGeminiOnce(model, apiKey, parts) {
-  const cleanModel = String(model).replace(/^models\//, '');
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cleanModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-  const body = {
-    contents: [{ role: 'user', parts }],
-    generationConfig: {
-      temperature: 0.05,
-      topP: 0.9,
-      responseMimeType: 'application/json',
-      responseSchema: RESPONSE_SCHEMA
+function parseJsonFromGeminiText(rawText) {
+  const txt = String(rawText || '').trim();
+  if (!txt) throw new Error('AI trả về nội dung rỗng.');
+  try {
+    return JSON.parse(txt);
+  } catch (e1) {
+    const stripped = txt.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim();
+    try {
+      return JSON.parse(stripped);
+    } catch (e2) {
+      const start = stripped.indexOf('{');
+      const end = stripped.lastIndexOf('}');
+      if (start !== -1 && end > start) {
+        return JSON.parse(stripped.slice(start, end + 1));
+      }
+      throw new Error('Dữ liệu JSON từ AI bị cắt ngang (ảnh quá dài). Hãy chia nhỏ trang chụp thành 2 ảnh rồi thử lại!');
     }
+  }
+}
+
+async function callGeminiOnce(model, apiKey, parts, useStrictSchema = true) {
+  const cleanModel = String(model).replace(/^models\//, '');
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cleanModel)}:generateContent`;
+
+  const generationConfig = {
+    temperature: 0.05,
+    topP: 0.9,
+    maxOutputTokens: 8192,
+    responseMimeType: 'application/json'
   };
+  if (useStrictSchema) {
+    generationConfig.responseSchema = RESPONSE_SCHEMA;
+  }
 
   const resp = await fetch(endpoint, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body)
+    headers: {
+      'Content-Type': 'application/json',
+      'x-goog-api-key': apiKey
+    },
+    body: JSON.stringify({
+      contents: [{ role: 'user', parts }],
+      generationConfig
+    })
   });
 
   const data = await resp.json().catch(() => ({}));
@@ -147,19 +202,17 @@ async function callGeminiOnce(model, apiKey, parts) {
     throw err;
   }
 
-  const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+  const candidate = data?.candidates?.[0];
+  const finishReason = candidate?.finishReason || '';
+  const text = candidate?.content?.parts?.[0]?.text || '';
   if (!text) {
+    if (finishReason === 'SAFETY') {
+      throw new Error('Nội dung bị bộ lọc an toàn chặn. Hãy thử chụp lại rõ hơn hoặc tách trang.');
+    }
     throw new Error('AI không trả về dữ liệu văn bản.');
   }
 
-  let parsed;
-  try {
-    parsed = JSON.parse(text);
-  } catch (e) {
-    const cleaned = text.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
-    parsed = JSON.parse(cleaned);
-  }
-
+  const parsed = parseJsonFromGeminiText(text);
   if (!parsed || !Array.isArray(parsed.questions)) {
     throw new Error('Định dạng JSON trả về không đúng cấu trúc questions.');
   }
@@ -207,6 +260,11 @@ function sanitizeQuestions(rawList) {
     });
 }
 
+function isInvalidApiKeyError(err) {
+  const msg = String(err?.message || '').toLowerCase();
+  return msg.includes('api key not valid') || msg.includes('api_key_invalid') || msg.includes('invalid api key') || msg.includes('permission denied');
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -215,39 +273,77 @@ module.exports = async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ success: false, message: 'Method not allowed' });
 
-  const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+  const apiKey = getCleanGeminiKey();
   if (!apiKey) {
     return res.status(500).json({
       success: false,
-      message: 'Chưa cấu hình GEMINI_API_KEY trên Vercel! Vui lòng vào Vercel -> Settings -> Environment Variables để dán API Key miễn phí từ Google AI Studio.'
+      code: 'MISSING_KEY',
+      message: 'Chưa cấu hình biến GEMINI_API_KEY trên Vercel! Vui lòng vào Vercel -> Settings -> Environment Variables dán API Key miễn phí từ Google AI Studio (bắt đầu bằng AIzaSy...) rồi Redeploy.'
+    });
+  }
+
+  if (!apiKey.startsWith('AIza') || apiKey.length < 30) {
+    return res.status(400).json({
+      success: false,
+      code: 'BAD_KEY_FORMAT',
+      message: `Biến GEMINI_API_KEY đang gắn trên Vercel (${maskKey(apiKey)}) KHÔNG đúng định dạng khóa Google AI Studio! Khóa chuẩn phải bắt đầu bằng "AIzaSy..." (39 ký tự). Hãy kiểm tra lại xem có dán nhầm GitHub Token hoặc thiếu ký tự không, sau đó bấm Redeploy trên Vercel.`
     });
   }
 
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
+
+    // Chế độ kiểm tra nhanh API Key cho trang Admin
+    if (body.action === 'test_key') {
+      try {
+        const models = await discoverFlashModels(apiKey);
+        return res.status(200).json({
+          success: true,
+          keyHint: maskKey(apiKey),
+          models: models.slice(0, 6),
+          message: `API Key (${maskKey(apiKey)}) hợp lệ! Sẵn sàng quét ảnh/PDF/Word với ${models.slice(0, 3).join(', ') || 'Gemini Flash'}.`
+        });
+      } catch (err) {
+        return res.status(400).json({
+          success: false,
+          keyHint: maskKey(apiKey),
+          message: isInvalidApiKeyError(err)
+            ? `API Key (${maskKey(apiKey)}) bị Google từ chối ("API key not valid"). Khóa có thể đã bị xóa/vô hiệu hóa hoặc dán sai. Hãy vào aistudio.google.com tạo khóa mới (AIzaSy...), cập nhật biến GEMINI_API_KEY trên Vercel rồi bấm Redeploy!`
+            : `Lỗi kiểm tra API Key: ${err.message}`
+        });
+      }
+    }
+
     const { mode = 'image', imageBase64, mimeType = 'image/jpeg', textContent = '', aiSuggest = true } = body;
 
-    const parts = [{ text: buildPrompt(Boolean(aiSuggest)) }];
+    const buildParts = (schemaHint) => {
+      const p = [{ text: buildPrompt(Boolean(aiSuggest), schemaHint) }];
+      if (mode === 'text') {
+        const cleanText = String(textContent || '').trim();
+        p.push({
+          text: `\n--- NỘI DUNG TÀI LIỆU ĐỀ CƯƠNG ---\nLưu ý: Các thẻ <b>, <strong>, <u> trong tài liệu Word (nếu có) thường đánh dấu đáp án đúng.\n\n${cleanText}`
+        });
+      } else {
+        const pureBase64 = String(imageBase64 || '').includes(',') ? String(imageBase64).split(',')[1] : String(imageBase64 || '');
+        p.push({
+          inline_data: {
+            mime_type: mimeType || 'image/jpeg',
+            data: pureBase64
+          }
+        });
+      }
+      return p;
+    };
 
-    if (mode === 'text') {
-      const cleanText = String(textContent || '').trim();
-      if (!cleanText) return res.status(400).json({ success: false, message: 'Nội dung tài liệu trống.' });
-      parts.push({
-        text: `\n--- NỘI DUNG TÀI LIỆU ĐỀ CƯƠNG ---\nLưu ý: Các thẻ <b>, <strong>, <u> trong tài liệu Word (nếu có) thường đánh dấu đáp án đúng.\n\n${cleanText}`
-      });
-    } else {
-      if (!imageBase64) return res.status(400).json({ success: false, message: 'Không nhận được dữ liệu ảnh/file.' });
-      const pureBase64 = imageBase64.includes(',') ? imageBase64.split(',')[1] : imageBase64;
-      parts.push({
-        inline_data: {
-          mime_type: mimeType || 'image/jpeg',
-          data: pureBase64
-        }
-      });
+    if (mode === 'text' && !String(textContent || '').trim()) {
+      return res.status(400).json({ success: false, message: 'Nội dung tài liệu trống.' });
+    }
+    if (mode !== 'text' && !imageBase64) {
+      return res.status(400).json({ success: false, message: 'Không nhận được dữ liệu ảnh/file.' });
     }
 
     const tried = new Set();
-    let modelsToTry = Array.from(new Set(DEFAULT_MODELS.filter(Boolean)));
+    const modelsToTry = Array.from(new Set(DEFAULT_MODELS.filter(Boolean)));
     let lastError = null;
     let questions = null;
     let usedModel = '';
@@ -257,16 +353,27 @@ module.exports = async function handler(req, res) {
         if (tried.has(model)) continue;
         tried.add(model);
         try {
-          questions = await callGeminiOnce(model, apiKey, parts);
+          questions = await callGeminiOnce(model, apiKey, buildParts(false), true);
           usedModel = model;
           return true;
         } catch (err) {
           lastError = err;
-          if (err.status === 404 || err.status === 429 || err.status === 503) {
-            continue;
-          }
-          if (err.status === 400 || err.status === 403) {
+          if (isInvalidApiKeyError(err)) {
             return false;
+          }
+          // Nếu lỗi 400 do schema trên model mới -> thử lại cùng model đó không dùng responseSchema
+          if (err.status === 400 && /schema|nullable|property/i.test(err.message || '')) {
+            try {
+              questions = await callGeminiOnce(model, apiKey, buildParts(true), false);
+              usedModel = model;
+              return true;
+            } catch (err2) {
+              lastError = err2;
+              if (isInvalidApiKeyError(err2)) return false;
+            }
+          }
+          if (err.status === 404 || err.status === 429 || err.status === 503 || err.status === 500) {
+            continue;
           }
         }
       }
@@ -274,25 +381,29 @@ module.exports = async function handler(req, res) {
     };
 
     const okFirst = await runModels(modelsToTry);
-    // Nếu các model mặc định đều báo 404 (đổi phiên bản mới trên AI Studio), tự động dò danh sách model Flash đang mở!
-    if (!okFirst && (!lastError || lastError.status === 404)) {
-      const discovered = await discoverFlashModels(apiKey);
-      if (discovered.length > 0) {
-        await runModels(discovered);
+    if (!okFirst && lastError && !isInvalidApiKeyError(lastError) && lastError.status === 404) {
+      try {
+        const discovered = await discoverFlashModels(apiKey);
+        if (discovered.length > 0) {
+          await runModels(discovered.slice(0, 4));
+        }
+      } catch (e) {
+        lastError = e;
       }
     }
 
     if (!questions) {
       const status = lastError?.status || 500;
       let friendly = lastError?.message || 'Lỗi không xác định khi gọi Gemini API.';
-      if (status === 429) {
+      if (isInvalidApiKeyError(lastError)) {
+        friendly = `API Key trên Vercel (${maskKey(apiKey)}) không hợp lệ hoặc đã bị thu hồi ("API key not valid").\n\nCách sửa:\n1. Vào aistudio.google.com -> Get API key -> Create API key (gói miễn phí).\n2. Vào Vercel -> Settings -> Environment Variables -> Sửa biến GEMINI_API_KEY thành khóa AIzaSy... mới.\n3. Vào Deployments -> Redeploy bản mới nhất.`;
+      } else if (status === 429) {
         friendly = 'API miễn phí đang tạm chạm giới hạn lượt/phút (429). Em vui lòng đợi 15-20 giây rồi bấm thử lại nhé!';
-      } else if (status === 403 || status === 400) {
-        friendly = 'GEMINI_API_KEY chưa đúng hoặc chưa được cấp quyền trên Google AI Studio. (' + friendly + ')';
       }
       return res.status(status === 429 ? 429 : 500).json({
         success: false,
         rateLimited: status === 429,
+        invalidKey: isInvalidApiKeyError(lastError),
         message: friendly
       });
     }

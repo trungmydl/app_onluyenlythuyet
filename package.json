@@ -1,7 +1,7 @@
 {
-  "name": "app-ho-tro-on-luyen-da-mon",
-  "version": "1.0.0",
-  "description": "App Ho Tro On Luyen Da Mon - Chup de cuong, tai PDF/Word, luyen tap trac nghiem & dung sai",
+  "name": "app-tro-ly-on-luyen-ly-thuyet",
+  "version": "4.0.0",
+  "description": "APP TRO LY ON LUYEN LY THUYET - Chup de cuong, tai PDF/Word, luyen tap trac nghiem & dung sai",
   "private": true,
   "engines": {
     "node": ">=18.x"
