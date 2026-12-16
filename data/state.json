@@ -341,6 +341,14 @@
       "maxDevices": 2,
       "devices": [],
       "canCapture": false
+    },
+    {
+      "id": "st_mxpnwrgh_5kofq",
+      "name": "APO",
+      "class": "12B3",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
     }
   ],
   "lessons": []
