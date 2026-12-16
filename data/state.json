@@ -1356,21 +1356,5 @@
       "canCapture": false
     }
   ],
-  "lessons": [
-    {
-      "id": "ls_mxpvsep3_9i67",
-      "grade": "khoi_12",
-      "title": "Bongs",
-      "subject": "Lịch sử",
-      "icon": "landmark",
-      "color": "amber",
-      "createdBy": "APO",
-      "createdByClass": "12B3",
-      "targetClass": "12B3",
-      "createdAt": 1797410474982,
-      "updatedAt": 1797410474982,
-      "questionCount": 3,
-      "locked": false
-    }
-  ]
+  "lessons": []
 }
