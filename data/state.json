@@ -1349,21 +1349,5 @@
       "canCapture": false
     }
   ],
-  "lessons": [
-    {
-      "id": "ls_mxpvn3kk_ttu4",
-      "grade": "khoi_12",
-      "title": "thuvienhoclieu.com-De-cuong-on-tap-cuoi-HK-1-Lich-Su-12-nam-26-27",
-      "subject": "Lịch sử",
-      "icon": "landmark",
-      "color": "amber",
-      "createdBy": "APO",
-      "createdByClass": "12B3",
-      "targetClass": "12B3",
-      "createdAt": 1797410227293,
-      "updatedAt": 1797410227293,
-      "questionCount": 249,
-      "locked": false
-    }
-  ]
+  "lessons": []
 }
