@@ -18,6 +18,334 @@
   ],
   "students": [
     {
+      "id": "st_mxpuer1q_mul27",
+      "name": "Nguyễn Minh An",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer1q_sj91b",
+      "name": "Trần Nữ Gia Anh",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer1r_mt7ui",
+      "name": "Trần Lâm Hoài Ân",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer1s_ixai8",
+      "name": "Nguyễn Công Danh",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer1t_dkqu3",
+      "name": "Nguyễn Châu Quốc Duy",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer1t_kpisp",
+      "name": "Trần Quốc Hào",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer1t_awxt0",
+      "name": "Dương Gia Hân",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer1u_5sz0j",
+      "name": "Lê Gia Hùng",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer1u_8v49d",
+      "name": "Nguyễn Lê Quốc Hùng",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer1u_pozvy",
+      "name": "Trần Nguyễn Anh Khôi",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer1v_1319y",
+      "name": "Trương Quỳnh Mai",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer1v_w3afz",
+      "name": "Lê Hoàng My",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer1v_dykvc",
+      "name": "Trần Khánh Ngân",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer1w_cg1do",
+      "name": "Võ Thị Thu Ngân",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer1w_wgccs",
+      "name": "Võ Nhật",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer1w_8fyzt",
+      "name": "Lê Yến Nhi",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer1x_zatro",
+      "name": "Phạm Ngọc Thảo Nhi",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer1x_2t4g6",
+      "name": "Trần Ngọc Yến Oanh",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer1x_wv877",
+      "name": "Trần Ngọc Phúc",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer1y_u4r0l",
+      "name": "Nguyễn Thị Kim Phụng",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer1y_d8v2w",
+      "name": "Đỗ Vũ Kim Phượng",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer1y_wizm5",
+      "name": "Nguyễn Thị Thúy Quyên",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer1z_0xt4b",
+      "name": "Nguyễn Thị Như Quỳnh",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer1z_ntrd4",
+      "name": "Trần Lê Bảo Quỳnh",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer20_u8g4h",
+      "name": "Nguyễn Cao Sang",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer20_12dlr",
+      "name": "Võ Nguyễn Minh Sơn",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer20_85kbb",
+      "name": "Huỳnh Đặng Thanh Thảo",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer21_6915c",
+      "name": "Huỳnh Bảo Thi",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer21_drglm",
+      "name": "Hồ Hữu Kim Thiên",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer22_akgu5",
+      "name": "Cao Tấn Thịnh",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer23_9r67x",
+      "name": "Nguyễn Thị Ngọc Thịnh",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer23_5heli",
+      "name": "Nguyễn Võ Cát Tiên",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer24_hakxq",
+      "name": "Phạm Thị Thùy Trang",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer24_xx9xw",
+      "name": "Trần Phạm Thanh Trúc",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer25_wtecd",
+      "name": "Dương Trần Duy Tùng",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer25_zons8",
+      "name": "Lê Phương Uyên",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer26_llzhv",
+      "name": "Nguyễn Lương Ngọc Uyên",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer27_amrpf",
+      "name": "Đặng Văn",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer27_wpoyi",
+      "name": "Bùi Nguyễn Thi Vũ",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer28_mnqnz",
+      "name": "Nguyễn Ngọc Bích Vy",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxpuer28_lxjtz",
+      "name": "Trần Thị Phương Vy",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
       "id": "st_mxpuehey_ge940",
       "name": "Võ Quỳnh An",
       "class": "12B2",
