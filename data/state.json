@@ -841,7 +841,14 @@
       "name": "Trần Thị Thanh Nhàn",
       "class": "12B3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxpvyhby_ot58287",
+          "label": "iPhone",
+          "firstSeen": 1797410767177,
+          "lastSeen": 1797410767177
+        }
+      ],
       "canCapture": true
     },
     {
