@@ -1125,7 +1125,14 @@
       "name": "Vũ Gia Huy",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxq14fyw_hjpjaha",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797419435273,
+          "lastSeen": 1797419435273
+        }
+      ],
       "canCapture": false
     },
     {
