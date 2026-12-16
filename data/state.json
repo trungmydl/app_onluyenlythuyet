@@ -1317,7 +1317,14 @@
       "name": "Nguyễn Thị Ngọc Sinh",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxqq1ei1_j5igr4b",
+          "label": "iPhone",
+          "firstSeen": 1797461283772,
+          "lastSeen": 1797461283772
+        }
+      ],
       "canCapture": false
     },
     {
