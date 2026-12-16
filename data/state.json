@@ -1252,7 +1252,14 @@
       "name": "Nguyễn Thị Yến Nhi",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxq1nzfl_l5zs6sr",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797420346905,
+          "lastSeen": 1797420346905
+        }
+      ],
       "canCapture": true
     },
     {
