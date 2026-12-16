@@ -7,7 +7,8 @@
     "openAtMs": null,
     "closeAtMs": null,
     "manualLocked": false,
-    "lockAllIcons": false
+    "lockAllIcons": false,
+    "customSubjects": []
   },
   "classes": [
     "12B3",
@@ -359,6 +360,12 @@
           "label": "Điện thoại Android",
           "firstSeen": 1797397545401,
           "lastSeen": 1797397545401
+        },
+        {
+          "id": "dev_and_mxpqz2lq_k9nhlg6",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797402388594,
+          "lastSeen": 1797402388594
         }
       ],
       "canCapture": true
