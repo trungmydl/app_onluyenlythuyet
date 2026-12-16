@@ -542,7 +542,14 @@
       "name": "Dương Khánh Nhi",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxqqkus2_7v31znm",
+          "label": "iPhone",
+          "firstSeen": 1797462191034,
+          "lastSeen": 1797462191034
+        }
+      ],
       "canCapture": false
     },
     {
