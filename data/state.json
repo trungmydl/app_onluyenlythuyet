@@ -348,7 +348,7 @@
       "class": "12B3",
       "maxDevices": 3,
       "devices": [],
-      "canCapture": false
+      "canCapture": true
     }
   ],
   "lessons": []
