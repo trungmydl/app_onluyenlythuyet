@@ -1,5 +1,6 @@
-// Vercel Serverless Function: Quản lý dữ liệu (Danh sách lớp/HS, Quyền chụp & xóa icon, Giới hạn 2 thiết bị,
-// Giờ mở/khóa theo giờ mạng máy chủ, Môn học tùy chỉnh, Kho bài học & Khóa icon) trên nhánh app-data của GitHub.
+// Vercel Serverless Function v6: Quản lý dữ liệu lớp/học sinh, quyền chụp & xóa icon,
+// giới hạn thiết bị (mặc định 2, cho phép giảm về 0 để chặn truy cập), sắp xếp tên ABC chuẩn tiếng Việt,
+// phân tách icon bài học theo từng lớp, giờ mở/khóa theo giờ mạng máy chủ trên nhánh app-data của GitHub.
 const fs = require('fs');
 const path = require('path');
 
@@ -71,6 +72,35 @@ function normClass(raw) {
   return s.trim().toUpperCase().replace(/^(LỚP|LOP)\s*/i, '').replace(/\s+/g, '');
 }
 
+// So sánh tên học sinh theo chuẩn ABC tiếng Việt (xét theo TÊN trước, rồi đến HỌ và TÊN ĐỆM)
+function splitViNameParts(fullName) {
+  const words = cleanName(fullName).split(/\s+/).filter(Boolean);
+  if (words.length === 0) return { ten: '', hoDem: '' };
+  const ten = words[words.length - 1];
+  const hoDem = words.slice(0, -1).join(' ');
+  return { ten, hoDem };
+}
+
+function compareViName(nameA, nameB) {
+  const a = splitViNameParts(nameA);
+  const b = splitViNameParts(nameB);
+  const c1 = a.ten.localeCompare(b.ten, 'vi', { sensitivity: 'base' });
+  if (c1 !== 0) return c1;
+  const c2 = a.ten.localeCompare(b.ten, 'vi');
+  if (c2 !== 0) return c2;
+  const c3 = a.hoDem.localeCompare(b.hoDem, 'vi', { sensitivity: 'base' });
+  if (c3 !== 0) return c3;
+  return a.hoDem.localeCompare(b.hoDem, 'vi');
+}
+
+function sortStudentsList(list) {
+  return (list || []).slice().sort((a, b) => {
+    const clsCmp = normClass(a.class).localeCompare(normClass(b.class), 'vi', { numeric: true });
+    if (clsCmp !== 0) return clsCmp;
+    return compareViName(a.name, b.name);
+  });
+}
+
 function getAdminPassword() {
   return (process.env.ADMIN_PASSWORD || 'admin123').trim();
 }
@@ -95,6 +125,21 @@ function getStorageStatus() {
     dataBranch: DATA_BRANCH,
     repo: (process.env.GITHUB_REPO || '').trim()
   };
+}
+
+// Kiểm tra 1 bài học (icon) có được phép hiển thị với học sinh lớp studentClass không:
+// - Icon do HS lớp nào tạo -> CHỈ HS lớp đó mới thấy (HS lớp khác không thấy).
+// - Icon do Admin tạo -> thấy nếu targetClass trống/'ALL' hoặc trùng lớp HS.
+function isLessonVisibleToStudentClass(lesson, studentClass) {
+  if (!lesson) return false;
+  const sc = normClass(studentClass);
+  if (!sc) return false;
+  const creatorCls = normClass(lesson.createdByClass);
+  if (creatorCls === 'ADMIN' || !creatorCls) {
+    const targetCls = normClass(lesson.targetClass || '');
+    return !targetCls || targetCls === 'ALL' || targetCls === sc;
+  }
+  return creatorCls === sc;
 }
 
 // --------- Fallback /tmp ----------
@@ -256,13 +301,19 @@ async function ghDeleteFile(filePath, commitMsg = 'Delete lesson') {
 }
 
 // --------- Unified Read/Write ----------
+function parseMaxDevices(val) {
+  if (val === undefined || val === null || val === '') return 2;
+  const n = Number(val);
+  if (!Number.isFinite(n) || n < 0) return 2;
+  return Math.floor(n);
+}
+
 function normalizeState(raw) {
   const st = raw && typeof raw === 'object' ? raw : {};
   const mergedSettings = {
     ...DEFAULT_STATE.settings,
     ...(st.settings || {})
   };
-  // Tự động cập nhật tiêu đề cũ sang tên App mới nếu người dùng chưa tự đổi sang tên khác
   if (!mergedSettings.appTitle || mergedSettings.appTitle === OLD_DEFAULT_TITLE) {
     mergedSettings.appTitle = NEW_APP_TITLE;
   }
@@ -270,17 +321,24 @@ function normalizeState(raw) {
     mergedSettings.customSubjects = [];
   }
 
+  const rawClasses = Array.isArray(st.classes) ? st.classes.map(normClass).filter(Boolean) : [...DEFAULT_STATE.classes];
+  const uniqueClasses = Array.from(new Set(rawClasses)).sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
+
+  const rawStudents = Array.isArray(st.students)
+    ? st.students.map(s => ({
+        id: s.id || ('st_' + Math.random().toString(36).slice(2, 10)),
+        name: cleanName(s.name),
+        class: normClass(s.class),
+        maxDevices: parseMaxDevices(s.maxDevices),
+        devices: Array.isArray(s.devices) ? s.devices : [],
+        canCapture: Boolean(s.canCapture)
+      }))
+    : JSON.parse(JSON.stringify(DEFAULT_STATE.students));
+
   return {
     settings: mergedSettings,
-    classes: Array.isArray(st.classes) ? st.classes : [...DEFAULT_STATE.classes],
-    students: Array.isArray(st.students) ? st.students.map(s => ({
-      id: s.id || ('st_' + Math.random().toString(36).slice(2, 10)),
-      name: cleanName(s.name),
-      class: normClass(s.class),
-      maxDevices: Number.isFinite(Number(s.maxDevices)) && Number(s.maxDevices) >= 1 ? Number(s.maxDevices) : 2,
-      devices: Array.isArray(s.devices) ? s.devices : [],
-      canCapture: Boolean(s.canCapture)
-    })) : JSON.parse(JSON.stringify(DEFAULT_STATE.students)),
+    classes: uniqueClasses,
+    students: sortStudentsList(rawStudents),
     lessons: Array.isArray(st.lessons) ? st.lessons : []
   };
 }
@@ -397,6 +455,35 @@ function findStudent(state, name, cls) {
   return state.students.find(s => normName(s.name) === nn && normClass(s.class) === nc);
 }
 
+function checkStudentDeviceAccess(student, deviceId) {
+  const maxDev = parseMaxDevices(student.maxDevices);
+  if (maxDev <= 0) {
+    return {
+      ok: false,
+      blockedZero: true,
+      message: `Tài khoản "${student.name}" hiện đang bị giới hạn 0 thiết bị (tạm khóa truy cập). Vui lòng liên hệ Giáo viên!`
+    };
+  }
+  const devices = Array.isArray(student.devices) ? student.devices : [];
+  const devIdx = devices.findIndex(d => d.id === deviceId);
+  if (devIdx !== -1) {
+    if (devIdx >= maxDev) {
+      return {
+        ok: false,
+        message: `Tài khoản "${student.name}" đã vượt giới hạn tối đa ${maxDev} thiết bị. Vui lòng liên hệ Giáo viên!`
+      };
+    }
+    return { ok: true, isNew: false, maxDev };
+  }
+  if (devices.length >= maxDev) {
+    return {
+      ok: false,
+      message: `Tài khoản "${student.name}" đã đăng nhập đủ giới hạn tối đa ${maxDev} thiết bị. Không thể vào thêm thiết bị mới — vui lòng báo Giáo viên tăng thiết bị hoặc Reset!`
+    };
+  }
+  return { ok: true, isNew: true, maxDev };
+}
+
 // --------- Main Handler ----------
 module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -417,7 +504,7 @@ module.exports = async function handler(req, res) {
         serverTimeMs,
         appAccess,
         settings: publicSettings(state.settings),
-        lessons: state.lessons,
+        lessons: [],
         storageStatus: getStorageStatus()
       });
     }
@@ -429,7 +516,7 @@ module.exports = async function handler(req, res) {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
     const action = body.action || '';
 
-    // 1. Đăng nhập & đồng bộ học sinh
+    // 1. Đăng nhập & đồng bộ học sinh (CHỈ trả về icon bài học thuộc đúng lớp của học sinh đó)
     if (action === 'verify_login' || action === 'student_sync') {
       const { state, sha } = await loadState();
       const appAccess = evaluateAppAccess(state.settings, serverTimeMs);
@@ -463,29 +550,25 @@ module.exports = async function handler(req, res) {
         });
       }
 
-      const maxDev = Number(student.maxDevices) >= 1 ? Number(student.maxDevices) : 2;
-      const existingDev = (student.devices || []).find(d => d.id === deviceId);
-      let stateChanged = false;
+      const devCheck = checkStudentDeviceAccess(student, deviceId);
+      if (!devCheck.ok) {
+        return res.status(200).json({
+          success: false,
+          deviceLimitExceeded: true,
+          serverTimeMs,
+          message: devCheck.message
+        });
+      }
 
-      if (!existingDev) {
-        if ((student.devices || []).length >= maxDev) {
-          return res.status(200).json({
-            success: false,
-            deviceLimitExceeded: true,
-            serverTimeMs,
-            message: `Tài khoản "${student.name}" đã đăng nhập đủ giới hạn tối đa ${maxDev} thiết bị. Không thể vào thêm thiết bị mới — vui lòng báo Giáo viên tăng giới hạn hoặc Reset thiết bị!`
-          });
-        }
+      if (devCheck.isNew) {
         student.devices = [
           ...(student.devices || []),
           { id: deviceId || ('dev_' + serverTimeMs), label: deviceLabel, firstSeen: serverTimeMs, lastSeen: serverTimeMs }
         ];
-        stateChanged = true;
-      }
-
-      if (stateChanged) {
         await saveState(state, sha, `Register device for ${student.name} (${student.class})`);
       }
+
+      const classLessons = state.lessons.filter(l => isLessonVisibleToStudentClass(l, student.class));
 
       return res.status(200).json({
         success: true,
@@ -497,14 +580,14 @@ module.exports = async function handler(req, res) {
           name: student.name,
           class: student.class,
           canCapture: Boolean(student.canCapture),
-          maxDevices: maxDev,
+          maxDevices: devCheck.maxDev,
           usedDevices: (student.devices || []).length
         },
-        lessons: state.lessons
+        lessons: classLessons
       });
     }
 
-    // 2. Lấy chi tiết 1 bài học
+    // 2. Lấy chi tiết 1 bài học (kiểm tra quyền đúng lớp của HS)
     if (action === 'get_lesson') {
       const { state } = await loadState();
       const isAdmin = body.adminPassword && String(body.adminPassword).trim() === getAdminPassword();
@@ -519,13 +602,26 @@ module.exports = async function handler(req, res) {
         return res.status(200).json({ success: false, serverTimeMs, message: 'Không tìm thấy bài học này trên hệ thống!' });
       }
 
-      if (!isAdmin && (state.settings.lockAllIcons || lessonMeta.locked)) {
-        return res.status(200).json({
-          success: false,
-          iconLocked: true,
-          serverTimeMs,
-          message: 'Bài học này đang được Giáo viên tạm khóa. Vui lòng quay lại sau nhé!'
-        });
+      if (!isAdmin) {
+        const student = findStudent(state, body.name, body.class);
+        if (!student) {
+          return res.status(403).json({ success: false, serverTimeMs, message: 'Học sinh không có trong danh sách!' });
+        }
+        const devCheck = checkStudentDeviceAccess(student, String(body.deviceId || '').trim());
+        if (!devCheck.ok) {
+          return res.status(403).json({ success: false, deviceLimitExceeded: true, serverTimeMs, message: devCheck.message });
+        }
+        if (!isLessonVisibleToStudentClass(lessonMeta, student.class)) {
+          return res.status(403).json({ success: false, serverTimeMs, message: 'Bài học này thuộc lớp khác, em không có quyền truy cập!' });
+        }
+        if (state.settings.lockAllIcons || lessonMeta.locked) {
+          return res.status(200).json({
+            success: false,
+            iconLocked: true,
+            serverTimeMs,
+            message: 'Bài học này đang được Giáo viên tạm khóa. Vui lòng quay lại sau nhé!'
+          });
+        }
       }
 
       const detail = await loadLessonDetail(lessonMeta.id);
@@ -549,6 +645,7 @@ module.exports = async function handler(req, res) {
 
       let creatorName = 'Giáo viên';
       let creatorClass = 'ADMIN';
+      let targetClass = '';
 
       if (!isAdmin) {
         if (!appAccess.allowed) {
@@ -561,12 +658,15 @@ module.exports = async function handler(req, res) {
         if (!student.canCapture) {
           return res.status(403).json({ success: false, serverTimeMs, message: 'Em chưa được Giáo viên cấp quyền chụp ảnh / tạo bài mới!' });
         }
-        const deviceOk = (student.devices || []).some(d => d.id === body.deviceId);
-        if (!deviceOk && (student.devices || []).length >= (student.maxDevices || 2)) {
-          return res.status(403).json({ success: false, serverTimeMs, message: 'Thiết bị chưa được xác thực!' });
+        const devCheck = checkStudentDeviceAccess(student, String(body.deviceId || '').trim());
+        if (!devCheck.ok) {
+          return res.status(403).json({ success: false, deviceLimitExceeded: true, serverTimeMs, message: devCheck.message });
         }
         creatorName = student.name;
         creatorClass = student.class;
+        targetClass = student.class;
+      } else {
+        targetClass = body.targetClass && body.targetClass !== 'ALL' ? normClass(body.targetClass) : 'ALL';
       }
 
       const questions = Array.isArray(body.questions) ? body.questions : [];
@@ -584,7 +684,6 @@ module.exports = async function handler(req, res) {
         return res.status(400).json({ success: false, serverTimeMs, message: 'Vui lòng đặt tên cho bài học!' });
       }
 
-      // Nếu là môn học mới do học sinh/admin tự thêm -> lưu vào danh sách môn tùy chỉnh chung
       if (body.isCustomSubject && subject) {
         const curCustom = Array.isArray(state.settings.customSubjects) ? state.settings.customSubjects : [];
         if (!curCustom.some(x => x.toLowerCase() === subject.toLowerCase())) {
@@ -604,6 +703,7 @@ module.exports = async function handler(req, res) {
         color,
         createdBy: existingIdx >= 0 ? state.lessons[existingIdx].createdBy : creatorName,
         createdByClass: existingIdx >= 0 ? state.lessons[existingIdx].createdByClass : creatorClass,
+        targetClass: existingIdx >= 0 ? (state.lessons[existingIdx].targetClass || targetClass) : targetClass,
         createdAt: existingIdx >= 0 ? state.lessons[existingIdx].createdAt : serverTimeMs,
         updatedAt: serverTimeMs,
         questionCount: questions.length,
@@ -617,16 +717,20 @@ module.exports = async function handler(req, res) {
 
       await saveState(state, sha, `Save lesson: ${title}`);
 
+      const visibleLessons = isAdmin
+        ? state.lessons
+        : state.lessons.filter(l => isLessonVisibleToStudentClass(l, creatorClass));
+
       return res.status(200).json({
         success: true,
         serverTimeMs,
         settings: publicSettings(state.settings),
         lesson: lessonMeta,
-        lessons: state.lessons
+        lessons: visibleLessons
       });
     }
 
-    // 4. Xóa bài học (icon) — CHỈ dành cho Học sinh được cấp quyền chụp
+    // 4. Xóa bài học (icon) — CHỈ dành cho HS được cấp quyền chụp và chỉ xóa bài của lớp mình
     if (action === 'student_delete_lesson') {
       const { state, sha } = await loadState();
       const appAccess = evaluateAppAccess(state.settings, serverTimeMs);
@@ -641,15 +745,18 @@ module.exports = async function handler(req, res) {
       if (!student.canCapture) {
         return res.status(403).json({ success: false, serverTimeMs, message: 'Chỉ học sinh được Giáo viên cấp quyền chụp mới có quyền xóa icon bài học!' });
       }
-      const deviceOk = (student.devices || []).some(d => d.id === body.deviceId);
-      if (!deviceOk && (student.devices || []).length >= (student.maxDevices || 2)) {
-        return res.status(403).json({ success: false, serverTimeMs, message: 'Thiết bị chưa được xác thực!' });
+      const devCheck = checkStudentDeviceAccess(student, String(body.deviceId || '').trim());
+      if (!devCheck.ok) {
+        return res.status(403).json({ success: false, deviceLimitExceeded: true, serverTimeMs, message: devCheck.message });
       }
 
       const lid = String(body.lessonId || '').trim();
       const target = state.lessons.find(l => l.id === lid);
       if (!target) {
         return res.status(404).json({ success: false, serverTimeMs, message: 'Không tìm thấy bài học cần xóa.' });
+      }
+      if (normClass(target.createdByClass) !== normClass(student.class)) {
+        return res.status(403).json({ success: false, serverTimeMs, message: 'Em chỉ có thể xóa icon do học sinh trong lớp mình tạo!' });
       }
       if (state.settings.lockAllIcons || target.locked) {
         return res.status(403).json({ success: false, serverTimeMs, message: 'Bài học đang bị Giáo viên khóa, không thể xóa!' });
@@ -659,10 +766,11 @@ module.exports = async function handler(req, res) {
       await deleteLessonDetail(lid).catch(() => {});
       await saveState(state, sha, `Student ${student.name} deleted lesson ${lid}`);
 
+      const classLessons = state.lessons.filter(l => isLessonVisibleToStudentClass(l, student.class));
       return res.status(200).json({
         success: true,
         serverTimeMs,
-        lessons: state.lessons
+        lessons: classLessons
       });
     }
 
@@ -690,31 +798,31 @@ module.exports = async function handler(req, res) {
         if (!cls) return res.status(400).json({ success: false, message: 'Tên lớp không hợp lệ.' });
         if (!state.classes.includes(cls)) {
           state.classes.push(cls);
-          state.classes.sort();
+          state.classes.sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
           await saveState(state, sha, `Add class ${cls}`);
         }
         return res.status(200).json({ success: true, serverTimeMs, state });
       }
 
+      // Xóa lớp -> LUÔN xóa tất cả học sinh thuộc lớp đó
       if (action === 'admin_delete_class') {
         const cls = normClass(body.className);
+        const removedCount = state.students.filter(s => normClass(s.class) === cls).length;
         state.classes = state.classes.filter(c => normClass(c) !== cls);
-        if (body.deleteStudents) {
-          state.students = state.students.filter(s => normClass(s.class) !== cls);
-        }
-        await saveState(state, sha, `Delete class ${cls}`);
-        return res.status(200).json({ success: true, serverTimeMs, state });
+        state.students = state.students.filter(s => normClass(s.class) !== cls);
+        await saveState(state, sha, `Delete class ${cls} and ${removedCount} students`);
+        return res.status(200).json({ success: true, serverTimeMs, removedStudents: removedCount, state });
       }
 
       if (action === 'admin_add_students') {
         const cls = normClass(body.className);
         const names = Array.isArray(body.names) ? body.names : [];
-        const defaultMaxDevices = Number(body.maxDevices) >= 1 ? Number(body.maxDevices) : 2;
+        const defaultMaxDevices = parseMaxDevices(body.maxDevices !== undefined ? body.maxDevices : 2);
         if (!cls) return res.status(400).json({ success: false, message: 'Vui lòng chọn hoặc nhập tên lớp.' });
 
         if (!state.classes.includes(cls)) {
           state.classes.push(cls);
-          state.classes.sort();
+          state.classes.sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
         }
 
         let added = 0;
@@ -738,6 +846,7 @@ module.exports = async function handler(req, res) {
           added++;
         }
 
+        state.students = sortStudentsList(state.students);
         await saveState(state, sha, `Add ${added} students to ${cls}`);
         return res.status(200).json({ success: true, serverTimeMs, added, skipped, state });
       }
@@ -746,16 +855,23 @@ module.exports = async function handler(req, res) {
         const st = state.students.find(s => s.id === body.studentId);
         if (!st) return res.status(404).json({ success: false, message: 'Không tìm thấy học sinh.' });
 
-        if (body.op === 'toggle_capture') st.canCapture = !st.canCapture;
-        else if (body.op === 'increase_device') st.maxDevices = (Number(st.maxDevices) || 2) + 1;
-        else if (body.op === 'decrease_device') st.maxDevices = Math.max(1, (Number(st.maxDevices) || 2) - 1);
-        else if (body.op === 'reset_devices') st.devices = [];
-        else if (body.op === 'delete') state.students = state.students.filter(s => s.id !== body.studentId);
-        else if (body.op === 'edit') {
+        if (body.op === 'toggle_capture') {
+          st.canCapture = !st.canCapture;
+        } else if (body.op === 'increase_device') {
+          st.maxDevices = parseMaxDevices(st.maxDevices) + 1;
+        } else if (body.op === 'decrease_device') {
+          // Cho phép giảm xuống 0 thiết bị để chặn truy cập hoàn toàn khi cần
+          st.maxDevices = Math.max(0, parseMaxDevices(st.maxDevices) - 1);
+        } else if (body.op === 'reset_devices') {
+          st.devices = [];
+        } else if (body.op === 'delete') {
+          state.students = state.students.filter(s => s.id !== body.studentId);
+        } else if (body.op === 'edit') {
           if (body.name) st.name = cleanName(body.name);
           if (body.class) st.class = normClass(body.class);
         }
 
+        state.students = sortStudentsList(state.students);
         await saveState(state, sha, `Update student ${body.studentId} (${body.op})`);
         return res.status(200).json({ success: true, serverTimeMs, state });
       }

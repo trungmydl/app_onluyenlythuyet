@@ -9,43 +9,35 @@
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- Mammoth.js đọc file Word (.docx) giữ nguyên chữ in đậm / gạch chân -->
-  <script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
-  <!-- PDF.js hỗ trợ tách trang khi file PDF nặng > 2.5MB -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script>
-    if (window.pdfjsLib) {
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-    }
-  </script>
+
   <script src="/js/quiz-template.js"></script>
   <script src="/js/doc-processor.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap');
     html { font-size: 100%; -webkit-font-smoothing: antialiased; }
     body {
-      font-family: 'Be Vietnam Pro', sans-serif;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
       background-color: #F3F6FC;
-      background-image:
-        radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.11) 0px, transparent 52%),
-        radial-gradient(at 100% 0%, rgba(13, 148, 136, 0.13) 0px, transparent 52%),
-        radial-gradient(at 50% 100%, rgba(245, 158, 11, 0.08) 0px, transparent 55%);
-      background-attachment: fixed;
+      background-image: linear-gradient(160deg, #eef2ff 0%, #f3f6fc 45%, #f0fdfa 100%);
       color: #0f172a;
       margin: 0;
     }
     .card-light {
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(226, 232, 240, 0.95);
-      border-radius: 24px;
-      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 0 10px 26px -6px rgba(15, 23, 42, 0.06), 0 4px 12px -2px rgba(79, 70, 229, 0.04);
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 22px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.07);
     }
     .card-light:hover:not(.card-disabled) {
       border-color: #14b8a6;
-      transform: translateY(-3px);
-      box-shadow: 0 18px 30px -8px rgba(13, 148, 136, 0.16);
+      box-shadow: 0 12px 24px -8px rgba(13, 148, 136, 0.16);
+    }
+    @media (max-height: 500px) and (orientation: landscape) {
+      .landscape-compact-pad { padding: 12px 16px !important; }
+      .landscape-compact-mb { margin-bottom: 14px !important; }
+      .landscape-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 12px !important; }
+      .landscape-card-pad { padding: 16px 12px !important; }
     }
     .card-disabled {
       opacity: 0.78;
@@ -65,6 +57,8 @@
 
     const DEFAULT_APP_TITLE = 'APP TRỢ LÝ ÔN LUYỆN LÝ THUYẾT';
     const ADD_SUBJECT_VALUE = '__ADD_CUSTOM_SUBJECT__';
+    const ATTEMPTS_STORE_KEY = 'onluyen_attempts_v2';
+    const SUMMARY_STORE_KEY = 'onluyen_local_history_v1';
 
     const safeGet = (k, fb = null) => {
       try { const v = localStorage.getItem(k); if (v !== null) return v; } catch (e) {}
@@ -72,6 +66,14 @@
     };
     const safeSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
     const safeDel = (k) => { try { localStorage.removeItem(k); } catch (e) {} };
+
+    const loadAllAttemptsMap = () => {
+      try {
+        const raw = safeGet(ATTEMPTS_STORE_KEY, '{}');
+        const parsed = JSON.parse(raw || '{}');
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch (e) { return {}; }
+    };
 
     const normalizeClass = (s) => {
       let str = String(s || '');
@@ -98,7 +100,7 @@
       return { id, label };
     };
 
-    // Đầy đủ toàn bộ các môn học theo chương trình lớp 12 (CT GDPT 2018)
+    // Đầy đủ toàn bộ 17 môn theo chương trình lớp 12 (CT GDPT 2018)
     const BASE_SUBJECTS = [
       { name: 'Lịch sử', icon: 'landmark', color: 'amber' },
       { name: 'Địa lí', icon: 'globe', color: 'emerald' },
@@ -186,7 +188,12 @@
       try { return new Date(ms).toLocaleString('vi-VN', { hour12: false }); } catch (e) { return ''; }
     };
 
-    // ---------- Màn hình Tạo bài mới (Chụp ảnh, Duyệt tệp Download/Drive/Zalo, Tải PDF/Word, Dán chữ) ----------
+    const formatShortTime = (ms) => {
+      if (!ms) return '';
+      try { return new Date(ms).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', hour12: false }); } catch (e) { return ''; }
+    };
+
+    // ---------- Màn hình Tạo bài mới (Chụp nhiều ảnh liên tiếp, Chọn nhiều ảnh, Tải PDF/Word, Duyệt tệp Download, Dán chữ) ----------
     function CreateLessonView({ grade, student, customSubjectsFromServer, onCancel, onSaved, showNotice }) {
       const [title, setTitle] = useState('');
       const [subject, setSubject] = useState(BASE_SUBJECTS[0].name);
@@ -196,6 +203,7 @@
       });
 
       const [aiSuggest, setAiSuggest] = useState(true);
+      const [queuedImages, setQueuedImages] = useState([]); // Hàng đợi nhiều ảnh chụp / chọn trước khi bấm Quét tất cả
       const [questions, setQuestions] = useState([]);
       const [busy, setBusy] = useState(false);
       const [statusText, setStatusText] = useState('');
@@ -208,18 +216,16 @@
       const cameraInputRef = useRef(null);
       const galleryInputRef = useRef(null);
       const docInputRef = useRef(null);
-      const browseAllInputRef = useRef(null); // Input KHÔNG giới hạn accept để mở trực tiếp Trình quản lý tệp điện thoại (Download/Drive/Zalo...)
+      const browseAllInputRef = useRef(null);
 
       const gradeLabel = grade === 'khoi_10' ? 'Khối 10' : (grade === 'khoi_11' ? 'Khối 11' : 'Khối 12');
 
-      // Hợp nhất danh sách môn chuẩn lớp 12 + các môn tùy chỉnh
       const allSubjects = (() => {
         const list = [...BASE_SUBJECTS];
         const extras = [...(customSubjectsFromServer || []), ...localExtraSubjects];
         extras.forEach(name => {
           const clean = String(name || '').trim();
-          if (!clean) return;
-          if (!list.some(s => s.name.toLowerCase() === clean.toLowerCase())) {
+          if (clean && !list.some(s => s.name.toLowerCase() === clean.toLowerCase())) {
             list.push({ name: clean, icon: 'book-open', color: 'teal', isCustom: true });
           }
         });
@@ -245,45 +251,82 @@
         const extracted = result.questions || [];
         const stats = result.stats || [];
         const warnings = result.warnings || [];
+        const skipped = Number(result.totalSkipped || 0);
         if (stats.length > 0) setScanLogs(prev => [...prev, ...stats]);
 
         if (extracted.length > 0) {
           setQuestions(prev => [...prev, ...extracted]);
-          const warnNote = warnings.length > 0 ? `\n\n⚠️ Lưu ý một số trang gặp lỗi:\n- ${warnings.join('\n- ')}` : '';
+          const skipNote = skipped > 0 ? `\n(Đã tự động bỏ qua ${skipped} câu bị lỗi định dạng).` : '';
+          const warnNote = warnings.length > 0
+            ? `\n\n⚠️ Đã bỏ qua ${warnings.length} phần/trang gặp sự cố để không làm đơ máy:\n- ${warnings.slice(0, 5).join('\n- ')}${warnings.length > 5 ? `\n... và ${warnings.length - 5} mục khác` : ''}`
+            : '';
           showNotice(
             'Trích xuất thành công!',
-            `Đã tách thêm ${extracted.length} câu hỏi từ ${sourceLabel}.${warnNote}\n\nEm hãy kiểm tra lại các câu nhãn cam/vàng rồi bấm [Lưu bài học] nhé!`
+            `Đã tách thêm ${extracted.length} câu hỏi từ ${sourceLabel}.${skipNote}${warnNote}\n\nEm hãy kiểm tra lại các câu nhãn cam/vàng rồi bấm [Lưu bài học] nhé!`
           );
         } else {
-          const warnNote = warnings.length > 0 ? `\n\nChi tiết:\n- ${warnings.join('\n- ')}` : '';
+          const warnNote = warnings.length > 0 ? `\n\nChi tiết:\n- ${warnings.slice(0, 5).join('\n- ')}` : '';
           showNotice(
             'Không tìm thấy câu hỏi',
-            `Chưa đọc được câu hỏi trắc nghiệm nào từ ${sourceLabel}.${warnNote}\n\nMẹo: Chụp thẳng góc, đủ ánh sáng, chữ rõ nét hoặc thử dán nội dung vào mục "Dán chữ trực tiếp".`
+            `Chưa đọc được câu hỏi trắc nghiệm nào từ ${sourceLabel}.${warnNote}\n\nMẹo: Chụp thẳng góc, đủ ánh sáng, chữ rõ nét hoặc thử dán chữ trực tiếp.`
           );
         }
       };
 
-      const handleImagesSelected = async (fileList) => {
+      // Thêm 1 hoặc nhiều ảnh vào Hàng đợi (tự nén ngay xuống ~200-360KB để chụp liên tiếp nhiều trang thoải mái!)
+      const addImagesToQueue = async (fileList) => {
         const files = Array.from(fileList || []).filter(Boolean);
         if (files.length === 0) return;
         setBusy(true);
-        setStatusText('Đang chuẩn bị nén ảnh...');
+        setStatusText(`Đang nén ${files.length} ảnh vào danh sách chờ quét...`);
+        const added = [];
+        const errs = [];
+        for (let i = 0; i < files.length; i++) {
+          try {
+            const c = await window.DocProcessor.compressImageToJpeg(files[i], 1440, 320);
+            added.push(c);
+          } catch (e) {
+            errs.push(`${files[i].name || `Ảnh ${i + 1}`}: ${e.message}`);
+          }
+        }
+        if (added.length > 0) setQueuedImages(prev => [...prev, ...added]);
+        if (errs.length > 0) showNotice('Một số ảnh chưa thêm được', errs.join('\n'));
+        setBusy(false);
+        setStatusText('');
+        if (cameraInputRef.current) cameraInputRef.current.value = '';
+        if (galleryInputRef.current) galleryInputRef.current.value = '';
+      };
+
+      // Bấm quét toàn bộ danh sách ảnh trong hàng đợi
+      const scanQueuedImages = async () => {
+        if (queuedImages.length === 0) return;
+        setBusy(true);
+        const batch = queuedImages.slice();
+        setStatusText(`Đang quét ${batch.length} ảnh đề cương...`);
         try {
-          const result = await window.DocProcessor.convertImages(files, aiSuggest, setStatusText);
-          processExtractedResult(result, `${files.length} ảnh chụp`);
+          const result = await window.DocProcessor.convertPreparedImages(batch, aiSuggest, setStatusText);
+          setQueuedImages([]);
+          processExtractedResult(result, `${batch.length} ảnh chụp`);
         } catch (err) {
           showNotice('Lỗi quét ảnh', err.message || 'Không thể chuyển đổi ảnh lúc này.');
         } finally {
           setBusy(false);
           setStatusText('');
-          if (cameraInputRef.current) cameraInputRef.current.value = '';
-          if (galleryInputRef.current) galleryInputRef.current.value = '';
         }
       };
 
       const handleFilesSelected = async (fileList) => {
         const files = Array.from(fileList || []).filter(Boolean);
         if (files.length === 0) return;
+        // Nếu toàn bộ là ảnh -> đưa vào hàng đợi để HS xem trước hoặc thêm tiếp
+        const allAreImages = files.every(f => (f.type || '').startsWith('image/') || /\.(jpg|jpeg|png|webp|bmp|gif|heic|heif)$/i.test(f.name || ''));
+        if (allAreImages) {
+          await addImagesToQueue(files);
+          if (docInputRef.current) docInputRef.current.value = '';
+          if (browseAllInputRef.current) browseAllInputRef.current.value = '';
+          return;
+        }
+
         if (!title.trim() && files.length === 1) {
           const autoTitle = files[0].name.replace(/\.(pdf|docx?|txt|md|jpg|jpeg|png|webp)$/i, '').trim();
           if (autoTitle) setTitle(autoTitle);
@@ -379,7 +422,7 @@
           return;
         }
         if (questions.length === 0) {
-          showNotice('Chưa có câu hỏi', 'Em hãy chụp ảnh đề cương hoặc tải file PDF/Word lên trước khi lưu!');
+          showNotice('Chưa có câu hỏi', 'Em hãy quét ảnh đề cương hoặc tải file PDF/Word lên trước khi lưu!');
           return;
         }
         const missing = countMissingAnswers();
@@ -389,6 +432,12 @@
 
         const isBase = BASE_SUBJECTS.some(s => s.name.toLowerCase() === finalSubjectName.toLowerCase());
         const subjMeta = allSubjects.find(s => s.name.toLowerCase() === finalSubjectName.toLowerCase()) || { name: finalSubjectName, icon: 'book-open', color: 'teal' };
+
+        // Sắp xếp chuẩn: Phần I (mcq) trước, Phần II (tf) sau trước khi lưu
+        const orderedQuestions = [
+          ...questions.filter(q => q.type !== 'tf'),
+          ...questions.filter(q => q.type === 'tf')
+        ];
 
         const dev = getDeviceInfo();
         setSaving(true);
@@ -407,12 +456,12 @@
               isCustomSubject: !isBase,
               icon: subjMeta.icon,
               color: subjMeta.color,
-              questions
+              questions: orderedQuestions
             })
           });
           const data = await res.json();
           if (!res.ok || !data.success) throw new Error(data.message || 'Không lưu được bài học.');
-          onSaved(data.lesson, data.lessons, data.settings, questions);
+          onSaved(data.lesson, data.lessons, data.settings, orderedQuestions);
         } catch (err) {
           showNotice('Lỗi lưu bài học', err.message || 'Không kết nối được máy chủ.');
         } finally {
@@ -422,6 +471,139 @@
 
       const missingCount = countMissingAnswers();
       const aiSuggestCount = questions.filter(q => q.source === 'ai').length;
+      const part1Items = questions.map((q, origIdx) => ({ q, origIdx })).filter(x => x.q.type !== 'tf');
+      const part2Items = questions.map((q, origIdx) => ({ q, origIdx })).filter(x => x.q.type === 'tf');
+
+      const renderQuestionEditor = (item, partNumber) => {
+        const { q, origIdx } = item;
+        const isTf = q.type === 'tf';
+        const hasMissing = isTf
+          ? !(q.statements || []).every(s => s.answer === true || s.answer === false)
+          : (typeof q.answer !== 'number' || q.answer < 0 || q.answer > 3);
+
+        const borderCls = hasMissing
+          ? 'border-rose-300 bg-rose-50/20'
+          : (q.source === 'ai' ? 'border-amber-300 bg-amber-50/20' : 'border-emerald-200 bg-white');
+
+        const badge = hasMissing
+          ? <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700">🟡 Chưa đủ đáp án</span>
+          : (q.source === 'ai'
+              ? <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">🟠 AI gợi ý — Kiểm tra lại</span>
+              : <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">🟢 Đã xác nhận</span>);
+
+        return (
+          <div key={origIdx} className={`rounded-2xl p-4 md:p-5 border-2 shadow-sm ${borderCls}`}>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div className="flex items-center gap-2">
+                <span className={`font-black text-sm px-2.5 py-1 rounded-lg ${isTf ? 'text-orange-900 bg-orange-100' : 'text-indigo-950 bg-indigo-100'}`}>
+                  Câu {partNumber}
+                </span>
+                {badge}
+              </div>
+              <button
+                type="button"
+                onClick={() => removeQuestion(origIdx)}
+                className="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white font-extrabold text-xs border border-rose-200"
+              >
+                Xóa câu
+              </button>
+            </div>
+
+            <textarea
+              rows={2}
+              value={q.question || ''}
+              onChange={e => updateQuestion(origIdx, { question: e.target.value })}
+              placeholder="Nội dung câu hỏi..."
+              className="w-full p-2.5 bg-white border border-slate-200 rounded-xl font-bold text-sm text-slate-800 outline-none focus:border-teal-500 mb-3"
+            />
+
+            {!isTf ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 mb-3">
+                {['A', 'B', 'C', 'D'].map((letter, oIdx) => {
+                  const isAns = q.answer === oIdx;
+                  return (
+                    <div
+                      key={letter}
+                      className={`flex items-center gap-2 p-2 rounded-xl border-2 transition-all ${
+                        isAns ? 'border-emerald-500 bg-emerald-50' : 'border-slate-200 bg-white'
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => updateQuestion(origIdx, { answer: oIdx, source: 'paper' })}
+                        title="Bấm chọn đáp án đúng"
+                        className={`w-8 h-8 rounded-lg font-black text-xs shrink-0 transition-all ${
+                          isAns ? 'bg-emerald-600 text-white shadow' : 'bg-slate-100 text-slate-600 hover:bg-emerald-100'
+                        }`}
+                      >
+                        {letter}
+                      </button>
+                      <input
+                        type="text"
+                        value={(q.options || [])[oIdx] || ''}
+                        onChange={e => updateMcqOption(origIdx, oIdx, e.target.value)}
+                        placeholder={`Phương án ${letter}...`}
+                        className="flex-1 bg-transparent text-xs sm:text-sm font-semibold text-slate-800 outline-none"
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="space-y-2 mb-3">
+                {['a', 'b', 'c', 'd'].map((sl, sIdx) => {
+                  const st = (q.statements || [])[sIdx] || { text: '', answer: null };
+                  return (
+                    <div key={sl} className="flex flex-col sm:flex-row sm:items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200">
+                      <span className="font-black text-xs text-indigo-900 shrink-0">{sl})</span>
+                      <input
+                        type="text"
+                        value={st.text || ''}
+                        onChange={e => updateTfStmt(origIdx, sIdx, { text: e.target.value })}
+                        placeholder={`Nội dung ý ${sl}...`}
+                        className="flex-1 text-xs sm:text-sm font-semibold text-slate-800 outline-none bg-transparent"
+                      />
+                      <div className="flex gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => updateTfStmt(origIdx, sIdx, { answer: true })}
+                          className={`px-3 py-1 rounded-lg text-xs font-black border ${
+                            st.answer === true ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 text-slate-500 border-slate-200'
+                          }`}
+                        >
+                          Đúng
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => updateTfStmt(origIdx, sIdx, { answer: false })}
+                          className={`px-3 py-1 rounded-lg text-xs font-black border ${
+                            st.answer === false ? 'bg-rose-600 text-white border-rose-600' : 'bg-slate-50 text-slate-500 border-slate-200'
+                          }`}
+                        >
+                          Sai
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-2.5">
+              <label className="text-[10px] font-black uppercase text-amber-800 block mb-1">
+                💡 Gợi ý AI (học sinh bấm nút Gợi ý khi học sẽ thấy):
+              </label>
+              <input
+                type="text"
+                value={q.hint || ''}
+                onChange={e => updateQuestion(origIdx, { hint: e.target.value })}
+                placeholder="Gợi ý ngắn gọn giúp nhớ kiến thức..."
+                className="w-full bg-white border border-amber-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 outline-none"
+              />
+            </div>
+          </div>
+        );
+      };
 
       return (
         <div className="max-w-5xl mx-auto p-4 md:p-8 pb-24">
@@ -445,7 +627,7 @@
                     {gradeLabel} • Tạo bài học mới
                   </span>
                   <h2 className="font-black text-lg md:text-xl text-indigo-950 mt-0.5">
-                    Chụp đề cương hoặc tải PDF / Word
+                    Chụp nhiều ảnh hoặc tải PDF / Word
                   </h2>
                 </div>
               </div>
@@ -462,7 +644,7 @@
               )}
             </div>
 
-            {/* Bước 1: Đặt tên & Chọn môn (đầy đủ môn lớp 12 + Thêm môn mới) */}
+            {/* Bước 1: Đặt tên & Chọn môn */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
               <div className="md:col-span-2">
                 <label className="text-xs font-extrabold uppercase text-slate-600 block mb-1.5">
@@ -493,7 +675,6 @@
               </div>
             </div>
 
-            {/* Ô bổ sung môn học mới khi chọn "Thêm môn mới..." */}
             {subject === ADD_SUBJECT_VALUE && (
               <div className="mb-5 p-3.5 rounded-2xl bg-teal-50 border-2 border-teal-300 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                 <input
@@ -502,7 +683,7 @@
                   value={customSubjectInput}
                   onChange={e => setCustomSubjectInput(e.target.value)}
                   onKeyDown={e => e.key === 'Enter' && handleConfirmAddSubject()}
-                  placeholder="Nhập tên môn học muốn thêm (VD: Tiếng Pháp, Chuyên đề Địa...)"
+                  placeholder="Nhập tên môn học muốn thêm..."
                   className="flex-1 p-2.5 bg-white border border-teal-300 rounded-xl font-bold text-sm text-slate-800 outline-none"
                 />
                 <button
@@ -525,8 +706,8 @@
                   </p>
                   <p className="text-[11px] text-slate-600 font-semibold mt-0.5">
                     {aiSuggest
-                      ? 'Đang BẬT: Câu có dấu khoanh/in đậm sẽ lấy theo đề cương; câu trống AI sẽ gợi ý (nhãn cam để em kiểm tra).'
-                      : 'Đang TẮT: Chỉ lấy đáp án đã đánh dấu sẵn; câu chưa có đáp án sẽ để trống (nhãn vàng) để em tự chọn.'}
+                      ? 'Đang BẬT: Lấy theo dấu khoanh/in đậm có sẵn; câu trống AI gợi ý (nhãn cam để em kiểm tra).'
+                      : 'Đang TẮT: Chỉ lấy đáp án đã đánh dấu sẵn; câu chưa có đáp án để trống (nhãn vàng) cho em tự chọn.'}
                   </p>
                 </div>
               </div>
@@ -541,10 +722,9 @@
               </button>
             </div>
 
-            {/* Các input tệp tách riêng chuẩn cho điện thoại Android / iPhone */}
-            <input ref={cameraInputRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={e => handleImagesSelected(e.target.files)} />
-            <input ref={galleryInputRef} type="file" accept="image/*" multiple className="hidden" onChange={e => handleImagesSelected(e.target.files)} />
-            {/* Input PDF/Word KHÔNG gài image/* để điện thoại không tự nhảy vào Thư viện ảnh */}
+            {/* Inputs */}
+            <input ref={cameraInputRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={e => addImagesToQueue(e.target.files)} />
+            <input ref={galleryInputRef} type="file" accept="image/*" multiple className="hidden" onChange={e => addImagesToQueue(e.target.files)} />
             <input
               ref={docInputRef}
               type="file"
@@ -553,7 +733,6 @@
               className="hidden"
               onChange={e => handleFilesSelected(e.target.files)}
             />
-            {/* Input duyệt TẤT CẢ thư mục trên điện thoại (Download, Zalo, Drive, Documents...) không ràng buộc accept */}
             <input ref={browseAllInputRef} type="file" multiple className="hidden" onChange={e => handleFilesSelected(e.target.files)} />
 
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -564,8 +743,8 @@
                 className="p-3.5 rounded-2xl bg-gradient-to-br from-teal-600 to-emerald-600 hover:opacity-95 text-white shadow-lg flex flex-col items-center justify-center gap-1.5 transition-all active:scale-95 disabled:opacity-50"
               >
                 <Icon name="camera" size={26} />
-                <span className="font-black text-xs sm:text-sm uppercase text-center">Chụp hình đề cương</span>
-                <span className="text-[10px] opacity-90 font-semibold text-center">Tự nén ~200–380 KB</span>
+                <span className="font-black text-xs sm:text-sm uppercase text-center">Chụp nhiều trang</span>
+                <span className="text-[10px] opacity-90 font-semibold text-center">Chụp từng tờ rồi quét 1 lượt</span>
               </button>
 
               <button
@@ -575,8 +754,8 @@
                 className="p-3.5 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-600 hover:opacity-95 text-white shadow-lg flex flex-col items-center justify-center gap-1.5 transition-all active:scale-95 disabled:opacity-50"
               >
                 <Icon name="images" size={26} />
-                <span className="font-black text-xs sm:text-sm uppercase text-center">Chọn ảnh từ máy</span>
-                <span className="text-[10px] opacity-90 font-semibold text-center">Chọn nhiều trang</span>
+                <span className="font-black text-xs sm:text-sm uppercase text-center">Chọn nhiều ảnh</span>
+                <span className="text-[10px] opacity-90 font-semibold text-center">Tải cùng lúc nhiều ảnh</span>
               </button>
 
               <button
@@ -587,7 +766,7 @@
               >
                 <Icon name="file-up" size={26} />
                 <span className="font-black text-xs sm:text-sm uppercase text-center">Tải PDF / Word</span>
-                <span className="text-[10px] opacity-90 font-semibold text-center">Đọc .pdf, .docx, .txt</span>
+                <span className="text-[10px] opacity-90 font-semibold text-center">Tự tách phần, bỏ câu lỗi</span>
               </button>
 
               <button
@@ -602,10 +781,57 @@
               </button>
             </div>
 
-            {/* Nút mở nhanh khung dán chữ trực tiếp + Hướng dẫn linh động cho điện thoại */}
+            {/* HÀNG ĐỢI NHIỀU ẢNH CHỜ QUÉT */}
+            {queuedImages.length > 0 && (
+              <div className="mt-4 p-4 rounded-2xl bg-teal-50/80 border-2 border-teal-300 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="font-black text-xs sm:text-sm uppercase text-teal-950">
+                      📸 Danh sách ảnh chờ quét ({queuedImages.length} ảnh — đã nén sẵn)
+                    </p>
+                    <p className="text-[11px] text-teal-800 font-semibold">
+                      Em có thể bấm "+ Chụp thêm" / "+ Chọn thêm" để gom đủ các trang đề cương rồi bấm Quét tất cả 1 lượt!
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    <button type="button" disabled={busy} onClick={() => cameraInputRef.current?.click()} className="px-3 py-1.5 rounded-xl bg-white border border-teal-400 text-teal-800 font-black text-xs">+ Chụp thêm</button>
+                    <button type="button" disabled={busy} onClick={() => galleryInputRef.current?.click()} className="px-3 py-1.5 rounded-xl bg-white border border-indigo-300 text-indigo-800 font-black text-xs">+ Chọn thêm</button>
+                    <button type="button" disabled={busy} onClick={() => setQueuedImages([])} className="px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-black text-xs">Xóa hết</button>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-2.5">
+                  {queuedImages.map((img, i) => (
+                    <div key={img.id || i} className="relative bg-white border border-teal-200 rounded-xl p-1.5 w-24 shadow-sm">
+                      <img src={img.previewUrl} alt="" className="w-full h-24 object-cover rounded-lg" />
+                      <div className="text-[10px] font-bold text-slate-600 text-center mt-1 truncate">
+                        Trang {i + 1} • {window.DocProcessor.formatBytes(img.compressedBytes)}
+                      </div>
+                      <button
+                        type="button"
+                        disabled={busy}
+                        onClick={() => setQueuedImages(prev => prev.filter((_, k) => k !== i))}
+                        className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-rose-600 text-white font-black text-xs shadow flex items-center justify-center"
+                      >×</button>
+                    </div>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={scanQueuedImages}
+                  className="w-full py-3 bg-gradient-to-r from-teal-600 via-emerald-600 to-indigo-700 hover:opacity-95 text-white rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 disabled:opacity-50"
+                >
+                  <Icon name="scan-line" size={18} /> 🚀 BẮT ĐẦU QUÉT TẤT CẢ ({queuedImages.length} ẢNH)
+                </button>
+              </div>
+            )}
+
+            {/* Mẹo lấy file + Dán chữ trực tiếp */}
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-2xl p-3">
               <p className="text-[11px] text-slate-600 font-semibold leading-relaxed flex-1 min-w-[220px]">
-                📱 <strong>Mẹo lấy file PDF/Word trên điện thoại:</strong> File tải từ Zalo thường nằm trong mục <strong>Tải xuống (Download)</strong> hoặc <strong>Zalo</strong>. Hãy bấm nút <strong>"Duyệt tệp Download"</strong> → chọn <strong>Tệp / Trình quản lý tệp</strong> rồi di chuyển đến đúng thư mục để chọn (trên máy tính có thể kéo-thả thẳng file vào khung này).
+                📱 <strong>Mẹo lấy file PDF/Word trên điện thoại:</strong> File tải từ Zalo nằm trong mục <strong>Tải xuống (Download)</strong> hoặc <strong>Zalo</strong>. Bấm <strong>"Duyệt tệp Download"</strong> để di chuyển vào đúng thư mục và chọn file.
               </p>
               <button
                 type="button"
@@ -617,7 +843,6 @@
               </button>
             </div>
 
-            {/* Khung dán văn bản trực tiếp (dự phòng khi điện thoại khó tìm file hoặc file .doc cũ) */}
             {showPasteBox && (
               <div className="mt-3 p-4 rounded-2xl bg-indigo-50/60 border-2 border-indigo-200 space-y-2.5">
                 <label className="text-xs font-black uppercase text-indigo-950 block">
@@ -643,7 +868,6 @@
               </div>
             )}
 
-            {/* Thanh tiến trình đang xử lý */}
             {busy && (
               <div className="mt-4 p-4 rounded-2xl bg-teal-50 border-2 border-teal-300 flex items-center gap-3">
                 <div className="w-7 h-7 border-4 border-teal-600 border-t-transparent rounded-full animate-spin shrink-0"></div>
@@ -651,7 +875,6 @@
               </div>
             )}
 
-            {/* Lịch sử nén ảnh & thumbnail xem đối chiếu */}
             {scanLogs.length > 0 && (
               <div className="mt-4 flex flex-wrap gap-2.5">
                 {scanLogs.map((log, i) => (
@@ -671,7 +894,7 @@
             )}
           </div>
 
-          {/* Bước 2: Danh sách câu hỏi kiểm duyệt & chỉnh sửa */}
+          {/* Bước 2: Danh sách câu hỏi kiểm duyệt chia rõ PHẦN I & PHẦN II */}
           {questions.length > 0 && (
             <div className="space-y-4">
               <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
@@ -680,160 +903,51 @@
                     2. Kiểm tra & chỉnh sửa đáp án ({questions.length} câu)
                   </h3>
                   <div className="flex flex-wrap gap-2 mt-1.5 text-[11px] font-extrabold">
-                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                      🟢 Theo đề cương: {questions.filter(q => q.source === 'paper').length}
+                    <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200">
+                      Phần I: {part1Items.length} câu
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-orange-50 text-orange-800 border border-orange-200">
+                      Phần II: {part2Items.length} câu
                     </span>
                     {aiSuggestCount > 0 && (
                       <span className="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-300">
-                        🟠 AI gợi ý (cần rà lại): {aiSuggestCount}
+                        🟠 AI gợi ý: {aiSuggestCount}
                       </span>
                     )}
                     {missingCount > 0 && (
                       <span className="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-300">
-                        🟡 Chưa chọn đáp án: {missingCount}
+                        🟡 Chưa đủ Đ/A: {missingCount}
                       </span>
                     )}
                   </div>
                 </div>
                 <div className="flex gap-2">
-                  <button type="button" onClick={() => addBlankQuestion('mcq')} className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs">
-                    + Câu 4 lựa chọn
+                  <button type="button" onClick={() => addBlankQuestion('mcq')} className="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 font-extrabold text-xs border border-blue-200">
+                    + Câu Phần I
                   </button>
-                  <button type="button" onClick={() => addBlankQuestion('tf')} className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs">
-                    + Câu Đúng/Sai
+                  <button type="button" onClick={() => addBlankQuestion('tf')} className="px-3 py-2 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-800 font-extrabold text-xs border border-orange-200">
+                    + Câu Phần II
                   </button>
                 </div>
               </div>
 
-              {questions.map((q, idx) => {
-                const isTf = q.type === 'tf';
-                const hasMissing = isTf
-                  ? !(q.statements || []).every(s => s.answer === true || s.answer === false)
-                  : (typeof q.answer !== 'number' || q.answer < 0 || q.answer > 3);
-
-                const borderCls = hasMissing
-                  ? 'border-rose-300 bg-rose-50/20'
-                  : (q.source === 'ai' ? 'border-amber-300 bg-amber-50/20' : 'border-emerald-200 bg-white');
-
-                const badge = hasMissing
-                  ? <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700">🟡 Chưa đủ đáp án</span>
-                  : (q.source === 'ai'
-                      ? <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">🟠 AI gợi ý — Kiểm tra lại</span>
-                      : <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">🟢 Đã xác nhận</span>);
-
-                return (
-                  <div key={idx} className={`rounded-2xl p-4 md:p-5 border-2 shadow-sm ${borderCls}`}>
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                      <div className="flex items-center gap-2">
-                        <span className="font-black text-sm text-indigo-950 bg-indigo-100 px-2.5 py-1 rounded-lg">
-                          Câu {idx + 1} ({isTf ? 'Đúng / Sai' : '4 lựa chọn'})
-                        </span>
-                        {badge}
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => removeQuestion(idx)}
-                        className="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white font-extrabold text-xs border border-rose-200"
-                      >
-                        Xóa câu
-                      </button>
-                    </div>
-
-                    <textarea
-                      rows={2}
-                      value={q.question || ''}
-                      onChange={e => updateQuestion(idx, { question: e.target.value })}
-                      placeholder="Nội dung câu hỏi..."
-                      className="w-full p-2.5 bg-white border border-slate-200 rounded-xl font-bold text-sm text-slate-800 outline-none focus:border-teal-500 mb-3"
-                    />
-
-                    {!isTf ? (
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 mb-3">
-                        {['A', 'B', 'C', 'D'].map((letter, oIdx) => {
-                          const isAns = q.answer === oIdx;
-                          return (
-                            <div
-                              key={letter}
-                              className={`flex items-center gap-2 p-2 rounded-xl border-2 transition-all ${
-                                isAns ? 'border-emerald-500 bg-emerald-50' : 'border-slate-200 bg-white'
-                              }`}
-                            >
-                              <button
-                                type="button"
-                                onClick={() => updateQuestion(idx, { answer: oIdx, source: 'paper' })}
-                                title="Bấm chọn đáp án đúng"
-                                className={`w-8 h-8 rounded-lg font-black text-xs shrink-0 transition-all ${
-                                  isAns ? 'bg-emerald-600 text-white shadow' : 'bg-slate-100 text-slate-600 hover:bg-emerald-100'
-                                }`}
-                              >
-                                {letter}
-                              </button>
-                              <input
-                                type="text"
-                                value={(q.options || [])[oIdx] || ''}
-                                onChange={e => updateMcqOption(idx, oIdx, e.target.value)}
-                                placeholder={`Phương án ${letter}...`}
-                                className="flex-1 bg-transparent text-xs sm:text-sm font-semibold text-slate-800 outline-none"
-                              />
-                            </div>
-                          );
-                        })}
-                      </div>
-                    ) : (
-                      <div className="space-y-2 mb-3">
-                        {['a', 'b', 'c', 'd'].map((sl, sIdx) => {
-                          const st = (q.statements || [])[sIdx] || { text: '', answer: null };
-                          return (
-                            <div key={sl} className="flex flex-col sm:flex-row sm:items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200">
-                              <span className="font-black text-xs text-indigo-900 shrink-0">{sl})</span>
-                              <input
-                                type="text"
-                                value={st.text || ''}
-                                onChange={e => updateTfStmt(idx, sIdx, { text: e.target.value })}
-                                placeholder={`Nội dung ý ${sl}...`}
-                                className="flex-1 text-xs sm:text-sm font-semibold text-slate-800 outline-none bg-transparent"
-                              />
-                              <div className="flex gap-1.5 shrink-0">
-                                <button
-                                  type="button"
-                                  onClick={() => updateTfStmt(idx, sIdx, { answer: true })}
-                                  className={`px-3 py-1 rounded-lg text-xs font-black border ${
-                                    st.answer === true ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 text-slate-500 border-slate-200'
-                                  }`}
-                                >
-                                  Đúng
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => updateTfStmt(idx, sIdx, { answer: false })}
-                                  className={`px-3 py-1 rounded-lg text-xs font-black border ${
-                                    st.answer === false ? 'bg-rose-600 text-white border-rose-600' : 'bg-slate-50 text-slate-500 border-slate-200'
-                                  }`}
-                                >
-                                  Sai
-                                </button>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    )}
-
-                    <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-2.5">
-                      <label className="text-[10px] font-black uppercase text-amber-800 block mb-1">
-                        💡 Gợi ý AI (học sinh bấm nút Gợi ý khi học sẽ thấy):
-                      </label>
-                      <input
-                        type="text"
-                        value={q.hint || ''}
-                        onChange={e => updateQuestion(idx, { hint: e.target.value })}
-                        placeholder="Gợi ý ngắn gọn giúp nhớ kiến thức..."
-                        className="w-full bg-white border border-amber-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 outline-none"
-                      />
-                    </div>
+              {part1Items.length > 0 && (
+                <div className="space-y-3">
+                  <div className="px-4 py-2.5 rounded-xl bg-blue-900 text-white font-black text-xs sm:text-sm uppercase tracking-wider">
+                    PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN ({part1Items.length} CÂU)
                   </div>
-                );
-              })}
+                  {part1Items.map((it, idx) => renderQuestionEditor(it, idx + 1))}
+                </div>
+              )}
+
+              {part2Items.length > 0 && (
+                <div className="space-y-3 mt-6">
+                  <div className="px-4 py-2.5 rounded-xl bg-orange-700 text-white font-black text-xs sm:text-sm uppercase tracking-wider">
+                    PHẦN II. TRẮC NGHIỆM ĐÚNG SAI ({part2Items.length} CÂU)
+                  </div>
+                  {part2Items.map((it, idx) => renderQuestionEditor(it, idx + 1))}
+                </div>
+              )}
 
               <div className="sticky bottom-3 z-30 flex justify-center">
                 <button
@@ -883,9 +997,7 @@
       });
 
       const [lessons, setLessons] = useState([]);
-      const [localHistory, setLocalHistory] = useState(() => {
-        try { return JSON.parse(safeGet('onluyen_local_history_v1', '{}')) || {}; } catch (e) { return {}; }
-      });
+      const [attemptsMap, setAttemptsMap] = useState(() => loadAllAttemptsMap());
 
       const [view, setView] = useState(() => student ? 'folders' : 'login');
       const [selectedGrade, setSelectedGrade] = useState(null);
@@ -894,6 +1006,10 @@
       const [modal, setModal] = useState(null);
 
       const showNotice = (title, message, onOk = null) => setModal({ type: 'notice', title, message, onOk });
+
+      const refreshLocalAttempts = () => {
+        setAttemptsMap(loadAllAttemptsMap());
+      };
 
       const syncServerClock = async () => {
         try {
@@ -987,20 +1103,16 @@
         const onMsg = (e) => {
           if (!e.data || typeof e.data !== 'object') return;
           if (e.data.type === 'ONLUYEN_CLOSE_LESSON') {
+            refreshLocalAttempts();
             setActiveLessonHtml('');
-            setView('grade');
+            setView(selectedGrade ? 'grade' : 'folders');
           } else if (e.data.type === 'ONLUYEN_LOCAL_RESULT') {
-            try {
-              const hist = JSON.parse(safeGet('onluyen_local_history_v1', '{}')) || {};
-              hist[e.data.lessonId] = { correct: e.data.correct, total: e.data.total, time: Date.now() };
-              safeSet('onluyen_local_history_v1', JSON.stringify(hist));
-              setLocalHistory(hist);
-            } catch (err) {}
+            refreshLocalAttempts();
           }
         };
         window.addEventListener('message', onMsg);
         return () => window.removeEventListener('message', onMsg);
-      }, []);
+      }, [selectedGrade]);
 
       const handleLogin = async () => {
         const cleanN = window.DocProcessor.cleanStudentDisplayName(loginForm.name);
@@ -1070,11 +1182,37 @@
         return gradeId === 'khoi_' + m[0];
       };
 
-      const openLesson = async (lessonMeta) => {
+      const isVisibleToMyClass = (lesson) => {
+        if (!lesson || !student?.class) return false;
+        const myCls = normalizeClass(student.class);
+        const creatorCls = normalizeClass(lesson.createdByClass || '');
+        if (creatorCls === 'ADMIN' || !creatorCls) {
+          const targetCls = normalizeClass(lesson.targetClass || '');
+          return !targetCls || targetCls === 'ALL' || targetCls === myCls;
+        }
+        return creatorCls === myCls;
+      };
+
+      const myClassLessons = lessons.filter(isVisibleToMyClass);
+
+      // Mở bài học ở chế độ Làm mới (xáo đề) hoặc Xem lại bài đã lưu (reviewIndex: 0 = bài mới nhất, 1 = bài trước đó)
+      const openLesson = async (lessonMeta, mode = 'practice', reviewIndex = 0) => {
         if (settings.lockAllIcons || lessonMeta.locked) {
           showNotice('Bài học đang khóa', 'Giáo viên đang tạm khóa bài học này. Em hãy quay lại sau nhé!');
           return;
         }
+        if (lessonMeta.grade && !selectedGrade) setSelectedGrade(lessonMeta.grade);
+
+        // Nếu mở chế độ Xem lại và đã có snapshot bài làm lưu trên máy -> mở tức thì không cần đợi tải lại câu hỏi
+        const savedAtts = Array.isArray(attemptsMap[lessonMeta.id]) ? attemptsMap[lessonMeta.id] : [];
+        if (mode === 'review' && savedAtts.length > 0) {
+          const fallbackQs = (savedAtts[0] && savedAtts[0].questions) || [];
+          const html = window.QuizTemplateEngine.buildLessonHtml(lessonMeta, fallbackQs, { mode: 'review', reviewIndex });
+          setActiveLessonHtml(html);
+          setView('study');
+          return;
+        }
+
         setLoadingState(true);
         try {
           const dev = getDeviceInfo();
@@ -1098,7 +1236,7 @@
             showNotice('Không thể mở bài', data.message || 'Bài học đang bị khóa hoặc không tồn tại.');
             return;
           }
-          const html = window.QuizTemplateEngine.buildLessonHtml(data.lesson, data.questions);
+          const html = window.QuizTemplateEngine.buildLessonHtml(data.lesson, data.questions, { mode: 'practice' });
           setActiveLessonHtml(html);
           setView('study');
         } catch (err) {
@@ -1108,7 +1246,6 @@
         }
       };
 
-      // Chức năng xóa icon bài học — CHỈ dành cho học sinh được Admin cấp quyền chụp
       const handleDeleteLessonByStudent = async (e, lessonMeta) => {
         e.stopPropagation();
         if (!student?.canCapture) return;
@@ -1133,9 +1270,7 @@
             })
           });
           const data = await res.json();
-          if (!res.ok || !data.success) {
-            throw new Error(data.message || 'Không có quyền xóa bài học này.');
-          }
+          if (!res.ok || !data.success) throw new Error(data.message || 'Không có quyền xóa bài học này.');
           if (Array.isArray(data.lessons)) setLessons(data.lessons);
           showNotice('Đã xóa bài học', `Đã xóa icon "${lessonMeta.title}" thành công!`);
         } catch (err) {
@@ -1163,7 +1298,7 @@
       if (!appAccess.allowed) {
         return (
           <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-indigo-950 to-rose-950">
-            <div className="bg-white/95 backdrop-blur-xl max-w-md w-full p-8 rounded-[2rem] shadow-2xl text-center border border-rose-200">
+            <div className="bg-white/95 max-w-md w-full p-8 rounded-[2rem] shadow-2xl text-center border border-rose-200">
               <div className="w-16 h-16 bg-rose-100 text-rose-600 rounded-2xl mx-auto mb-4 flex items-center justify-center">
                 <Icon name="lock" size={34} />
               </div>
@@ -1191,25 +1326,34 @@
         return <iframe srcDoc={activeLessonHtml} title="Học bài ôn luyện" className="w-screen h-[100dvh] border-0 block bg-slate-100" />;
       }
 
+      // MODAL CUỘN ĐƯỢC — NÚT "ĐỒNG Ý" LUÔN HIỂN THỊ DÙ THÔNG BÁO DÀI (SỬA LỖI ĐƠ TRÊN ĐIỆN THOẠI)
       const renderModal = () => modal && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-3xl shadow-2xl max-w-md w-full p-7 text-center border border-slate-100">
-            <div className="w-14 h-14 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-teal-50 text-teal-600">
-              <Icon name="bell" size={28} />
+        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-3xl shadow-2xl max-w-md w-full max-h-[85dvh] flex flex-col overflow-hidden border border-slate-100">
+            <div className="px-6 pt-6 pb-3 text-center shrink-0">
+              <div className="w-12 h-12 rounded-2xl mx-auto mb-3 flex items-center justify-center bg-teal-50 text-teal-600">
+                <Icon name="bell" size={24} />
+              </div>
+              <h3 className="font-black text-lg text-indigo-950 uppercase">{modal.title}</h3>
             </div>
-            <h3 className="font-black text-lg text-indigo-950 uppercase mb-2">{modal.title}</h3>
-            <p className="text-slate-600 text-sm font-semibold whitespace-pre-line mb-6 leading-relaxed text-left">{modal.message}</p>
-            <button
-              type="button"
-              onClick={() => {
-                const cb = modal.onOk;
-                setModal(null);
-                if (cb) cb();
-              }}
-              className="px-8 py-3 rounded-xl font-black text-xs uppercase bg-indigo-900 text-white hover:bg-indigo-800 shadow-lg"
-            >
-              Đồng ý
-            </button>
+            <div className="px-6 py-2 overflow-y-auto flex-1 custom-scrollbar">
+              <p className="text-slate-600 text-sm font-semibold whitespace-pre-line leading-relaxed text-left break-words">
+                {modal.message}
+              </p>
+            </div>
+            <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 text-center shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  const cb = modal.onOk;
+                  setModal(null);
+                  if (cb) cb();
+                }}
+                className="w-full sm:w-auto px-10 py-3 rounded-xl font-black text-xs uppercase bg-indigo-900 text-white hover:bg-indigo-800 shadow-lg"
+              >
+                Đồng ý
+              </button>
+            </div>
           </div>
         </div>
       );
@@ -1234,7 +1378,7 @@
             {renderModal()}
             {renderScheduleBanner()}
             <div className="flex-1 flex items-center justify-center p-4 relative">
-              <div className="bg-white/95 backdrop-blur-xl p-7 sm:p-10 rounded-[2.25rem] shadow-2xl border border-white/40 w-full max-w-md text-center z-10" onKeyDown={e => e.key === 'Enter' && handleLogin()}>
+              <div className="bg-white/95 p-7 sm:p-10 rounded-[2.25rem] shadow-2xl border border-white/40 w-full max-w-md text-center z-10" onKeyDown={e => e.key === 'Enter' && handleLogin()}>
                 <div className="w-16 h-16 bg-gradient-to-br from-indigo-600 via-blue-600 to-teal-500 rounded-2xl mx-auto mb-4 flex items-center justify-center text-white rotate-3 shadow-xl">
                   <Icon name="graduation-cap" size={34} />
                 </div>
@@ -1308,7 +1452,7 @@
                 </div>
 
                 <p className="text-[11px] text-slate-400 font-semibold mt-5">
-                  Chỉ học sinh có trong danh sách lớp (tối đa 2 thiết bị) mới được truy cập.
+                  Chỉ học sinh có trong danh sách lớp mới được truy cập.
                 </p>
               </div>
             </div>
@@ -1317,21 +1461,21 @@
       }
 
       const renderHeader = (pageTitle, onBack = null) => (
-        <header className="mb-7 p-5 md:p-6 rounded-[1.75rem] shadow-lg bg-gradient-to-r from-slate-900 via-indigo-950 to-teal-900 text-white border border-indigo-800/40">
+        <header className="mb-7 landscape-compact-mb p-4 sm:p-6 landscape-compact-pad rounded-[1.75rem] shadow-lg bg-gradient-to-r from-slate-900 via-indigo-950 to-teal-900 text-white border border-indigo-800/40 overflow-hidden">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <div className="flex items-center gap-3.5 text-center sm:text-left flex-col sm:flex-row min-w-0">
-              <div className="w-12 h-12 bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-center text-teal-300 border border-white/20 shrink-0">
-                <Icon name="graduation-cap" size={26} />
+            <div className="flex items-center gap-3 text-center sm:text-left flex-col sm:flex-row w-full md:w-auto min-w-0">
+              <div className="w-11 h-11 bg-white/10 rounded-2xl flex items-center justify-center text-teal-300 border border-white/20 shrink-0">
+                <Icon name="graduation-cap" size={24} />
               </div>
-              <div className="min-w-0">
-                <p className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-teal-300">{settings.schoolName}</p>
-                <h1 className="text-base sm:text-lg md:text-xl font-black tracking-tight text-white truncate mt-0.5">
+              <div className="min-w-0 flex-1">
+                <p className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-teal-300">{settings.schoolName}</p>
+                <h1 className="text-sm sm:text-lg md:text-xl font-black tracking-tight text-white break-words leading-snug mt-0.5">
                   {pageTitle}
                 </h1>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-2.5 bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-white/15 shrink-0">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 bg-white/10 px-4 py-2.5 rounded-2xl border border-white/15 shrink-0">
               <div className="text-left sm:text-right">
                 <p className="font-extrabold text-xs sm:text-sm text-white flex items-center gap-1.5">
                   <span>{student?.name}</span>
@@ -1398,27 +1542,31 @@
       }
 
       if (view === 'folders') {
-        const recentEntries = Object.entries(localHistory)
-          .map(([lid, rec]) => ({ lid, rec, meta: lessons.find(l => l.id === lid) }))
-          .filter(x => x.meta)
-          .sort((a, b) => (b.rec.time || 0) - (a.rec.time || 0))
+        const recentEntries = Object.entries(attemptsMap)
+          .map(([lid, list]) => {
+            const meta = myClassLessons.find(l => l.id === lid);
+            const arr = Array.isArray(list) ? list : [];
+            return meta && arr.length > 0 ? { lid, meta, attempts: arr } : null;
+          })
+          .filter(Boolean)
+          .sort((a, b) => (b.attempts[0]?.time || 0) - (a.attempts[0]?.time || 0))
           .slice(0, 6);
 
         return (
           <div className="min-h-screen flex flex-col">
             {renderModal()}
             {renderScheduleBanner()}
-            <div className="max-w-6xl w-full mx-auto p-5 md:p-10">
+            <div className="max-w-6xl w-full mx-auto p-4 sm:p-6 md:p-10">
               {renderHeader(settings.appTitle || DEFAULT_APP_TITLE)}
 
               <h2 className="text-sm uppercase tracking-wider font-black mb-6 text-indigo-950 border-l-4 border-teal-600 pl-4">
                 Chọn Khối Lớp Ôn Luyện
               </h2>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8">
+              <div className="grid grid-cols-1 sm:grid-cols-3 landscape-grid-3 gap-5 md:gap-8">
                 {GRADE_FOLDERS.map(f => {
                   const allowed = canAccessGrade(f.id);
-                  const count = lessons.filter(l => l.grade === f.id).length;
+                  const count = myClassLessons.filter(l => l.grade === f.id).length;
                   return (
                     <div
                       key={f.id}
@@ -1430,7 +1578,7 @@
                         setSelectedGrade(f.id);
                         setView('grade');
                       }}
-                      className={`card-light p-8 group flex flex-col items-center text-center ${allowed ? 'cursor-pointer' : 'card-disabled cursor-not-allowed'}`}
+                      className={`card-light p-7 sm:p-8 landscape-card-pad group flex flex-col items-center text-center ${allowed ? 'cursor-pointer' : 'card-disabled cursor-not-allowed'}`}
                     >
                       <div className={`w-20 h-20 rounded-[1.5rem] flex items-center justify-center mb-5 transition-all border ${allowed ? `${f.box} group-hover:shadow-lg` : 'bg-slate-100 text-slate-400 border-slate-200'}`}>
                         <Icon name="folder-open" size={38} />
@@ -1458,24 +1606,41 @@
               {recentEntries.length > 0 && (
                 <div className="mt-10 bg-white/95 rounded-[1.75rem] p-5 md:p-7 border border-indigo-100 shadow-lg">
                   <h3 className="text-sm uppercase tracking-wider font-black text-indigo-950 border-l-4 border-amber-500 pl-3.5 mb-4 flex items-center gap-2">
-                    <Icon name="history" size={18} className="text-amber-500" /> Kết quả tự ôn gần nhất trên máy này
+                    <Icon name="history" size={18} className="text-amber-500" /> Bài đã làm gần nhất trên máy này (lưu tối đa 2 lần/bài)
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {recentEntries.map(({ lid, rec, meta }) => (
-                      <div
-                        key={lid}
-                        onClick={() => openLesson(meta)}
-                        className="p-4 rounded-2xl border border-slate-200 hover:border-teal-400 bg-slate-50/70 cursor-pointer flex items-center justify-between gap-3 transition-all"
-                      >
-                        <div className="min-w-0">
-                          <p className="font-extrabold text-sm text-indigo-950 truncate">{meta.title}</p>
-                          <p className="text-[11px] text-slate-500 font-semibold mt-0.5">{meta.subject} • {formatVnDate(rec.time)}</p>
+                    {recentEntries.map(({ lid, meta, attempts }) => {
+                      const latest = attempts[0];
+                      return (
+                        <div key={lid} className="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-3">
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="min-w-0">
+                              <p className="font-extrabold text-sm text-indigo-950 truncate">{meta.title}</p>
+                              <p className="text-[11px] text-slate-500 font-semibold mt-0.5">{meta.subject} • {formatShortTime(latest.time)}</p>
+                            </div>
+                            <span className="px-2.5 py-1 rounded-xl bg-teal-600 text-white font-black text-xs shrink-0">
+                              {latest.correct}/{latest.total}
+                            </span>
+                          </div>
+                          <div className="flex gap-2">
+                            <button
+                              type="button"
+                              onClick={() => openLesson(meta, 'review', 0)}
+                              className="flex-1 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 font-black text-[11px] uppercase"
+                            >
+                              👀 Xem lại ({attempts.length})
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => openLesson(meta, 'practice')}
+                              className="flex-1 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-black text-[11px] uppercase"
+                            >
+                              🔄 Làm lại
+                            </button>
+                          </div>
                         </div>
-                        <span className="px-3 py-1 rounded-xl bg-teal-600 text-white font-black text-xs shrink-0">
-                          {rec.correct}/{rec.total}
-                        </span>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               )}
@@ -1485,13 +1650,13 @@
       }
 
       const gradeMeta = GRADE_FOLDERS.find(g => g.id === selectedGrade) || GRADE_FOLDERS[2];
-      const gradeLessons = lessons.filter(l => l.grade === selectedGrade);
+      const gradeLessons = myClassLessons.filter(l => l.grade === selectedGrade);
 
       return (
         <div className="min-h-screen flex flex-col">
           {renderModal()}
           {renderScheduleBanner()}
-          <div className="max-w-6xl w-full mx-auto p-5 md:p-10">
+          <div className="max-w-6xl w-full mx-auto p-4 sm:p-6 md:p-10">
             {renderHeader(`${settings.appTitle || DEFAULT_APP_TITLE} — ${gradeMeta.label.toUpperCase()}`, () => setView('folders'))}
 
             <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
@@ -1538,13 +1703,13 @@
                 {gradeLessons.map(ls => {
                   const isLocked = Boolean(settings.lockAllIcons || ls.locked);
                   const colorCls = COLOR_MAP[ls.color] || COLOR_MAP.teal;
-                  const lastRec = localHistory[ls.id];
+                  const savedAtts = Array.isArray(attemptsMap[ls.id]) ? attemptsMap[ls.id].slice(0, 2) : [];
 
                   return (
                     <div
                       key={ls.id}
-                      onClick={() => openLesson(ls)}
-                      className={`card-light p-5 flex flex-col justify-between gap-4 ${isLocked ? 'card-disabled cursor-not-allowed' : 'cursor-pointer group'}`}
+                      onClick={() => openLesson(ls, 'practice')}
+                      className={`card-light p-5 flex flex-col justify-between gap-3.5 ${isLocked ? 'card-disabled cursor-not-allowed' : 'cursor-pointer group'}`}
                     >
                       <div className="flex items-start gap-4">
                         <div className={`w-14 h-14 rounded-2xl border flex items-center justify-center shrink-0 transition-all ${isLocked ? 'bg-slate-100 text-slate-400 border-slate-200' : colorCls}`}>
@@ -1563,24 +1728,35 @@
                         </div>
                       </div>
 
-                      <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                      {/* HIỂN THỊ TỐI ĐA 2 LẦN LÀM BÀI GẦN NHẤT (BẤM VÀO XEM LẠI CHI TIẾT ĐÚNG/SAI) */}
+                      {!isLocked && savedAtts.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5" onClick={e => e.stopPropagation()}>
+                          {savedAtts.map((att, aIdx) => (
+                            <button
+                              key={att.attemptId || aIdx}
+                              type="button"
+                              onClick={() => openLesson(ls, 'review', aIdx)}
+                              title="Bấm để xem lại chi tiết câu đúng / sai của lần làm này"
+                              className={`text-[10.5px] font-black px-2.5 py-1 rounded-lg border transition-all ${
+                                aIdx === 0
+                                  ? 'bg-emerald-50 hover:bg-emerald-600 text-emerald-800 hover:text-white border-emerald-200'
+                                  : 'bg-slate-100 hover:bg-indigo-600 text-slate-700 hover:text-white border-slate-200'
+                              }`}
+                            >
+                              {aIdx === 0 ? 'Mới nhất' : 'Lần trước'}: {att.correct}/{att.total} ({formatShortTime(att.time)})
+                            </button>
+                          ))}
+                        </div>
+                      )}
+
+                      <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2" onClick={e => e.stopPropagation()}>
                         {isLocked ? (
                           <span className="text-[11px] font-black text-rose-600 uppercase flex items-center gap-1">
                             <Icon name="lock" size={14} /> Đang khóa
                           </span>
                         ) : (
                           <>
-                            <div className="flex items-center gap-1.5 min-w-0">
-                              {lastRec ? (
-                                <span className="text-[11px] font-black text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg truncate">
-                                  Gần nhất: {lastRec.correct}/{lastRec.total}
-                                </span>
-                              ) : (
-                                <span className="text-[11px] font-bold text-slate-400">Chưa ôn lượt nào</span>
-                              )}
-                            </div>
-                            <div className="flex items-center gap-1.5 shrink-0">
-                              {/* CHỈ học sinh được quyền chụp mới có nút xóa icon */}
+                            <div className="flex items-center gap-1.5">
                               {student?.canCapture && (
                                 <button
                                   type="button"
@@ -1599,9 +1775,25 @@
                               >
                                 <Icon name="download" size={15} />
                               </button>
-                              <span className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-700 to-teal-600 text-white font-black text-[11px] uppercase flex items-center gap-1 shadow-sm">
-                                Vào học <Icon name="chevron-right" size={14} />
-                              </span>
+                            </div>
+
+                            <div className="flex items-center gap-1.5">
+                              {savedAtts.length > 0 && (
+                                <button
+                                  type="button"
+                                  onClick={() => openLesson(ls, 'review', 0)}
+                                  className="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 font-black text-[11px] uppercase flex items-center gap-1"
+                                >
+                                  <Icon name="eye" size={13} /> Xem lại
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => openLesson(ls, 'practice')}
+                                className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-700 to-teal-600 hover:opacity-95 text-white font-black text-[11px] uppercase flex items-center gap-1 shadow-sm"
+                              >
+                                {savedAtts.length > 0 ? 'Làm lại' : 'Vào học'} <Icon name="chevron-right" size={14} />
+                              </button>
                             </div>
                           </>
                         )}
