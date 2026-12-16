@@ -1,0 +1,44 @@
+{
+  "settings": {
+    "appTitle": "APP HỖ TRỢ ÔN LUYỆN ĐA MÔN",
+    "schoolName": "Trường THPT Bùi Thị Xuân - Mũi Né",
+    "teacherName": "GV: Thầy Ngô Trung Mỹ",
+    "scheduleEnabled": false,
+    "openAtMs": null,
+    "closeAtMs": null,
+    "manualLocked": false,
+    "lockAllIcons": false
+  },
+  "classes": [
+    "10A1",
+    "11A1",
+    "12A1"
+  ],
+  "students": [
+    {
+      "id": "st_demo_1",
+      "name": "Nguyễn Văn An",
+      "class": "12A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": true
+    },
+    {
+      "id": "st_demo_2",
+      "name": "Trần Thị Bình",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_demo_3",
+      "name": "Lê Minh Châu",
+      "class": "10A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": true
+    }
+  ],
+  "lessons": []
+}
