@@ -753,7 +753,14 @@
       "name": "Trần Thị Kim Hằng",
       "class": "12B3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxpw5f83_po2yo5q",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797411083207,
+          "lastSeen": 1797411083207
+        }
+      ],
       "canCapture": false
     },
     {
