@@ -1285,13 +1285,7 @@
 
       const myClassLessons = lessons.filter(isVisibleToMyClass);
 
-      const requestStudyFullscreen = () => {
-        try {
-          if (!isIOSDev && document.documentElement && document.documentElement.requestFullscreen && !document.fullscreenElement) {
-            document.documentElement.requestFullscreen().catch(() => {});
-          }
-        } catch (e) {}
-      };
+
 
       // Mở bài học ở 3 chế độ: 'resume' (tiếp tục bài làm dở - chạy cả khi mất mạng),
       // 'review' (xem lại bài đã nộp), 'practice' (làm mới xáo đề)
@@ -1305,7 +1299,6 @@
         // Nếu đang làm dở và mở ở chế độ Tiếp tục -> mở TỨC THÌ từ bộ nhớ máy (không cần mạng!)
         const savedDraft = draftsMap[lessonMeta.id];
         if (mode === 'resume' && savedDraft && Array.isArray(savedDraft.questions) && savedDraft.questions.length > 0) {
-          requestStudyFullscreen();
           const html = window.QuizTemplateEngine.buildLessonHtml(lessonMeta, savedDraft.questions, { mode: 'resume' });
           setActiveLessonHtml(html);
           setView('study');
@@ -1315,7 +1308,6 @@
         // Nếu mở chế độ Xem lại và đã có bài nộp lưu trên máy -> mở tức thì (không cần mạng!)
         const savedAtts = Array.isArray(attemptsMap[lessonMeta.id]) ? attemptsMap[lessonMeta.id] : [];
         if (mode === 'review' && savedAtts.length > 0) {
-          requestStudyFullscreen();
           const fallbackQs = (savedAtts[0] && savedAtts[0].questions) || [];
           const html = window.QuizTemplateEngine.buildLessonHtml(lessonMeta, fallbackQs, { mode: 'review', reviewIndex });
           setActiveLessonHtml(html);
@@ -1326,7 +1318,6 @@
         // Chế độ Làm mới (xáo đề): xóa nháp cũ (nếu có) và tải câu hỏi (có dự phòng cache cục bộ nếu rớt mạng)
         clearLessonDraft(lessonMeta.id);
         refreshLocalAttempts();
-        requestStudyFullscreen();
         setLoadingState(true);
         try {
           const dev = getDeviceInfo();

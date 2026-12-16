@@ -1,4 +1,4 @@
-// Bộ sinh file HTML bài luyện tập độc lập v7
+// Bộ sinh file HTML bài luyện tập độc lập v8
 (function (global) {
   function escapeHtml(str) {
     return String(str == null ? '' : str)
@@ -267,38 +267,37 @@
     }
     @media (min-width: 768px) { .question-viewport { padding: 16px 24px; } }
 
-    /* GIÃN DÒNG CÂN ĐỐI, GỌN GÀNG, DỄ ĐỌC TIẾNG VIỆT */
+    /* GIÃN DÒNG THOẢI MÁI CHUẨN V6 */
     .question-card {
       background: var(--card); max-width: 880px; margin: 0 auto;
-      padding: 14px 14px; border-radius: 12px; border-left: 4px solid var(--primary);
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      padding: 16px 14px; border-radius: 10px; border-left: 5px solid var(--primary);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.07);
       font-size: var(--base-font-size);
-      line-height: 1.42;
-      transition: font-size 0.14s ease;
+      line-height: 1.55;
+      transition: font-size 0.15s ease;
     }
     .question-card.is-part-2 { border-left-color: #c2410c; }
-    @media (min-width: 768px) { .question-card { padding: 22px 26px; } }
+    @media (min-width: 768px) { .question-card { padding: 24px 28px; } }
 
     .question-text {
-      margin-bottom: 12px;
-      line-height: 1.44;
+      margin-bottom: 14px;
+      line-height: 1.55;
       word-break: break-word;
-      letter-spacing: -0.005em;
     }
     .q-prefix { color: #b91c1c; font-weight: 800; }
 
     /* MCQ OPTIONS */
-    .options { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
-    @media (min-width: 680px) { .options { grid-template-columns: 1fr 1fr; gap: 10px; } }
+    .options { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+    @media (min-width: 680px) { .options { grid-template-columns: 1fr 1fr; gap: 12px; } }
 
     .option-label {
-      display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px;
-      border: 1.5px solid var(--border); border-radius: 10px; cursor: pointer;
-      transition: background-color 0.12s, border-color 0.12s; background: #fff;
-      word-break: break-word; line-height: 1.38;
+      display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px;
+      border: 2px solid var(--border); border-radius: 8px; cursor: pointer;
+      transition: all 0.15s; background: #fff;
+      word-break: break-word; line-height: 1.5;
     }
     .option-label:hover { border-color: #94a3b8; }
-    .option-label input { margin-top: 0.22em; transform: scale(1.2); cursor: pointer; flex-shrink: 0; }
+    .option-label input { margin-top: 0.25em; transform: scale(1.25); cursor: pointer; flex-shrink: 0; }
     .opt-letter { font-weight: 800; color: var(--primary); flex-shrink: 0; }
     .option-label.selected-opt { background-color: var(--selected-bg); color: var(--selected-text); border-color: var(--selected-border); font-weight: 600; }
     .option-label.selected-opt input { accent-color: var(--primary); }
@@ -306,14 +305,14 @@
     .option-label.wrong-opt { background-color: var(--wrong-bg) !important; border-color: var(--wrong-border) !important; color: var(--wrong-text) !important; font-weight: 700; }
 
     /* TRUE / FALSE STATEMENTS */
-    .tf-container { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-    .tf-row { padding: 10px 11px; border: 1.5px solid var(--border); border-radius: 10px; background: #f8fafc; }
-    .tf-text { font-weight: 500; margin-bottom: 7px; word-break: break-word; line-height: 1.4; }
-    .tf-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .tf-container { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .tf-row { padding: 11px 12px; border: 2px solid var(--border); border-radius: 8px; background: #f8fafc; }
+    .tf-text { font-weight: 500; margin-bottom: 9px; word-break: break-word; line-height: 1.52; }
+    .tf-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .tf-label {
       display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-      padding: 6px 13px; border: 1.5px solid var(--border); border-radius: 8px;
-      background: #fff; font-weight: 800; font-size: 0.85em; transition: all 0.12s;
+      padding: 7px 14px; border: 2px solid var(--border); border-radius: 8px;
+      background: #fff; font-weight: 800; font-size: 0.85em; transition: all 0.15s;
     }
     .tf-label input { transform: scale(1.15); cursor: pointer; }
     .tf-label.selected-opt { background-color: var(--selected-bg); color: var(--selected-text); border-color: var(--selected-border); }
@@ -343,7 +342,8 @@
 
     /* NAV FOOTER GỌN GÀNG */
     .nav-footer {
-      background: #ffffff; border-top: 1px solid #cbd5e1; padding: 7px 12px;
+      background: #ffffff; border-top: 1px solid #cbd5e1;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
     }
     .nav-btn {
@@ -424,7 +424,6 @@
         <span class="font-size-tag" id="font-size-label">16pt</span>
         <button type="button" class="font-btn" onclick="changeFontSize(1)">A+</button>
       </div>
-      <button type="button" class="btn-fs" id="btn-fs" onclick="toggleFullscreen()" title="Toàn màn hình">⛶</button>
       <span class="score-pill" id="top-score-pill">0/0</span>
       <button type="button" class="btn-top-submit" id="btn-submit" onclick="submitExam()">Nộp bài</button>
     </div>
@@ -1195,11 +1194,7 @@
       document.getElementById('hdr-title').textContent = LESSON_DATA.title;
       document.getElementById('hdr-sub').textContent = LESSON_DATA.gradeLabel + ' • ' + LESSON_DATA.subject;
       if (window.parent === window) document.getElementById('btn-exit').style.display = 'none';
-      const canFs = Boolean(document.documentElement && document.documentElement.requestFullscreen);
-      if (!canFs) {
-        const fsBtn = document.getElementById('btn-fs');
-        if (fsBtn) fsBtn.style.display = 'none';
-      }
+
       applyFontSize();
       if (LESSON_DATA.initialMode === 'review' && getSavedAttempts().length > 0) {
         loadSavedAttemptForReview(LESSON_DATA.initialReviewIndex || 0);
