@@ -1274,7 +1274,14 @@
       "name": "Kiều Ngọc Dũng Phả",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxq3hz7z_jd4my6n",
+          "label": "iPhone",
+          "firstSeen": 1797423425686,
+          "lastSeen": 1797423425686
+        }
+      ],
       "canCapture": false
     },
     {
