@@ -36,26 +36,7 @@
       "name": "APO",
       "class": "12B3",
       "maxDevices": 3,
-      "devices": [
-        {
-          "id": "dev_win_mxpny6fl_1rlv66x",
-          "label": "Máy tính Windows",
-          "firstSeen": 1797397307546,
-          "lastSeen": 1797397307546
-        },
-        {
-          "id": "dev_and_mxpo39lj_chha8n4",
-          "label": "Điện thoại Android",
-          "firstSeen": 1797397545401,
-          "lastSeen": 1797397545401
-        },
-        {
-          "id": "dev_and_mxpqz2lq_k9nhlg6",
-          "label": "Điện thoại Android",
-          "firstSeen": 1797402388594,
-          "lastSeen": 1797402388594
-        }
-      ],
+      "devices": [],
       "canCapture": true
     },
     {
