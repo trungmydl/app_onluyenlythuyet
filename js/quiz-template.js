@@ -1,16 +1,4 @@
-// Bộ sinh file HTML bài luyện tập độc lập v5 (theo định dạng ÔN TẬP GK 1 - ĐỀ 1 -T12.html)
-// Tính năng v5:
-// - Sửa triệt để lỗi đơ trắng trang trên điện thoại (không dùng regex \n trong template literal; khởi tạo an toàn DOMContentLoaded + onload).
-// - Hiển thị rõ tiêu đề từng phần:
-//     + PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN
-//     + PHẦN II. TRẮC NGHIỆM ĐÚNG SAI
-// - MỖI LẦN vào làm mới / Làm lại: tự động xáo thứ tự câu hỏi và thứ tự đáp án A/B/C/D (và ý a/b/c/d)
-//   TRONG TỪNG PHẦN, tuyệt đối KHÔNG xáo trộn giữa các phần.
-// - Lưu chi tiết bài làm ngay trên trình duyệt điện thoại (tối đa 2 bài gần nhất cho mỗi icon) để biết đúng/sai từng câu,
-//   hỗ trợ chế độ Xem lại (chuyển qua lại giữa Bài gần nhất & Bài trước đó) và Làm lại (xáo đề mới).
-// - Chỉnh cỡ chữ A-/A+ (10pt-28pt, mặc định 16pt), vuốt cảm ứng trái/phải + mũi tên, cột trái nhỏ chia Phần I/II
-//   (câu Đúng/Sai phải đủ 4 ý), nút Gợi ý AI kèm cảnh báo, nộp bài hiện a/b câu đúng + cột câu sai cố định bên phải.
-
+// Bộ sinh file HTML bài luyện tập độc lập v7
 (function (global) {
   function escapeHtml(str) {
     return String(str == null ? '' : str)
@@ -30,8 +18,7 @@
       .replace(/\u2029/g, '\\u2029');
   }
 
-  // mode: 'practice' (mặc định: xáo đề làm mới) | 'review' (mở thẳng chế độ Xem lại bài đã lưu)
-  // reviewIndex: 0 = bài gần nhất, 1 = bài trước đó
+  // mode: 'practice' (mặc định: xáo đề làm mới) | 'resume' (tiếp tục bài làm dở) | 'review' (xem lại bài đã nộp)
   function buildLessonHtml(lessonMeta, questions, options) {
     const opts = options || {};
     const title = lessonMeta?.title || 'BÀI LUYỆN TẬP';
@@ -39,12 +26,14 @@
     const gradeLabel = lessonMeta?.grade === 'khoi_10' ? 'KHỐI 10' : (lessonMeta?.grade === 'khoi_11' ? 'KHỐI 11' : 'KHỐI 12');
     const lessonId = lessonMeta?.id || 'local_lesson';
 
+    const initMode = opts.mode === 'review' ? 'review' : (opts.mode === 'resume' ? 'resume' : 'practice');
+
     const payload = {
       id: lessonId,
       title: title,
       subject: subject,
       gradeLabel: gradeLabel,
-      initialMode: opts.mode === 'review' ? 'review' : 'practice',
+      initialMode: initMode,
       initialReviewIndex: Number(opts.reviewIndex) === 1 ? 1 : 0,
       questions: Array.isArray(questions) ? questions : []
     };
@@ -153,9 +142,22 @@
       background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
       border-radius: 8px; overflow: hidden;
     }
-    .font-btn { background: transparent; border: none; color: #fff; font-weight: 900; font-size: 12px; padding: 5px 8px; cursor: pointer; }
+    .font-btn { background: transparent; border: none; color: #fff; font-weight: 900; font-size: 12px; padding: 5px 7px; cursor: pointer; }
     .font-btn:hover { background: rgba(255,255,255,0.2); }
-    .font-size-tag { font-size: 10px; font-weight: 800; color: #fde68a; padding: 0 3px; min-width: 30px; text-align: center; }
+    .font-size-tag { font-size: 10px; font-weight: 800; color: #fde68a; padding: 0 2px; min-width: 28px; text-align: center; }
+
+    .btn-fs {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      border-radius: 8px;
+      padding: 5px 7px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .btn-fs:hover { background: rgba(255,255,255,0.24); }
 
     .btn-top-submit {
       background: #dc2626; color: #fff; border: none; border-radius: 8px;
@@ -192,17 +194,9 @@
     .rail-list::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
 
     .rail-part-sep {
-      width: 100%;
-      font-size: 8px;
-      font-weight: 900;
-      text-align: center;
-      text-transform: uppercase;
-      padding: 3px 2px;
-      border-radius: 5px;
-      margin-top: 3px;
-      margin-bottom: 1px;
-      flex-shrink: 0;
-      letter-spacing: 0.02em;
+      width: 100%; font-size: 8px; font-weight: 900; text-align: center;
+      text-transform: uppercase; padding: 3px 2px; border-radius: 5px;
+      margin-top: 3px; margin-bottom: 1px; flex-shrink: 0; letter-spacing: 0.02em;
     }
     .rail-part-sep.p1 { background: #dbeafe; color: #1e3a8a; }
     .rail-part-sep.p2 { background: #ffedd5; color: #9a3412; }
@@ -233,16 +227,17 @@
       background: #eff6ff;
       border-bottom: 2px solid #1e40af;
       color: #1e3a8a;
-      padding: 6px 10px;
+      padding: 5px 10px;
       font-size: 11.5px;
       font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.015em;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
       flex-shrink: 0;
+      line-height: 1.25;
     }
     .part-banner.part-2 {
       background: #fff7ed;
@@ -254,7 +249,7 @@
     /* THANH KẾT QUẢ & CHUYỂN XEM LẠI 2 BÀI GẦN NHẤT */
     .result-strip {
       display: none; background: #ffffff; border-bottom: 2px solid #16a34a;
-      padding: 7px 10px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      padding: 6px 10px; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 6px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.05);
     }
     .result-summary-text { font-size: 12.5px; font-weight: 900; color: #166534; }
@@ -267,34 +262,43 @@
     .res-btn-tab.active { background: #0f766e; color: #fff; border-color: #0f766e; }
 
     .question-viewport {
-      flex: 1; overflow-y: auto; padding: 10px;
+      flex: 1; overflow-y: auto; padding: 10px 10px 14px;
       -webkit-overflow-scrolling: touch; touch-action: pan-y;
     }
     @media (min-width: 768px) { .question-viewport { padding: 16px 24px; } }
 
+    /* GIÃN DÒNG CÂN ĐỐI, GỌN GÀNG, DỄ ĐỌC TIẾNG VIỆT */
     .question-card {
       background: var(--card); max-width: 880px; margin: 0 auto;
-      padding: 16px 14px; border-radius: 10px; border-left: 5px solid var(--primary);
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.07);
-      font-size: var(--base-font-size); line-height: 1.55; transition: font-size 0.15s ease;
+      padding: 14px 14px; border-radius: 12px; border-left: 4px solid var(--primary);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      font-size: var(--base-font-size);
+      line-height: 1.42;
+      transition: font-size 0.14s ease;
     }
     .question-card.is-part-2 { border-left-color: #c2410c; }
-    @media (min-width: 768px) { .question-card { padding: 24px 28px; } }
+    @media (min-width: 768px) { .question-card { padding: 22px 26px; } }
 
-    .question-text { margin-bottom: 14px; word-break: break-word; }
+    .question-text {
+      margin-bottom: 12px;
+      line-height: 1.44;
+      word-break: break-word;
+      letter-spacing: -0.005em;
+    }
     .q-prefix { color: #b91c1c; font-weight: 800; }
 
     /* MCQ OPTIONS */
-    .options { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
-    @media (min-width: 680px) { .options { grid-template-columns: 1fr 1fr; gap: 12px; } }
+    .options { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
+    @media (min-width: 680px) { .options { grid-template-columns: 1fr 1fr; gap: 10px; } }
 
     .option-label {
-      display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px;
-      border: 2px solid var(--border); border-radius: 8px; cursor: pointer;
-      transition: all 0.15s; background: #fff; word-break: break-word;
+      display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px;
+      border: 1.5px solid var(--border); border-radius: 10px; cursor: pointer;
+      transition: background-color 0.12s, border-color 0.12s; background: #fff;
+      word-break: break-word; line-height: 1.38;
     }
     .option-label:hover { border-color: #94a3b8; }
-    .option-label input { margin-top: 0.25em; transform: scale(1.25); cursor: pointer; flex-shrink: 0; }
+    .option-label input { margin-top: 0.22em; transform: scale(1.2); cursor: pointer; flex-shrink: 0; }
     .opt-letter { font-weight: 800; color: var(--primary); flex-shrink: 0; }
     .option-label.selected-opt { background-color: var(--selected-bg); color: var(--selected-text); border-color: var(--selected-border); font-weight: 600; }
     .option-label.selected-opt input { accent-color: var(--primary); }
@@ -302,16 +306,16 @@
     .option-label.wrong-opt { background-color: var(--wrong-bg) !important; border-color: var(--wrong-border) !important; color: var(--wrong-text) !important; font-weight: 700; }
 
     /* TRUE / FALSE STATEMENTS */
-    .tf-container { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
-    .tf-row { padding: 11px 12px; border: 2px solid var(--border); border-radius: 8px; background: #f8fafc; }
-    .tf-text { font-weight: 500; margin-bottom: 9px; word-break: break-word; }
-    .tf-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .tf-container { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .tf-row { padding: 10px 11px; border: 1.5px solid var(--border); border-radius: 10px; background: #f8fafc; }
+    .tf-text { font-weight: 500; margin-bottom: 7px; word-break: break-word; line-height: 1.4; }
+    .tf-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .tf-label {
       display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-      padding: 7px 14px; border: 2px solid var(--border); border-radius: 8px;
-      background: #fff; font-weight: 800; font-size: 0.85em; transition: all 0.15s;
+      padding: 6px 13px; border: 1.5px solid var(--border); border-radius: 8px;
+      background: #fff; font-weight: 800; font-size: 0.85em; transition: all 0.12s;
     }
-    .tf-label input { transform: scale(1.2); cursor: pointer; }
+    .tf-label input { transform: scale(1.15); cursor: pointer; }
     .tf-label.selected-opt { background-color: var(--selected-bg); color: var(--selected-text); border-color: var(--selected-border); }
     .tf-row.correct-row { background-color: var(--correct-bg); border-color: var(--correct-border); }
     .tf-row.wrong-row { background-color: var(--wrong-bg); border-color: var(--wrong-border); }
@@ -320,37 +324,36 @@
     .tf-status-tag { font-size: 0.72em; font-weight: 800; margin-left: auto; }
 
     /* GỢI Ý AI */
-    .hint-area { margin-top: 16px; padding-top: 12px; border-top: 1px dashed #cbd5e1; }
+    .hint-area { margin-top: 14px; padding-top: 10px; border-top: 1px dashed #cbd5e1; }
     .btn-hint {
       background: #fffbeb; border: 1.5px solid #f59e0b; color: #b45309;
-      padding: 7px 14px; font-size: 0.78em; font-weight: 800; border-radius: 8px;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 13px; font-size: 0.78em; font-weight: 800; border-radius: 8px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
     }
     .btn-hint:hover { background: #fef3c7; }
     .hint-box {
-      display: none; margin-top: 10px; padding: 12px 14px;
+      display: none; margin-top: 8px; padding: 10px 12px;
       background-color: #fef3c7; border-left: 4px solid #f59e0b; border-radius: 6px;
-      color: #78350f; font-size: 0.86em; line-height: 1.55;
+      color: #78350f; font-size: 0.86em; line-height: 1.44;
     }
     .hint-disclaimer {
-      margin-top: 8px; padding-top: 6px; border-top: 1px dashed rgba(180, 83, 9, 0.35);
+      margin-top: 6px; padding-top: 5px; border-top: 1px dashed rgba(180, 83, 9, 0.35);
       font-size: 0.8em; font-style: italic; font-weight: 700; color: #9a3412;
     }
 
-    /* NAV FOOTER */
+    /* NAV FOOTER GỌN GÀNG */
     .nav-footer {
-      background: #ffffff; border-top: 1px solid #cbd5e1; padding: 8px 10px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;
+      background: #ffffff; border-top: 1px solid #cbd5e1; padding: 7px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
     }
     .nav-btn {
       background: #eff6ff; border: 1.5px solid #bfdbfe; color: #1e40af;
-      border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 800;
+      border-radius: 10px; padding: 8px 18px; font-size: 13px; font-weight: 800;
       cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      min-width: 96px; justify-content: center;
     }
-    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .nav-btn:disabled { opacity: 0.38; cursor: not-allowed; }
     .nav-btn:not(:disabled):active { transform: scale(0.96); }
-    .nav-center { text-align: center; font-size: 12px; font-weight: 800; color: #334155; line-height: 1.25; }
-    .swipe-tip { font-size: 10px; color: #64748b; font-weight: 600; }
 
     /* CỘT PHẢI NHỎ CỐ ĐỊNH HIỆN CÁC CÂU SAI SAU KHI NỘP BÀI */
     .right-wrong-rail {
@@ -379,21 +382,20 @@
     @media (min-width: 768px) { .wrong-dot { width: 52px; min-height: 34px; font-size: 11.5px; } }
     .wrong-dot.is-current { background: #dc2626; color: #fff; box-shadow: 0 0 0 2px #0f172a; transform: scale(1.06); }
 
-    /* Tối ưu điện thoại xoay ngang (landscape) */
+    /* Tối ưu điện thoại xoay ngang */
     @media (max-height: 500px) {
       .top-bar { padding: 3px 8px; }
       .lesson-sub { display: none; }
       .part-banner { padding: 3px 10px; font-size: 10.5px; }
       .result-strip { padding: 4px 8px; }
-      .nav-footer { padding: 4px 8px; }
-      .nav-btn { padding: 4px 10px; font-size: 12px; }
-      .swipe-tip { display: none; }
+      .nav-footer { padding: 4px 10px; }
+      .nav-btn { padding: 5px 12px; font-size: 12px; min-width: 82px; }
       .question-viewport { padding: 6px 10px; }
       .question-card { padding: 10px 14px; }
-      .options { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+      .options { grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
       .option-label { padding: 8px 10px; }
       .tf-row { padding: 8px 10px; }
-      .tf-text { margin-bottom: 6px; }
+      .tf-text { margin-bottom: 5px; }
       .hint-area { margin-top: 10px; padding-top: 8px; }
     }
     /* Tối ưu màn hình laptop / máy tính bàn */
@@ -402,8 +404,7 @@
       .right-wrong-rail { width: 82px; }
       .q-dot { width: 56px; min-height: 36px; font-size: 13px; }
       .wrong-dot { width: 60px; min-height: 36px; font-size: 12px; }
-      .question-card { max-width: 960px; padding: 28px 32px; }
-      .swipe-tip { display: none; }
+      .question-card { max-width: 960px; padding: 26px 32px; }
     }
   </style>
 </head>
@@ -423,6 +424,7 @@
         <span class="font-size-tag" id="font-size-label">16pt</span>
         <button type="button" class="font-btn" onclick="changeFontSize(1)">A+</button>
       </div>
+      <button type="button" class="btn-fs" id="btn-fs" onclick="toggleFullscreen()" title="Toàn màn hình">⛶</button>
       <span class="score-pill" id="top-score-pill">0/0</span>
       <button type="button" class="btn-top-submit" id="btn-submit" onclick="submitExam()">Nộp bài</button>
     </div>
@@ -437,13 +439,11 @@
 
     <!-- KHUNG CHÍNH HIỂN THỊ TỪNG CÂU -->
     <main class="center-stage">
-      <!-- TIÊU ĐỀ PHẦN HIỆN TẠI (PHẦN I / PHẦN II) -->
       <div class="part-banner" id="part-banner">
         <span id="part-banner-title">PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN</span>
         <span class="part-banner-count" id="part-banner-count"></span>
       </div>
 
-      <!-- THANH KẾT QUẢ + CHUYỂN XEM LẠI 2 BÀI GẦN NHẤT + LÀM LẠI -->
       <div class="result-strip" id="result-strip">
         <div class="result-summary-text" id="result-summary-text"></div>
         <div class="result-actions" id="result-actions"></div>
@@ -455,10 +455,6 @@
 
       <footer class="nav-footer">
         <button type="button" class="nav-btn" id="btn-prev" onclick="prevQuestion()">◀ Trước</button>
-        <div class="nav-center">
-          <div id="nav-counter">Câu 1 / 1</div>
-          <div class="swipe-tip">Vuốt trái / phải để chuyển câu</div>
-        </div>
         <button type="button" class="nav-btn" id="btn-next" onclick="nextQuestion()">Sau ▶</button>
       </footer>
     </main>
@@ -477,6 +473,7 @@
   const LETTERS = ['A', 'B', 'C', 'D'];
   const STMT_LETTERS = ['a', 'b', 'c', 'd'];
   const ATTEMPTS_STORE_KEY = 'onluyen_attempts_v2';
+  const DRAFTS_STORE_KEY = 'onluyen_drafts_v1';
   const SUMMARY_STORE_KEY = 'onluyen_local_history_v1';
   const MAX_SAVED_PER_LESSON = 2;
 
@@ -491,7 +488,7 @@
   let submitted = false;
   let wrongIndices = [];
   let evalResults = [];
-  let viewingAttemptIdx = 0; // 0 = bài gần nhất, 1 = bài trước đó
+  let viewingAttemptIdx = 0;
 
   function applyFontSize() {
     document.documentElement.style.setProperty('--base-font-size', currentFontPt + 'pt');
@@ -502,6 +499,17 @@
   function changeFontSize(delta) {
     currentFontPt = Math.min(28, Math.max(10, currentFontPt + delta));
     applyFontSize();
+  }
+
+  function toggleFullscreen() {
+    try {
+      const targetDoc = (window.parent && window.parent !== window && window.parent.document) ? window.parent.document : document;
+      if (targetDoc.fullscreenElement) {
+        targetDoc.exitFullscreen().catch(function () {});
+      } else if (targetDoc.documentElement && targetDoc.documentElement.requestFullscreen) {
+        targetDoc.documentElement.requestFullscreen().catch(function () {});
+      }
+    } catch (e) {}
   }
 
   function formatRichText(text) {
@@ -520,6 +528,73 @@
     } catch (e) { return ''; }
   }
 
+  // -------- LƯU NHÁP TỨC THÌ (CHỐNG MẤT BÀI KHI RỚT MẠNG / THOÁT RA) --------
+  function getSavedDraft() {
+    try {
+      const all = JSON.parse(localStorage.getItem(DRAFTS_STORE_KEY) || '{}') || {};
+      const d = all[LESSON_DATA.id];
+      if (d && Array.isArray(d.questions) && d.questions.length > 0) return d;
+    } catch (e) {}
+    return null;
+  }
+
+  function countAnsweredInState() {
+    let c = 0;
+    activeQuestions.forEach(function (q, idx) {
+      if (isQuestionAnswered(q, idx)) c++;
+    });
+    return c;
+  }
+
+  function persistDraftNow() {
+    if (submitted || activeQuestions.length === 0) return;
+    try {
+      const all = JSON.parse(localStorage.getItem(DRAFTS_STORE_KEY) || '{}') || {};
+      const answeredCount = countAnsweredInState();
+      const draftObj = {
+        questions: activeQuestions,
+        userAnswers: userAnswers,
+        currentIndex: currentIndex,
+        answeredCount: answeredCount,
+        total: activeQuestions.length,
+        updatedAt: Date.now()
+      };
+      all[LESSON_DATA.id] = draftObj;
+      try {
+        localStorage.setItem(DRAFTS_STORE_KEY, JSON.stringify(all));
+      } catch (qErr) {
+        // Dọn nháp cũ nhất của bài khác nếu bộ nhớ đầy
+        const keys = Object.keys(all).filter(function (k) { return k !== LESSON_DATA.id; });
+        for (let i = 0; i < keys.length; i++) {
+          delete all[keys[i]];
+          try { localStorage.setItem(DRAFTS_STORE_KEY, JSON.stringify(all)); break; } catch (e2) {}
+        }
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          type: 'ONLUYEN_DRAFT_CHANGED',
+          lessonId: LESSON_DATA.id,
+          answeredCount: answeredCount,
+          total: activeQuestions.length
+        }, '*');
+      }
+    } catch (e) {}
+  }
+
+  function clearDraftNow() {
+    try {
+      const all = JSON.parse(localStorage.getItem(DRAFTS_STORE_KEY) || '{}') || {};
+      if (all[LESSON_DATA.id]) {
+        delete all[LESSON_DATA.id];
+        localStorage.setItem(DRAFTS_STORE_KEY, JSON.stringify(all));
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'ONLUYEN_DRAFT_CHANGED', lessonId: LESSON_DATA.id, cleared: true }, '*');
+      }
+    } catch (e) {}
+  }
+
+  // -------- LƯU TỐI ĐA 2 BÀI ĐÃ NỘP GẦN NHẤT --------
   function getSavedAttempts() {
     try {
       const all = JSON.parse(localStorage.getItem(ATTEMPTS_STORE_KEY) || '{}') || {};
@@ -538,29 +613,24 @@
       try {
         localStorage.setItem(ATTEMPTS_STORE_KEY, JSON.stringify(all));
       } catch (quotaErr) {
-        // Nếu đầy bộ nhớ trình duyệt, dọn bài cũ nhất của các icon khác để luôn lưu được
-        const keys = Object.keys(all).filter(k => k !== LESSON_DATA.id);
+        const keys = Object.keys(all).filter(function (k) { return k !== LESSON_DATA.id; });
         for (let i = 0; i < keys.length; i++) {
           delete all[keys[i]];
           try { localStorage.setItem(ATTEMPTS_STORE_KEY, JSON.stringify(all)); break; } catch (e2) {}
         }
       }
 
-      // Cập nhật cả bảng tóm tắt
       const summary = JSON.parse(localStorage.getItem(SUMMARY_STORE_KEY) || '{}') || {};
       summary[LESSON_DATA.id] = {
         correct: attemptObj.correct,
         total: attemptObj.total,
         wrongCount: attemptObj.wrongCount,
         time: attemptObj.time,
-        savedCount: nextList.length,
-        recent: nextList.map(a => ({ correct: a.correct, total: a.total, time: a.time }))
+        savedCount: nextList.length
       };
       localStorage.setItem(SUMMARY_STORE_KEY, JSON.stringify(summary));
       return nextList;
-    } catch (e) {
-      return [];
-    }
+    } catch (e) { return []; }
   }
 
   function shuffleArray(arr) {
@@ -572,9 +642,6 @@
     return a;
   }
 
-  // Luôn tách riêng Phần I (Trắc nghiệm nhiều lựa chọn) và Phần II (Trắc nghiệm Đúng/Sai).
-  // Xáo ngẫu nhiên thứ tự câu hỏi TRONG TỪNG PHẦN và xáo thứ tự đáp án A/B/C/D (và ý a/b/c/d),
-  // KHÔNG BAO GIỜ xáo trộn giữa các phần!
   function prepareQuestions(sourceList, shouldShuffle) {
     const mcqs = [];
     const tfs = [];
@@ -613,10 +680,7 @@
 
   function recountParts(qList) {
     let p1 = 0, p2 = 0;
-    (qList || []).forEach(function (q) {
-      if (q.type === 'tf') p2++;
-      else p1++;
-    });
+    (qList || []).forEach(function (q) { if (q.type === 'tf') p2++; else p1++; });
     let i1 = 0, i2 = 0;
     (qList || []).forEach(function (q) {
       if (q.type === 'tf') { q._part = 2; q._partIndex = ++i2; q._partTotal = p2; }
@@ -627,9 +691,7 @@
   }
 
   function getShortCode(q) {
-    if (part1Count > 0 && part2Count > 0) {
-      return (q._part === 1 ? 'I.' : 'II.') + q._partIndex;
-    }
+    if (part1Count > 0 && part2Count > 0) return (q._part === 1 ? 'I.' : 'II.') + q._partIndex;
     return String(q._partIndex);
   }
 
@@ -923,7 +985,6 @@
 
     card.innerHTML = html;
 
-    document.getElementById('nav-counter').textContent = (isPart2 ? 'Phần II • Câu ' : 'Phần I • Câu ') + q._partIndex + ' (Tổng ' + (currentIndex + 1) + '/' + total + ')';
     document.getElementById('btn-prev').disabled = currentIndex === 0;
     document.getElementById('btn-next').disabled = currentIndex === total - 1;
     document.getElementById('question-viewport').scrollTop = 0;
@@ -945,6 +1006,7 @@
   function selectMcq(optIdx) {
     if (submitted) return;
     userAnswers[currentIndex] = optIdx;
+    persistDraftNow();
     renderCurrentQuestion();
   }
 
@@ -954,12 +1016,14 @@
       userAnswers[currentIndex] = {};
     }
     userAnswers[currentIndex][stmtIdx] = val;
+    persistDraftNow();
     renderCurrentQuestion();
   }
 
   function goToQuestion(idx) {
     if (idx < 0 || idx >= activeQuestions.length) return;
     currentIndex = idx;
+    if (!submitted) persistDraftNow();
     renderCurrentQuestion();
   }
 
@@ -969,8 +1033,7 @@
   function submitExam() {
     if (submitted) return;
     const total = activeQuestions.length;
-    let answeredCount = 0;
-    activeQuestions.forEach(function (q, idx) { if (isQuestionAnswered(q, idx)) answeredCount++; });
+    const answeredCount = countAnsweredInState();
 
     if (answeredCount < total) {
       const ok = confirm('Em mới hoàn thành ' + answeredCount + '/' + total + ' câu (câu Đúng/Sai phải chọn đủ 4 ý). Em có chắc chắn muốn nộp bài ngay không?');
@@ -982,7 +1045,8 @@
     const correctCount = evaluateCurrentState();
     const nowMs = Date.now();
 
-    // Lưu đầy đủ chi tiết bài làm (tối đa 2 bài gần nhất cùng 1 icon) vào trình duyệt điện thoại
+    clearDraftNow();
+
     const attemptSnapshot = {
       attemptId: 'att_' + nowMs.toString(36),
       time: nowMs,
@@ -1004,8 +1068,7 @@
           total: total,
           wrongCount: wrongIndices.length,
           time: nowMs,
-          savedCount: savedList.length,
-          recent: savedList.map(function (a) { return { correct: a.correct, total: a.total, time: a.time }; })
+          savedCount: savedList.length
         }, '*');
       }
     } catch (e) {}
@@ -1034,6 +1097,24 @@
     renderCurrentQuestion();
   }
 
+  function restoreFromSavedDraft() {
+    const d = getSavedDraft();
+    if (!d) return false;
+    activeQuestions = JSON.parse(JSON.stringify(d.questions || []));
+    recountParts(activeQuestions);
+    userAnswers = JSON.parse(JSON.stringify(d.userAnswers || {}));
+    currentIndex = Math.min(Math.max(0, Number(d.currentIndex) || 0), Math.max(0, activeQuestions.length - 1));
+    submitted = false;
+    wrongIndices = [];
+    evalResults = [];
+    document.getElementById('btn-submit').style.display = 'inline-block';
+    document.getElementById('top-score-pill').style.display = 'none';
+    document.getElementById('result-strip').style.display = 'none';
+    document.getElementById('right-wrong-rail').classList.remove('visible');
+    renderCurrentQuestion();
+    return true;
+  }
+
   function resetSession(questionList, shouldShuffle) {
     activeQuestions = prepareQuestions(questionList, shouldShuffle);
     userAnswers = {};
@@ -1046,24 +1127,41 @@
     document.getElementById('top-score-pill').style.display = 'none';
     document.getElementById('result-strip').style.display = 'none';
     document.getElementById('right-wrong-rail').classList.remove('visible');
+    persistDraftNow();
     renderCurrentQuestion();
   }
 
-  function retryAll() { resetSession(LESSON_DATA.questions, true); }
+  function retryAll() {
+    clearDraftNow();
+    resetSession(LESSON_DATA.questions, true);
+  }
 
   function retryWrongOnly() {
     if (wrongIndices.length === 0) return;
     const onlyWrong = wrongIndices.map(function (i) { return activeQuestions[i]; });
+    clearDraftNow();
     resetSession(onlyWrong, true);
   }
 
   function exitLesson() {
+    if (!submitted) persistDraftNow();
+    try {
+      const targetDoc = (window.parent && window.parent !== window && window.parent.document) ? window.parent.document : document;
+      if (targetDoc.fullscreenElement) targetDoc.exitFullscreen().catch(function () {});
+    } catch (e) {}
     if (window.parent && window.parent !== window) {
       window.parent.postMessage({ type: 'ONLUYEN_CLOSE_LESSON' }, '*');
     } else {
       window.close();
     }
   }
+
+  // Lưu nháp tức thì khi học sinh thoát ứng dụng / khóa màn hình / rớt mạng
+  window.addEventListener('pagehide', function () { if (!submitted) persistDraftNow(); });
+  window.addEventListener('beforeunload', function () { if (!submitted) persistDraftNow(); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && !submitted) persistDraftNow();
+  });
 
   // Hỗ trợ vuốt cảm ứng trái / phải chuyển câu
   let touchStartX = 0, touchStartY = 0;
@@ -1089,7 +1187,6 @@
     else if (e.key === 'ArrowLeft') prevQuestion();
   });
 
-  // Khởi tạo an toàn (chạy ngay khi DOM sẵn sàng, không bị bỏ lỡ trên mọi trình duyệt điện thoại)
   let __inited = false;
   function initApp() {
     if (__inited) return;
@@ -1098,11 +1195,17 @@
       document.getElementById('hdr-title').textContent = LESSON_DATA.title;
       document.getElementById('hdr-sub').textContent = LESSON_DATA.gradeLabel + ' • ' + LESSON_DATA.subject;
       if (window.parent === window) document.getElementById('btn-exit').style.display = 'none';
+      const canFs = Boolean(document.documentElement && document.documentElement.requestFullscreen);
+      if (!canFs) {
+        const fsBtn = document.getElementById('btn-fs');
+        if (fsBtn) fsBtn.style.display = 'none';
+      }
       applyFontSize();
       if (LESSON_DATA.initialMode === 'review' && getSavedAttempts().length > 0) {
         loadSavedAttemptForReview(LESSON_DATA.initialReviewIndex || 0);
+      } else if (LESSON_DATA.initialMode === 'resume' && restoreFromSavedDraft()) {
+        return;
       } else {
-        // MỖI LẦN vào làm bài mới -> TỰ ĐỘNG XÁO CÂU HỎI & ĐÁP ÁN TRONG TỪNG PHẦN (KHÔNG XÁO GIỮA CÁC PHẦN)
         resetSession(LESSON_DATA.questions, true);
       }
     } catch (err) {

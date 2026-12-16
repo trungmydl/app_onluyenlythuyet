@@ -1,0 +1,9 @@
+{
+  "name": "APP TRỢ LÝ ÔN LUYỆN LÝ THUYẾT",
+  "short_name": "Ôn Luyện Lý Thuyết",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "any"
+}

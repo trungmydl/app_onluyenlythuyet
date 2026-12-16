@@ -1,9 +1,8 @@
-// Vercel Serverless Function v5: Chuyển đổi Ảnh / PDF / Word / Văn bản sang JSON câu hỏi chuẩn
-// Chiến lược model tối ưu cho gói MIỄN PHÍ Google AI Studio (hỗ trợ cả khóa mới AQ. và khóa cũ AIza):
-// - Word / Văn bản (text): ưu tiên gemini-2.5-flash-lite (nhanh, ít lỗi 503, ít tốn hạn mức) -> dự phòng gemini-2.5-flash -> gemini-2.0-flash
-// - Chụp ảnh / PDF scan (OCR): ưu tiên gemini-2.5-flash (đọc chữ mờ, dấu khoanh chuẩn nhất) -> dự phòng gemini-2.5-flash-lite -> gemini-2.0-flash
-// - Tắt thinkingBudget=0 để giảm 40-60% token, tăng tốc gấp đôi và tránh cắt cụt JSON
-// - Tự động phục hồi từng câu hỏi hợp lệ nếu JSON bị lỗi ở giữa/cuối (câu lỗi tự bỏ qua, không hỏng cả phần)
+// Vercel Serverless Function v7: Tăng tốc trích xuất Ảnh / PDF / Word / Văn bản -> JSON câu hỏi chuẩn
+// - Word / Văn bản: ưu tiên gemini-2.5-flash-lite (siêu nhanh, ít 503) -> gemini-2.5-flash -> gemini-2.0-flash
+// - Ảnh chụp / PDF: ưu tiên gemini-2.5-flash -> gemini-2.5-flash-lite -> gemini-2.0-flash
+// - Tắt thinkingBudget: 0 để tăng tốc gấp đôi & giảm 40-60% token
+// - Tự động chuyển model dự phòng ngay lập tức khi gặp lỗi 503 (high demand)
 
 function getModelOrder(mode) {
   const custom = (process.env.GEMINI_MODEL || '').trim();
@@ -31,46 +30,23 @@ const RESPONSE_SCHEMA = {
       items: {
         type: "OBJECT",
         properties: {
-          type: {
-            type: "STRING",
-            enum: ["mcq", "tf"],
-            description: "mcq = trắc nghiệm nhiều lựa chọn 4 phương án A,B,C,D; tf = trắc nghiệm Đúng/Sai gồm 4 ý a,b,c,d"
-          },
-          question: {
-            type: "STRING",
-            description: "Nguyên văn nội dung câu hỏi (bỏ chữ 'Câu 1:' ở đầu)"
-          },
-          options: {
-            type: "ARRAY",
-            items: { type: "STRING" },
-            description: "4 phương án trả lời cho câu mcq (bỏ A., B., C., D.). Để [] nếu là câu tf."
-          },
-          answer: {
-            type: "INTEGER",
-            nullable: true,
-            description: "Chỉ số đáp án đúng của câu mcq: 0=A, 1=B, 2=C, 3=D; null nếu chưa rõ hoặc là câu tf."
-          },
+          type: { type: "STRING", enum: ["mcq", "tf"] },
+          question: { type: "STRING" },
+          options: { type: "ARRAY", items: { type: "STRING" } },
+          answer: { type: "INTEGER", nullable: true },
           statements: {
             type: "ARRAY",
             items: {
               type: "OBJECT",
               properties: {
-                text: { type: "STRING", description: "Nguyên văn ý a, b, c, d (bỏ tiền tố a), b))" },
-                answer: { type: "BOOLEAN", nullable: true, description: "true=Đúng, false=Sai, null=chưa rõ" }
+                text: { type: "STRING" },
+                answer: { type: "BOOLEAN", nullable: true }
               },
               required: ["text"]
-            },
-            description: "4 ý a, b, c, d cho câu tf. Để [] nếu là câu mcq."
+            }
           },
-          source: {
-            type: "STRING",
-            enum: ["paper", "ai", "none"],
-            description: "paper = đáp án đã đánh dấu sẵn trong tài liệu; ai = AI tự gợi ý; none = chưa có đáp án"
-          },
-          hint: {
-            type: "STRING",
-            description: "Gợi ý ngắn gọn 1 câu nhắc từ khóa kiến thức (không nói thẳng đáp án)."
-          }
+          source: { type: "STRING", enum: ["paper", "ai", "none"] },
+          hint: { type: "STRING" }
         },
         required: ["type", "question", "source", "hint"]
       }
@@ -80,33 +56,20 @@ const RESPONSE_SCHEMA = {
 };
 
 function buildPrompt(aiSuggest, includeSchemaHint = false) {
-  const answerRule = aiSuggest
-    ? `3. ĐÁP ÁN (Ưu tiên đề cương, AI gợi ý câu trống):
-   - Kiểm tra kỹ dấu đáp án sẵn: khoanh tròn, gạch chân, in đậm (<b>/<strong>), tô màu, dấu tích, chữ đỏ, bảng đáp án.
-   - Có dấu sẵn -> lấy đúng đáp án và đặt "source": "paper".
-   - Chưa có dấu sẵn -> dùng kiến thức chuẩn SGK phổ thông chọn đáp án đúng và đặt "source": "ai".`
-    : `3. ĐÁP ÁN (Chỉ lấy đáp án sẵn, không tự đoán):
-   - Có dấu đáp án sẵn -> lấy đúng đáp án và đặt "source": "paper".
-   - Không có dấu rõ ràng -> đặt "answer": null và "source": "none".`;
+  const ansRule = aiSuggest
+    ? `Đáp án: có dấu khoanh/gạch chân/in đậm(<b>/<strong>)/tô màu/bảng đáp án -> lấy đúng và source="paper"; chưa có -> chọn đúng theo SGK THPT và source="ai".`
+    : `Đáp án: chỉ lấy đáp án đã đánh dấu sẵn (source="paper"); không thấy dấu rõ -> answer=null, source="none".`;
 
-  const schemaReminder = includeSchemaHint
-    ? `\n6. ĐỊNH DẠNG JSON BẮT BUỘC:
-{"questions":[{"type":"mcq","question":"...","options":["...","...","...","..."],"answer":0,"statements":[],"source":"paper","hint":"..."},{"type":"tf","question":"...","options":[],"answer":null,"statements":[{"text":"...","answer":true},{"text":"...","answer":false},{"text":"...","answer":true},{"text":"...","answer":false}],"source":"paper","hint":"..."}]}`
-    : `\n5. CHỈ TRẢ VỀ JSON HỢP LỆ THEO SCHEMA. Gợi ý "hint" viết cực ngắn gọn (tối đa 1 câu) để tiết kiệm token.`;
+  const schemaNote = includeSchemaHint
+    ? `\nJSON mẫu: {"questions":[{"type":"mcq","question":"...","options":["...","...","...","..."],"answer":0,"statements":[],"source":"paper","hint":"..."},{"type":"tf","question":"...","options":[],"answer":null,"statements":[{"text":"...","answer":true},{"text":"...","answer":false},{"text":"...","answer":true},{"text":"...","answer":false}],"source":"paper","hint":"..."}]}`
+    : '';
 
-  return `Bạn là chuyên gia số hóa đề cương THPT Việt Nam. Trích xuất ĐẦY ĐỦ và NGUYÊN VĂN tất cả câu hỏi trắc nghiệm từ tài liệu gửi kèm.
-
-QUY TẮC:
-1. CHÍNH XÁC NGUYÊN VĂN:
-   - Giữ đúng chữ tiếng Việt có dấu, tên riêng, địa danh, năm lịch sử, số liệu, công thức (đặt công thức trong $...$).
-   - Không rút gọn, không bịa thêm, bỏ tiêu đề trường/số trang/câu tự luận không có phương án.
-   - Bỏ tiền tố "Câu 1.", "A.", "B.", "C.", "D.", "a)", "b)", "c)", "d)".
-2. PHÂN LOẠI 2 DẠNG:
-   - "mcq": Trắc nghiệm nhiều lựa chọn 4 phương án A, B, C, D.
-   - "tf": Trắc nghiệm Đúng/Sai gồm câu dẫn và 4 ý a, b, c, d.
-${answerRule}
-4. GỢI Ý ("hint"): 1 câu thật ngắn nhắc từ khóa/mốc sự kiện giúp học sinh tự nhớ bài (không lộ đáp án).
-${schemaReminder}`;
+  return `Trích xuất NGUYÊN VĂN tất cả câu hỏi trắc nghiệm từ tài liệu THPT sau sang JSON.
+- Giữ nguyên tiếng Việt có dấu, tên riêng, số liệu, công thức ($...$); bỏ "Câu 1.", "A.", "B.", "C.", "D.", "a)", "b)", "c)", "d)"; bỏ tiêu đề trường/số trang/câu tự luận.
+- "mcq": 4 phương án A-D trong options (answer: 0=A,1=B,2=C,3=D), statements=[].
+- "tf": câu dẫn + 4 ý a-d trong statements (answer: true/false), options=[], answer=null.
+- ${ansRule}
+- "hint": 1 câu ngắn gọn (<18 từ) nhắc từ khóa/mốc sự kiện giúp nhớ bài, không lộ đáp án.${schemaNote}`;
 }
 
 async function discoverFlashModels(apiKey) {
@@ -131,66 +94,36 @@ async function discoverFlashModels(apiKey) {
     .reverse();
 }
 
-// Bộ phân tích & phục hồi JSON thông minh:
-// Nếu cả khối JSON chuẩn -> parse 1 lần.
-// Nếu JSON bị lỗi cú pháp hoặc cắt ngang ở câu nào đó -> bóc tách từng object câu hỏi {...} hợp lệ và BỎ QUA câu lỗi!
 function parseQuestionsResilient(rawText) {
   const txt = String(rawText || '').trim();
   if (!txt) throw new Error('AI trả về nội dung rỗng.');
 
-  const stripped = txt
-    .replace(/^```json\s*/i, '')
-    .replace(/^```\s*/i, '')
-    .replace(/```\s*$/i, '')
-    .trim();
+  const stripped = txt.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim();
 
-  // Thử parse chuẩn trước
   try {
     const parsed = JSON.parse(stripped);
-    if (parsed && Array.isArray(parsed.questions)) {
-      return { questions: parsed.questions, recovered: false };
-    }
-    if (Array.isArray(parsed)) {
-      return { questions: parsed, recovered: false };
-    }
+    if (parsed && Array.isArray(parsed.questions)) return { questions: parsed.questions, recovered: false };
+    if (Array.isArray(parsed)) return { questions: parsed, recovered: false };
   } catch (e) {}
 
-  // Thử sửa lỗi dấu phẩy thừa phổ biến trước ] hoặc }
   try {
     const repaired = stripped.replace(/,\s*([}\]])/g, '$1');
     const parsed = JSON.parse(repaired);
-    if (parsed && Array.isArray(parsed.questions)) {
-      return { questions: parsed.questions, recovered: true };
-    }
+    if (parsed && Array.isArray(parsed.questions)) return { questions: parsed.questions, recovered: true };
   } catch (e) {}
 
-  // Phục hồi từng câu hỏi riêng lẻ trong mảng "questions": [ {...}, {...}, ... ]
   const qKeyIdx = stripped.search(/"questions"\s*:\s*\[/);
   const arrStart = qKeyIdx !== -1 ? stripped.indexOf('[', qKeyIdx) : stripped.indexOf('[');
-  if (arrStart === -1) {
-    throw new Error('Không tìm thấy danh sách câu hỏi hợp lệ trong phản hồi AI.');
-  }
+  if (arrStart === -1) throw new Error('Không tìm thấy danh sách câu hỏi hợp lệ.');
 
   const recoveredQuestions = [];
-  let inString = false;
-  let escape = false;
-  let depth = 0;
-  let objStart = -1;
+  let inString = false, escape = false, depth = 0, objStart = -1;
 
   for (let i = arrStart + 1; i < stripped.length; i++) {
     const ch = stripped[i];
-    if (escape) {
-      escape = false;
-      continue;
-    }
-    if (ch === '\\' && inString) {
-      escape = true;
-      continue;
-    }
-    if (ch === '"') {
-      inString = !inString;
-      continue;
-    }
+    if (escape) { escape = false; continue; }
+    if (ch === '\\' && inString) { escape = true; continue; }
+    if (ch === '"') { inString = !inString; continue; }
     if (inString) continue;
 
     if (ch === '{') {
@@ -208,7 +141,6 @@ function parseQuestionsResilient(rawText) {
               recoveredQuestions.push(obj);
             }
           } catch (innerErr) {
-            // Bỏ qua đúng câu hỏi bị lỗi cú pháp JSON này, tiếp tục đọc các câu khác!
             try {
               const obj2 = JSON.parse(slice.replace(/,\s*([}\]])/g, '$1'));
               if (obj2 && typeof obj2 === 'object' && typeof obj2.question === 'string' && obj2.question.trim()) {
@@ -221,11 +153,8 @@ function parseQuestionsResilient(rawText) {
     }
   }
 
-  if (recoveredQuestions.length > 0) {
-    return { questions: recoveredQuestions, recovered: true };
-  }
-
-  throw new Error('Dữ liệu AI trả về bị lỗi cú pháp JSON. Hãy thử chia nhỏ tài liệu hoặc quét lại!');
+  if (recoveredQuestions.length > 0) return { questions: recoveredQuestions, recovered: true };
+  throw new Error('Dữ liệu AI trả về bị lỗi cú pháp JSON.');
 }
 
 async function callGeminiOnce(model, apiKey, parts, opts = {}) {
@@ -239,10 +168,7 @@ async function callGeminiOnce(model, apiKey, parts, opts = {}) {
     maxOutputTokens: 8192,
     responseMimeType: 'application/json'
   };
-  if (useStrictSchema) {
-    generationConfig.responseSchema = RESPONSE_SCHEMA;
-  }
-  // Tắt thinking tokens cho dòng Gemini 2.5 Flash / Flash-Lite giúp nhanh gấp đôi, giảm 40-60% token và chống cắt cụt JSON
+  if (useStrictSchema) generationConfig.responseSchema = RESPONSE_SCHEMA;
   if (disableThinking && /gemini-2\.5-flash/i.test(cleanModel)) {
     generationConfig.thinkingConfig = { thinkingBudget: 0 };
   }
@@ -268,34 +194,24 @@ async function callGeminiOnce(model, apiKey, parts, opts = {}) {
   }
 
   const candidate = data?.candidates?.[0];
-  const finishReason = candidate?.finishReason || '';
   const text = candidate?.content?.parts?.[0]?.text || '';
   if (!text) {
-    if (finishReason === 'SAFETY') {
-      throw new Error('Nội dung bị bộ lọc an toàn chặn. Hãy chụp rõ hơn hoặc tách trang.');
-    }
+    if (candidate?.finishReason === 'SAFETY') throw new Error('Nội dung bị bộ lọc an toàn chặn.');
     throw new Error('AI không trả về dữ liệu văn bản.');
   }
 
   return parseQuestionsResilient(text);
 }
 
-// Lọc sạch câu hỏi: câu nào bị lỗi nặng / thiếu nội dung tự động BỎ QUA an toàn
 function sanitizeQuestions(rawList) {
   const valid = [];
   let skipped = 0;
 
   (rawList || []).forEach(q => {
     try {
-      if (!q || typeof q !== 'object' || typeof q.question !== 'string') {
-        skipped++;
-        return;
-      }
+      if (!q || typeof q !== 'object' || typeof q.question !== 'string') { skipped++; return; }
       const question = q.question.trim().replace(/^Câu\s*\d+\s*[:.)\-]\s*/i, '').trim();
-      if (question.length < 3) {
-        skipped++;
-        return;
-      }
+      if (question.length < 3) { skipped++; return; }
 
       const type = q.type === 'tf' ? 'tf' : 'mcq';
       const hint = String(q.hint || '').trim();
@@ -307,42 +223,19 @@ function sanitizeQuestions(rawList) {
           text: String(s?.text || '').trim().replace(/^[a-dA-D]\s*[.):\-]\s*/, '').trim(),
           answer: typeof s?.answer === 'boolean' ? s.answer : null
         }));
-        const nonEmptyCount = cleanStmts.filter(s => s.text.length > 0).length;
-        if (nonEmptyCount < 2) {
-          skipped++;
-          return;
-        }
+        if (cleanStmts.filter(s => s.text.length > 0).length < 2) { skipped++; return; }
         while (cleanStmts.length < 4) cleanStmts.push({ text: '', answer: null });
         const allNull = cleanStmts.every(s => s.answer === null);
-        valid.push({
-          type: 'tf',
-          question,
-          statements: cleanStmts,
-          source: allNull ? 'none' : source,
-          hint
-        });
+        valid.push({ type: 'tf', question, statements: cleanStmts, source: allNull ? 'none' : source, hint });
       } else {
         const rawOpts = Array.isArray(q.options) ? q.options.slice(0, 4) : [];
         const cleanOpts = rawOpts.map(o => String(o || '').trim().replace(/^[A-Da-d]\s*[.):\-]\s*/, '').trim());
-        const nonEmptyCount = cleanOpts.filter(o => o.length > 0).length;
-        if (nonEmptyCount < 2) {
-          skipped++;
-          return;
-        }
+        if (cleanOpts.filter(o => o.length > 0).length < 2) { skipped++; return; }
         while (cleanOpts.length < 4) cleanOpts.push('');
         const ans = (typeof q.answer === 'number' && q.answer >= 0 && q.answer <= 3) ? q.answer : null;
-        valid.push({
-          type: 'mcq',
-          question,
-          options: cleanOpts,
-          answer: ans,
-          source: ans === null ? 'none' : source,
-          hint
-        });
+        valid.push({ type: 'mcq', question, options: cleanOpts, answer: ans, source: ans === null ? 'none' : source, hint });
       }
-    } catch (e) {
-      skipped++;
-    }
+    } catch (e) { skipped++; }
   });
 
   return { questions: valid, skippedCount: skipped };
@@ -371,7 +264,7 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({
       success: false,
       code: 'MISSING_KEY',
-      message: 'Chưa cấu hình biến GEMINI_API_KEY trên Vercel! Vui lòng vào Vercel -> Settings -> Environment Variables dán API Key miễn phí từ Google AI Studio (bắt đầu bằng AQ....) rồi Redeploy.'
+      message: 'Chưa cấu hình biến GEMINI_API_KEY trên Vercel! Vui lòng vào Vercel -> Settings -> Environment Variables dán API Key miễn phí từ Google AI Studio (AQ....) rồi Redeploy.'
     });
   }
 
@@ -379,7 +272,7 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({
       success: false,
       code: 'BAD_KEY_FORMAT',
-      message: `Biến GEMINI_API_KEY đang gắn trên Vercel (${maskKey(apiKey)}) KHÔNG đúng định dạng khóa Google AI Studio. Khóa chuẩn bắt đầu bằng "AQ...." hoặc "AIza...". Hãy cập nhật trên Vercel rồi Redeploy.`
+      message: `Biến GEMINI_API_KEY trên Vercel (${maskKey(apiKey)}) không đúng định dạng khóa Google AI Studio.`
     });
   }
 
@@ -400,7 +293,7 @@ module.exports = async function handler(req, res) {
           success: false,
           keyHint: maskKey(apiKey),
           message: isInvalidApiKeyError(err)
-            ? `API Key (${maskKey(apiKey)}) bị Google từ chối ("API key not valid"). Hãy vào aistudio.google.com tạo khóa mới (AQ....), cập nhật biến GEMINI_API_KEY trên Vercel rồi bấm Redeploy!`
+            ? `API Key (${maskKey(apiKey)}) bị Google từ chối ("API key not valid"). Hãy tạo khóa mới (AQ....) trên aistudio.google.com và cập nhật lên Vercel!`
             : `Lỗi kiểm tra API Key: ${err.message}`
         });
       }
@@ -418,14 +311,10 @@ module.exports = async function handler(req, res) {
     const buildParts = (schemaHint) => {
       const p = [{ text: buildPrompt(Boolean(aiSuggest), schemaHint) }];
       if (mode === 'text') {
-        p.push({
-          text: `\n--- NỘI DUNG TÀI LIỆU ---\nLưu ý: Thẻ <b>, <strong>, <u> trong Word thường đánh dấu đáp án đúng.\n\n${String(textContent).trim()}`
-        });
+        p.push({ text: `\n--- TÀI LIỆU ---\n${String(textContent).trim()}` });
       } else {
         const pureBase64 = String(imageBase64 || '').includes(',') ? String(imageBase64).split(',')[1] : String(imageBase64 || '');
-        p.push({
-          inline_data: { mime_type: mimeType || 'image/jpeg', data: pureBase64 }
-        });
+        p.push({ inline_data: { mime_type: mimeType || 'image/jpeg', data: pureBase64 } });
       }
       return p;
     };
@@ -448,7 +337,6 @@ module.exports = async function handler(req, res) {
           lastError = err;
           if (isInvalidApiKeyError(err)) return false;
 
-          // Nếu lỗi 400 do thinkingConfig hoặc responseSchema -> thử lại cùng model đó ở chế độ tương thích tối đa
           if (err.status === 400 && /thinking|schema|nullable|property/i.test(err.message || '')) {
             try {
               parsedResult = await callGeminiOnce(model, apiKey, buildParts(true), { useStrictSchema: false, disableThinking: false });
@@ -460,7 +348,6 @@ module.exports = async function handler(req, res) {
             }
           }
 
-          // Nếu quá tải 503 (high demand) / 429 / 404 -> tự động chuyển sang model dự phòng tiếp theo ngay!
           if (err.status === 404 || isTransientOverload(err)) {
             continue;
           }
@@ -474,23 +361,22 @@ module.exports = async function handler(req, res) {
       try {
         const discovered = await discoverFlashModels(apiKey);
         if (discovered.length > 0) await runModels(discovered.slice(0, 4));
-      } catch (e) {
-        lastError = e;
-      }
+      } catch (e) { lastError = e; }
     }
 
     if (!parsedResult) {
-      const status = lastError?.status || 500;
       const overloaded = isTransientOverload(lastError);
+      const httpCode = overloaded ? (lastError?.status === 429 ? 429 : 503) : 500;
       let friendly = lastError?.message || 'Lỗi không xác định khi gọi Gemini API.';
       if (isInvalidApiKeyError(lastError)) {
-        friendly = `API Key trên Vercel (${maskKey(apiKey)}) không hợp lệ ("API key not valid"). Hãy tạo khóa mới (AQ....) trên aistudio.google.com, dán vào GEMINI_API_KEY trên Vercel rồi Redeploy.`;
+        friendly = `API Key trên Vercel (${maskKey(apiKey)}) không hợp lệ ("API key not valid"). Hãy tạo khóa mới (AQ....) trên aistudio.google.com rồi cập nhật lên Vercel.`;
       } else if (overloaded) {
-        friendly = 'Máy chủ AI miễn phí đang tạm đông (high demand / giới hạn lượt). Hệ thống đã tự thử các model dự phòng nhưng đều bận — hãy đợi 15 giây rồi thử lại phần này!';
+        friendly = 'Máy chủ AI đang tạm bận (503). Đang chờ 5 giây để tiếp tục...';
       }
-      return res.status(overloaded ? 503 : 500).json({
+      return res.status(httpCode).json({
         success: false,
         overloaded,
+        retryAfterSec: 5,
         invalidKey: isInvalidApiKeyError(lastError),
         message: friendly
       });

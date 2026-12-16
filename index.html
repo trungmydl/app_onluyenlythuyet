@@ -2,8 +2,42 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="/manifest.json">
   <title>APP TRỢ LÝ ÔN LUYỆN LÝ THUYẾT | THPT Bùi Thị Xuân - Mũi Né</title>
+  <script>
+    // Tự động chuyển thẳng từ Zalo / Messenger sang trình duyệt web ngoài (Chrome / Safari) ngay lập tức (0ms)
+    (function () {
+      try {
+        var ua = navigator.userAgent || '';
+        var isInApp = /Zalo|FBAN|FBAV|FB_IAB|FBMD|FBIOS|IGApp|Messenger|TikTok|BytedanceWebview|Line\//i.test(ua);
+        if (!isInApp) return;
+        var href = window.location.href;
+        var noProto = href.replace(/^https?:\/\//i, '');
+        var savedPref = '';
+        try { savedPref = localStorage.getItem('onluyen_pref_browser') || ''; } catch (e) {}
+        if (/Android/i.test(ua)) {
+          var pkg = 'com.android.chrome';
+          if (savedPref === 'coccoc') pkg = 'com.coccoc.trinhduyet';
+          else if (savedPref === 'samsung') pkg = 'com.sec.android.app.sbrowser';
+          else if (savedPref === 'firefox') pkg = 'org.mozilla.firefox';
+          var intentUrl = savedPref === 'system'
+            ? ('intent://' + noProto + '#Intent;scheme=https;S.browser_fallback_url=' + encodeURIComponent(href) + ';end')
+            : ('intent://' + noProto + '#Intent;scheme=https;package=' + pkg + ';S.browser_fallback_url=' + encodeURIComponent(href) + ';end');
+          window.location.replace(intentUrl);
+        } else if (/iPhone|iPad|iPod/i.test(ua)) {
+          var iosScheme = savedPref === 'chrome'
+            ? ('googlechromes://' + noProto)
+            : (savedPref === 'coccoc' ? ('coccoc://' + noProto) : ('x-safari-https://' + noProto));
+          window.location.href = iosScheme;
+        }
+      } catch (e) {}
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -58,6 +92,7 @@
     const DEFAULT_APP_TITLE = 'APP TRỢ LÝ ÔN LUYỆN LÝ THUYẾT';
     const ADD_SUBJECT_VALUE = '__ADD_CUSTOM_SUBJECT__';
     const ATTEMPTS_STORE_KEY = 'onluyen_attempts_v2';
+    const DRAFTS_STORE_KEY = 'onluyen_drafts_v1';
     const SUMMARY_STORE_KEY = 'onluyen_local_history_v1';
 
     const safeGet = (k, fb = null) => {
@@ -73,6 +108,24 @@
         const parsed = JSON.parse(raw || '{}');
         return parsed && typeof parsed === 'object' ? parsed : {};
       } catch (e) { return {}; }
+    };
+
+    const loadAllDraftsMap = () => {
+      try {
+        const raw = safeGet(DRAFTS_STORE_KEY, '{}');
+        const parsed = JSON.parse(raw || '{}');
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch (e) { return {}; }
+    };
+
+    const clearLessonDraft = (lessonId) => {
+      try {
+        const all = loadAllDraftsMap();
+        if (all[lessonId]) {
+          delete all[lessonId];
+          safeSet(DRAFTS_STORE_KEY, JSON.stringify(all));
+        }
+      } catch (e) {}
     };
 
     const normalizeClass = (s) => {
@@ -283,7 +336,7 @@
         const errs = [];
         for (let i = 0; i < files.length; i++) {
           try {
-            const c = await window.DocProcessor.compressImageToJpeg(files[i], 1440, 320);
+            const c = await window.DocProcessor.compressImageToJpeg(files[i], 1360, 280);
             added.push(c);
           } catch (e) {
             errs.push(`${files[i].name || `Ảnh ${i + 1}`}: ${e.message}`);
@@ -968,6 +1021,39 @@
 
     // ---------- Ứng dụng chính cho Học sinh ----------
     function App() {
+      const uaString = navigator.userAgent || '';
+      const isZaloWV = /Zalo/i.test(uaString);
+      const isMessengerWV = /FBAN|FBAV|FB_IAB|FBMD|FBIOS|IGApp|Messenger|TikTok|BytedanceWebview|Line\//i.test(uaString);
+      const isInAppWebView = isZaloWV || isMessengerWV;
+      const isAndroidDev = /Android/i.test(uaString);
+      const isIOSDev = /iPhone|iPad|iPod/i.test(uaString);
+      const [prefBrowser, setPrefBrowser] = useState(() => safeGet('onluyen_pref_browser', ''));
+      const [copiedLinkToast, setCopiedLinkToast] = useState(false);
+
+      const openInExternalBrowser = (browserKey) => {
+        const chosen = browserKey || prefBrowser || (isIOSDev ? 'safari' : 'chrome');
+        safeSet('onluyen_pref_browser', chosen);
+        setPrefBrowser(chosen);
+        try {
+          const href = window.location.href;
+          const noProto = href.replace(/^https?:\/\//i, '');
+          if (isAndroidDev) {
+            let pkg = 'com.android.chrome';
+            if (chosen === 'coccoc') pkg = 'com.coccoc.trinhduyet';
+            else if (chosen === 'samsung') pkg = 'com.sec.android.app.sbrowser';
+            else if (chosen === 'firefox') pkg = 'org.mozilla.firefox';
+            window.location.href = chosen === 'system'
+              ? `intent://${noProto}#Intent;scheme=https;S.browser_fallback_url=${encodeURIComponent(href)};end`
+              : `intent://${noProto}#Intent;scheme=https;package=${pkg};S.browser_fallback_url=${encodeURIComponent(href)};end`;
+            return;
+          }
+          if (isIOSDev) {
+            if (chosen === 'chrome') window.location.href = `googlechromes://${noProto}`;
+            else if (chosen === 'coccoc') window.location.href = `coccoc://${noProto}`;
+            else window.location.href = `x-safari-https://${noProto}`;
+          }
+        } catch (e) {}
+      };
       const [settings, setSettings] = useState({
         appTitle: DEFAULT_APP_TITLE,
         schoolName: 'Trường THPT Bùi Thị Xuân - Mũi Né',
@@ -996,8 +1082,11 @@
         try { return JSON.parse(safeGet('onluyen_saved_logins_list_v1', '[]')) || []; } catch (e) { return []; }
       });
 
-      const [lessons, setLessons] = useState([]);
+      const [lessons, setLessons] = useState(() => {
+        try { return JSON.parse(safeGet('onluyen_lessons_cache_v1', '[]')) || []; } catch (e) { return []; }
+      });
       const [attemptsMap, setAttemptsMap] = useState(() => loadAllAttemptsMap());
+      const [draftsMap, setDraftsMap] = useState(() => loadAllDraftsMap());
 
       const [view, setView] = useState(() => student ? 'folders' : 'login');
       const [selectedGrade, setSelectedGrade] = useState(null);
@@ -1009,6 +1098,7 @@
 
       const refreshLocalAttempts = () => {
         setAttemptsMap(loadAllAttemptsMap());
+        setDraftsMap(loadAllDraftsMap());
       };
 
       const syncServerClock = async () => {
@@ -1065,7 +1155,7 @@
             if (data.success) {
               setStudent(data.student);
               safeSet('onluyen_student_v1', JSON.stringify(data.student));
-              if (Array.isArray(data.lessons)) setLessons(data.lessons);
+              if (Array.isArray(data.lessons)) { setLessons(data.lessons); safeSet('onluyen_lessons_cache_v1', JSON.stringify(data.lessons)); }
             } else if (data.lockedByTime) {
               setAppAccess(data.appAccess || { allowed: false, reason: data.message });
             } else if (data.deviceLimitExceeded || !data.success) {
@@ -1083,7 +1173,7 @@
             }
             if (data.settings) setSettings(data.settings);
             if (data.appAccess) setAppAccess(data.appAccess);
-            if (Array.isArray(data.lessons)) setLessons(data.lessons);
+            if (Array.isArray(data.lessons)) { setLessons(data.lessons); safeSet('onluyen_lessons_cache_v1', JSON.stringify(data.lessons)); }
           }
         } catch (e) {
           if (!silent) showNotice('Lỗi kết nối', 'Không kết nối được máy chủ. Vui lòng kiểm tra mạng!');
@@ -1106,7 +1196,7 @@
             refreshLocalAttempts();
             setActiveLessonHtml('');
             setView(selectedGrade ? 'grade' : 'folders');
-          } else if (e.data.type === 'ONLUYEN_LOCAL_RESULT') {
+          } else if (e.data.type === 'ONLUYEN_LOCAL_RESULT' || e.data.type === 'ONLUYEN_DRAFT_CHANGED') {
             refreshLocalAttempts();
           }
         };
@@ -1149,7 +1239,7 @@
           }
 
           setStudent(data.student);
-          setLessons(data.lessons || []);
+          setLessons(data.lessons || []); safeSet('onluyen_lessons_cache_v1', JSON.stringify(data.lessons || []));
           safeSet('onluyen_student_v1', JSON.stringify(data.student));
           safeSet('onluyen_saved_login_v1', JSON.stringify({ name: data.student.name, class: data.student.class }));
 
@@ -1195,7 +1285,16 @@
 
       const myClassLessons = lessons.filter(isVisibleToMyClass);
 
-      // Mở bài học ở chế độ Làm mới (xáo đề) hoặc Xem lại bài đã lưu (reviewIndex: 0 = bài mới nhất, 1 = bài trước đó)
+      const requestStudyFullscreen = () => {
+        try {
+          if (!isIOSDev && document.documentElement && document.documentElement.requestFullscreen && !document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          }
+        } catch (e) {}
+      };
+
+      // Mở bài học ở 3 chế độ: 'resume' (tiếp tục bài làm dở - chạy cả khi mất mạng),
+      // 'review' (xem lại bài đã nộp), 'practice' (làm mới xáo đề)
       const openLesson = async (lessonMeta, mode = 'practice', reviewIndex = 0) => {
         if (settings.lockAllIcons || lessonMeta.locked) {
           showNotice('Bài học đang khóa', 'Giáo viên đang tạm khóa bài học này. Em hãy quay lại sau nhé!');
@@ -1203,9 +1302,20 @@
         }
         if (lessonMeta.grade && !selectedGrade) setSelectedGrade(lessonMeta.grade);
 
-        // Nếu mở chế độ Xem lại và đã có snapshot bài làm lưu trên máy -> mở tức thì không cần đợi tải lại câu hỏi
+        // Nếu đang làm dở và mở ở chế độ Tiếp tục -> mở TỨC THÌ từ bộ nhớ máy (không cần mạng!)
+        const savedDraft = draftsMap[lessonMeta.id];
+        if (mode === 'resume' && savedDraft && Array.isArray(savedDraft.questions) && savedDraft.questions.length > 0) {
+          requestStudyFullscreen();
+          const html = window.QuizTemplateEngine.buildLessonHtml(lessonMeta, savedDraft.questions, { mode: 'resume' });
+          setActiveLessonHtml(html);
+          setView('study');
+          return;
+        }
+
+        // Nếu mở chế độ Xem lại và đã có bài nộp lưu trên máy -> mở tức thì (không cần mạng!)
         const savedAtts = Array.isArray(attemptsMap[lessonMeta.id]) ? attemptsMap[lessonMeta.id] : [];
         if (mode === 'review' && savedAtts.length > 0) {
+          requestStudyFullscreen();
           const fallbackQs = (savedAtts[0] && savedAtts[0].questions) || [];
           const html = window.QuizTemplateEngine.buildLessonHtml(lessonMeta, fallbackQs, { mode: 'review', reviewIndex });
           setActiveLessonHtml(html);
@@ -1213,6 +1323,10 @@
           return;
         }
 
+        // Chế độ Làm mới (xáo đề): xóa nháp cũ (nếu có) và tải câu hỏi (có dự phòng cache cục bộ nếu rớt mạng)
+        clearLessonDraft(lessonMeta.id);
+        refreshLocalAttempts();
+        requestStudyFullscreen();
         setLoadingState(true);
         try {
           const dev = getDeviceInfo();
@@ -1236,11 +1350,21 @@
             showNotice('Không thể mở bài', data.message || 'Bài học đang bị khóa hoặc không tồn tại.');
             return;
           }
+          try { safeSet('onluyen_qs_cache_' + lessonMeta.id, JSON.stringify(data.questions || [])); } catch (ce) {}
           const html = window.QuizTemplateEngine.buildLessonHtml(data.lesson, data.questions, { mode: 'practice' });
           setActiveLessonHtml(html);
           setView('study');
         } catch (err) {
-          showNotice('Lỗi tải bài học', 'Mạng yếu, chưa tải được nội dung câu hỏi. Em hãy thử lại!');
+          // Dự phòng khi đang mất mạng: dùng bản câu hỏi đã tải trước đó trên máy
+          let cachedQs = null;
+          try { cachedQs = JSON.parse(safeGet('onluyen_qs_cache_' + lessonMeta.id, 'null')); } catch (e2) {}
+          if (Array.isArray(cachedQs) && cachedQs.length > 0) {
+            const html = window.QuizTemplateEngine.buildLessonHtml(lessonMeta, cachedQs, { mode: 'practice' });
+            setActiveLessonHtml(html);
+            setView('study');
+          } else {
+            showNotice('Lỗi tải bài học', 'Mạng yếu, chưa tải được nội dung câu hỏi. Em hãy thử lại!');
+          }
         } finally {
           setLoadingState(false);
         }
@@ -1271,7 +1395,7 @@
           });
           const data = await res.json();
           if (!res.ok || !data.success) throw new Error(data.message || 'Không có quyền xóa bài học này.');
-          if (Array.isArray(data.lessons)) setLessons(data.lessons);
+          if (Array.isArray(data.lessons)) { setLessons(data.lessons); safeSet('onluyen_lessons_cache_v1', JSON.stringify(data.lessons)); }
           showNotice('Đã xóa bài học', `Đã xóa icon "${lessonMeta.title}" thành công!`);
         } catch (err) {
           showNotice('Lỗi xóa bài học', err.message || 'Không thể xóa bài lúc này.');
@@ -1294,6 +1418,70 @@
           if (data.success) window.QuizTemplateEngine.downloadLessonHtml(data.lesson, data.questions);
         } catch (err) {}
       };
+
+      // Chặn mở trực tiếp bên trong Zalo / Messenger -> tự động chuyển ra trình duyệt web ngoài (Chrome / Safari)
+      if (isInAppWebView) {
+        const browserOptions = isIOSDev
+          ? [
+              { id: 'safari', name: 'Safari (Khuyên dùng iPhone/iPad)', color: 'from-blue-600 to-sky-500' },
+              { id: 'chrome', name: 'Google Chrome', color: 'from-emerald-600 to-teal-600' },
+              { id: 'coccoc', name: 'Trình duyệt Cốc Cốc', color: 'from-amber-500 to-orange-600' }
+            ]
+          : [
+              { id: 'chrome', name: 'Google Chrome (Khuyên dùng)', color: 'from-emerald-600 to-teal-600' },
+              { id: 'samsung', name: 'Samsung Internet / Trình duyệt máy', color: 'from-indigo-600 to-blue-600' },
+              { id: 'coccoc', name: 'Trình duyệt Cốc Cốc', color: 'from-amber-500 to-orange-600' },
+              { id: 'system', name: 'Mở bằng trình duyệt mặc định', color: 'from-slate-700 to-slate-900' }
+            ];
+
+        return (
+          <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-indigo-950 to-teal-900">
+            <div className="bg-white p-6 sm:p-8 rounded-[2rem] shadow-2xl max-w-md w-full text-center border border-white/30">
+              <div className="w-16 h-16 bg-amber-50 rounded-2xl mx-auto mb-4 flex items-center justify-center text-amber-600 border border-amber-200">
+                <Icon name="globe" size={34} />
+              </div>
+              <p className="text-[11px] font-extrabold uppercase tracking-wider text-teal-700 mb-1">
+                {settings.schoolName}
+              </p>
+              <h2 className="font-black text-lg sm:text-xl uppercase mb-2 text-indigo-950">
+                MỞ BẰNG TRÌNH DUYỆT WEB
+              </h2>
+              <p className="text-slate-600 text-xs font-semibold mb-5 leading-relaxed">
+                Để màn hình học rộng rãi, không bị thanh Zalo che và lưu bài làm khi rớt mạng, hãy bấm chọn trình duyệt bên dưới để mở thẳng vào web:
+              </p>
+              <div className="space-y-2.5 text-left mb-5">
+                {browserOptions.map(b => (
+                  <button
+                    key={b.id}
+                    type="button"
+                    onClick={() => openInExternalBrowser(b.id)}
+                    className={`w-full p-3.5 rounded-2xl bg-gradient-to-r ${b.color} text-white font-black text-xs sm:text-sm uppercase flex items-center justify-between shadow-md active:scale-95`}
+                  >
+                    <span>{b.name}</span>
+                    <Icon name="external-link" size={18} />
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  try {
+                    navigator.clipboard?.writeText(window.location.href);
+                    setCopiedLinkToast(true);
+                    setTimeout(() => setCopiedLinkToast(false), 2500);
+                  } catch (e) {}
+                }}
+                className="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs uppercase mb-4"
+              >
+                {copiedLinkToast ? '✓ Đã sao chép đường link!' : '📋 Sao chép link để dán vào Chrome / Safari'}
+              </button>
+              <div className="text-left bg-indigo-50 border border-indigo-100 p-3.5 rounded-2xl text-xs text-indigo-900 font-semibold leading-relaxed">
+                <strong>Nếu Zalo chặn tự chuyển:</strong> Bấm vào dấu <span className="bg-white px-1.5 py-0.5 rounded border border-indigo-200 font-black">⋮</span> ở góc trên bên phải màn hình Zalo → chọn <strong>"Mở bằng trình duyệt"</strong>.
+              </div>
+            </div>
+          </div>
+        );
+      }
 
       if (!appAccess.allowed) {
         return (
@@ -1603,6 +1791,57 @@
                 })}
               </div>
 
+              {(() => {
+                const draftEntries = Object.entries(draftsMap)
+                  .map(([lid, dr]) => {
+                    const meta = myClassLessons.find(l => l.id === lid);
+                    return meta && dr && Array.isArray(dr.questions) && dr.questions.length > 0 ? { lid, meta, dr } : null;
+                  })
+                  .filter(Boolean)
+                  .sort((a, b) => (b.dr.updatedAt || 0) - (a.dr.updatedAt || 0));
+                if (draftEntries.length === 0) return null;
+                return (
+                  <div className="mt-8 bg-amber-50/90 rounded-[1.75rem] p-5 md:p-6 border-2 border-amber-300 shadow-md">
+                    <h3 className="text-sm uppercase tracking-wider font-black text-amber-950 border-l-4 border-amber-600 pl-3.5 mb-4 flex items-center gap-2">
+                      <Icon name="play-circle" size={18} className="text-amber-600" /> Bài đang làm dở (tự động lưu — bấm để làm tiếp)
+                    </h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                      {draftEntries.map(({ lid, meta, dr }) => (
+                        <div key={lid} className="p-4 rounded-2xl border border-amber-200 bg-white flex flex-col justify-between gap-3">
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="min-w-0">
+                              <p className="font-extrabold text-sm text-indigo-950 truncate">{meta.title}</p>
+                              <p className="text-[11px] text-slate-500 font-semibold mt-0.5">
+                                {meta.subject} • Lưu lúc {formatShortTime(dr.updatedAt)}
+                              </p>
+                            </div>
+                            <span className="px-2.5 py-1 rounded-xl bg-amber-500 text-white font-black text-xs shrink-0">
+                              {dr.answeredCount || 0}/{dr.total || dr.questions.length}
+                            </span>
+                          </div>
+                          <div className="flex gap-2">
+                            <button
+                              type="button"
+                              onClick={() => openLesson(meta, 'resume')}
+                              className="flex-1 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black text-[11px] uppercase shadow-sm"
+                            >
+                              ▶ Tiếp tục làm
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => openLesson(meta, 'practice')}
+                              className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-indigo-600 text-slate-700 hover:text-white font-black text-[11px] uppercase"
+                            >
+                              Làm mới
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
+
               {recentEntries.length > 0 && (
                 <div className="mt-10 bg-white/95 rounded-[1.75rem] p-5 md:p-7 border border-indigo-100 shadow-lg">
                   <h3 className="text-sm uppercase tracking-wider font-black text-indigo-950 border-l-4 border-amber-500 pl-3.5 mb-4 flex items-center gap-2">
@@ -1704,11 +1943,13 @@
                   const isLocked = Boolean(settings.lockAllIcons || ls.locked);
                   const colorCls = COLOR_MAP[ls.color] || COLOR_MAP.teal;
                   const savedAtts = Array.isArray(attemptsMap[ls.id]) ? attemptsMap[ls.id].slice(0, 2) : [];
+                  const savedDraft = draftsMap[ls.id];
+                  const hasDraft = Boolean(savedDraft && Array.isArray(savedDraft.questions) && savedDraft.questions.length > 0);
 
                   return (
                     <div
                       key={ls.id}
-                      onClick={() => openLesson(ls, 'practice')}
+                      onClick={() => openLesson(ls, hasDraft ? 'resume' : 'practice')}
                       className={`card-light p-5 flex flex-col justify-between gap-3.5 ${isLocked ? 'card-disabled cursor-not-allowed' : 'cursor-pointer group'}`}
                     >
                       <div className="flex items-start gap-4">
@@ -1728,9 +1969,18 @@
                         </div>
                       </div>
 
-                      {/* HIỂN THỊ TỐI ĐA 2 LẦN LÀM BÀI GẦN NHẤT (BẤM VÀO XEM LẠI CHI TIẾT ĐÚNG/SAI) */}
-                      {!isLocked && savedAtts.length > 0 && (
+                      {/* BÀI ĐANG LÀM DỞ + TỐI ĐA 2 LẦN LÀM BÀI GẦN NHẤT */}
+                      {!isLocked && (hasDraft || savedAtts.length > 0) && (
                         <div className="flex flex-wrap gap-1.5" onClick={e => e.stopPropagation()}>
+                          {hasDraft && (
+                            <button
+                              type="button"
+                              onClick={() => openLesson(ls, 'resume')}
+                              className="text-[10.5px] font-black px-2.5 py-1 rounded-lg border bg-amber-50 hover:bg-amber-500 text-amber-800 hover:text-white border-amber-300 transition-all"
+                            >
+                              📝 Đang làm dở: {savedDraft.answeredCount || 0}/{savedDraft.total || savedDraft.questions.length} câu
+                            </button>
+                          )}
                           {savedAtts.map((att, aIdx) => (
                             <button
                               key={att.attemptId || aIdx}
@@ -1777,23 +2027,42 @@
                               </button>
                             </div>
 
-                            <div className="flex items-center gap-1.5">
+                            <div className="flex items-center gap-1.5 flex-wrap justify-end">
                               {savedAtts.length > 0 && (
                                 <button
                                   type="button"
                                   onClick={() => openLesson(ls, 'review', 0)}
-                                  className="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 font-black text-[11px] uppercase flex items-center gap-1"
+                                  className="px-2.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 font-black text-[11px] uppercase flex items-center gap-1"
                                 >
                                   <Icon name="eye" size={13} /> Xem lại
                                 </button>
                               )}
-                              <button
-                                type="button"
-                                onClick={() => openLesson(ls, 'practice')}
-                                className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-700 to-teal-600 hover:opacity-95 text-white font-black text-[11px] uppercase flex items-center gap-1 shadow-sm"
-                              >
-                                {savedAtts.length > 0 ? 'Làm lại' : 'Vào học'} <Icon name="chevron-right" size={14} />
-                              </button>
+                              {hasDraft ? (
+                                <>
+                                  <button
+                                    type="button"
+                                    onClick={() => openLesson(ls, 'resume')}
+                                    className="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black text-[11px] uppercase flex items-center gap-1 shadow-sm"
+                                  >
+                                    ▶ Tiếp tục
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => openLesson(ls, 'practice')}
+                                    className="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-indigo-700 text-slate-700 hover:text-white font-black text-[11px] uppercase"
+                                  >
+                                    Làm mới
+                                  </button>
+                                </>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() => openLesson(ls, 'practice')}
+                                  className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-700 to-teal-600 hover:opacity-95 text-white font-black text-[11px] uppercase flex items-center gap-1 shadow-sm"
+                                >
+                                  {savedAtts.length > 0 ? 'Làm lại' : 'Vào học'} <Icon name="chevron-right" size={14} />
+                                </button>
+                              )}
                             </div>
                           </>
                         )}
