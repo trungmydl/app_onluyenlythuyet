@@ -85,7 +85,7 @@ function getCleanGeminiKey() {
 
 function getStorageStatus() {
   const gk = getCleanGeminiKey();
-  const gkValidFmt = gk.startsWith('AIza') && gk.length >= 30;
+  const gkValidFmt = (gk.startsWith('AQ.') || gk.startsWith('AIza')) && gk.length >= 25;
   return {
     githubConfigured: hasGithubConfig(),
     geminiConfigured: Boolean(gk),

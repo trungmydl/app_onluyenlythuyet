@@ -278,15 +278,15 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({
       success: false,
       code: 'MISSING_KEY',
-      message: 'Chưa cấu hình biến GEMINI_API_KEY trên Vercel! Vui lòng vào Vercel -> Settings -> Environment Variables dán API Key miễn phí từ Google AI Studio (bắt đầu bằng AIzaSy...) rồi Redeploy.'
+      message: 'Chưa cấu hình biến GEMINI_API_KEY trên Vercel! Vui lòng vào Vercel -> Settings -> Environment Variables dán API Key miễn phí từ Google AI Studio (bắt đầu bằng AQ....) rồi Redeploy.'
     });
   }
 
-  if (!apiKey.startsWith('AIza') || apiKey.length < 30) {
+  if (apiKey.startsWith('github_pat_') || apiKey.startsWith('ghp_') || apiKey.length < 20) {
     return res.status(400).json({
       success: false,
       code: 'BAD_KEY_FORMAT',
-      message: `Biến GEMINI_API_KEY đang gắn trên Vercel (${maskKey(apiKey)}) KHÔNG đúng định dạng khóa Google AI Studio! Khóa chuẩn phải bắt đầu bằng "AIzaSy..." (39 ký tự). Hãy kiểm tra lại xem có dán nhầm GitHub Token hoặc thiếu ký tự không, sau đó bấm Redeploy trên Vercel.`
+      message: `Biến GEMINI_API_KEY đang gắn trên Vercel (${maskKey(apiKey)}) KHÔNG đúng định dạng khóa Google AI Studio (có thể bị dán nhầm GitHub Token hoặc thiếu ký tự). Khóa AI Studio chuẩn bắt đầu bằng "AQ...." (chuẩn mới) hoặc "AIza...". Hãy cập nhật trên Vercel rồi bấm Redeploy.`
     });
   }
 
@@ -308,7 +308,7 @@ module.exports = async function handler(req, res) {
           success: false,
           keyHint: maskKey(apiKey),
           message: isInvalidApiKeyError(err)
-            ? `API Key (${maskKey(apiKey)}) bị Google từ chối ("API key not valid"). Khóa có thể đã bị xóa/vô hiệu hóa hoặc dán sai. Hãy vào aistudio.google.com tạo khóa mới (AIzaSy...), cập nhật biến GEMINI_API_KEY trên Vercel rồi bấm Redeploy!`
+            ? `API Key (${maskKey(apiKey)}) bị Google từ chối ("API key not valid"). Khóa có thể đã bị xóa/vô hiệu hóa hoặc dán sai. Hãy vào aistudio.google.com tạo khóa mới (bắt đầu bằng AQ....), cập nhật biến GEMINI_API_KEY trên Vercel rồi bấm Redeploy!`
             : `Lỗi kiểm tra API Key: ${err.message}`
         });
       }
@@ -381,7 +381,7 @@ module.exports = async function handler(req, res) {
     };
 
     const okFirst = await runModels(modelsToTry);
-    if (!okFirst && lastError && !isInvalidApiKeyError(lastError) && lastError.status === 404) {
+    if (!okFirst && lastError && !isInvalidApiKeyError(lastError) && (lastError.status === 404 || lastError.status === 400)) {
       try {
         const discovered = await discoverFlashModels(apiKey);
         if (discovered.length > 0) {
@@ -396,7 +396,7 @@ module.exports = async function handler(req, res) {
       const status = lastError?.status || 500;
       let friendly = lastError?.message || 'Lỗi không xác định khi gọi Gemini API.';
       if (isInvalidApiKeyError(lastError)) {
-        friendly = `API Key trên Vercel (${maskKey(apiKey)}) không hợp lệ hoặc đã bị thu hồi ("API key not valid").\n\nCách sửa:\n1. Vào aistudio.google.com -> Get API key -> Create API key (gói miễn phí).\n2. Vào Vercel -> Settings -> Environment Variables -> Sửa biến GEMINI_API_KEY thành khóa AIzaSy... mới.\n3. Vào Deployments -> Redeploy bản mới nhất.`;
+        friendly = `API Key trên Vercel (${maskKey(apiKey)}) không hợp lệ hoặc đã bị thu hồi ("API key not valid").\n\nCách sửa:\n1. Vào aistudio.google.com -> Get API key -> Create API key (gói miễn phí).\n2. Vào Vercel -> Settings -> Environment Variables -> Sửa biến GEMINI_API_KEY thành khóa AQ.... mới.\n3. Vào Deployments -> Redeploy bản mới nhất.`;
       } else if (status === 429) {
         friendly = 'API miễn phí đang tạm chạm giới hạn lượt/phút (429). Em vui lòng đợi 15-20 giây rồi bấm thử lại nhé!';
       }
