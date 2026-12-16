@@ -1,0 +1,792 @@
+// Vercel Serverless Function: Quản lý dữ liệu (Danh sách lớp/HS, Quyền chụp, Giới hạn 2 thiết bị,
+// Giờ mở/khóa theo giờ mạng máy chủ, Kho bài học & Khóa icon) lưu trực tiếp trên nhánh app-data của GitHub.
+const fs = require('fs');
+const path = require('path');
+
+const DATA_BRANCH = process.env.GITHUB_DATA_BRANCH || 'app-data';
+const STATE_PATH = 'data/state.json';
+const TMP_DIR = '/tmp/app_on_luyen_cache';
+
+const DEFAULT_STATE = {
+  settings: {
+    appTitle: 'APP HỖ TRỢ ÔN LUYỆN ĐA MÔN',
+    schoolName: 'Trường THPT Bùi Thị Xuân - Mũi Né',
+    teacherName: 'GV: Thầy Ngô Trung Mỹ',
+    scheduleEnabled: false,
+    openAtMs: null,
+    closeAtMs: null,
+    manualLocked: false,
+    lockAllIcons: false
+  },
+  classes: ['10A1', '11A1', '12A1'],
+  students: [
+    {
+      id: 'st_demo_1',
+      name: 'Nguyễn Văn An',
+      class: '12A1',
+      maxDevices: 2,
+      devices: [],
+      canCapture: true
+    },
+    {
+      id: 'st_demo_2',
+      name: 'Trần Thị Bình',
+      class: '11A1',
+      maxDevices: 2,
+      devices: [],
+      canCapture: false
+    },
+    {
+      id: 'st_demo_3',
+      name: 'Lê Minh Châu',
+      class: '10A1',
+      maxDevices: 2,
+      devices: [],
+      canCapture: true
+    }
+  ],
+  lessons: []
+};
+
+// --------- Helpers chuẩn hóa tiếng Việt ----------
+const VI_SPLIT_RX = /[^a-zA-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚÝàáâãèéêìíòóôõùúýĂăĐđĨĩŨũƠơƯưẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞởỠỡỢợỤụỦủỨứỪừỬửỮữỰựỲỳỴỵỶỷỸỹ\s]+/g;
+
+function cleanName(raw) {
+  let s = String(raw || '');
+  if (typeof s.normalize === 'function') s = s.normalize('NFC');
+  const parts = s.split(VI_SPLIT_RX).map(p => p.trim().replace(/\s+/g, ' ')).filter(Boolean);
+  return parts.join(' ').trim();
+}
+
+function normName(raw) {
+  return cleanName(raw).toLowerCase();
+}
+
+function normClass(raw) {
+  let s = String(raw || '');
+  if (typeof s.normalize === 'function') s = s.normalize('NFC');
+  return s.trim().toUpperCase().replace(/^(LỚP|LOP)\s*/i, '').replace(/\s+/g, '');
+}
+
+function getAdminPassword() {
+  return (process.env.ADMIN_PASSWORD || 'admin123').trim();
+}
+
+function hasGithubConfig() {
+  return Boolean((process.env.GITHUB_TOKEN || '').trim() && (process.env.GITHUB_REPO || '').trim());
+}
+
+function getStorageStatus() {
+  return {
+    githubConfigured: hasGithubConfig(),
+    geminiConfigured: Boolean((process.env.GEMINI_API_KEY || '').trim()),
+    customAdminPassword: Boolean((process.env.ADMIN_PASSWORD || '').trim()),
+    dataBranch: DATA_BRANCH,
+    repo: (process.env.GITHUB_REPO || '').trim()
+  };
+}
+
+// --------- Đọc / Ghi fallback /tmp khi chưa gắn GITHUB_TOKEN ----------
+function ensureTmpDir() {
+  try {
+    if (!fs.existsSync(TMP_DIR)) fs.mkdirSync(TMP_DIR, { recursive: true });
+    const ldir = path.join(TMP_DIR, 'lessons');
+    if (!fs.existsSync(ldir)) fs.mkdirSync(ldir, { recursive: true });
+  } catch (e) {}
+}
+
+function readTmpJson(relPath, fallbackVal) {
+  ensureTmpDir();
+  const fp = path.join(TMP_DIR, relPath);
+  try {
+    if (fs.existsSync(fp)) {
+      return JSON.parse(fs.readFileSync(fp, 'utf8'));
+    }
+  } catch (e) {}
+  return fallbackVal;
+}
+
+function writeTmpJson(relPath, data) {
+  ensureTmpDir();
+  const fp = path.join(TMP_DIR, relPath);
+  const dir = path.dirname(fp);
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(fp, JSON.stringify(data, null, 2), 'utf8');
+}
+
+function deleteTmpFile(relPath) {
+  try {
+    const fp = path.join(TMP_DIR, relPath);
+    if (fs.existsSync(fp)) fs.unlinkSync(fp);
+  } catch (e) {}
+}
+
+// --------- GitHub Contents API (lưu trên nhánh app-data để không kích hoạt Vercel rebuild) ----------
+function ghHeaders() {
+  return {
+    'Authorization': `Bearer ${(process.env.GITHUB_TOKEN || '').trim()}`,
+    'Accept': 'application/vnd.github+json',
+    'User-Agent': 'App-Ho-Tro-On-Luyen',
+    'Content-Type': 'application/json'
+  };
+}
+
+let branchEnsured = false;
+
+async function ensureDataBranch() {
+  if (branchEnsured) return;
+  const repo = (process.env.GITHUB_REPO || '').trim();
+  const base = `https://api.github.com/repos/${repo}`;
+
+  const checkRes = await fetch(`${base}/git/ref/heads/${encodeURIComponent(DATA_BRANCH)}`, {
+    headers: ghHeaders()
+  });
+  if (checkRes.ok) {
+    branchEnsured = true;
+    return;
+  }
+
+  // Lấy nhánh mặc định của repo (main / master)
+  const repoRes = await fetch(base, { headers: ghHeaders() });
+  if (!repoRes.ok) {
+    const t = await repoRes.text();
+    throw new Error(`Không truy cập được GitHub repo (${repo}): ${repoRes.status} ${t}`);
+  }
+  const repoInfo = await repoRes.json();
+  const defaultBranch = repoInfo.default_branch || 'main';
+
+  const refRes = await fetch(`${base}/git/ref/heads/${encodeURIComponent(defaultBranch)}`, {
+    headers: ghHeaders()
+  });
+  if (!refRes.ok) {
+    throw new Error(`Không đọc được nhánh gốc ${defaultBranch} trên GitHub.`);
+  }
+  const refData = await refRes.json();
+  const sha = refData?.object?.sha;
+
+  const createRes = await fetch(`${base}/git/refs`, {
+    method: 'POST',
+    headers: ghHeaders(),
+    body: JSON.stringify({
+      ref: `refs/heads/${DATA_BRANCH}`,
+      sha
+    })
+  });
+  if (!createRes.ok && createRes.status !== 422) {
+    const errText = await createRes.text();
+    throw new Error(`Không thể tạo nhánh dữ liệu ${DATA_BRANCH}: ${errText}`);
+  }
+  branchEnsured = true;
+}
+
+async function ghReadJson(filePath) {
+  const repo = (process.env.GITHUB_REPO || '').trim();
+  const url = `https://api.github.com/repos/${repo}/contents/${filePath}?ref=${encodeURIComponent(DATA_BRANCH)}&t=${Date.now()}`;
+  const res = await fetch(url, { headers: ghHeaders() });
+  if (res.status === 404) {
+    return { data: null, sha: null };
+  }
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Lỗi đọc GitHub (${filePath}): ${res.status} ${errText}`);
+  }
+  const json = await res.json();
+  const rawContent = Buffer.from(json.content || '', 'base64').toString('utf8');
+  return { data: JSON.parse(rawContent), sha: json.sha };
+}
+
+async function ghWriteJson(filePath, dataObj, knownSha = null, commitMsg = 'Update app data') {
+  await ensureDataBranch();
+  const repo = (process.env.GITHUB_REPO || '').trim();
+  const url = `https://api.github.com/repos/${repo}/contents/${filePath}`;
+  const contentB64 = Buffer.from(JSON.stringify(dataObj, null, 2), 'utf8').toString('base64');
+
+  let sha = knownSha;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (!sha) {
+      const existing = await ghReadJson(filePath).catch(() => ({ sha: null }));
+      sha = existing.sha;
+    }
+    const payload = {
+      message: commitMsg,
+      content: contentB64,
+      branch: DATA_BRANCH
+    };
+    if (sha) payload.sha = sha;
+
+    const res = await fetch(url, {
+      method: 'PUT',
+      headers: ghHeaders(),
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      const out = await res.json();
+      return out?.content?.sha || null;
+    }
+    if (res.status === 409 || res.status === 422) {
+      sha = null; // Fetch fresh SHA & retry
+      continue;
+    }
+    const errText = await res.text();
+    throw new Error(`Lỗi ghi GitHub (${filePath}): ${res.status} ${errText}`);
+  }
+  throw new Error(`Ghi dữ liệu (${filePath}) bị xung đột, vui lòng thử lại.`);
+}
+
+async function ghDeleteFile(filePath, commitMsg = 'Delete lesson') {
+  const repo = (process.env.GITHUB_REPO || '').trim();
+  const existing = await ghReadJson(filePath).catch(() => ({ sha: null }));
+  if (!existing.sha) return;
+  const url = `https://api.github.com/repos/${repo}/contents/${filePath}`;
+  await fetch(url, {
+    method: 'DELETE',
+    headers: ghHeaders(),
+    body: JSON.stringify({
+      message: commitMsg,
+      sha: existing.sha,
+      branch: DATA_BRANCH
+    })
+  });
+}
+
+// --------- Unified Read/Write State & Lessons ----------
+function normalizeState(raw) {
+  const st = raw && typeof raw === 'object' ? raw : {};
+  return {
+    settings: {
+      ...DEFAULT_STATE.settings,
+      ...(st.settings || {})
+    },
+    classes: Array.isArray(st.classes) ? st.classes : [...DEFAULT_STATE.classes],
+    students: Array.isArray(st.students) ? st.students.map(s => ({
+      id: s.id || ('st_' + Math.random().toString(36).slice(2, 10)),
+      name: cleanName(s.name),
+      class: normClass(s.class),
+      maxDevices: Number.isFinite(Number(s.maxDevices)) && Number(s.maxDevices) >= 1 ? Number(s.maxDevices) : 2,
+      devices: Array.isArray(s.devices) ? s.devices : [],
+      canCapture: Boolean(s.canCapture)
+    })) : JSON.parse(JSON.stringify(DEFAULT_STATE.students)),
+    lessons: Array.isArray(st.lessons) ? st.lessons : []
+  };
+}
+
+async function loadState() {
+  if (!hasGithubConfig()) {
+    const local = readTmpJson('state.json', null);
+    return { state: normalizeState(local || DEFAULT_STATE), sha: null };
+  }
+  const { data, sha } = await ghReadJson(STATE_PATH);
+  if (!data) {
+    const initState = normalizeState(DEFAULT_STATE);
+    const newSha = await ghWriteJson(STATE_PATH, initState, null, 'Initialize app state');
+    return { state: initState, sha: newSha };
+  }
+  return { state: normalizeState(data), sha };
+}
+
+async function saveState(stateObj, sha = null, msg = 'Update state') {
+  const clean = normalizeState(stateObj);
+  if (!hasGithubConfig()) {
+    writeTmpJson('state.json', clean);
+    return null;
+  }
+  return await ghWriteJson(STATE_PATH, clean, sha, msg);
+}
+
+async function loadLessonDetail(lessonId) {
+  const safeId = String(lessonId || '').replace(/[^a-zA-Z0-9_\-]/g, '');
+  const relPath = `data/lessons/${safeId}.json`;
+  if (!hasGithubConfig()) {
+    return readTmpJson(`lessons/${safeId}.json`, null);
+  }
+  const { data } = await ghReadJson(relPath);
+  return data;
+}
+
+async function saveLessonDetail(lessonId, detailObj) {
+  const safeId = String(lessonId || '').replace(/[^a-zA-Z0-9_\-]/g, '');
+  const relPath = `data/lessons/${safeId}.json`;
+  if (!hasGithubConfig()) {
+    writeTmpJson(`lessons/${safeId}.json`, detailObj);
+    return;
+  }
+  await ghWriteJson(relPath, detailObj, null, `Save lesson ${safeId}`);
+}
+
+async function deleteLessonDetail(lessonId) {
+  const safeId = String(lessonId || '').replace(/[^a-zA-Z0-9_\-]/g, '');
+  if (!hasGithubConfig()) {
+    deleteTmpFile(`lessons/${safeId}.json`);
+    return;
+  }
+  await ghDeleteFile(`data/lessons/${safeId}.json`, `Delete lesson ${safeId}`);
+}
+
+// --------- Kiểm tra trạng thái Mở / Khóa App theo GIỜ MẠNG MÁY CHỦ ----------
+function evaluateAppAccess(settings, nowMs) {
+  if (settings.manualLocked) {
+    return {
+      allowed: false,
+      reason: 'Giáo viên đang tạm khóa ứng dụng. Vui lòng quay lại khi Giáo viên mở lại nhé!',
+      code: 'MANUAL_LOCK'
+    };
+  }
+  if (settings.scheduleEnabled) {
+    const openAt = settings.openAtMs ? Number(settings.openAtMs) : null;
+    const closeAt = settings.closeAtMs ? Number(settings.closeAtMs) : null;
+    if (openAt && nowMs < openAt) {
+      return {
+        allowed: false,
+        reason: `Ứng dụng chưa đến giờ mở. Thời gian mở theo giờ mạng: ${formatVnTime(openAt)}.`,
+        code: 'BEFORE_OPEN',
+        openAtMs: openAt,
+        closeAtMs: closeAt
+      };
+    }
+    if (closeAt && nowMs > closeAt) {
+      return {
+        allowed: false,
+        reason: `Đã hết thời gian mở ứng dụng (đã khóa lúc ${formatVnTime(closeAt)} theo giờ mạng). Vui lòng liên hệ Giáo viên!`,
+        code: 'AFTER_CLOSE',
+        openAtMs: openAt,
+        closeAtMs: closeAt
+      };
+    }
+    return {
+      allowed: true,
+      code: 'OPEN_SCHEDULED',
+      openAtMs: openAt,
+      closeAtMs: closeAt
+    };
+  }
+  return { allowed: true, code: 'OPEN', openAtMs: null, closeAtMs: null };
+}
+
+function formatVnTime(ms) {
+  try {
+    return new Date(ms).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour12: false });
+  } catch (e) {
+    return new Date(ms).toISOString();
+  }
+}
+
+function publicSettings(settings) {
+  return {
+    appTitle: settings.appTitle,
+    schoolName: settings.schoolName,
+    teacherName: settings.teacherName,
+    scheduleEnabled: Boolean(settings.scheduleEnabled),
+    openAtMs: settings.openAtMs || null,
+    closeAtMs: settings.closeAtMs || null,
+    manualLocked: Boolean(settings.manualLocked),
+    lockAllIcons: Boolean(settings.lockAllIcons)
+  };
+}
+
+function findStudent(state, name, cls) {
+  const nn = normName(name);
+  const nc = normClass(cls);
+  return state.students.find(s => normName(s.name) === nn && normClass(s.class) === nc);
+}
+
+// --------- Main Handler ----------
+module.exports = async function handler(req, res) {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+
+  if (req.method === 'OPTIONS') return res.status(200).end();
+
+  const serverTimeMs = Date.now();
+
+  try {
+    if (req.method === 'GET') {
+      const { state } = await loadState();
+      const appAccess = evaluateAppAccess(state.settings, serverTimeMs);
+      return res.status(200).json({
+        success: true,
+        serverTimeMs,
+        appAccess,
+        settings: publicSettings(state.settings),
+        lessons: state.lessons,
+        storageStatus: getStorageStatus()
+      });
+    }
+
+    if (req.method !== 'POST') {
+      return res.status(405).json({ success: false, message: 'Method not allowed' });
+    }
+
+    const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
+    const action = body.action || '';
+
+    // 1. Học sinh đăng nhập & xác thực thiết bị (mặc định 2 thiết bị)
+    if (action === 'verify_login' || action === 'student_sync') {
+      const { state, sha } = await loadState();
+      const appAccess = evaluateAppAccess(state.settings, serverTimeMs);
+
+      if (!appAccess.allowed) {
+        return res.status(200).json({
+          success: false,
+          lockedByTime: true,
+          appAccess,
+          serverTimeMs,
+          settings: publicSettings(state.settings),
+          message: appAccess.reason
+        });
+      }
+
+      const name = cleanName(body.name);
+      const cls = normClass(body.class);
+      const deviceId = String(body.deviceId || '').trim();
+      const deviceLabel = String(body.deviceLabel || 'Thiết bị').slice(0, 60);
+
+      if (!name || !cls) {
+        return res.status(200).json({ success: false, serverTimeMs, message: 'Vui lòng nhập đầy đủ Họ và tên và Lớp!' });
+      }
+
+      const student = findStudent(state, name, cls);
+      if (!student) {
+        return res.status(200).json({
+          success: false,
+          serverTimeMs,
+          message: `Học sinh "${name}" (Lớp ${cls}) không có trong danh sách được phép truy cập. Vui lòng kiểm tra lại đúng Họ tên, Lớp hoặc báo Giáo viên!`
+        });
+      }
+
+      const maxDev = Number(student.maxDevices) >= 1 ? Number(student.maxDevices) : 2;
+      const existingDev = (student.devices || []).find(d => d.id === deviceId);
+      let stateChanged = false;
+
+      if (!existingDev) {
+        if ((student.devices || []).length >= maxDev) {
+          return res.status(200).json({
+            success: false,
+            deviceLimitExceeded: true,
+            serverTimeMs,
+            message: `Tài khoản "${student.name}" đã đăng nhập đủ giới hạn tối đa ${maxDev} thiết bị. Không thể vào thêm thiết bị mới — vui lòng báo Giáo viên tăng giới hạn hoặc Reset thiết bị!`
+          });
+        }
+        student.devices = [
+          ...(student.devices || []),
+          { id: deviceId || ('dev_' + serverTimeMs), label: deviceLabel, firstSeen: serverTimeMs, lastSeen: serverTimeMs }
+        ];
+        stateChanged = true;
+      }
+
+      if (stateChanged) {
+        await saveState(state, sha, `Register device for ${student.name} (${student.class})`);
+      }
+
+      return res.status(200).json({
+        success: true,
+        serverTimeMs,
+        appAccess,
+        settings: publicSettings(state.settings),
+        student: {
+          id: student.id,
+          name: student.name,
+          class: student.class,
+          canCapture: Boolean(student.canCapture),
+          maxDevices: maxDev,
+          usedDevices: (student.devices || []).length
+        },
+        lessons: state.lessons
+      });
+    }
+
+    // 2. Lấy chi tiết 1 bài học để mở giao diện học tập HTML
+    if (action === 'get_lesson') {
+      const { state } = await loadState();
+      const isAdmin = body.adminPassword && String(body.adminPassword).trim() === getAdminPassword();
+      const appAccess = evaluateAppAccess(state.settings, serverTimeMs);
+
+      if (!isAdmin && !appAccess.allowed) {
+        return res.status(200).json({ success: false, lockedByTime: true, serverTimeMs, message: appAccess.reason });
+      }
+
+      const lessonMeta = state.lessons.find(l => l.id === body.lessonId);
+      if (!lessonMeta) {
+        return res.status(200).json({ success: false, serverTimeMs, message: 'Không tìm thấy bài học này trên hệ thống!' });
+      }
+
+      if (!isAdmin && (state.settings.lockAllIcons || lessonMeta.locked)) {
+        return res.status(200).json({
+          success: false,
+          iconLocked: true,
+          serverTimeMs,
+          message: 'Bài học này đang được Giáo viên tạm khóa. Vui lòng quay lại sau nhé!'
+        });
+      }
+
+      const detail = await loadLessonDetail(lessonMeta.id);
+      if (!detail) {
+        return res.status(200).json({ success: false, serverTimeMs, message: 'Không đọc được nội dung câu hỏi của bài học.' });
+      }
+
+      return res.status(200).json({
+        success: true,
+        serverTimeMs,
+        lesson: lessonMeta,
+        questions: detail.questions || []
+      });
+    }
+
+    // 3. Lưu bài học mới (hoặc cập nhật) — chỉ dành cho Admin hoặc Học sinh được cấp quyền chụp
+    if (action === 'save_lesson') {
+      const { state, sha } = await loadState();
+      const isAdmin = body.adminPassword && String(body.adminPassword).trim() === getAdminPassword();
+      const appAccess = evaluateAppAccess(state.settings, serverTimeMs);
+
+      let creatorName = 'Giáo viên';
+      let creatorClass = 'ADMIN';
+
+      if (!isAdmin) {
+        if (!appAccess.allowed) {
+          return res.status(200).json({ success: false, lockedByTime: true, serverTimeMs, message: appAccess.reason });
+        }
+        const student = findStudent(state, body.name, body.class);
+        if (!student) {
+          return res.status(403).json({ success: false, serverTimeMs, message: 'Học sinh không có trong danh sách!' });
+        }
+        if (!student.canCapture) {
+          return res.status(403).json({ success: false, serverTimeMs, message: 'Em chưa được Giáo viên cấp quyền chụp ảnh / tạo bài mới!' });
+        }
+        const deviceOk = (student.devices || []).some(d => d.id === body.deviceId);
+        if (!deviceOk && (student.devices || []).length >= (student.maxDevices || 2)) {
+          return res.status(403).json({ success: false, serverTimeMs, message: 'Thiết bị chưa được xác thực!' });
+        }
+        creatorName = student.name;
+        creatorClass = student.class;
+      }
+
+      const questions = Array.isArray(body.questions) ? body.questions : [];
+      if (questions.length === 0) {
+        return res.status(400).json({ success: false, serverTimeMs, message: 'Bài học chưa có câu hỏi nào!' });
+      }
+
+      const title = String(body.title || '').trim();
+      const grade = ['khoi_10', 'khoi_11', 'khoi_12'].includes(body.grade) ? body.grade : 'khoi_12';
+      const subject = String(body.subject || 'Tổng hợp').trim();
+      const icon = String(body.icon || 'book-open').trim();
+      const color = String(body.color || 'teal').trim();
+
+      if (!title) {
+        return res.status(400).json({ success: false, serverTimeMs, message: 'Vui lòng đặt tên cho bài học!' });
+      }
+
+      const lessonId = body.lessonId || ('ls_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6));
+      const existingIdx = state.lessons.findIndex(l => l.id === lessonId);
+
+      const lessonMeta = {
+        id: lessonId,
+        grade,
+        title,
+        subject,
+        icon,
+        color,
+        createdBy: existingIdx >= 0 ? state.lessons[existingIdx].createdBy : creatorName,
+        createdByClass: existingIdx >= 0 ? state.lessons[existingIdx].createdByClass : creatorClass,
+        createdAt: existingIdx >= 0 ? state.lessons[existingIdx].createdAt : serverTimeMs,
+        updatedAt: serverTimeMs,
+        questionCount: questions.length,
+        locked: existingIdx >= 0 ? Boolean(state.lessons[existingIdx].locked) : false
+      };
+
+      await saveLessonDetail(lessonId, {
+        ...lessonMeta,
+        questions
+      });
+
+      if (existingIdx >= 0) {
+        state.lessons[existingIdx] = lessonMeta;
+      } else {
+        state.lessons.unshift(lessonMeta);
+      }
+
+      await saveState(state, sha, `Save lesson: ${title}`);
+
+      return res.status(200).json({
+        success: true,
+        serverTimeMs,
+        lesson: lessonMeta,
+        lessons: state.lessons
+      });
+    }
+
+    // ============== CÁC HÀNH ĐỘNG CỦA ADMIN ==============
+    if (action.startsWith('admin_')) {
+      const providedPwd = String(body.adminPassword || '').trim();
+      if (providedPwd !== getAdminPassword()) {
+        return res.status(401).json({ success: false, serverTimeMs, message: 'Mật khẩu Admin không chính xác!' });
+      }
+
+      const { state, sha } = await loadState();
+
+      if (action === 'admin_login' || action === 'admin_get_state') {
+        return res.status(200).json({
+          success: true,
+          serverTimeMs,
+          appAccess: evaluateAppAccess(state.settings, serverTimeMs),
+          state,
+          storageStatus: getStorageStatus()
+        });
+      }
+
+      if (action === 'admin_add_class') {
+        const cls = normClass(body.className);
+        if (!cls) return res.status(400).json({ success: false, message: 'Tên lớp không hợp lệ.' });
+        if (!state.classes.includes(cls)) {
+          state.classes.push(cls);
+          state.classes.sort();
+          await saveState(state, sha, `Add class ${cls}`);
+        }
+        return res.status(200).json({ success: true, serverTimeMs, state });
+      }
+
+      if (action === 'admin_delete_class') {
+        const cls = normClass(body.className);
+        state.classes = state.classes.filter(c => normClass(c) !== cls);
+        if (body.deleteStudents) {
+          state.students = state.students.filter(s => normClass(s.class) !== cls);
+        }
+        await saveState(state, sha, `Delete class ${cls}`);
+        return res.status(200).json({ success: true, serverTimeMs, state });
+      }
+
+      if (action === 'admin_add_students') {
+        const cls = normClass(body.className);
+        const names = Array.isArray(body.names) ? body.names : [];
+        const defaultMaxDevices = Number(body.maxDevices) >= 1 ? Number(body.maxDevices) : 2;
+        if (!cls) return res.status(400).json({ success: false, message: 'Vui lòng chọn hoặc nhập tên lớp.' });
+
+        if (!state.classes.includes(cls)) {
+          state.classes.push(cls);
+          state.classes.sort();
+        }
+
+        let added = 0;
+        let skipped = 0;
+        for (const rawName of names) {
+          const cn = cleanName(rawName);
+          if (!cn || cn.length < 2) continue;
+          const exists = state.students.some(s => normName(s.name) === normName(cn) && normClass(s.class) === cls);
+          if (exists) {
+            skipped++;
+            continue;
+          }
+          state.students.push({
+            id: 'st_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7),
+            name: cn,
+            class: cls,
+            maxDevices: defaultMaxDevices,
+            devices: [],
+            canCapture: false
+          });
+          added++;
+        }
+
+        await saveState(state, sha, `Add ${added} students to ${cls}`);
+        return res.status(200).json({ success: true, serverTimeMs, added, skipped, state });
+      }
+
+      if (action === 'admin_update_student') {
+        const st = state.students.find(s => s.id === body.studentId);
+        if (!st) return res.status(404).json({ success: false, message: 'Không tìm thấy học sinh.' });
+
+        if (body.op === 'toggle_capture') {
+          st.canCapture = !st.canCapture;
+        } else if (body.op === 'increase_device') {
+          st.maxDevices = (Number(st.maxDevices) || 2) + 1;
+        } else if (body.op === 'decrease_device') {
+          st.maxDevices = Math.max(1, (Number(st.maxDevices) || 2) - 1);
+        } else if (body.op === 'reset_devices') {
+          st.devices = [];
+        } else if (body.op === 'delete') {
+          state.students = state.students.filter(s => s.id !== body.studentId);
+        } else if (body.op === 'edit') {
+          if (body.name) st.name = cleanName(body.name);
+          if (body.class) st.class = normClass(body.class);
+        }
+
+        await saveState(state, sha, `Update student ${body.studentId} (${body.op})`);
+        return res.status(200).json({ success: true, serverTimeMs, state });
+      }
+
+      if (action === 'admin_bulk_class_action') {
+        const cls = normClass(body.className);
+        const op = body.op;
+        state.students.forEach(s => {
+          if (cls && cls !== 'ALL' && normClass(s.class) !== cls) return;
+          if (op === 'grant_capture_all') s.canCapture = true;
+          else if (op === 'revoke_capture_all') s.canCapture = false;
+          else if (op === 'reset_devices_all') s.devices = [];
+        });
+        await saveState(state, sha, `Bulk action ${op} on ${cls || 'ALL'}`);
+        return res.status(200).json({ success: true, serverTimeMs, state });
+      }
+
+      if (action === 'admin_save_settings') {
+        const incoming = body.settings || {};
+        if (incoming.appTitle !== undefined) state.settings.appTitle = String(incoming.appTitle).trim() || DEFAULT_STATE.settings.appTitle;
+        if (incoming.schoolName !== undefined) state.settings.schoolName = String(incoming.schoolName).trim();
+        if (incoming.teacherName !== undefined) state.settings.teacherName = String(incoming.teacherName).trim();
+        if (incoming.manualLocked !== undefined) state.settings.manualLocked = Boolean(incoming.manualLocked);
+        if (incoming.lockAllIcons !== undefined) state.settings.lockAllIcons = Boolean(incoming.lockAllIcons);
+
+        if (incoming.quickDurationMinutes !== undefined && incoming.quickDurationMinutes !== null) {
+          // Tính trực tiếp từ GIỜ MẠNG MÁY CHỦ tại khoảnh khắc Admin bấm cài đặt!
+          const mins = Math.max(1, Number(incoming.quickDurationMinutes));
+          state.settings.manualLocked = false;
+          state.settings.scheduleEnabled = true;
+          state.settings.openAtMs = serverTimeMs;
+          state.settings.closeAtMs = serverTimeMs + mins * 60 * 1000;
+        } else {
+          if (incoming.scheduleEnabled !== undefined) state.settings.scheduleEnabled = Boolean(incoming.scheduleEnabled);
+          if (incoming.openAtMs !== undefined) state.settings.openAtMs = incoming.openAtMs ? Number(incoming.openAtMs) : null;
+          if (incoming.closeAtMs !== undefined) state.settings.closeAtMs = incoming.closeAtMs ? Number(incoming.closeAtMs) : null;
+        }
+
+        await saveState(state, sha, 'Update app settings & schedule');
+        return res.status(200).json({
+          success: true,
+          serverTimeMs,
+          appAccess: evaluateAppAccess(state.settings, serverTimeMs),
+          state
+        });
+      }
+
+      if (action === 'admin_toggle_lesson_lock') {
+        if (body.lockAll !== undefined) {
+          state.settings.lockAllIcons = Boolean(body.lockAll);
+          await saveState(state, sha, `Set lockAllIcons = ${state.settings.lockAllIcons}`);
+        } else if (body.lessonId) {
+          const ls = state.lessons.find(l => l.id === body.lessonId);
+          if (!ls) return res.status(404).json({ success: false, message: 'Không tìm thấy bài học.' });
+          ls.locked = !ls.locked;
+          await saveState(state, sha, `Toggle lock lesson ${ls.id}`);
+        }
+        return res.status(200).json({ success: true, serverTimeMs, state });
+      }
+
+      if (action === 'admin_delete_lesson') {
+        const lid = body.lessonId;
+        state.lessons = state.lessons.filter(l => l.id !== lid);
+        await deleteLessonDetail(lid).catch(() => {});
+        await saveState(state, sha, `Delete lesson ${lid}`);
+        return res.status(200).json({ success: true, serverTimeMs, state });
+      }
+
+      return res.status(400).json({ success: false, message: 'Hành động Admin không hợp lệ.' });
+    }
+
+    return res.status(400).json({ success: false, message: 'Action không được hỗ trợ.' });
+  } catch (err) {
+    return res.status(500).json({
+      success: false,
+      serverTimeMs,
+      message: 'Lỗi máy chủ: ' + (err.message || String(err))
+    });
+  }
+};

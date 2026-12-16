@@ -1,0 +1,24 @@
+{
+  "git": {
+    "deploymentEnabled": {
+      "app-data": false
+    }
+  },
+  "functions": {
+    "api/convert.js": {
+      "maxDuration": 60
+    },
+    "api/store.js": {
+      "maxDuration": 30
+    },
+    "api/time.js": {
+      "maxDuration": 10
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    }
+  ]
+}

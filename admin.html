@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản trị Admin | App Hỗ Trợ Ôn Luyện Đa Môn</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- SheetJS đọc file Excel (.xlsx, .xls, .csv) lọc danh sách Họ và Tên -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- Mammoth.js & PDF.js để Admin cũng có thể tạo bài học từ ảnh / PDF / Word -->
+  <script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+  </script>
+  <script src="/js/quiz-template.js"></script>
+  <script src="/js/doc-processor.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap');
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: #F1F5F9;
+      color: #0f172a;
+      margin: 0;
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+  </style>
+  <meta name="google" content="notranslate">
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    const SUBJECTS = [
+      { name: 'Lịch sử', icon: 'landmark', color: 'amber' },
+      { name: 'Địa lí', icon: 'globe', color: 'emerald' },
+      { name: 'GDKT & PL', icon: 'scale', color: 'indigo' },
+      { name: 'Sinh học', icon: 'leaf', color: 'green' },
+      { name: 'Vật lí', icon: 'atom', color: 'sky' },
+      { name: 'Hóa học', icon: 'flask-conical', color: 'violet' },
+      { name: 'Tin học', icon: 'cpu', color: 'cyan' },
+      { name: 'Tiếng Anh', icon: 'languages', color: 'rose' },
+      { name: 'Ngữ văn', icon: 'feather', color: 'orange' },
+      { name: 'Tổng hợp', icon: 'book-open', color: 'teal' }
+    ];
+
+    const Icon = ({ name, size = 18, className = '' }) => {
+      const ref = useRef(null);
+      useEffect(() => {
+        if (window.lucide && ref.current) {
+          window.lucide.createIcons({ root: ref.current });
+        }
+      }, [name]);
+      return <span ref={ref} className={`inline-flex items-center justify-center ${className}`}><i data-lucide={name} style={{ width: size, height: size }}></i></span>;
+    };
+
+    const formatVnDate = (ms) => {
+      if (!ms) return '—';
+      try { return new Date(ms).toLocaleString('vi-VN', { hour12: false }); } catch (e) { return '—'; }
+    };
+
+    const toDatetimeLocalVal = (ms) => {
+      if (!ms) return '';
+      const d = new Date(ms);
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    };
+
+    const formatCountdown = (msLeft) => {
+      if (msLeft <= 0) return '00:00:00';
+      const s = Math.floor(msLeft / 1000);
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const sec = s % 60;
+      const pad = n => String(n).padStart(2, '0');
+      return `${pad(h)}:${pad(m)}:${pad(sec)}`;
+    };
+
+    const gradeLabel = (g) => g === 'khoi_10' ? 'Khối 10' : (g === 'khoi_11' ? 'Khối 11' : 'Khối 12');
+
+    // -------- Modal tạo bài học ngay trong Admin --------
+    function AdminCreateLessonModal({ adminPassword, onClose, onSaved, notify }) {
+      const [grade, setGrade] = useState('khoi_12');
+      const [title, setTitle] = useState('');
+      const [subject, setSubject] = useState(SUBJECTS[0].name);
+      const [aiSuggest, setAiSuggest] = useState(true);
+      const [questions, setQuestions] = useState([]);
+      const [busy, setBusy] = useState(false);
+      const [statusText, setStatusText] = useState('');
+      const [saving, setSaving] = useState(false);
+
+      const imgInputRef = useRef(null);
+      const docInputRef = useRef(null);
+
+      const handleImages = async (files) => {
+        const list = Array.from(files || []).filter(Boolean);
+        if (!list.length) return;
+        setBusy(true);
+        try {
+          const { questions: ext } = await window.DocProcessor.convertImages(list, aiSuggest, setStatusText);
+          if (ext.length) {
+            setQuestions(prev => [...prev, ...ext]);
+            notify(`Đã trích xuất thêm ${ext.length} câu hỏi từ ảnh!`);
+          } else {
+            notify('Không tìm thấy câu hỏi nào trong ảnh.', true);
+          }
+        } catch (err) {
+          notify(err.message || 'Lỗi đọc ảnh.', true);
+        } finally {
+          setBusy(false);
+          setStatusText('');
+          if (imgInputRef.current) imgInputRef.current.value = '';
+        }
+      };
+
+      const handleDoc = async (files) => {
+        const file = (files || [])[0];
+        if (!file) return;
+        if (!title.trim()) setTitle(file.name.replace(/\.(pdf|docx?|txt|md|jpg|jpeg|png)$/i, '').trim());
+        setBusy(true);
+        try {
+          const { questions: ext } = await window.DocProcessor.convertDocumentFile(file, aiSuggest, setStatusText);
+          if (ext.length) {
+            setQuestions(prev => [...prev, ...ext]);
+            notify(`Đã trích xuất ${ext.length} câu hỏi từ "${file.name}"!`);
+          } else {
+            notify('Không tìm thấy câu hỏi nào trong file.', true);
+          }
+        } catch (err) {
+          notify(err.message || 'Lỗi đọc tài liệu.', true);
+        } finally {
+          setBusy(false);
+          setStatusText('');
+          if (docInputRef.current) docInputRef.current.value = '';
+        }
+      };
+
+      const saveLesson = async () => {
+        if (!title.trim()) return notify('Vui lòng đặt tên bài học!', true);
+        if (!questions.length) return notify('Chưa có câu hỏi nào!', true);
+        const subj = SUBJECTS.find(s => s.name === subject) || SUBJECTS[SUBJECTS.length - 1];
+        setSaving(true);
+        try {
+          const res = await fetch('/api/store', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'save_lesson',
+              adminPassword,
+              grade,
+              title: title.trim(),
+              subject: subj.name,
+              icon: subj.icon,
+              color: subj.color,
+              questions
+            })
+          });
+          const data = await res.json();
+          if (!data.success) throw new Error(data.message || 'Lỗi lưu bài.');
+          notify(`Đã lưu bài "${title.trim()}" (${questions.length} câu)!`);
+          onSaved(data.lessons);
+          onClose();
+        } catch (err) {
+          notify(err.message || 'Không lưu được bài.', true);
+        } finally {
+          setSaving(false);
+        }
+      };
+
+      return (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-3">
+          <div className="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden border border-slate-200">
+            <div className="px-5 py-4 bg-gradient-to-r from-indigo-950 to-teal-800 text-white flex items-center justify-between">
+              <h3 className="font-black text-base uppercase flex items-center gap-2">
+                <Icon name="plus-circle" size={18} /> Admin tạo bài ôn tập mới
+              </h3>
+              <button type="button" onClick={onClose} className="p-1.5 rounded-lg bg-white/15 hover:bg-rose-600 text-white font-black">✕</button>
+            </div>
+
+            <div className="p-5 overflow-y-auto custom-scrollbar space-y-4 flex-1">
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <div className="sm:col-span-2">
+                  <label className="text-[11px] font-extrabold uppercase text-slate-600">Tên bài học *</label>
+                  <input type="text" value={title} onChange={e => setTitle(e.target.value)} placeholder="VD: Đề cương Sử 12 - Giữa kì 1" className="w-full mt-1 p-2.5 border-2 border-slate-200 rounded-xl font-bold text-sm outline-none focus:border-teal-500" />
+                </div>
+                <div>
+                  <label className="text-[11px] font-extrabold uppercase text-slate-600">Khối</label>
+                  <select value={grade} onChange={e => setGrade(e.target.value)} className="w-full mt-1 p-2.5 border-2 border-slate-200 rounded-xl font-bold text-sm outline-none">
+                    <option value="khoi_10">Khối 10</option>
+                    <option value="khoi_11">Khối 11</option>
+                    <option value="khoi_12">Khối 12</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="text-[11px] font-extrabold uppercase text-slate-600">Môn học</label>
+                  <select value={subject} onChange={e => setSubject(e.target.value)} className="w-full mt-1 p-2.5 border-2 border-slate-200 rounded-xl font-bold text-sm outline-none">
+                    {SUBJECTS.map(s => <option key={s.name} value={s.name}>{s.name}</option>)}
+                  </select>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl p-3">
+                <label className="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                  <input type="checkbox" checked={aiSuggest} onChange={e => setAiSuggest(e.target.checked)} className="w-4 h-4 accent-indigo-600" />
+                  Tự gợi ý đáp án nếu đề cương chưa đánh dấu đáp án
+                </label>
+                <div className="flex gap-2">
+                  <input ref={imgInputRef} type="file" accept="image/*" multiple className="hidden" onChange={e => handleImages(e.target.files)} />
+                  <input ref={docInputRef} type="file" accept=".pdf,.docx,.txt,.md" className="hidden" onChange={e => handleDoc(e.target.files)} />
+                  <button type="button" disabled={busy} onClick={() => imgInputRef.current?.click()} className="px-3.5 py-2 bg-teal-600 hover:bg-teal-500 text-white rounded-xl font-black text-xs uppercase flex items-center gap-1.5">
+                    <Icon name="camera" size={15} /> Chụp / Chọn ảnh
+                  </button>
+                  <button type="button" disabled={busy} onClick={() => docInputRef.current?.click()} className="px-3.5 py-2 bg-amber-600 hover:bg-amber-500 text-white rounded-xl font-black text-xs uppercase flex items-center gap-1.5">
+                    <Icon name="file-up" size={15} /> Tải PDF / Word
+                  </button>
+                </div>
+              </div>
+
+              {busy && (
+                <div className="p-3 rounded-xl bg-teal-50 border border-teal-300 flex items-center gap-2.5 text-xs font-extrabold text-teal-900">
+                  <div className="w-5 h-5 border-2 border-teal-600 border-t-transparent rounded-full animate-spin"></div>
+                  <span>{statusText || 'Đang xử lý...'}</span>
+                </div>
+              )}
+
+              {questions.length > 0 && (
+                <div className="space-y-3">
+                  <p className="text-xs font-black uppercase text-indigo-900">Danh sách câu hỏi đã trích xuất ({questions.length} câu):</p>
+                  {questions.map((q, idx) => (
+                    <div key={idx} className="p-3 rounded-xl border border-slate-200 bg-slate-50/70 text-xs space-y-2">
+                      <div className="flex justify-between items-center">
+                        <span className="font-black text-indigo-900">Câu {idx + 1} ({q.type === 'tf' ? 'Đúng/Sai' : '4 lựa chọn'})</span>
+                        <button type="button" onClick={() => setQuestions(prev => prev.filter((_, i) => i !== idx))} className="text-rose-600 font-bold hover:underline">Xóa</button>
+                      </div>
+                      <p className="font-bold text-slate-800">{q.question}</p>
+                      {q.type === 'mcq' ? (
+                        <div className="grid grid-cols-2 gap-1.5">
+                          {(q.options || []).map((o, oi) => (
+                            <button
+                              key={oi}
+                              type="button"
+                              onClick={() => setQuestions(prev => prev.map((it, k) => k === idx ? { ...it, answer: oi, source: 'paper' } : it))}
+                              className={`text-left p-1.5 rounded-lg border font-semibold ${q.answer === oi ? 'bg-emerald-100 border-emerald-500 text-emerald-900 font-bold' : 'bg-white border-slate-200'}`}
+                            >
+                              {['A', 'B', 'C', 'D'][oi]}. {o}
+                            </button>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="space-y-1">
+                          {(q.statements || []).map((st, si) => (
+                            <div key={si} className="flex items-center justify-between gap-2 bg-white p-1.5 rounded-lg border border-slate-200">
+                              <span className="font-semibold">{['a', 'b', 'c', 'd'][si]}) {st.text}</span>
+                              <div className="flex gap-1 shrink-0">
+                                <button type="button" onClick={() => setQuestions(prev => prev.map((it, k) => k === idx ? { ...it, statements: it.statements.map((x, xi) => xi === si ? { ...x, answer: true } : x) } : it))} className={`px-2 py-0.5 rounded font-black ${st.answer === true ? 'bg-emerald-600 text-white' : 'bg-slate-100'}`}>Đ</button>
+                                <button type="button" onClick={() => setQuestions(prev => prev.map((it, k) => k === idx ? { ...it, statements: it.statements.map((x, xi) => xi === si ? { ...x, answer: false } : x) } : it))} className={`px-2 py-0.5 rounded font-black ${st.answer === false ? 'bg-rose-600 text-white' : 'bg-slate-100'}`}>S</button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+              <button type="button" onClick={onClose} className="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold text-xs uppercase">Đóng</button>
+              <button type="button" disabled={saving || busy || !questions.length} onClick={saveLesson} className="px-6 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs uppercase shadow disabled:opacity-50">
+                {saving ? 'Đang lưu...' : `Lưu bài học (${questions.length} câu)`}
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // -------- Trang Quản Trị Admin Chính --------
+    function AdminApp() {
+      const [adminPwd, setAdminPwd] = useState(() => sessionStorage.getItem('onluyen_admin_pwd') || '');
+      const [pwdInput, setPwdInput] = useState('');
+      const [loggedIn, setLoggedIn] = useState(false);
+
+      const [stateData, setStateData] = useState(null);
+      const [storageStatus, setStorageStatus] = useState(null);
+      const [appAccess, setAppAccess] = useState({ allowed: true });
+      const [clockOffsetMs, setClockOffsetMs] = useState(0);
+      const [nowNetMs, setNowNetMs] = useState(Date.now());
+
+      const [tab, setTab] = useState('students'); // students | schedule | lessons
+      const [loading, setLoading] = useState(false);
+      const [toast, setToast] = useState(null);
+
+      // State cho Quản lý Lớp & Học sinh
+      const [selectedClass, setSelectedClass] = useState('ALL');
+      const [searchStudent, setSearchStudent] = useState('');
+      const [newClassName, setNewClassName] = useState('');
+      const [targetAddClass, setTargetAddClass] = useState('');
+      const [manualNamesText, setManualNamesText] = useState('');
+      const [excelPreviewNames, setExcelPreviewNames] = useState([]);
+      const [excelFileName, setExcelFileName] = useState('');
+      const excelInputRef = useRef(null);
+
+      // State cho Thời gian Mở / Khóa App & Cài đặt tiêu đề
+      const [appTitleInput, setAppTitleInput] = useState('');
+      const [schoolNameInput, setSchoolNameInput] = useState('');
+      const [teacherNameInput, setTeacherNameInput] = useState('');
+      const [quickMins, setQuickMins] = useState('60');
+      const [openAtInput, setOpenAtInput] = useState('');
+      const [closeAtInput, setCloseAtInput] = useState('');
+
+      // State cho Quản lý Icon bài học
+      const [lessonGradeFilter, setLessonGradeFilter] = useState('ALL');
+      const [lessonCreatorFilter, setLessonCreatorFilter] = useState('ALL');
+      const [lessonSearch, setLessonSearch] = useState('');
+      const [previewHtml, setPreviewHtml] = useState('');
+      const [showCreateModal, setShowCreateModal] = useState(false);
+
+      const notify = (msg, isErr = false) => {
+        setToast({ msg, isErr });
+        setTimeout(() => setToast(null), 4000);
+      };
+
+      const callAdminApi = async (action, payload = {}, overridePwd = null) => {
+        const res = await fetch('/api/store', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action, adminPassword: overridePwd || adminPwd, ...payload })
+        });
+        const data = await res.json();
+        if (data.serverTimeMs) {
+          setClockOffsetMs(data.serverTimeMs - Date.now());
+          setNowNetMs(data.serverTimeMs);
+        }
+        if (!res.ok || !data.success) {
+          throw new Error(data.message || `HTTP ${res.status}`);
+        }
+        if (data.state) {
+          setStateData(data.state);
+          if (!targetAddClass && data.state.classes && data.state.classes.length > 0) {
+            setTargetAddClass(data.state.classes[0]);
+          }
+        }
+        if (data.appAccess) setAppAccess(data.appAccess);
+        if (data.storageStatus) setStorageStatus(data.storageStatus);
+        return data;
+      };
+
+      const syncSettingsForms = (st) => {
+        if (!st || !st.settings) return;
+        setAppTitleInput(st.settings.appTitle || '');
+        setSchoolNameInput(st.settings.schoolName || '');
+        setTeacherNameInput(st.settings.teacherName || '');
+        setOpenAtInput(toDatetimeLocalVal(st.settings.openAtMs));
+        setCloseAtInput(toDatetimeLocalVal(st.settings.closeAtMs));
+      };
+
+      const doAdminLogin = async (pwdToUse) => {
+        const p = (pwdToUse !== undefined ? pwdToUse : pwdInput).trim();
+        if (!p) return notify('Vui lòng nhập mật khẩu Admin!', true);
+        setLoading(true);
+        try {
+          const data = await callAdminApi('admin_login', {}, p);
+          setAdminPwd(p);
+          sessionStorage.setItem('onluyen_admin_pwd', p);
+          setLoggedIn(true);
+          syncSettingsForms(data.state);
+        } catch (err) {
+          notify(err.message || 'Sai mật khẩu Admin!', true);
+          sessionStorage.removeItem('onluyen_admin_pwd');
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      useEffect(() => {
+        if (adminPwd) {
+          doAdminLogin(adminPwd);
+        }
+      }, []);
+
+      useEffect(() => {
+        const t = setInterval(() => {
+          setNowNetMs(Date.now() + clockOffsetMs);
+        }, 1000);
+        return () => clearInterval(t);
+      }, [clockOffsetMs]);
+
+      // Lắng nghe nút Thoát trong iframe xem trước bài học
+      useEffect(() => {
+        const onMsg = (e) => {
+          if (e.data && e.data.type === 'ONLUYEN_CLOSE_LESSON') setPreviewHtml('');
+        };
+        window.addEventListener('message', onMsg);
+        return () => window.removeEventListener('message', onMsg);
+      }, []);
+
+      const handleAddClass = async () => {
+        const cls = newClassName.trim().toUpperCase();
+        if (!cls) return notify('Nhập tên lớp (VD: 12A7)!', true);
+        setLoading(true);
+        try {
+          await callAdminApi('admin_add_class', { className: cls });
+          setNewClassName('');
+          setTargetAddClass(cls);
+          notify(`Đã thêm lớp ${cls}!`);
+        } catch (err) {
+          notify(err.message, true);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      const handleDeleteClass = async (cls) => {
+        const delSt = confirm(`Xóa lớp "${cls}"?\n\n• Bấm OK để xóa lớp NÀY và toàn bộ học sinh thuộc lớp ${cls}.\n• Bấm Cancel nếu không muốn xóa.`);
+        if (!delSt) return;
+        setLoading(true);
+        try {
+          await callAdminApi('admin_delete_class', { className: cls, deleteStudents: true });
+          if (selectedClass === cls) setSelectedClass('ALL');
+          notify(`Đã xóa lớp ${cls}!`);
+        } catch (err) {
+          notify(err.message, true);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      const handleExcelFile = async (file) => {
+        if (!file) return;
+        try {
+          const names = await window.DocProcessor.extractStudentNamesFromExcel(file);
+          if (names.length === 0) {
+            notify('Không lọc được họ tên hợp lệ nào trong file Excel này! Hãy kiểm tra cột "Họ và tên".', true);
+            return;
+          }
+          setExcelPreviewNames(names);
+          setExcelFileName(file.name);
+          notify(`Đã lọc được ${names.length} họ tên học sinh từ "${file.name}". Kiểm tra rồi bấm Lưu vào lớp!`);
+        } catch (err) {
+          notify(err.message || 'Lỗi đọc file Excel.', true);
+        } finally {
+          if (excelInputRef.current) excelInputRef.current.value = '';
+        }
+      };
+
+      const commitAddStudents = async (namesArray) => {
+        const cls = (targetAddClass || (stateData?.classes || [])[0] || '').trim().toUpperCase();
+        if (!cls) return notify('Vui lòng chọn hoặc thêm lớp trước khi nhập học sinh!', true);
+        if (!namesArray || namesArray.length === 0) return notify('Chưa có tên học sinh nào để thêm!', true);
+        setLoading(true);
+        try {
+          const data = await callAdminApi('admin_add_students', {
+            className: cls,
+            names: namesArray,
+            maxDevices: 2 // Mặc định cấp 2 thiết bị
+          });
+          notify(`Đã thêm ${data.added} học sinh vào lớp ${cls} (mặc định 2 thiết bị)` + (data.skipped ? `, bỏ qua ${data.skipped} tên trùng.` : '!'));
+          setManualNamesText('');
+          setExcelPreviewNames([]);
+          setExcelFileName('');
+        } catch (err) {
+          notify(err.message, true);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      const handleStudentOp = async (studentId, op, extra = {}) => {
+        if (op === 'delete' && !confirm('Chắc chắn xóa học sinh này khỏi danh sách?')) return;
+        setLoading(true);
+        try {
+          await callAdminApi('admin_update_student', { studentId, op, ...extra });
+          if (op === 'reset_devices') notify('Đã Reset thiết bị học sinh về 0!');
+          else if (op === 'increase_device') notify('Đã tăng thêm +1 thiết bị!');
+          else if (op === 'toggle_capture') notify('Đã cập nhật quyền chụp ảnh đề cương!');
+          else if (op === 'delete') notify('Đã xóa học sinh!');
+        } catch (err) {
+          notify(err.message, true);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      const handleBulkClassOp = async (op) => {
+        const lbl = selectedClass === 'ALL' ? 'TẤT CẢ học sinh' : `lớp ${selectedClass}`;
+        if (!confirm(`Thực hiện thao tác này cho ${lbl}?`)) return;
+        setLoading(true);
+        try {
+          await callAdminApi('admin_bulk_class_action', { className: selectedClass, op });
+          notify(`Đã cập nhật thành công cho ${lbl}!`);
+        } catch (err) {
+          notify(err.message, true);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      const handleSaveAppInfo = async () => {
+        setLoading(true);
+        try {
+          const data = await callAdminApi('admin_save_settings', {
+            settings: {
+              appTitle: appTitleInput,
+              schoolName: schoolNameInput,
+              teacherName: teacherNameInput
+            }
+          });
+          syncSettingsForms(data.state);
+          notify('Đã lưu tiêu đề giao diện App!');
+        } catch (err) {
+          notify(err.message, true);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      const handleQuickDuration = async (mins) => {
+        const m = Number(mins);
+        if (!m || m < 1) return notify('Số phút phải >= 1!', true);
+        setLoading(true);
+        try {
+          const data = await callAdminApi('admin_save_settings', {
+            settings: { quickDurationMinutes: m }
+          });
+          syncSettingsForms(data.state);
+          notify(`Đã mở App trong ${m} phút tính từ giờ mạng máy chủ ngay bây giờ!`);
+        } catch (err) {
+          notify(err.message, true);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      const handleSaveCustomSchedule = async () => {
+        const openMs = openAtInput ? (new Date(openAtInput).getTime() + clockOffsetMs) : null;
+        const closeMs = closeAtInput ? (new Date(closeAtInput).getTime() + clockOffsetMs) : null;
+        if (!closeMs) return notify('Vui lòng chọn thời điểm Khóa App!', true);
+        if (openMs && closeMs <= openMs) return notify('Giờ Khóa phải sau giờ Mở!', true);
+        setLoading(true);
+        try {
+          const data = await callAdminApi('admin_save_settings', {
+            settings: {
+              manualLocked: false,
+              scheduleEnabled: true,
+              openAtMs: openMs,
+              closeAtMs: closeMs
+            }
+          });
+          syncSettingsForms(data.state);
+          notify('Đã lưu lịch Mở / Khóa theo giờ mạng máy chủ!');
+        } catch (err) {
+          notify(err.message, true);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      const handleSetManualLock = async (lockState) => {
+        setLoading(true);
+        try {
+          const data = await callAdminApi('admin_save_settings', {
+            settings: {
+              manualLocked: lockState,
+              scheduleEnabled: false,
+              openAtMs: null,
+              closeAtMs: null
+            }
+          });
+          syncSettingsForms(data.state);
+          notify(lockState ? 'Đã KHÓA toàn bộ ứng dụng ngay lập tức!' : 'Đã MỞ tự do ứng dụng (không giới hạn giờ)!');
+        } catch (err) {
+          notify(err.message, true);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      const handleToggleLessonLock = async (lessonId = null, lockAll = undefined) => {
+        setLoading(true);
+        try {
+          await callAdminApi('admin_toggle_lesson_lock', lockAll !== undefined ? { lockAll } : { lessonId });
+          notify(lockAll !== undefined ? (lockAll ? 'Đã KHÓA toàn bộ Icon bài học!' : 'Đã MỞ toàn bộ Icon bài học!') : 'Đã đổi trạng thái khóa của bài học!');
+        } catch (err) {
+          notify(err.message, true);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      const handleDeleteLesson = async (ls) => {
+        if (!confirm(`Xóa vĩnh viễn bài "${ls.title}"?`)) return;
+        setLoading(true);
+        try {
+          await callAdminApi('admin_delete_lesson', { lessonId: ls.id });
+          notify(`Đã xóa bài "${ls.title}"!`);
+        } catch (err) {
+          notify(err.message, true);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      const handlePreviewOrDownloadLesson = async (ls, mode = 'preview') => {
+        setLoading(true);
+        try {
+          const res = await fetch('/api/store', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'get_lesson', lessonId: ls.id, adminPassword: adminPwd })
+          });
+          const data = await res.json();
+          if (!data.success) throw new Error(data.message || 'Không tải được nội dung bài.');
+          if (mode === 'download') {
+            window.QuizTemplateEngine.downloadLessonHtml(data.lesson, data.questions);
+          } else {
+            setPreviewHtml(window.QuizTemplateEngine.buildLessonHtml(data.lesson, data.questions));
+          }
+        } catch (err) {
+          notify(err.message, true);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      // Xem trước bài học HTML toàn màn hình
+      if (previewHtml) {
+        return <iframe srcDoc={previewHtml} title="Xem trước bài học" className="w-screen h-[100dvh] border-0 block" />;
+      }
+
+      // MÀN HÌNH ĐĂNG NHẬP ADMIN
+      if (!loggedIn) {
+        return (
+          <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-indigo-950 to-teal-900">
+            {toast && (
+              <div className={`fixed top-4 right-4 z-50 px-4 py-3 rounded-2xl text-xs font-extrabold text-white shadow-xl ${toast.isErr ? 'bg-rose-600' : 'bg-emerald-600'}`}>
+                {toast.msg}
+              </div>
+            )}
+            <div className="bg-white/95 backdrop-blur-xl p-8 rounded-[2rem] shadow-2xl max-w-md w-full text-center border border-white/30" onKeyDown={e => e.key === 'Enter' && doAdminLogin()}>
+              <div className="w-16 h-16 bg-gradient-to-br from-indigo-700 to-teal-600 rounded-2xl mx-auto mb-4 flex items-center justify-center text-white shadow-lg">
+                <Icon name="shield-check" size={34} />
+              </div>
+              <p className="text-xs font-extrabold uppercase text-teal-700 tracking-wider">Quản trị hệ thống</p>
+              <h1 className="font-black text-xl text-indigo-950 uppercase mt-1 mb-5">ADMIN — APP ÔN LUYỆN ĐA MÔN</h1>
+              <input
+                type="password"
+                autoFocus
+                value={pwdInput}
+                onChange={e => setPwdInput(e.target.value)}
+                placeholder="Nhập mật khẩu Admin..."
+                className="w-full p-3.5 bg-slate-50 border-2 border-slate-200 focus:border-teal-500 rounded-2xl font-bold text-center outline-none mb-4"
+              />
+              <button
+                type="button"
+                disabled={loading}
+                onClick={() => doAdminLogin()}
+                className="w-full py-3.5 bg-gradient-to-r from-indigo-700 to-teal-600 hover:opacity-95 text-white rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl disabled:opacity-50"
+              >
+                {loading ? 'ĐANG ĐĂNG NHẬP...' : 'ĐĂNG NHẬP ADMIN'}
+              </button>
+              <p className="text-[11px] text-slate-400 font-semibold mt-4">
+                Mật khẩu mặc định khi mới cài: <code className="bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">admin123</code> (nên đổi bằng biến <code>ADMIN_PASSWORD</code> trên Vercel).
+              </p>
+              <a href="/" className="inline-block mt-4 text-xs font-extrabold text-teal-700 hover:underline">← Về trang Học sinh</a>
+            </div>
+          </div>
+        );
+      }
+
+      const classes = stateData?.classes || [];
+      const students = stateData?.students || [];
+      const lessons = stateData?.lessons || [];
+      const settings = stateData?.settings || {};
+
+      const filteredStudents = students.filter(s => {
+        if (selectedClass !== 'ALL' && s.class !== selectedClass) return false;
+        if (searchStudent.trim()) {
+          const q = searchStudent.trim().toLowerCase();
+          return s.name.toLowerCase().includes(q) || s.class.toLowerCase().includes(q);
+        }
+        return true;
+      });
+
+      const lessonCreators = Array.from(new Set(lessons.map(l => l.createdBy).filter(Boolean))).sort();
+      const filteredLessons = lessons.filter(l => {
+        if (lessonGradeFilter !== 'ALL' && l.grade !== lessonGradeFilter) return false;
+        if (lessonCreatorFilter !== 'ALL' && l.createdBy !== lessonCreatorFilter) return false;
+        if (lessonSearch.trim()) {
+          const q = lessonSearch.trim().toLowerCase();
+          return (l.title || '').toLowerCase().includes(q) || (l.createdBy || '').toLowerCase().includes(q) || (l.subject || '').toLowerCase().includes(q);
+        }
+        return true;
+      });
+
+      const remainingCloseMs = settings.scheduleEnabled && settings.closeAtMs ? (settings.closeAtMs - nowNetMs) : 0;
+
+      return (
+        <div className="min-h-screen bg-slate-100 pb-16">
+          {toast && (
+            <div className={`fixed top-4 right-4 z-50 px-5 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold text-white shadow-2xl max-w-md ${toast.isErr ? 'bg-rose-600' : 'bg-emerald-600'}`}>
+              {toast.msg}
+            </div>
+          )}
+
+          {showCreateModal && (
+            <AdminCreateLessonModal
+              adminPassword={adminPwd}
+              notify={notify}
+              onClose={() => setShowCreateModal(false)}
+              onSaved={(updatedLessons) => {
+                setStateData(prev => prev ? { ...prev, lessons: updatedLessons } : prev);
+              }}
+            />
+          )}
+
+          {/* HEADER ADMIN */}
+          <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-teal-900 text-white px-4 py-4 shadow-lg">
+            <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="text-[11px] font-extrabold uppercase tracking-wider text-teal-300">Bảng điều khiển Quản trị viên</p>
+                <h1 className="font-black text-lg md:text-xl uppercase tracking-tight">{settings.appTitle || 'APP HỖ TRỢ ÔN LUYỆN ĐA MÔN'}</h1>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="bg-white/10 border border-white/20 px-3 py-1.5 rounded-xl text-xs font-bold">
+                  🕒 Giờ mạng: <span className="text-amber-300 font-mono">{formatVnDate(nowNetMs)}</span>
+                </div>
+                <a href="/" target="_blank" className="px-3.5 py-2 bg-white/15 hover:bg-white/25 rounded-xl font-extrabold text-xs uppercase flex items-center gap-1.5">
+                  <Icon name="external-link" size={14} /> Xem trang HS
+                </a>
+                <button
+                  type="button"
+                  onClick={() => callAdminApi('admin_get_state').then(d => { syncSettingsForms(d.state); notify('Đã làm mới dữ liệu!'); }).catch(e => notify(e.message, true))}
+                  className="px-3.5 py-2 bg-teal-500 hover:bg-teal-400 text-white rounded-xl font-black text-xs uppercase flex items-center gap-1.5"
+                >
+                  <Icon name="refresh-cw" size={14} className={loading ? 'animate-spin' : ''} /> Làm mới
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { sessionStorage.removeItem('onluyen_admin_pwd'); setLoggedIn(false); setAdminPwd(''); }}
+                  className="px-3 py-2 bg-rose-500/30 hover:bg-rose-600 text-rose-100 rounded-xl font-black text-xs uppercase"
+                >
+                  Đăng xuất
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <main className="max-w-7xl mx-auto px-4 pt-6 space-y-6">
+            {/* THANH TRẠNG THÁI CẤU HÌNH VERCEL / GITHUB / AI STUDIO */}
+            {storageStatus && (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div className={`p-3.5 rounded-2xl border text-xs font-bold flex items-center gap-2.5 ${storageStatus.geminiConfigured ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-300 text-rose-800'}`}>
+                  <Icon name={storageStatus.geminiConfigured ? 'check-circle' : 'alert-triangle'} size={18} />
+                  <div>
+                    <div className="font-black uppercase">Gemini AI Studio (Miễn phí)</div>
+                    <div>{storageStatus.geminiConfigured ? 'Đã gắn GEMINI_API_KEY — Sẵn sàng quét ảnh/PDF/Word' : 'Chưa gắn GEMINI_API_KEY trên Vercel!'}</div>
+                  </div>
+                </div>
+                <div className={`p-3.5 rounded-2xl border text-xs font-bold flex items-center gap-2.5 ${storageStatus.githubConfigured ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-300 text-amber-900'}`}>
+                  <Icon name={storageStatus.githubConfigured ? 'database' : 'alert-circle'} size={18} />
+                  <div>
+                    <div className="font-black uppercase">Lưu trữ GitHub ({storageStatus.dataBranch})</div>
+                    <div>{storageStatus.githubConfigured ? `Đang lưu vĩnh viễn tại ${storageStatus.repo}` : 'Chưa gắn GITHUB_TOKEN & GITHUB_REPO (đang chạy chế độ tạm /tmp)'}</div>
+                  </div>
+                </div>
+                <div className={`p-3.5 rounded-2xl border text-xs font-bold flex items-center gap-2.5 ${appAccess.allowed ? 'bg-indigo-50 border-indigo-200 text-indigo-900' : 'bg-rose-50 border-rose-300 text-rose-800'}`}>
+                  <Icon name={appAccess.allowed ? 'unlock' : 'lock'} size={18} />
+                  <div>
+                    <div className="font-black uppercase">Trạng thái App hiện tại</div>
+                    <div>
+                      {settings.manualLocked
+                        ? 'ĐANG KHÓA THỦ CÔNG'
+                        : (settings.scheduleEnabled && remainingCloseMs > 0
+                            ? `Đang mở • Khóa sau ${formatCountdown(remainingCloseMs)}`
+                            : (appAccess.allowed ? 'ĐANG MỞ TỰ DO' : 'ĐÃ HẾT GIỜ MỞ (ĐANG KHÓA)'))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* MENU TABS */}
+            <div className="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+              {[
+                { id: 'students', icon: 'users', label: `Lớp & Học sinh (${students.length})` },
+                { id: 'schedule', icon: 'clock', label: 'Giờ Mở / Khóa & Cài đặt App' },
+                { id: 'lessons', icon: 'layout-grid', label: `Quản lý Icon Bài học (${lessons.length})` }
+              ].map(t => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setTab(t.id)}
+                  className={`flex-1 min-w-[180px] py-3 px-4 rounded-xl font-black text-xs sm:text-sm uppercase flex items-center justify-center gap-2 transition-all ${
+                    tab === t.id ? 'bg-gradient-to-r from-indigo-700 to-teal-600 text-white shadow-md' : 'text-slate-600 hover:bg-slate-100'
+                  }`}
+                >
+                  <Icon name={t.icon} size={17} /> {t.label}
+                </button>
+              ))}
+            </div>
+
+            {/* ================= TAB 1: QUẢN LÝ LỚP & HỌC SINH ================= */}
+            {tab === 'students' && (
+              <div className="space-y-6">
+                {/* Khối 1: Thêm Lớp & Thêm Học sinh (Excel / Nhập từng tên) */}
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                  {/* Quản lý danh sách Lớp */}
+                  <div className="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+                    <h2 className="font-black text-sm uppercase text-indigo-950 mb-3 flex items-center gap-2">
+                      <Icon name="folder-plus" size={18} className="text-teal-600" /> Danh sách Lớp ({classes.length})
+                    </h2>
+                    <div className="flex gap-2 mb-3">
+                      <input
+                        type="text"
+                        value={newClassName}
+                        onChange={e => setNewClassName(e.target.value)}
+                        onKeyDown={e => e.key === 'Enter' && handleAddClass()}
+                        placeholder="Nhập lớp mới (VD: 12A7)"
+                        className="flex-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-sm uppercase outline-none focus:border-teal-500"
+                      />
+                      <button type="button" onClick={handleAddClass} className="px-4 py-2 bg-indigo-700 hover:bg-indigo-600 text-white rounded-xl font-black text-xs uppercase shrink-0">
+                        + Thêm
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap gap-2 max-h-48 overflow-y-auto custom-scrollbar">
+                      {classes.map(cls => {
+                        const cnt = students.filter(s => s.class === cls).length;
+                        return (
+                          <div key={cls} className="flex items-center gap-1.5 bg-indigo-50 border border-indigo-200 px-2.5 py-1.5 rounded-xl text-xs font-extrabold text-indigo-900">
+                            <button type="button" onClick={() => setSelectedClass(cls)} className="hover:underline">
+                              {cls} ({cnt})
+                            </button>
+                            <button type="button" onClick={() => handleDeleteClass(cls)} title="Xóa lớp" className="text-rose-500 hover:text-rose-700 font-black ml-1">×</button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Nhập học sinh bằng Excel hoặc Nhập từng tên */}
+                  <div className="lg:col-span-2 bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+                      <h2 className="font-black text-sm uppercase text-indigo-950 flex items-center gap-2">
+                        <Icon name="user-plus" size={18} className="text-emerald-600" /> Thêm học sinh vào lớp (Mặc định 2 thiết bị)
+                      </h2>
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-bold text-slate-500">Thêm vào lớp:</span>
+                        <select
+                          value={targetAddClass}
+                          onChange={e => setTargetAddClass(e.target.value)}
+                          className="p-2 bg-slate-50 border-2 border-teal-300 rounded-xl font-black text-xs text-indigo-950 outline-none"
+                        >
+                          {classes.map(c => <option key={c} value={c}>{c}</option>)}
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {/* Nạp từ Excel */}
+                      <div className="p-4 rounded-2xl bg-emerald-50/70 border-2 border-dashed border-emerald-300 flex flex-col justify-between gap-3">
+                        <div>
+                          <p className="font-black text-xs uppercase text-emerald-900 mb-1">📊 Cách 1: Tải file Excel (.xlsx, .xls, .csv)</p>
+                          <p className="text-[11px] text-slate-600 font-semibold leading-relaxed">
+                            Hệ thống tự động nhận diện cột <strong>"Họ và tên"</strong> (hoặc tự ghép 2 cột <strong>"Họ đệm" + "Tên"</strong>), lọc sạch STT/số liệu để lấy đúng Họ và Tên đầy đủ.
+                          </p>
+                        </div>
+                        <input ref={excelInputRef} type="file" accept=".xlsx,.xls,.csv" className="hidden" onChange={e => handleExcelFile(e.target.files[0])} />
+                        <button
+                          type="button"
+                          onClick={() => excelInputRef.current?.click()}
+                          className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-black text-xs uppercase flex items-center justify-center gap-1.5 shadow"
+                        >
+                          <Icon name="file-spreadsheet" size={16} /> Chọn file Excel để lọc tên
+                        </button>
+                      </div>
+
+                      {/* Nhập từng tên / dán danh sách */}
+                      <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-2">
+                        <p className="font-black text-xs uppercase text-indigo-950">✍️ Cách 2: Nhập từng tên (mỗi dòng 1 học sinh)</p>
+                        <textarea
+                          rows={3}
+                          value={manualNamesText}
+                          onChange={e => setManualNamesText(e.target.value)}
+                          placeholder={"Nguyễn Văn An\nTrần Thị Bình\nLê Hoàng Nam"}
+                          className="w-full p-2.5 bg-white border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-teal-500"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const list = manualNamesText.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+                            commitAddStudents(list);
+                          }}
+                          className="w-full py-2 bg-indigo-700 hover:bg-indigo-600 text-white rounded-xl font-black text-xs uppercase shadow"
+                        >
+                          + Thêm vào lớp {targetAddClass}
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Khung xem trước danh sách lọc từ Excel */}
+                    {excelPreviewNames.length > 0 && (
+                      <div className="mt-4 p-4 rounded-2xl bg-amber-50 border-2 border-amber-300">
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                          <span className="text-xs font-black text-amber-900">
+                            Đã lọc {excelPreviewNames.length} học sinh từ "{excelFileName}" → Sẽ thêm vào lớp {targetAddClass}:
+                          </span>
+                          <div className="flex gap-2">
+                            <button type="button" onClick={() => setExcelPreviewNames([])} className="px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-600">Hủy</button>
+                            <button type="button" onClick={() => commitAddStudents(excelPreviewNames)} className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-black uppercase shadow">
+                              ✓ Xác nhận lưu {excelPreviewNames.length} HS
+                            </button>
+                          </div>
+                        </div>
+                        <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto custom-scrollbar">
+                          {excelPreviewNames.map((n, i) => (
+                            <span key={i} className="text-[11px] font-bold bg-white border border-amber-200 px-2 py-0.5 rounded-lg flex items-center gap-1">
+                              {i + 1}. {n}
+                              <button type="button" onClick={() => setExcelPreviewNames(prev => prev.filter((_, k) => k !== i))} className="text-rose-500 font-black">×</button>
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Khối 2: Bảng danh sách học sinh, Cấp quyền chụp & Quản lý 2 thiết bị */}
+                <div className="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <select
+                        value={selectedClass}
+                        onChange={e => setSelectedClass(e.target.value)}
+                        className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-black text-xs text-indigo-950 outline-none"
+                      >
+                        <option value="ALL">Tất cả các lớp ({students.length} HS)</option>
+                        {classes.map(c => (
+                          <option key={c} value={c}>Lớp {c} ({students.filter(s => s.class === c).length} HS)</option>
+                        ))}
+                      </select>
+                      <input
+                        type="text"
+                        value={searchStudent}
+                        onChange={e => setSearchStudent(e.target.value)}
+                        placeholder="🔍 Tìm họ tên học sinh..."
+                        className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-xs outline-none focus:border-teal-500 w-56"
+                      />
+                    </div>
+
+                    <div className="flex flex-wrap gap-1.5">
+                      <button type="button" onClick={() => handleBulkClassOp('grant_capture_all')} className="px-3 py-2 bg-amber-50 hover:bg-amber-500 text-amber-800 hover:text-white border border-amber-300 rounded-xl font-black text-[11px] uppercase">
+                        📸 Cấp quyền chụp cả nhóm
+                      </button>
+                      <button type="button" onClick={() => handleBulkClassOp('revoke_capture_all')} className="px-3 py-2 bg-slate-100 hover:bg-slate-600 text-slate-700 hover:text-white rounded-xl font-black text-[11px] uppercase">
+                        Tắt quyền chụp nhóm
+                      </button>
+                      <button type="button" onClick={() => handleBulkClassOp('reset_devices_all')} className="px-3 py-2 bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 rounded-xl font-black text-[11px] uppercase">
+                        Reset thiết bị nhóm
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                      <thead>
+                        <tr className="bg-slate-50 border-y border-slate-200 text-[11px] uppercase text-slate-500 font-black">
+                          <th className="py-3 px-3 w-10">STT</th>
+                          <th className="py-3 px-3">Họ và tên</th>
+                          <th className="py-3 px-3 w-20">Lớp</th>
+                          <th className="py-3 px-3 text-center">Quyền chụp / Tạo bài</th>
+                          <th className="py-3 px-3 text-center">Thiết bị (Đang dùng / Tối đa)</th>
+                          <th className="py-3 px-3 text-right">Thao tác</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100">
+                        {filteredStudents.map((st, idx) => {
+                          const used = (st.devices || []).length;
+                          const maxD = st.maxDevices || 2;
+                          const isFull = used >= maxD;
+                          return (
+                            <tr key={st.id} className="hover:bg-slate-50/80">
+                              <td className="py-3 px-3 font-bold text-slate-400">{idx + 1}</td>
+                              <td className="py-3 px-3 font-extrabold text-slate-800">{st.name}</td>
+                              <td className="py-3 px-3">
+                                <span className="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-900 font-black text-xs">{st.class}</span>
+                              </td>
+                              <td className="py-3 px-3 text-center">
+                                <button
+                                  type="button"
+                                  onClick={() => handleStudentOp(st.id, 'toggle_capture')}
+                                  className={`px-3 py-1.5 rounded-xl font-black text-[11px] uppercase border transition-all ${
+                                    st.canCapture
+                                      ? 'bg-amber-400 text-slate-950 border-amber-500 shadow-sm hover:bg-amber-300'
+                                      : 'bg-slate-100 text-slate-500 border-slate-200 hover:bg-teal-50 hover:text-teal-700 hover:border-teal-300'
+                                  }`}
+                                >
+                                  {st.canCapture ? '📸 Đã cấp quyền chụp' : 'Cấp quyền chụp'}
+                                </button>
+                              </td>
+                              <td className="py-3 px-3 text-center">
+                                <div className="inline-flex items-center gap-1.5">
+                                  <span className={`px-2.5 py-1 rounded-lg font-black text-xs border ${isFull ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200'}`}>
+                                    {used} / {maxD}
+                                  </span>
+                                  <button type="button" onClick={() => handleStudentOp(st.id, 'increase_device')} title="Tăng thêm +1 thiết bị" className="px-2 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-600 text-indigo-800 hover:text-white font-black text-xs">+1</button>
+                                  <button type="button" onClick={() => handleStudentOp(st.id, 'reset_devices')} title="Reset danh sách thiết bị về 0" className="px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-500 text-amber-800 hover:text-white font-black text-[11px]">Reset</button>
+                                </div>
+                              </td>
+                              <td className="py-3 px-3 text-right">
+                                <button
+                                  type="button"
+                                  onClick={() => handleStudentOp(st.id, 'delete')}
+                                  className="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white font-black text-[11px] border border-rose-200"
+                                >
+                                  Xóa
+                                </button>
+                              </td>
+                            </tr>
+                          );
+                        })}
+                        {filteredStudents.length === 0 && (
+                          <tr>
+                            <td colSpan={6} className="py-12 text-center text-slate-400 font-bold">Chưa có học sinh nào khớp bộ lọc.</td>
+                          </tr>
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* ================= TAB 2: GIỜ MỞ / KHÓA APP & CÀI ĐẶT TIÊU ĐỀ ================= */}
+            {tab === 'schedule' && (
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* Cài đặt thời gian mở và khóa theo giờ mạng */}
+                <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5">
+                  <div>
+                    <h2 className="font-black text-base uppercase text-indigo-950 flex items-center gap-2">
+                      <Icon name="clock" size={20} className="text-amber-500" /> Quy định Thời gian Mở & Khóa App (Giờ Mạng)
+                    </h2>
+                    <p className="text-xs text-slate-500 font-semibold mt-1">
+                      Mốc thời gian được ghi nhận và kiểm tra trực tiếp bằng <strong>đồng hồ mạng của máy chủ Vercel</strong> — học sinh chỉnh giờ trên điện thoại vẫn không thể vượt qua!
+                    </p>
+                  </div>
+
+                  {/* Trạng thái hiện tại */}
+                  <div className={`p-4 rounded-2xl border-2 ${appAccess.allowed ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'}`}>
+                    <div className="text-xs font-black uppercase text-slate-600">Trạng thái hiện tại:</div>
+                    <div className={`text-lg font-black mt-0.5 ${appAccess.allowed ? 'text-emerald-700' : 'text-rose-700'}`}>
+                      {settings.manualLocked
+                        ? '🔒 ĐANG KHÓA TOÀN BỘ APP'
+                        : (settings.scheduleEnabled
+                            ? (appAccess.allowed
+                                ? `🟢 ĐANG MỞ — Tự khóa sau ${formatCountdown(remainingCloseMs)}`
+                                : '🔒 ĐÃ HẾT GIỜ MỞ (TỰ ĐỘNG KHÓA)')
+                            : '🟢 ĐANG MỞ TỰ DO (KHÔNG GIỚI HẠN GIỜ)')}
+                    </div>
+                    {settings.scheduleEnabled && (
+                      <div className="text-xs font-bold text-slate-600 mt-1.5 space-y-0.5">
+                        <div>Mở từ: <strong>{formatVnDate(settings.openAtMs)}</strong></div>
+                        <div>Khóa lúc: <strong className="text-rose-700">{formatVnDate(settings.closeAtMs)}</strong></div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Cách 1: Mở nhanh X phút kể từ lúc bấm cài đặt */}
+                  <div className="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-3">
+                    <div className="font-black text-xs uppercase text-indigo-950">⚡ Mở nhanh tính từ ngay lúc bấm (Giờ mạng):</div>
+                    <div className="flex flex-wrap gap-2">
+                      {[15, 30, 45, 60, 90, 120, 1440].map(m => (
+                        <button
+                          key={m}
+                          type="button"
+                          onClick={() => handleQuickDuration(m)}
+                          className="px-3 py-1.5 bg-white hover:bg-indigo-700 text-indigo-900 hover:text-white border border-indigo-200 rounded-xl font-black text-xs transition-all"
+                        >
+                          {m === 1440 ? '24 giờ' : (m >= 60 ? `${m / 60} giờ` : `${m} phút`)}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="flex gap-2">
+                      <input
+                        type="number"
+                        min="1"
+                        value={quickMins}
+                        onChange={e => setQuickMins(e.target.value)}
+                        className="w-28 p-2 bg-white border border-indigo-200 rounded-xl font-black text-sm text-center outline-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => handleQuickDuration(quickMins)}
+                        className="flex-1 py-2 bg-indigo-700 hover:bg-indigo-600 text-white rounded-xl font-black text-xs uppercase shadow"
+                      >
+                        Mở App trong {quickMins} phút từ bây giờ
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Cách 2: Đặt lịch khung giờ cụ thể */}
+                  <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                    <div className="font-black text-xs uppercase text-slate-700">📅 Hoặc hẹn khung giờ Mở — Khóa cụ thể:</div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="text-[11px] font-bold text-slate-500">Bắt đầu mở (để trống = mở ngay)</label>
+                        <input type="datetime-local" value={openAtInput} onChange={e => setOpenAtInput(e.target.value)} className="w-full mt-1 p-2 bg-white border border-slate-300 rounded-xl text-xs font-bold" />
+                      </div>
+                      <div>
+                        <label className="text-[11px] font-bold text-slate-500">Tự động khóa lúc *</label>
+                        <input type="datetime-local" value={closeAtInput} onChange={e => setCloseAtInput(e.target.value)} className="w-full mt-1 p-2 bg-white border border-slate-300 rounded-xl text-xs font-bold" />
+                      </div>
+                    </div>
+                    <button type="button" onClick={handleSaveCustomSchedule} className="w-full py-2.5 bg-teal-600 hover:bg-teal-500 text-white rounded-xl font-black text-xs uppercase shadow">
+                      Lưu lịch Mở / Khóa theo giờ mạng
+                    </button>
+                  </div>
+
+                  {/* Nút Khóa / Mở khẩn cấp */}
+                  <div className="grid grid-cols-2 gap-3 pt-1">
+                    <button type="button" onClick={() => handleSetManualLock(true)} className="py-3 bg-rose-600 hover:bg-rose-500 text-white rounded-xl font-black text-xs uppercase shadow flex items-center justify-center gap-1.5">
+                      <Icon name="lock" size={15} /> Khóa App ngay
+                    </button>
+                    <button type="button" onClick={() => handleSetManualLock(false)} className="py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-black text-xs uppercase shadow flex items-center justify-center gap-1.5">
+                      <Icon name="unlock" size={15} /> Mở tự do (Hủy hẹn giờ)
+                    </button>
+                  </div>
+                </div>
+
+                {/* Cài đặt tên giao diện & thông tin trường */}
+                <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4 h-fit">
+                  <h2 className="font-black text-base uppercase text-indigo-950 flex items-center gap-2">
+                    <Icon name="settings" size={20} className="text-teal-600" /> Thông tin & Tiêu đề Giao diện Học sinh
+                  </h2>
+                  <div>
+                    <label className="text-xs font-extrabold uppercase text-slate-600">Tiêu đề chính của App</label>
+                    <input type="text" value={appTitleInput} onChange={e => setAppTitleInput(e.target.value)} className="w-full mt-1 p-3 bg-slate-50 border border-slate-200 rounded-xl font-bold text-sm outline-none focus:border-teal-500" />
+                  </div>
+                  <div>
+                    <label className="text-xs font-extrabold uppercase text-slate-600">Tên Trường</label>
+                    <input type="text" value={schoolNameInput} onChange={e => setSchoolNameInput(e.target.value)} className="w-full mt-1 p-3 bg-slate-50 border border-slate-200 rounded-xl font-bold text-sm outline-none focus:border-teal-500" />
+                  </div>
+                  <div>
+                    <label className="text-xs font-extrabold uppercase text-slate-600">Tên Giáo viên phụ trách</label>
+                    <input type="text" value={teacherNameInput} onChange={e => setTeacherNameInput(e.target.value)} className="w-full mt-1 p-3 bg-slate-50 border border-slate-200 rounded-xl font-bold text-sm outline-none focus:border-teal-500" />
+                  </div>
+                  <button type="button" onClick={handleSaveAppInfo} className="w-full py-3 bg-indigo-800 hover:bg-indigo-700 text-white rounded-xl font-black text-xs uppercase shadow">
+                    Lưu thông tin giao diện
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* ================= TAB 3: QUẢN LÝ ICON BÀI HỌC (KHÓA TẤT CẢ / KHÓA RIÊNG LẺ) ================= */}
+            {tab === 'lessons' && (
+              <div className="bg-white rounded-3xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <select value={lessonGradeFilter} onChange={e => setLessonGradeFilter(e.target.value)} className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-black text-xs text-indigo-950">
+                      <option value="ALL">Tất cả Khối ({lessons.length} bài)</option>
+                      <option value="khoi_10">Khối 10 ({lessons.filter(l => l.grade === 'khoi_10').length})</option>
+                      <option value="khoi_11">Khối 11 ({lessons.filter(l => l.grade === 'khoi_11').length})</option>
+                      <option value="khoi_12">Khối 12 ({lessons.filter(l => l.grade === 'khoi_12').length})</option>
+                    </select>
+                    <select value={lessonCreatorFilter} onChange={e => setLessonCreatorFilter(e.target.value)} className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-black text-xs text-indigo-950">
+                      <option value="ALL">Tất cả người tạo ({lessonCreators.length})</option>
+                      {lessonCreators.map(cr => (
+                        <option key={cr} value={cr}>👤 {cr} ({lessons.filter(l => l.createdBy === cr).length})</option>
+                      ))}
+                    </select>
+                    <input
+                      type="text"
+                      value={lessonSearch}
+                      onChange={e => setLessonSearch(e.target.value)}
+                      placeholder="🔍 Tìm tên bài, môn, người tạo..."
+                      className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-xs w-60 outline-none focus:border-teal-500"
+                    />
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setShowCreateModal(true)}
+                      className="px-4 py-2.5 bg-teal-600 hover:bg-teal-500 text-white rounded-xl font-black text-xs uppercase flex items-center gap-1.5 shadow"
+                    >
+                      <Icon name="plus-circle" size={16} /> Admin tạo bài mới
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleToggleLessonLock(null, !settings.lockAllIcons)}
+                      className={`px-4 py-2.5 rounded-xl font-black text-xs uppercase flex items-center gap-1.5 shadow ${
+                        settings.lockAllIcons ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-rose-600 hover:bg-rose-500 text-white'
+                      }`}
+                    >
+                      <Icon name={settings.lockAllIcons ? 'unlock' : 'lock'} size={15} />
+                      {settings.lockAllIcons ? 'Mở khóa TOÀN BỘ Icon' : 'Khóa TOÀN BỘ Icon'}
+                    </button>
+                  </div>
+                </div>
+
+                {settings.lockAllIcons && (
+                  <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-300 text-rose-800 text-xs font-extrabold">
+                    🔒 Đang bật chế độ KHÓA TOÀN BỘ ICON — tất cả các bài bên dưới đều bị khóa với học sinh cho đến khi bấm "Mở khóa TOÀN BỘ Icon".
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {filteredLessons.map(ls => {
+                    const effectiveLock = Boolean(settings.lockAllIcons || ls.locked);
+                    return (
+                      <div key={ls.id} className={`p-4 rounded-2xl border-2 flex flex-col justify-between gap-3 ${effectiveLock ? 'bg-rose-50/40 border-rose-200' : 'bg-slate-50/70 border-slate-200'}`}>
+                        <div>
+                          <div className="flex items-center justify-between gap-2 mb-1.5">
+                            <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">
+                              {gradeLabel(ls.grade)} • {ls.subject}
+                            </span>
+                            <span className="text-[11px] font-black text-teal-700">{ls.questionCount || 0} câu</span>
+                          </div>
+                          <h4 className="font-black text-sm text-slate-800 leading-snug">{ls.title}</h4>
+                          <p className="text-[11px] text-slate-500 font-semibold mt-1">
+                            Tạo bởi: <strong>{ls.createdBy}</strong> ({ls.createdByClass || '—'}) • {formatVnDate(ls.createdAt)}
+                          </p>
+                        </div>
+
+                        <div className="pt-2.5 border-t border-slate-200/80 flex flex-wrap items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => handleToggleLessonLock(ls.id)}
+                            className={`flex-1 py-1.5 px-2.5 rounded-xl font-black text-[11px] uppercase border flex items-center justify-center gap-1 ${
+                              ls.locked
+                                ? 'bg-rose-600 text-white border-rose-700'
+                                : 'bg-white text-slate-700 border-slate-300 hover:bg-rose-50 hover:text-rose-700'
+                            }`}
+                          >
+                            <Icon name={ls.locked ? 'lock' : 'unlock'} size={13} />
+                            {ls.locked ? 'Đang khóa' : 'Khóa riêng'}
+                          </button>
+                          <button type="button" onClick={() => handlePreviewOrDownloadLesson(ls, 'preview')} className="py-1.5 px-2.5 rounded-xl bg-indigo-100 hover:bg-indigo-600 text-indigo-800 hover:text-white font-black text-[11px] uppercase">
+                            Xem
+                          </button>
+                          <button type="button" onClick={() => handlePreviewOrDownloadLesson(ls, 'download')} title="Tải file HTML" className="py-1.5 px-2.5 rounded-xl bg-teal-100 hover:bg-teal-600 text-teal-800 hover:text-white font-black text-[11px]">
+                            HTML
+                          </button>
+                          <button type="button" onClick={() => handleDeleteLesson(ls)} className="py-1.5 px-2.5 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white font-black text-[11px]">
+                            Xóa
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                  {filteredLessons.length === 0 && (
+                    <div className="col-span-full py-16 text-center text-slate-400 font-bold text-sm">
+                      Chưa có bài học nào trong mục này.
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+          </main>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<AdminApp />);
+  </script>
+</body>
+</html>
