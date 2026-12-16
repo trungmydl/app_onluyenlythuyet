@@ -982,7 +982,14 @@
       "name": "Phạm Văn Trường",
       "class": "12B3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxq01m95_pe3no3x",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797417624486,
+          "lastSeen": 1797417624486
+        }
+      ],
       "canCapture": false
     },
     {
