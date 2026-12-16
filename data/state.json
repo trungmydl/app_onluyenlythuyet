@@ -36,7 +36,14 @@
       "name": "APO",
       "class": "12B3",
       "maxDevices": 3,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxpu8v60_13ojrat",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797407920492,
+          "lastSeen": 1797407920492
+        }
+      ],
       "canCapture": true
     },
     {
