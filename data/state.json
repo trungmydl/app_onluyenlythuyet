@@ -952,7 +952,14 @@
       "name": "Lê Nguyễn Bảo Trân",
       "class": "12B3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxpw2jr0_dnhurcz",
+          "label": "iPhone",
+          "firstSeen": 1797410959398,
+          "lastSeen": 1797410959398
+        }
+      ],
       "canCapture": false
     },
     {
