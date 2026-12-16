@@ -699,20 +699,5 @@
       "canCapture": false
     }
   ],
-  "lessons": [
-    {
-      "id": "ls_mxprff7u_kv28",
-      "grade": "khoi_12",
-      "title": "Hk1",
-      "subject": "Lịch sử",
-      "icon": "landmark",
-      "color": "amber",
-      "createdBy": "APO",
-      "createdByClass": "12B3",
-      "createdAt": 1797403150670,
-      "updatedAt": 1797403150670,
-      "questionCount": 11,
-      "locked": false
-    }
-  ]
+  "lessons": []
 }
