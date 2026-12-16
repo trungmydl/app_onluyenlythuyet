@@ -126,7 +126,14 @@
       "name": "Võ Thị Thu Ngân",
       "class": "11A1",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxqr4y28_1ujbtg9",
+          "label": "iPhone",
+          "firstSeen": 1797463128346,
+          "lastSeen": 1797463128346
+        }
+      ],
       "canCapture": true
     },
     {
