@@ -1164,7 +1164,7 @@
       "class": "12C3",
       "maxDevices": 2,
       "devices": [],
-      "canCapture": false
+      "canCapture": true
     },
     {
       "id": "st_mxpsz63h_zx1ho",
