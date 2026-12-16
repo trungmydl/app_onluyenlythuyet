@@ -1385,7 +1385,14 @@
       "name": "Nguyễn Kiến Văn",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxq5hqfy_kagoll3",
+          "label": "iPhone",
+          "firstSeen": 1797426773516,
+          "lastSeen": 1797426773516
+        }
+      ],
       "canCapture": false
     },
     {
