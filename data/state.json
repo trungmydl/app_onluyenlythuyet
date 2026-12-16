@@ -1204,7 +1204,14 @@
       "name": "Lê Thúy My",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxq2jpzy_lrmhtgr",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797421827656,
+          "lastSeen": 1797421827656
+        }
+      ],
       "canCapture": true
     },
     {
