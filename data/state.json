@@ -16,14 +16,6 @@
   ],
   "students": [
     {
-      "id": "st_demo_1",
-      "name": "Nguyễn Văn An",
-      "class": "12A1",
-      "maxDevices": 2,
-      "devices": [],
-      "canCapture": true
-    },
-    {
       "id": "st_demo_2",
       "name": "Trần Thị Bình",
       "class": "11A1",
