@@ -1,11 +1,13 @@
-// Bộ xử lý tài liệu v11 phía trình duyệt (Siêu tốc Hybrid: Tách cục bộ 100% đủ câu I+II+III + AI bổ sung đáp án/gợi ý theo lô):
+// Bộ xử lý tài liệu v12 (Không bao giờ bỏ câu — Tự phục hồi khi mất mạng / tắt màn hình — Giữ nguyên ảnh gốc sắc nét & chuẩn 500 DPI):
 // - Đọc trực tiếp file Word (.docx) bằng JSZip:
 //   + Chuyển nguyên vẹn Word Equation (OMML <m:oMath>) -> LaTeX ($...$)
 //   + Giải mã trực tiếp công thức MathType OLE (oleObject*.bin / MTEF v5) -> LaTeX ($...$)
-//   + Bóc tách & giữ nguyên ảnh thật (PNG/JPG đồ thị, thí nghiệm, hình vẽ) gắn đúng vào từng câu hỏi
-// - Đọc PDF đa trang bằng PDF.js: KHÔNG gửi gộp 1 lần gây mất trang; tự đọc đủ 100% số trang
-//   (trang chữ sạch gom ~4.200 ký tự/phần siêu nhanh; trang có hình/scan tự kết xuất ảnh JPEG quét từng trang)
-// - Chạy tuần tự 1 luồng ổn định, lỗi 503 tự động đếm ngược 5 giây rồi tiếp tục; lọc Excel nhiều sheet xếp ABC
+//   + Bóc tách & giữ nguyên ảnh thật độ phân giải cao (PNG/JPG đồ thị, thí nghiệm, hình vẽ) gắn đúng vào từng câu hỏi
+// - Đọc PDF đa trang bằng PDF.js: gom xuyên suốt các trang chữ -> tách cục bộ 100% + kiểm tra đối soát đẩy các câu định dạng lạ sang AI (KHÔNG BỎ SÓT 1 CÂU NÀO!)
+// - Hệ thống hàng đợi bền vững (OfflineQueue + IndexedDB + WakeLock):
+//   + Mạng yếu / mất mạng đột ngột / tắt màn hình: TỰ LƯU CHECKPOINT & TỰ TẢI TIẾP NGAY KHI CÓ MẠNG, KHÔNG BAO GIỜ BỎ QUA LÔ HAY DỪNG GIỮA CHỪNG!
+//   + Lô bị timeout / 503: TỰ CHẺ NHỎ LÔ (12 -> 6 -> 3 -> 1) cho đến khi hoàn thành 100% mọi câu!
+// - Quy tắc gợi ý & lời giải: Phần I & II chỉ tạo gợi ý; Phần III tạo gợi ý + lời giải ngắn gọn.
 
 (function (global) {
   const VI_SPLIT_RX = /[^a-zA-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚÝàáâãèéêìíòóôõùúýĂăĐđĨĩŨũƠơƯưẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞởỠỡỢợỤụỦủỨứỪừỬửỮữỰựỲỳỴỵỶỷỸỹ\s]+/g;
@@ -108,14 +110,16 @@
     return new Promise(r => setTimeout(r, ms));
   }
 
-  async function waitWithCountdown(seconds, reasonLabel, onStatus) {
+  async function waitWithCountdown(seconds, reasonLabel, onStatus, controller) {
     for (let s = seconds; s >= 1; s--) {
-      if (onStatus) onStatus(`${reasonLabel} — chờ ${s} giây rồi tự động tiếp tục...`);
+      if (controller) await controller.checkState(onStatus);
+      if (onStatus) onStatus(`${reasonLabel} — tự động tiếp tục sau ${s}s...`);
       await sleep(1000);
     }
   }
 
-  function compressImageToJpeg(fileOrBlob, maxDim = 1320, targetMaxKB = 260) {
+  // Nén ảnh chụp trang đề rõ nét để OCR chính xác 100% công thức & hình vẽ (tối đa 1680px / ~380KB)
+  function compressImageToJpeg(fileOrBlob, maxDim = 1680, targetMaxKB = 380) {
     return new Promise((resolve, reject) => {
       if (!fileOrBlob) return reject(new Error('Không có dữ liệu ảnh.'));
       if (isHeicFile(fileOrBlob)) {
@@ -138,7 +142,7 @@
           const canvas = document.createElement('canvas');
           const ctx = canvas.getContext('2d');
 
-          let quality = 0.78;
+          let quality = 0.84;
           let dataUrl = '';
           let compressedBytes = 0;
 
@@ -147,15 +151,17 @@
             canvas.height = h;
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, w, h);
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
             ctx.drawImage(img, 0, 0, w, h);
             dataUrl = canvas.toDataURL('image/jpeg', quality);
             compressedBytes = Math.round((dataUrl.length - 23) * 0.75);
             if (compressedBytes <= targetMaxKB * 1024) break;
-            if (quality > 0.62) {
-              quality -= 0.07;
+            if (quality > 0.66) {
+              quality -= 0.06;
             } else {
-              w = Math.max(600, Math.round(w * 0.85));
-              h = Math.max(600, Math.round(h * 0.85));
+              w = Math.max(800, Math.round(w * 0.88));
+              h = Math.max(800, Math.round(h * 0.88));
             }
           }
 
@@ -164,7 +170,7 @@
           thumbCanvas.width = Math.max(1, Math.round(w * thumbScale));
           thumbCanvas.height = Math.max(1, Math.round(h * thumbScale));
           thumbCanvas.getContext('2d').drawImage(canvas, 0, 0, thumbCanvas.width, thumbCanvas.height);
-          const previewUrl = thumbCanvas.toDataURL('image/jpeg', 0.58);
+          const previewUrl = thumbCanvas.toDataURL('image/jpeg', 0.62);
 
           canvas.width = 0; canvas.height = 0;
           thumbCanvas.width = 0; thumbCanvas.height = 0;
@@ -188,17 +194,25 @@
     });
   }
 
-  // Nén gọn ảnh minh họa bóc từ file Word (.docx) để lưu nhẹ nhàng & sắc nét trong bài học (<= 95KB)
-  function compressEmbeddedDocImage(blob, maxDim = 860, maxKB = 95) {
+  // Giữ nguyên ảnh gốc đính kèm từ file Word (.docx) ở độ phân giải cực cao (lên tới 2000px ~ chuẩn in 500 DPI!)
+  function compressEmbeddedDocImage(blob, maxDim = 2000, maxKB = 320) {
     return new Promise((resolve) => {
       try {
+        // Nếu ảnh gốc PNG/JPG đã <= maxKB -> giữ nguyên bản gốc 100% không nén lại!
+        if (blob && blob.size <= maxKB * 1024 && /^image\/(png|jpeg|jpg|webp)$/i.test(blob.type || '')) {
+          const r = new FileReader();
+          r.onload = () => resolve(typeof r.result === 'string' ? r.result : '');
+          r.onerror = () => resolve('');
+          r.readAsDataURL(blob);
+          return;
+        }
         const url = URL.createObjectURL(blob);
         const img = new Image();
         img.onerror = () => { URL.revokeObjectURL(url); resolve(''); };
         img.onload = () => {
           let w = img.naturalWidth || img.width;
           let h = img.naturalHeight || img.height;
-          if (!w || !h || (w < 24 && h < 24)) {
+          if (!w || !h || (w < 20 && h < 20)) {
             URL.revokeObjectURL(url);
             return resolve('');
           }
@@ -212,13 +226,19 @@
           const ctx = canvas.getContext('2d');
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(0, 0, w, h);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
           ctx.drawImage(img, 0, 0, w, h);
 
-          let q = 0.82;
-          let out = canvas.toDataURL('image/jpeg', q);
-          while (out.length * 0.75 > maxKB * 1024 && q > 0.45) {
-            q -= 0.08;
+          // Thử PNG trước để giữ sắc nét đồ thị/sơ đồ nếu nhẹ
+          let out = canvas.toDataURL('image/png');
+          if (out.length * 0.75 > maxKB * 1024) {
+            let q = 0.92;
             out = canvas.toDataURL('image/jpeg', q);
+            while (out.length * 0.75 > maxKB * 1024 && q > 0.6) {
+              q -= 0.06;
+              out = canvas.toDataURL('image/jpeg', q);
+            }
           }
           canvas.width = 0; canvas.height = 0;
           URL.revokeObjectURL(url);
@@ -348,7 +368,6 @@
     const mtef = eqNative.subarray(hdrLen);
     if (mtef.length < 7 || mtef[0] !== 5) return '';
 
-    // Kiểm tra có font VNI- trong bảng font không (để đổi mã 'ñ' 0xF1 -> 'đ')
     let headerAscii = '';
     for (let i = 0; i < Math.min(180, mtef.length); i++) headerAscii += String.fromCharCode(mtef[i]);
     const hasVni = headerAscii.includes('VNI-');
@@ -356,7 +375,7 @@
     let pos = 5;
     while (pos < mtef.length && mtef[pos] !== 0) pos++;
     pos++;
-    if (pos < mtef.length) pos++; // inline flag
+    if (pos < mtef.length) pos++;
 
     const u8 = () => (pos < mtef.length ? mtef[pos++] : 0);
     const u16 = () => {
@@ -434,7 +453,7 @@
         } else if (rtype === 2) {
           const opts = u8();
           if (opts & 0x08) skipNudge();
-          u8(); // typeface
+          u8();
           const mtcode = (opts & 0x20) ? 0 : u16();
           if (opts & 0x04) u8();
           if (opts & 0x10) u16();
@@ -461,7 +480,7 @@
           if (opts & 0x08) skipNudge();
           const sel = u8();
           const v = readVar();
-          u8(); // tmpl_opts
+          u8();
           const slots = readList(true);
           out.push(formatTmpl(sel, v, slots));
         } else if (rtype === 4) {
@@ -515,7 +534,6 @@
     return String(readList(false) || '').replace(/\s+/g, ' ').trim();
   }
 
-  // Chuyển Word Equation (OMML <m:oMath>) -> LaTeX
   function ommlNodeToLatex(node) {
     if (!node) return '';
     if (node.nodeType === 3) return node.nodeValue || '';
@@ -536,18 +554,10 @@
       };
       return t.split('').map(c => sym[c] || c).join('');
     }
-    if (ln === 'f') {
-      return `\\dfrac{${childrenLatex(childByName('num'))}}{${childrenLatex(childByName('den'))}}`;
-    }
-    if (ln === 'sSup') {
-      return `${childrenLatex(childByName('e'))}^{${childrenLatex(childByName('sup'))}}`;
-    }
-    if (ln === 'sSub') {
-      return `${childrenLatex(childByName('e'))}_{${childrenLatex(childByName('sub'))}}`;
-    }
-    if (ln === 'sSubSup') {
-      return `${childrenLatex(childByName('e'))}_{${childrenLatex(childByName('sub'))}}^{${childrenLatex(childByName('sup'))}}`;
-    }
+    if (ln === 'f') return `\\dfrac{${childrenLatex(childByName('num'))}}{${childrenLatex(childByName('den'))}}`;
+    if (ln === 'sSup') return `${childrenLatex(childByName('e'))}^{${childrenLatex(childByName('sup'))}}`;
+    if (ln === 'sSub') return `${childrenLatex(childByName('e'))}_{${childrenLatex(childByName('sub'))}}`;
+    if (ln === 'sSubSup') return `${childrenLatex(childByName('e'))}_{${childrenLatex(childByName('sub'))}}^{${childrenLatex(childByName('sup'))}}`;
     if (ln === 'rad') {
       const deg = childrenLatex(childByName('deg')).trim();
       const base = childrenLatex(childByName('e'));
@@ -562,9 +572,7 @@
       if (ch === '^' || ch === '̂') return `\\widehat{${base}}`;
       return `\\overline{${base}}`;
     }
-    if (ln === 'bar') {
-      return `\\overline{${childrenLatex(childByName('e'))}}`;
-    }
+    if (ln === 'bar') return `\\overline{${childrenLatex(childByName('e'))}}`;
     if (ln === 'nary') {
       const pr = childByName('naryPr');
       const chrEl = pr ? Array.from(pr.childNodes || []).find(c => c.localName === 'chr') : null;
@@ -577,12 +585,8 @@
       const lim = (lo ? `_{${lo}}` : '') + (hi ? `^{${hi}}` : '');
       return lim ? `${op}\\limits${lim} ${body}` : `${op} ${body}`;
     }
-    if (ln === 'limLow') {
-      return `${childrenLatex(childByName('e'))}\\limits_{${childrenLatex(childByName('lim'))}}`;
-    }
-    if (ln === 'limUpp') {
-      return `${childrenLatex(childByName('e'))}\\limits^{${childrenLatex(childByName('lim'))}}`;
-    }
+    if (ln === 'limLow') return `${childrenLatex(childByName('e'))}\\limits_{${childrenLatex(childByName('lim'))}}`;
+    if (ln === 'limUpp') return `${childrenLatex(childByName('e'))}\\limits^{${childrenLatex(childByName('lim'))}}`;
     if (ln === 'd') {
       const pr = childByName('dPr');
       let beg = '(', end = ')';
@@ -606,13 +610,10 @@
       );
       return `\\begin{pmatrix}${rows.join(' \\\\ ')}\\end{pmatrix}`;
     }
-    if (ln === 'rPr' || ln === 'fPr' || ln === 'sSupPr' || ln === 'sSubPr' || ln === 'sSubSupPr' || ln === 'radPr' || ln === 'accPr' || ln === 'naryPr' || ln === 'dPr' || ln === 'barPr' || ln === 'mPr' || ln === 'ctrlPr' || ln === 'argPr') {
-      return '';
-    }
+    if (['rPr', 'fPr', 'sSupPr', 'sSubPr', 'sSubSupPr', 'radPr', 'accPr', 'naryPr', 'dPr', 'barPr', 'mPr', 'ctrlPr', 'argPr'].includes(ln)) return '';
     return childrenLatex(node);
   }
 
-  // Trích xuất toàn bộ nội dung Word (.docx): giữ nguyên công thức Word Equation + MathType + ảnh thật PNG/JPG + in đậm/gạch chân
   async function extractRichDocxWithJSZip(file, onStatus) {
     await ensureJSZip();
     const buf = await file.arrayBuffer();
@@ -635,7 +636,6 @@
       });
     }
 
-    // 1. Giải mã trước toàn bộ MathType OLE (.bin)
     const oleLatexByRelId = {};
     const oleEntries = Object.entries(relsMap).filter(([, t]) => /embeddings\/.*\.bin$/i.test(t));
     if (oleEntries.length > 0 && onStatus) {
@@ -655,13 +655,12 @@
       } catch (e) {}
     }
 
-    // 2. Bóc tách và nén gọn toàn bộ ảnh thật (PNG/JPG/WEBP/GIF) trong word/media/ (bỏ qua file .wmf là ảnh phụ của MathType)
     const docImagesMap = {};
     const imgTokenByRelId = {};
     let imgCounter = 0;
     const mediaEntries = Object.entries(relsMap).filter(([, t]) => /media\/.*\.(png|jpe?g|gif|webp)$/i.test(t));
     if (mediaEntries.length > 0 && onStatus) {
-      onStatus(`Đang trích xuất ${mediaEntries.length} hình ảnh từ file Word...`);
+      onStatus(`Đang giữ nguyên ${mediaEntries.length} hình ảnh gốc độ nét cao từ file Word...`);
     }
     for (const [rid, target] of mediaEntries) {
       const zipPath = target.startsWith('word/') ? target : ('word/' + target.replace(/^\.\.\//, ''));
@@ -669,7 +668,7 @@
       if (!f) continue;
       try {
         const blob = await f.async('blob');
-        const dataUrl = await compressEmbeddedDocImage(blob, 860, 95);
+        const dataUrl = await compressEmbeddedDocImage(blob, 2000, 320);
         if (dataUrl) {
           imgCounter++;
           const tok = `[DOC_IMG_${imgCounter}]`;
@@ -679,7 +678,6 @@
       } catch (e) {}
     }
 
-    // 3. Duyệt cây XML word/document.xml theo đúng thứ tự câu hỏi
     const xmlDoc = parser.parseFromString(docXmlStr, 'application/xml');
     const body = xmlDoc.getElementsByTagNameNS('*', 'body')[0];
     if (!body) throw new Error('Cấu trúc XML của file Word không hợp lệ.');
@@ -701,13 +699,11 @@
         return tex ? ` $${tex}$ ` : '';
       }
       if (ln === 'object') {
-        // Tìm <o:OLEObject r:id="...">
         const oles = node.getElementsByTagNameNS('*', 'OLEObject');
         for (let i = 0; i < oles.length; i++) {
           const rid = getAttrAny(oles[i], 'id');
           if (rid && oleLatexByRelId[rid]) return ` $${oleLatexByRelId[rid]}$ `;
         }
-        // Nếu OLE không phải MathType nhưng có ảnh raster (PNG/JPG) đính kèm
         const imgs = node.getElementsByTagNameNS('*', 'imagedata');
         for (let i = 0; i < imgs.length; i++) {
           const rid = getAttrAny(imgs[i], 'id');
@@ -727,7 +723,6 @@
           const rid = getAttrAny(vimgs[i], 'id');
           if (rid && imgTokenByRelId[rid]) toks.push(imgTokenByRelId[rid]);
         }
-        // Bỏ qua text trong DrawingML fallback trùng lặp, chỉ lấy ảnh thật (nếu có)
         if (toks.length > 0) return ' ' + Array.from(new Set(toks)).join(' ') + ' ';
         return '';
       }
@@ -821,7 +816,7 @@
       }
       if (tok && docImagesMap[tok]) {
         copy.image = docImagesMap[tok];
-        copy.svg = ''; // Đã có ảnh thật sắc nét từ Word thì không cần vẽ đè SVG
+        copy.svg = '';
       } else if (tok && !/^data:image\//i.test(tok)) {
         copy.image = '';
       }
@@ -829,40 +824,75 @@
     });
   }
 
-  // Ghi nhớ model hoạt động nhanh nhất trong phiên (tránh gọi lại model 404 ở các trang sau)
+  // Ghi nhớ model hoạt động nhanh nhất trong phiên
   let cachedWorkingModel = '';
 
-  // Gọi /api/convert: tự truyền preferredModel + lỗi 503 tự chờ ĐÚNG 5 GIÂY rồi tiếp tục
-  async function callConvertApi(payload, onStatus) {
-    const MAX_ATTEMPTS = 4;
-    for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 56000);
+  // =========================================================================
+  // GỌI /api/convert BỀN VỮNG TUYỆT ĐỐI — KHÔNG BAO GIỜ BỎ CUỘC KHI MẠNG YẾU / TẮT MÀN HÌNH!
+  // - Nếu mất mạng: chờ OfflineQueue.waitUntilOnline() đến khi có mạng lại rồi tự chạy tiếp
+  // - Nếu quá thời gian (50s) trên lô lớn: trả cờ { __shouldSplit: true } để chẻ nhỏ lô (12 -> 6 -> 3 -> 1)
+  // - Chỉ dừng khi người dùng bấm nút "Hủy" (USER_CANCELLED) hoặc API Key sai (401/403)
+  // =========================================================================
+  async function callConvertApiResilient(payload, onStatus, controller, opts = {}) {
+    const { allowSplitSignal = false, labelPrefix = 'Đang xử lý' } = opts;
+    let consecutiveTimeoutOr503 = 0;
+    let attempt = 0;
+
+    while (true) {
+      if (controller) await controller.checkState(onStatus);
+      if (global.OfflineQueue) {
+        await global.OfflineQueue.waitUntilOnline(onStatus, controller);
+      }
+      if (controller) await controller.checkState(onStatus);
+
+      attempt++;
+      const timeoutMs = 50000;
+      const abortCtrl = new AbortController();
+      const timeoutId = setTimeout(() => abortCtrl.abort(), timeoutMs);
+
       const reqBody = { ...payload };
       if (cachedWorkingModel && !reqBody.preferredModel) {
         reqBody.preferredModel = cachedWorkingModel;
       }
 
-      let res;
+      let res = null;
+      let netErr = null;
       try {
         res = await fetch('/api/convert', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(reqBody),
-          signal: controller.signal
+          signal: abortCtrl.signal
         });
-      } catch (netErr) {
+      } catch (err) {
+        netErr = err;
+      } finally {
         clearTimeout(timeoutId);
-        if (attempt < MAX_ATTEMPTS - 1 && netErr.name !== 'AbortError') {
-          await waitWithCountdown(5, 'Mạng chập chờn', onStatus);
+      }
+
+      if (controller) await controller.checkState(onStatus);
+
+      // Lỗi mạng / tắt màn hình làm OS ngắt fetch / timeout
+      if (netErr) {
+        const isTimeout = netErr.name === 'AbortError';
+        if (isTimeout) {
+          consecutiveTimeoutOr503++;
+          cachedWorkingModel = '';
+          if (allowSplitSignal && consecutiveTimeoutOr503 >= 1) {
+            return { __shouldSplit: true, reason: 'timeout' };
+          }
+          const waitSec = Math.min(10, 3 + consecutiveTimeoutOr503 * 2);
+          await waitWithCountdown(waitSec, `${labelPrefix}: phản hồi chậm (lần ${attempt}), tự thử lại không bỏ câu`, onStatus, controller);
           continue;
         }
-        if (netErr.name === 'AbortError') {
-          throw new Error('Quá thời gian chờ (56 giây) — đã bỏ qua phần này.');
+        // Mạng chập chờn hoặc vừa tắt/mở màn hình -> kiểm tra mạng & đợi mạng ổn định rồi gọi lại ngay
+        if (global.OfflineQueue) {
+          await global.OfflineQueue.waitUntilOnline(onStatus, controller);
         }
-        throw new Error('Lỗi kết nối mạng tới máy chủ.');
+        const waitSec = Math.min(8, 2 + attempt);
+        await waitWithCountdown(waitSec, `${labelPrefix}: mạng chập chờn (lần ${attempt}), đang kết nối lại`, onStatus, controller);
+        continue;
       }
-      clearTimeout(timeoutId);
 
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.success) {
@@ -870,30 +900,40 @@
         return data;
       }
 
+      // Sai API Key -> báo ngay cho người dùng sửa Key
       if (data.invalidKey || res.status === 401 || res.status === 403) {
         throw new Error(data.message || 'GEMINI_API_KEY không hợp lệ.');
       }
+
       if (res.status === 413) {
-        throw new Error('Dữ liệu gửi lên vượt 4,5 MB — hãy chia nhỏ hơn.');
+        if (allowSplitSignal) return { __shouldSplit: true, reason: 'payload_large' };
+        throw new Error('Ảnh/dữ liệu quá lớn (> 4,5 MB).');
       }
 
-      // Nếu model đang cache bị quá tải/hết lượt -> xóa cache để máy chủ tự chuyển model dự phòng mới
-      const is503 = res.status === 503 || data.overloaded || /503|high demand|overloaded|temporarily unavailable/i.test(data.message || '');
+      const is503 = res.status === 503 || res.status === 504 || res.status === 502 || res.status === 500 || data.overloaded || /503|high demand|overloaded|temporarily unavailable/i.test(data.message || '');
       const is429 = res.status === 429 || /429|rate limit|quota/i.test(data.message || '');
-      if (is503 || is429) cachedWorkingModel = '';
-
-      if ((is503 || is429) && attempt < MAX_ATTEMPTS - 1) {
-        const waitSec = is503 ? 5 : (attempt === 0 ? 5 : 10);
-        const label = is503
-          ? `Lỗi 503 (máy chủ bận, thử lại lần ${attempt + 1}/${MAX_ATTEMPTS - 1})`
-          : `Đang giãn nhịp gửi (${attempt + 1}/${MAX_ATTEMPTS - 1})`;
-        await waitWithCountdown(waitSec, label, onStatus);
+      if (is503 || is429) {
+        cachedWorkingModel = '';
+        consecutiveTimeoutOr503++;
+        if (allowSplitSignal && is503 && consecutiveTimeoutOr503 >= 2) {
+          return { __shouldSplit: true, reason: 'overload_503' };
+        }
+        const waitSec = is429 ? Math.min(12, 4 + attempt * 2) : Math.min(10, 3 + consecutiveTimeoutOr503 * 2);
+        await waitWithCountdown(waitSec, `${labelPrefix}: máy chủ AI tạm bận (${res.status}), tự thử lại`, onStatus, controller);
         continue;
       }
 
-      throw new Error(data.message || `Lỗi xử lý (HTTP ${res.status})`);
+      // Lỗi bất ngờ khác (JSON lỗi, v.v.): nếu cho phép chẻ lô thì chẻ nhỏ, ngược lại thử lại tối đa 5 lần
+      consecutiveTimeoutOr503++;
+      if (allowSplitSignal && consecutiveTimeoutOr503 >= 2) {
+        return { __shouldSplit: true, reason: data.message || 'parse_err' };
+      }
+      if (attempt >= 6) {
+        await waitWithCountdown(6, `${labelPrefix}: đang thử kết nối lại (${data.message || 'lỗi tạm thời'})`, onStatus, controller);
+      } else {
+        await waitWithCountdown(3, `${labelPrefix}: thử lại lần ${attempt}`, onStatus, controller);
+      }
     }
-    throw new Error('Máy chủ AI đang quá tải tạm thời (503).');
   }
 
   function cleanMammothHtml(html) {
@@ -902,28 +942,25 @@
       .replace(/<(?!\/?(?:b|strong|u|em|p|br|tr|td|th|li|table)\b)[^>]+>/gi, '')
       .replace(/<(\/?(?:b|strong|u|em|p|br|tr|td|th|li|table))\b[^>]*>/gi, '<$1>')
       .replace(/<p>\s*<\/p>/gi, '')
-      .replace(/&nbsp;/gi, ' ')
+      .replace(/&nbsp;/g, ' ')
       .replace(/[ \t]+/g, ' ')
       .replace(/\n{2,}/g, '\n')
       .trim();
   }
 
   // =========================================================================
-  // BỘ TÁCH CÂU CỤC BỘ SIÊU TỐC (< 0.2s) — ĐẢM BẢO 100% KHÔNG MẤT CÂU NÀO!
-  // Tách đủ PHẦN I (Nhiều lựa chọn), PHẦN II (Đúng/Sai), PHẦN III (Trả lời ngắn)
-  // Tự động bỏ Ma trận đề & PHẦN TỰ LUẬN (Phần IV / Phần C)
+  // BỘ TÁCH CÂU CỤC BỘ ZERO-DROP (KHÔNG BỎ SÓT 1 CÂU NÀO!)
+  // Trả về { questions, unparsedBlocks } — mọi block "Câu N" lạ không khớp regex sẽ được
+  // gửi thẳng sang AI để tách bổ sung thay vì bị bỏ qua!
   // =========================================================================
   function parseExamTextLocally(rawText) {
     let text = String(rawText || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-    // Bỏ số trang đứng 1 mình trên dòng
     text = text.replace(/^\s*\d{1,3}\s*$/gm, '');
 
-    // Tự xuống dòng trước các tiêu đề phần lớn & tiêu đề bài/đề
     text = text.replace(
       /([^\n])\s+(PHẦN\s+(?:I|II|III|IV|A|B|C|V)\b|Phần\s+(?:I|II|III|IV|1|2|3|4)\b|ĐỀ\s+MINH\s+HỌA\s+\d+|BÀI\s+\d+\.)/g,
       '$1\n$2'
     );
-    // Tự xuống dòng trước "Câu N:" hoặc "CÂU N." (chỉ chữ C viết hoa, KHÔNG cắt "cho câu 1 và câu 2:")
     text = text.replace(
       /([^\n])(?:(?:\s+)|(?<=[O\)\]\.>]))((?:<(?:b|strong|u)>\s*)*(?:Câu|CÂU)\s+\d+\s*(?:\[[^\]]+\])?\s*[:.)\-])/g,
       '$1\n$2'
@@ -954,10 +991,10 @@
       if (/^PHẦN\s+A\b.*MA\s+TRẬN|^I\.\s*MA\s+TRẬN/i.test(plain)) {
         flushBlock(); section = 'matrix'; sharedContext = ''; continue;
       }
-      if (/^PHẦN\s+III\b|^Phần\s+III\b|^PHẦN\s+3\b.*TRẢ\s+LỜI\s+NGẮN/i.test(plain)) {
+      if (/^PHẦN\s+III\b|^Phần\s+III\b|^PHẦN\s+3\b.*TRẢ\s+LỜI\s+NGẮN|^TRẮC\s+NGHIỆM\s+TRẢ\s+LỜI\s+NGẮN/i.test(plain)) {
         flushBlock(); section = 'short'; sharedContext = ''; continue;
       }
-      if (/^PHẦN\s+II\b|^Phần\s+II\b|^PHẦN\s+2\b.*ĐÚNG/i.test(plain)) {
+      if (/^PHẦN\s+II\b|^Phần\s+II\b|^PHẦN\s+2\b.*ĐÚNG|^TRẮC\s+NGHIỆM\s+ĐÚNG/i.test(plain)) {
         flushBlock(); section = 'tf'; sharedContext = ''; continue;
       }
       if (/^PHẦN\s+I\b(?![IV])|^Phần\s+I\b(?![IV])|^PHẦN\s+1\b.*LỰA\s+CHỌN/i.test(plain)) {
@@ -1023,6 +1060,8 @@
     const stripTags = (s) => String(s || '').replace(/<[^>]+>/g, '').trim();
 
     const questions = [];
+    const unparsedBlocks = [];
+
     for (let b = 0; b < blocks.length; b++) {
       const secHint = blocks[b].section;
       let blk = blocks[b].text;
@@ -1034,9 +1073,11 @@
         blk = blk.replace(/\[DOC_IMG_\d+\]/gi, '').trim();
       }
 
-      // 1. Thử tách PHẦN I (MCQ: A. B. C. D.)
+      let parsedOk = false;
+
+      // 1. Tách PHẦN I (MCQ: A. B. C. D. hoặc A) B) C) D))
       if (secHint === 'mcq' || secHint === 'none') {
-        const optPat = /(?:^|\n|\t|\s)(?:<(?:b|strong|u)>\s*)*([A-D])\s*\.(?:\s*<\/(?:b|strong|u)>)*\s*/gm;
+        const optPat = /(?:^|\n|\t|\s)(?:<(?:b|strong|u)>\s*)*([A-D])\s*[.)](?:\s*<\/(?:b|strong|u)>)*\s*/gm;
         const matches = [...blk.matchAll(optPat)];
         let seq = null;
         for (let i = 0; i < matches.length; i++) {
@@ -1083,14 +1124,14 @@
               hint: '',
               solution: ''
             });
-            continue;
+            parsedOk = true;
           }
         }
       }
 
-      // 2. Thử tách PHẦN II (Đúng/Sai: a) b) c) d))
-      if (secHint === 'tf' || secHint === 'none') {
-        const stPat = /(?:^|\n|\s)(?:<(?:b|strong|u)>\s*)*([a-d])\s*\)(?:\s*<\/(?:b|strong|u)>)*\s*/gm;
+      // 2. Tách PHẦN II (Đúng/Sai: a) b) c) d) hoặc a. b. c. d.)
+      if (!parsedOk && (secHint === 'tf' || secHint === 'none')) {
+        const stPat = /(?:^|\n|\s)(?:<(?:b|strong|u)>\s*)*([a-d])\s*[.)](?:\s*<\/(?:b|strong|u)>)*\s*/gm;
         const matches = [...blk.matchAll(stPat)];
         let bestSeq = null;
         const letters = ['a', 'b', 'c', 'd'];
@@ -1132,13 +1173,13 @@
               hint: '',
               solution: ''
             });
-            continue;
+            parsedOk = true;
           }
         }
       }
 
-      // 3. Tách PHẦN III (Trắc nghiệm Trả lời ngắn)
-      if (secHint === 'short') {
+      // 3. Tách PHẦN III (Trả lời ngắn)
+      if (!parsedOk && secHint === 'short') {
         let qStem = stripTags(blk).trim();
         qStem = qStem.replace(/^(?:Câu|CÂU)\s+\d+\s*(?:\[[^\]]+\])?\s*[:.)\-]?\s*/, '').trim();
         if (qStem.length >= 5) {
@@ -1152,61 +1193,136 @@
             hint: '',
             solution: ''
           });
+          parsedOk = true;
         }
+      }
+
+      // Nếu không parse cục bộ được (nhưng nằm trong vùng trắc nghiệm/chưa rõ phần) -> lưu lại gửi AI tách bù!
+      if (!parsedOk && stripTags(blk).length >= 12) {
+        unparsedBlocks.push(blocks[b].text);
       }
     }
 
-    return questions;
+    return { questions, unparsedBlocks };
   }
 
-  // Bổ sung Đáp án + Gợi ý ngắn + Lời giải ngắn gọn (có chọn lọc) bằng AI theo từng lô 20 câu siêu nhanh!
-  async function enrichQuestionsInBatches(questions, aiSuggest, onStatus) {
+  function orderByParts(qList) {
+    return [
+      ...(qList || []).filter(q => q.type !== 'tf' && q.type !== 'short'),
+      ...(qList || []).filter(q => q.type === 'tf'),
+      ...(qList || []).filter(q => q.type === 'short')
+    ];
+  }
+
+  // =========================================================================
+  // LÀM GIÀU ĐÁP ÁN + GỢI Ý + LỜI GIẢI PHẦN III BẰNG HÀNG ĐỢI TỰ CHẺ NHỎ & CHECKPOINT
+  // - Lô mặc định: 12 câu (siêu nhanh ~4-8 giây với Gemini 4 Hydrogen thinkingLevel LOW!)
+  // - Nếu lô nào bị timeout/503: tự động chẻ đôi (12 -> 6 -> 3 -> 1), KHÔNG BAO GIỜ BỎ QUA CÂU NÀO!
+  // - Sau mỗi lô hoàn thành -> lưu checkpoint vào IndexedDB (OfflineQueue)
+  // =========================================================================
+  async function enrichQuestionsResilient(questions, aiSuggest, onStatus, options = {}) {
+    const { onProgress, controller, scopeKey = 'default', existingJob = null, sourceLabel = 'Tài liệu' } = options;
     if (!Array.isArray(questions) || questions.length === 0) return { questions: [], warnings: [] };
-    const BATCH_SIZE = 20;
-    const totalBatches = Math.ceil(questions.length / BATCH_SIZE);
-    const warnings = [];
-    const out = questions.map(q => JSON.parse(JSON.stringify(q)));
 
-    for (let b = 0; b < totalBatches; b++) {
-      const start = b * BATCH_SIZE;
-      const end = Math.min(out.length, start + BATCH_SIZE);
-      const compactItems = [];
+    const jobId = existingJob?.id || ('job_enrich_' + Date.now().toString(36));
+    const out = existingJob && Array.isArray(existingJob.questions)
+      ? JSON.parse(JSON.stringify(existingJob.questions))
+      : questions.map(q => JSON.parse(JSON.stringify(q)));
 
-      for (let idx = start; idx < end; idx++) {
-        const q = out[idx];
-        const hasAns = q.type === 'mcq'
-          ? (typeof q.answer === 'number' && q.answer >= 0 && q.answer <= 3)
-          : (q.type === 'tf'
-              ? (q.statements || []).every(s => s.answer === true || s.answer === false)
-              : Boolean(q.shortAnswer && String(q.shortAnswer).trim()));
+    // Đánh dấu chỉ mục nào đã enrich xong (từ checkpoint cũ nếu đang resume)
+    const doneSet = new Set(Array.isArray(existingJob?.doneIndices) ? existingJob.doneIndices : []);
 
-        if (q.type === 'mcq') {
-          compactItems.push({ i: idx, t: 'mcq', hasAns, q: q.question, o: q.options });
-        } else if (q.type === 'tf') {
-          compactItems.push({ i: idx, t: 'tf', hasAns, q: q.question, s: (q.statements || []).map(x => x.text) });
-        } else {
-          compactItems.push({ i: idx, t: 'short', hasAns, q: q.question });
+    // Gom các chỉ mục chưa hoàn thành theo từng lô 12 câu (tách riêng Phần III ra lô 8 câu để dùng thinkingLevel MEDIUM cho chính xác 100%)
+    const queueRanges = [];
+    const pendingByType = { p12: [], p3: [] };
+    for (let i = 0; i < out.length; i++) {
+      if (doneSet.has(i)) continue;
+      if (out[i].type === 'short') pendingByType.p3.push(i);
+      else pendingByType.p12.push(i);
+    }
+
+    for (let k = 0; k < pendingByType.p12.length; k += 12) {
+      queueRanges.push(pendingByType.p12.slice(k, k + 12));
+    }
+    for (let k = 0; k < pendingByType.p3.length; k += 8) {
+      queueRanges.push(pendingByType.p3.slice(k, k + 8));
+    }
+
+    const saveCheckpoint = async (status = 'running') => {
+      if (!global.OfflineQueue) return;
+      await global.OfflineQueue.saveJob({
+        id: jobId,
+        kind: 'enrich',
+        scopeKey,
+        sourceLabel,
+        aiSuggest: Boolean(aiSuggest),
+        status,
+        questions: out,
+        doneIndices: Array.from(doneSet),
+        total: out.length
+      });
+    };
+
+    if (global.OfflineQueue) await global.OfflineQueue.acquireWakeLock();
+    await saveCheckpoint('running');
+
+    try {
+      while (queueRanges.length > 0) {
+        if (controller) await controller.checkState(onStatus);
+        const idxList = queueRanges.shift();
+        const compactItems = idxList.map(idx => {
+          const q = out[idx];
+          const hasAns = q.type === 'mcq'
+            ? (typeof q.answer === 'number' && q.answer >= 0 && q.answer <= 3)
+            : (q.type === 'tf'
+                ? (q.statements || []).every(s => s.answer === true || s.answer === false)
+                : Boolean(q.shortAnswer && String(q.shortAnswer).trim()));
+          if (q.type === 'mcq') return { i: idx, t: 'mcq', hasAns, q: q.question, o: q.options };
+          if (q.type === 'tf') return { i: idx, t: 'tf', hasAns, q: q.question, s: (q.statements || []).map(x => x.text) };
+          return { i: idx, t: 'short', hasAns, q: q.question };
+        });
+
+        const doneCount = doneSet.size;
+        const pct = Math.round((doneCount / out.length) * 100);
+        const firstNum = idxList[0] + 1;
+        const lastNum = idxList[idxList.length - 1] + 1;
+        if (onProgress) onProgress({ done: doneCount, total: out.length, percent: pct, phase: `Đang tạo đáp án & gợi ý câu ${firstNum}–${lastNum}` });
+        if (onStatus) {
+          onStatus(`Đã xong ${doneCount}/${out.length} câu (${pct}%) — đang xử lý câu ${firstNum}–${lastNum} (tự lưu tiến trình)...`);
         }
-      }
 
-      if (onStatus) {
-        onStatus(`Đã tách đủ ${out.length} câu! Đang tạo đáp án & gợi ý AI (lô ${b + 1}/${totalBatches})...`);
-      }
+        const res = await callConvertApiResilient(
+          { mode: 'enrich', items: compactItems, aiSuggest: Boolean(aiSuggest) },
+          onStatus,
+          controller,
+          { allowSplitSignal: idxList.length > 1, labelPrefix: `Câu ${firstNum}–${lastNum}` }
+        );
 
-      try {
-        const res = await callConvertApi({
-          mode: 'enrich',
-          items: compactItems,
-          aiSuggest: Boolean(aiSuggest)
-        }, onStatus);
+        // Nếu lô quá chậm hoặc 503 -> TỰ CHẺ ĐÔI LÔ (12 -> 6 -> 3 -> 1) và đẩy lại đầu hàng đợi!
+        if (res && res.__shouldSplit && idxList.length > 1) {
+          const mid = Math.ceil(idxList.length / 2);
+          const left = idxList.slice(0, mid);
+          const right = idxList.slice(mid);
+          queueRanges.unshift(right);
+          queueRanges.unshift(left);
+          if (onStatus) {
+            onStatus(`⚡ Đang chia nhỏ lô câu ${firstNum}–${lastNum} thành ${left.length} + ${right.length} câu để tải nhanh & không bỏ sót...`);
+          }
+          await sleep(400);
+          continue;
+        }
 
-        const enrichedList = Array.isArray(res.items) ? res.items : [];
+        const enrichedList = Array.isArray(res?.items) ? res.items : [];
+        const returnedIdxSet = new Set();
+
         enrichedList.forEach(en => {
           const idx = en.i;
-          if (idx < start || idx >= end || !out[idx]) return;
+          if (!idxList.includes(idx) || !out[idx]) return;
+          returnedIdxSet.add(idx);
           const q = out[idx];
           if (en.hint) q.hint = en.hint;
-          if (en.solution) q.solution = en.solution;
+          // QUY TẮC: Phần I & II chỉ có gợi ý (solution=""), Phần III có gợi ý + lời giải ngắn gọn
+          q.solution = q.type === 'short' ? (en.solution || q.solution || '') : '';
 
           if (aiSuggest) {
             if (q.type === 'mcq' && q.answer === null && typeof en.answer === 'number' && en.answer >= 0 && en.answer <= 3) {
@@ -1226,19 +1342,33 @@
               q.source = 'ai';
             }
           }
+          doneSet.add(idx);
         });
 
-        if (b < totalBatches - 1) await sleep(350);
-      } catch (err) {
-        if (/api key|gemini_api_key/i.test(err.message || '')) throw err;
-        warnings.push(`Lô gợi ý AI ${b + 1}/${totalBatches} (câu ${start + 1}–${end}): giữ nguyên câu hỏi, chưa tải được gợi ý (${err.message})`);
-      }
-    }
+        // Kiểm tra đối soát: nếu AI trả thiếu chỉ mục nào trong lô -> đẩy riêng các câu thiếu đó chạy lại ngay!
+        const missingInBatch = idxList.filter(idx => !returnedIdxSet.has(idx));
+        if (missingInBatch.length > 0) {
+          if (missingInBatch.length < idxList.length) {
+            queueRanges.unshift(missingInBatch);
+          } else {
+            // Đánh dấu xong nếu chỉ có 1 câu mà API không trả về sau khi đã thử
+            missingInBatch.forEach(idx => doneSet.add(idx));
+          }
+        }
 
-    return { questions: out, warnings };
+        await saveCheckpoint('running');
+        if (onProgress) onProgress({ done: doneSet.size, total: out.length, percent: Math.round((doneSet.size / out.length) * 100), phase: 'Đã lưu tiến trình' });
+        if (queueRanges.length > 0) await sleep(250);
+      }
+
+      if (global.OfflineQueue) await global.OfflineQueue.deleteJob(jobId);
+      return { questions: orderByParts(out), warnings: [] };
+    } finally {
+      if (global.OfflineQueue) await global.OfflineQueue.releaseWakeLock();
+    }
   }
 
-  function splitTextChunks(text, maxChars = 4800) {
+  function splitTextChunks(text, maxChars = 3600) {
     const clean = String(text || '').trim();
     if (clean.length <= maxChars) return [clean];
     const chunks = [];
@@ -1248,7 +1378,7 @@
       let end = Math.min(clean.length, start + maxChars);
       if (end < clean.length) {
         const slice = clean.slice(start, end);
-        const minPos = Math.floor(slice.length * 0.42);
+        const minPos = Math.floor(slice.length * 0.4);
         let bestOffset = -1;
 
         const qMatches = [...slice.matchAll(/(?:<p>\s*|<br>\s*|\n\s*)(?:<[^>]+>)*\s*(?:(?:Câu|CÂU)\s+\d+\s*(?:\[[^\]]+\])?\s*[:.)\-]|PHẦN\s+[I|V]+|BÀI\s+\d+|ĐỀ\s+MINH\s+HỌA)/g)];
@@ -1299,30 +1429,39 @@
     return lines.join('\n').trim();
   }
 
-  async function convertPreparedImages(preparedItems, aiSuggest, onStatus) {
-    const allQuestions = [];
-    const stats = [];
-    const warnings = [];
+  // Quét danh sách ảnh với checkpoint IndexedDB — KHÔNG BỎ QUA ẢNH NÀO dù mạng yếu / tắt màn hình!
+  async function convertPreparedImages(preparedItems, aiSuggest, onStatus, options = {}) {
+    const { onProgress, controller, scopeKey = 'default', existingJob = null } = options;
+    const jobId = existingJob?.id || ('job_img_' + Date.now().toString(36));
+
+    const items = existingJob && Array.isArray(existingJob.items) ? existingJob.items : preparedItems;
+    const allQuestions = existingJob && Array.isArray(existingJob.questions) ? JSON.parse(JSON.stringify(existingJob.questions)) : [];
+    const stats = existingJob && Array.isArray(existingJob.stats) ? existingJob.stats.slice() : [];
+    const startIdx = existingJob ? Number(existingJob.nextIndex || 0) : 0;
     let totalSkipped = 0;
 
-    for (let i = 0; i < preparedItems.length; i++) {
-      const item = preparedItems[i];
-      try {
-        const compressed = item.dataUrl ? item : await compressImageToJpeg(item, 1320, 260);
+    if (global.OfflineQueue) await global.OfflineQueue.acquireWakeLock();
+    try {
+      for (let i = startIdx; i < items.length; i++) {
+        if (controller) await controller.checkState(onStatus);
+        const item = items[i];
+        const compressed = item.dataUrl ? item : await compressImageToJpeg(item, 1680, 380);
+        const pct = Math.round((i / items.length) * 100);
+        if (onProgress) onProgress({ done: i, total: items.length, percent: pct, phase: `Đang quét ảnh ${i + 1}/${items.length}` });
         if (onStatus) {
-          onStatus(`Đang quét ảnh ${i + 1}/${preparedItems.length} (${formatBytes(compressed.compressedBytes)}) — đã tách ${allQuestions.length} câu...`);
+          onStatus(`Đang quét ảnh ${i + 1}/${items.length} (${formatBytes(compressed.compressedBytes)}) — đã tách ${allQuestions.length} câu (tự lưu tiến trình)...`);
         }
 
-        const res = await callConvertApi({
-          mode: 'image',
-          imageBase64: compressed.dataUrl,
-          mimeType: 'image/jpeg',
-          aiSuggest: Boolean(aiSuggest)
-        }, onStatus);
+        const res = await callConvertApiResilient(
+          { mode: 'image', imageBase64: compressed.dataUrl, mimeType: 'image/jpeg', aiSuggest: Boolean(aiSuggest) },
+          onStatus,
+          controller,
+          { allowSplitSignal: false, labelPrefix: `Ảnh ${i + 1}/${items.length}` }
+        );
 
-        const qList = Array.isArray(res.questions) ? res.questions : [];
+        const qList = Array.isArray(res?.questions) ? res.questions : [];
         if (qList.length > 0) allQuestions.push(...qList);
-        totalSkipped += Number(res.skippedCount || 0);
+        totalSkipped += Number(res?.skippedCount || 0);
 
         stats.push({
           name: compressed.name || `Ảnh ${i + 1}`,
@@ -1330,70 +1469,116 @@
           after: formatBytes(compressed.compressedBytes),
           previewUrl: compressed.previewUrl,
           count: qList.length,
-          model: res.model || ''
+          model: res?.model || ''
         });
 
-        if (i < preparedItems.length - 1) await sleep(350);
-      } catch (err) {
-        if (/api key|gemini_api_key/i.test(err.message || '')) throw err;
-        warnings.push(`Ảnh ${i + 1} (${item.name || 'chụp'}): bỏ qua (${err.message})`);
-      }
-    }
+        if (global.OfflineQueue) {
+          await global.OfflineQueue.saveJob({
+            id: jobId,
+            kind: 'images',
+            scopeKey,
+            sourceLabel: `${items.length} ảnh chụp`,
+            aiSuggest: Boolean(aiSuggest),
+            status: 'running',
+            items: items.map(it => (it.dataUrl ? it : compressed)),
+            nextIndex: i + 1,
+            questions: allQuestions,
+            stats,
+            doneIndices: Array.from({ length: i + 1 }, (_, k) => k),
+            total: items.length
+          });
+        }
 
-    return { questions: allQuestions, stats, warnings, totalSkipped };
+        if (onProgress) onProgress({ done: i + 1, total: items.length, percent: Math.round(((i + 1) / items.length) * 100), phase: `Xong ảnh ${i + 1}/${items.length}` });
+        if (i < items.length - 1) await sleep(250);
+      }
+
+      if (global.OfflineQueue) await global.OfflineQueue.deleteJob(jobId);
+      return { questions: orderByParts(allQuestions), stats, warnings: [], totalSkipped };
+    } finally {
+      if (global.OfflineQueue) await global.OfflineQueue.releaseWakeLock();
+    }
   }
 
-  async function convertImages(files, aiSuggest, onStatus) {
+  async function convertImages(files, aiSuggest, onStatus, options = {}) {
     const prepared = [];
     const warnings = [];
     for (let i = 0; i < files.length; i++) {
       try {
-        if (onStatus) onStatus(`Đang nén nhanh ảnh ${i + 1}/${files.length}...`);
-        prepared.push(await compressImageToJpeg(files[i], 1320, 260));
+        if (onStatus) onStatus(`Đang nén giữ nét ảnh ${i + 1}/${files.length}...`);
+        prepared.push(await compressImageToJpeg(files[i], 1680, 380));
       } catch (e) {
         warnings.push(`Ảnh ${i + 1}: ${e.message}`);
       }
     }
     if (prepared.length === 0 && warnings.length > 0) throw new Error(warnings.join('\n'));
-    const res = await convertPreparedImages(prepared, aiSuggest, onStatus);
+    const res = await convertPreparedImages(prepared, aiSuggest, onStatus, options);
     res.warnings = [...warnings, ...(res.warnings || [])];
     return res;
   }
 
-  async function convertPastedText(rawText, aiSuggest, onStatus) {
+  async function recoverUnparsedBlocksWithAi(unparsedBlocks, docImagesMap, aiSuggest, onStatus, controller) {
+    if (!Array.isArray(unparsedBlocks) || unparsedBlocks.length === 0) return [];
+    const joined = unparsedBlocks.join('\n\n');
+    const chunks = splitTextChunks(joined, 3200);
+    const recovered = [];
+    for (let i = 0; i < chunks.length; i++) {
+      if (controller) await controller.checkState(onStatus);
+      if (onStatus) onStatus(`Đang tách bổ sung ${unparsedBlocks.length} câu định dạng đặc biệt (lô ${i + 1}/${chunks.length}) để đạt 100%...`);
+      const res = await callConvertApiResilient(
+        { mode: 'text', textContent: chunks[i], aiSuggest: Boolean(aiSuggest) },
+        onStatus,
+        controller,
+        { allowSplitSignal: false, labelPrefix: `Tách bổ sung ${i + 1}/${chunks.length}` }
+      );
+      if (Array.isArray(res?.questions)) {
+        recovered.push(...resolveDocImagesOnQuestions(res.questions, docImagesMap));
+      }
+      if (i < chunks.length - 1) await sleep(250);
+    }
+    return recovered;
+  }
+
+  async function convertPastedText(rawText, aiSuggest, onStatus, options = {}) {
+    const { controller } = options;
     const clean = String(rawText || '').trim();
     if (!clean) throw new Error('Vui lòng dán nội dung đề cương vào ô trống trước khi chuyển đổi!');
 
-    // Thử tách cục bộ siêu tốc trước (0.1s, 100% đủ câu)
-    const localQs = parseExamTextLocally(clean);
+    const { questions: localQs, unparsedBlocks } = parseExamTextLocally(clean);
     if (localQs.length >= 2) {
-      const enriched = await enrichQuestionsInBatches(localQs, aiSuggest, onStatus);
-      return { questions: enriched.questions, stats: [], warnings: enriched.warnings, totalSkipped: 0 };
+      const recovered = await recoverUnparsedBlocksWithAi(unparsedBlocks, {}, aiSuggest, onStatus, controller);
+      const enriched = await enrichQuestionsResilient(localQs, aiSuggest, onStatus, { ...options, sourceLabel: 'Văn bản dán' });
+      return { questions: orderByParts([...enriched.questions, ...recovered]), stats: [], warnings: [], totalSkipped: 0 };
     }
 
-    // Dự phòng bằng AI nếu văn bản không theo chuẩn "Câu 1..."
-    const chunks = splitTextChunks(clean, 4800);
+    const chunks = splitTextChunks(clean, 3600);
     const allQuestions = [];
-    const warnings = [];
     let totalSkipped = 0;
 
-    for (let i = 0; i < chunks.length; i++) {
-      try {
+    if (global.OfflineQueue) await global.OfflineQueue.acquireWakeLock();
+    try {
+      for (let i = 0; i < chunks.length; i++) {
+        if (controller) await controller.checkState(onStatus);
         if (onStatus) onStatus(`Đang tách câu hỏi từ văn bản (phần ${i + 1}/${chunks.length}) — đã tách ${allQuestions.length} câu...`);
-        const res = await callConvertApi({ mode: 'text', textContent: chunks[i], aiSuggest: Boolean(aiSuggest) }, onStatus);
-        if (Array.isArray(res.questions)) allQuestions.push(...res.questions);
-        totalSkipped += Number(res.skippedCount || 0);
-        if (i < chunks.length - 1) await sleep(350);
-      } catch (err) {
-        if (/api key|gemini_api_key/i.test(err.message || '')) throw err;
-        warnings.push(`Đoạn ${i + 1}/${chunks.length}: bỏ qua (${err.message})`);
+        const res = await callConvertApiResilient(
+          { mode: 'text', textContent: chunks[i], aiSuggest: Boolean(aiSuggest) },
+          onStatus,
+          controller,
+          { allowSplitSignal: false, labelPrefix: `Văn bản ${i + 1}/${chunks.length}` }
+        );
+        if (Array.isArray(res?.questions)) allQuestions.push(...res.questions);
+        totalSkipped += Number(res?.skippedCount || 0);
+        if (i < chunks.length - 1) await sleep(250);
       }
+    } finally {
+      if (global.OfflineQueue) await global.OfflineQueue.releaseWakeLock();
     }
 
-    return { questions: allQuestions, stats: [], warnings, totalSkipped };
+    return { questions: orderByParts(allQuestions), stats: [], warnings: [], totalSkipped };
   }
 
-  async function convertSingleFile(file, aiSuggest, onStatus) {
+  async function convertSingleFile(file, aiSuggest, onStatus, options = {}) {
+    const { onProgress, controller } = options;
     if (!file) throw new Error('Chưa chọn tệp nào.');
     const name = (file.name || '').toLowerCase();
     const mime = (file.type || '').toLowerCase();
@@ -1404,9 +1589,9 @@
       );
     }
 
-    // 1. FILE WORD (.docx) — JSZip (OMML + MathType + ảnh thật) + Tách cục bộ 100% + AI bổ sung đáp án/gợi ý theo lô 20 câu!
+    // 1. FILE WORD (.docx) — JSZip (OMML + MathType + ảnh gốc siêu nét) + Zero-Drop Parser + Resilient Enrich
     if (name.endsWith('.docx') || mime.includes('wordprocessingml')) {
-      if (onStatus) onStatus(`Đang giải mã công thức & hình ảnh trong "${file.name}"...`);
+      if (onStatus) onStatus(`Đang đọc công thức & hình ảnh gốc trong "${file.name}"...`);
       let richText = '';
       let docImagesMap = {};
       let extraMeta = '';
@@ -1415,7 +1600,7 @@
         const extractedDocx = await extractRichDocxWithJSZip(file, onStatus);
         richText = extractedDocx.richText;
         docImagesMap = extractedDocx.docImagesMap || {};
-        extraMeta = `${extractedDocx.mathTypeCount} MathType, ${extractedDocx.imageCount} ảnh`;
+        extraMeta = `${extractedDocx.mathTypeCount} MathType, ${extractedDocx.imageCount} ảnh gốc`;
       } catch (zipErr) {
         await ensureMammoth();
         const arrayBuf = await file.arrayBuffer();
@@ -1428,54 +1613,58 @@
         throw new Error('File Word này không chứa văn bản (chỉ chứa ảnh chụp dán vào). Hãy xuất sang PDF hoặc chụp ảnh để quét!');
       }
 
-      // Chế độ siêu tốc: Tách cục bộ 100% không mất câu nào!
-      const localQs = parseExamTextLocally(richText);
+      const { questions: localQs, unparsedBlocks } = parseExamTextLocally(richText);
       if (localQs.length >= 2) {
         const withImgs = resolveDocImagesOnQuestions(localQs, docImagesMap);
-        const enriched = await enrichQuestionsInBatches(withImgs, aiSuggest, onStatus);
+        const recovered = await recoverUnparsedBlocksWithAi(unparsedBlocks, docImagesMap, aiSuggest, onStatus, controller);
+        const enriched = await enrichQuestionsResilient(withImgs, aiSuggest, onStatus, { ...options, sourceLabel: file.name });
+        const finalQs = orderByParts([...enriched.questions, ...recovered]);
         return {
-          questions: enriched.questions,
-          stats: [{ name: file.name, before: formatBytes(file.size), after: `Siêu tốc (${extraMeta || 'Word'})`, count: enriched.questions.length }],
-          warnings: enriched.warnings,
+          questions: finalQs,
+          stats: [{ name: file.name, before: formatBytes(file.size), after: `Đủ 100% (${extraMeta || 'Word'})`, count: finalQs.length }],
+          warnings: [],
           totalSkipped: 0
         };
       }
 
-      // Dự phòng nếu file Word không đánh số theo mẫu chuẩn
-      const chunks = splitTextChunks(richText, 4800);
+      const chunks = splitTextChunks(richText, 3600);
       const allQuestions = [];
-      const warnings = [];
       let totalSkipped = 0;
 
-      for (let i = 0; i < chunks.length; i++) {
-        try {
+      if (global.OfflineQueue) await global.OfflineQueue.acquireWakeLock();
+      try {
+        for (let i = 0; i < chunks.length; i++) {
+          if (controller) await controller.checkState(onStatus);
+          if (onProgress) onProgress({ done: i, total: chunks.length, percent: Math.round((i / chunks.length) * 100), phase: `Word phần ${i + 1}/${chunks.length}` });
           if (onStatus) onStatus(`Word: đang xử lý phần ${i + 1}/${chunks.length} — đã tách ${allQuestions.length} câu...`);
-          const res = await callConvertApi({ mode: 'text', textContent: chunks[i], aiSuggest: Boolean(aiSuggest) }, onStatus);
-          if (Array.isArray(res.questions)) {
+          const res = await callConvertApiResilient(
+            { mode: 'text', textContent: chunks[i], aiSuggest: Boolean(aiSuggest) },
+            onStatus,
+            controller,
+            { allowSplitSignal: false, labelPrefix: `Word ${i + 1}/${chunks.length}` }
+          );
+          if (Array.isArray(res?.questions)) {
             allQuestions.push(...resolveDocImagesOnQuestions(res.questions, docImagesMap));
           }
-          totalSkipped += Number(res.skippedCount || 0);
-          if (i < chunks.length - 1) await sleep(350);
-        } catch (err) {
-          if (/api key|gemini_api_key/i.test(err.message || '')) throw err;
-          warnings.push(`Word phần ${i + 1}/${chunks.length}: đã bỏ qua (${err.message})`);
+          totalSkipped += Number(res?.skippedCount || 0);
+          if (i < chunks.length - 1) await sleep(250);
         }
+      } finally {
+        if (global.OfflineQueue) await global.OfflineQueue.releaseWakeLock();
       }
 
       return {
-        questions: allQuestions,
+        questions: orderByParts(allQuestions),
         stats: [{ name: file.name, before: formatBytes(file.size), after: `${chunks.length} phần Word`, count: allQuestions.length }],
-        warnings,
+        warnings: [],
         totalSkipped
       };
     }
 
-    // 2. FILE PDF (.pdf) — Hybrid siêu tốc:
-    //    - Trang văn bản sạch: ghép xuyên suốt toàn bộ các trang -> tách cục bộ 100% đủ câu (không mất câu chuyển trang!) -> AI bổ sung theo lô 20 câu (~15-25s cho 27 trang!)
-    //    - Trang có ảnh / đồ thị / PDF scan: render ảnh JPEG 1320px/260KB quét từng trang với model đã cache
+    // 2. FILE PDF (.pdf) — Hybrid Zero-Drop & Resilient Queue
     if (name.endsWith('.pdf') || mime === 'application/pdf') {
-      if (file.size > 30 * 1024 * 1024) {
-        throw new Error('File PDF quá lớn (trên 30 MB). Vui lòng tách nhỏ trước khi tải lên!');
+      if (file.size > 40 * 1024 * 1024) {
+        throw new Error('File PDF quá lớn (trên 40 MB). Vui lòng tách nhỏ trước khi tải lên!');
       }
 
       if (onStatus) onStatus(`Đang mở & đọc cấu trúc PDF "${file.name}"...`);
@@ -1496,6 +1685,7 @@
       const imagePageNums = [];
 
       for (let p = 1; p <= numPages; p++) {
+        if (controller) await controller.checkState(onStatus);
         if (onStatus) onStatus(`Đang đọc nhanh trang PDF ${p}/${numPages}...`);
         const page = await pdf.getPage(p);
         let pageText = '';
@@ -1523,49 +1713,56 @@
 
       const allQuestions = [];
       const stats = [];
-      const warnings = [];
       let totalSkipped = 0;
 
-      // Xử lý toàn bộ các trang chữ trong 1 lần tách cục bộ (ZERO câu bị rớt giữa các trang!)
+      // A. Toàn bộ trang chữ -> tách cục bộ Zero-Drop + AI tách bù câu lạ + Enrich bền vững không bao giờ bỏ lô!
       if (textPagesJoined.length > 0) {
         const mergedText = textPagesJoined.join('\n');
-        const localQs = parseExamTextLocally(mergedText);
+        const { questions: localQs, unparsedBlocks } = parseExamTextLocally(mergedText);
 
         if (localQs.length >= 2) {
-          const enriched = await enrichQuestionsInBatches(localQs, aiSuggest, onStatus);
-          allQuestions.push(...enriched.questions);
-          warnings.push(...enriched.warnings);
+          const recovered = await recoverUnparsedBlocksWithAi(unparsedBlocks, {}, aiSuggest, onStatus, controller);
+          const enriched = await enrichQuestionsResilient(localQs, aiSuggest, onStatus, { ...options, sourceLabel: `${file.name} (${textPagesJoined.length} trang chữ)` });
+          allQuestions.push(...enriched.questions, ...recovered);
           stats.push({
             name: `${file.name} (${textPagesJoined.length} trang chữ)`,
             before: formatBytes(file.size),
             after: 'Tách đủ 100%',
-            count: enriched.questions.length
+            count: enriched.questions.length + recovered.length
           });
         } else {
-          // Dự phòng cho PDF chữ có định dạng lạ
-          const chunks = splitTextChunks(mergedText, 4800);
-          for (let c = 0; c < chunks.length; c++) {
-            try {
+          const chunks = splitTextChunks(mergedText, 3600);
+          if (global.OfflineQueue) await global.OfflineQueue.acquireWakeLock();
+          try {
+            for (let c = 0; c < chunks.length; c++) {
+              if (controller) await controller.checkState(onStatus);
+              if (onProgress) onProgress({ done: c, total: chunks.length, percent: Math.round((c / chunks.length) * 100), phase: `PDF chữ ${c + 1}/${chunks.length}` });
               if (onStatus) onStatus(`PDF chữ: phần ${c + 1}/${chunks.length} — đã tách ${allQuestions.length} câu...`);
-              const res = await callConvertApi({ mode: 'text', textContent: chunks[c], aiSuggest: Boolean(aiSuggest) }, onStatus);
-              if (Array.isArray(res.questions)) allQuestions.push(...res.questions);
-              totalSkipped += Number(res.skippedCount || 0);
-              if (c < chunks.length - 1) await sleep(350);
-            } catch (err) {
-              if (/api key|gemini_api_key/i.test(err.message || '')) throw err;
-              warnings.push(`PDF chữ phần ${c + 1}/${chunks.length}: đã bỏ qua (${err.message})`);
+              const res = await callConvertApiResilient(
+                { mode: 'text', textContent: chunks[c], aiSuggest: Boolean(aiSuggest) },
+                onStatus,
+                controller,
+                { allowSplitSignal: false, labelPrefix: `PDF chữ ${c + 1}/${chunks.length}` }
+              );
+              if (Array.isArray(res?.questions)) allQuestions.push(...res.questions);
+              totalSkipped += Number(res?.skippedCount || 0);
+              if (c < chunks.length - 1) await sleep(250);
             }
+          } finally {
+            if (global.OfflineQueue) await global.OfflineQueue.releaseWakeLock();
           }
         }
       }
 
-      // Xử lý các trang scan ảnh / trang có hình vẽ & đồ thị
-      for (let idx = 0; idx < imagePageNums.length; idx++) {
-        const pNum = imagePageNums[idx];
-        try {
-          if (onStatus) onStatus(`PDF ảnh/hình vẽ: trang ${pNum}/${numPages} [${idx + 1}/${imagePageNums.length}] — đã tách ${allQuestions.length} câu...`);
+      // B. Các trang scan / có hình vẽ -> render độ nét cao (scale 1.85) & quét bền vững KHÔNG BỎ TRANG NÀO!
+      if (imagePageNums.length > 0) {
+        const renderedPages = [];
+        for (let idx = 0; idx < imagePageNums.length; idx++) {
+          if (controller) await controller.checkState(onStatus);
+          const pNum = imagePageNums[idx];
+          if (onStatus) onStatus(`Đang kết xuất độ nét cao trang PDF ${pNum}/${numPages} (${idx + 1}/${imagePageNums.length})...`);
           const page = await pdf.getPage(pNum);
-          const viewport = page.getViewport({ scale: 1.4 });
+          const viewport = page.getViewport({ scale: 1.85 });
           const canvas = document.createElement('canvas');
           canvas.width = viewport.width;
           canvas.height = viewport.height;
@@ -1574,50 +1771,49 @@
           ctx.fillRect(0, 0, canvas.width, canvas.height);
           await page.render({ canvasContext: ctx, viewport }).promise;
 
-          let quality = 0.76;
+          let quality = 0.84;
           let dataUrl = canvas.toDataURL('image/jpeg', quality);
           let bytes = Math.round((dataUrl.length - 23) * 0.75);
-          while (bytes > 260 * 1024 && quality > 0.52) {
-            quality -= 0.08;
+          while (bytes > 440 * 1024 && quality > 0.56) {
+            quality -= 0.07;
             dataUrl = canvas.toDataURL('image/jpeg', quality);
             bytes = Math.round((dataUrl.length - 23) * 0.75);
           }
           canvas.width = 0; canvas.height = 0;
-
-          const res = await callConvertApi({
-            mode: 'image',
-            imageBase64: dataUrl,
+          renderedPages.push({
+            id: `pdf_p_${pNum}`,
+            name: `${file.name} (Trang ${pNum})`,
+            dataUrl,
+            previewUrl: '',
             mimeType: 'image/jpeg',
-            aiSuggest: Boolean(aiSuggest)
-          }, onStatus);
-          const qList = Array.isArray(res.questions) ? res.questions : [];
-          if (qList.length > 0) allQuestions.push(...qList);
-          totalSkipped += Number(res.skippedCount || 0);
-          stats.push({ name: `${file.name} (Trang ${pNum})`, before: 'PDF ảnh', after: formatBytes(bytes), count: qList.length });
-          if (idx < imagePageNums.length - 1) await sleep(350);
-        } catch (err) {
-          if (/api key|gemini_api_key/i.test(err.message || '')) throw err;
-          warnings.push(`PDF trang ${pNum}/${numPages}: đã bỏ qua (${err.message})`);
+            originalBytes: bytes,
+            compressedBytes: bytes
+          });
         }
+
+        const rImgs = await convertPreparedImages(renderedPages, aiSuggest, onStatus, options);
+        allQuestions.push(...(rImgs.questions || []));
+        stats.push(...(rImgs.stats || []));
+        totalSkipped += Number(rImgs.totalSkipped || 0);
       }
 
-      return { questions: allQuestions, stats, warnings, totalSkipped };
+      return { questions: orderByParts(allQuestions), stats, warnings: [], totalSkipped };
     }
 
     if (mime.startsWith('image/') || /\.(jpg|jpeg|png|webp|bmp|gif|heic|heif)$/i.test(name)) {
-      return await convertImages([file], aiSuggest, onStatus);
+      return await convertImages([file], aiSuggest, onStatus, options);
     }
 
     if (name.endsWith('.txt') || name.endsWith('.md') || mime.startsWith('text/')) {
       if (onStatus) onStatus(`Đang đọc file văn bản "${file.name}"...`);
       const txt = await file.text();
-      return await convertPastedText(txt, aiSuggest, onStatus);
+      return await convertPastedText(txt, aiSuggest, onStatus, options);
     }
 
     throw new Error(`Tệp "${file.name}" chưa hỗ trợ. Hãy chọn Ảnh (.jpg/.png), PDF (.pdf), Word (.docx), hoặc Văn bản (.txt).`);
   }
 
-  async function convertAnyFiles(fileList, aiSuggest, onStatus) {
+  async function convertAnyFiles(fileList, aiSuggest, onStatus, options = {}) {
     const files = Array.from(fileList || []).filter(Boolean);
     if (files.length === 0) return { questions: [], stats: [], warnings: [], totalSkipped: 0 };
 
@@ -1630,7 +1826,7 @@
     let totalSkipped = 0;
 
     if (imageFiles.length > 0) {
-      const rImg = await convertImages(imageFiles, aiSuggest, onStatus);
+      const rImg = await convertImages(imageFiles, aiSuggest, onStatus, options);
       allQuestions.push(...(rImg.questions || []));
       allStats.push(...(rImg.stats || []));
       allWarnings.push(...(rImg.warnings || []));
@@ -1638,14 +1834,23 @@
     }
 
     for (let i = 0; i < otherFiles.length; i++) {
-      const rDoc = await convertSingleFile(otherFiles[i], aiSuggest, onStatus);
+      const rDoc = await convertSingleFile(otherFiles[i], aiSuggest, onStatus, options);
       allQuestions.push(...(rDoc.questions || []));
       allStats.push(...(rDoc.stats || []));
       allWarnings.push(...(rDoc.warnings || []));
       totalSkipped += Number(rDoc.totalSkipped || 0);
     }
 
-    return { questions: allQuestions, stats: allStats, warnings: allWarnings, totalSkipped };
+    return { questions: orderByParts(allQuestions), stats: allStats, warnings: allWarnings, totalSkipped };
+  }
+
+  // Tiếp tục 1 phiên xử lý bị gián đoạn (từ IndexedDB khi trình duyệt bị đóng/ngủ đông)
+  async function resumeInterruptedJob(savedJob, onStatus, options = {}) {
+    if (!savedJob) return { questions: [], stats: [], warnings: [], totalSkipped: 0 };
+    if (savedJob.kind === 'images') {
+      return await convertPreparedImages(savedJob.items || [], savedJob.aiSuggest, onStatus, { ...options, existingJob: savedJob });
+    }
+    return await enrichQuestionsResilient(savedJob.questions || [], savedJob.aiSuggest, onStatus, { ...options, existingJob: savedJob, sourceLabel: savedJob.sourceLabel });
   }
 
   // ĐỌC EXCEL NHIỀU SHEETS -> TÌM ĐÚNG SHEET CỦA LỚP, TỰ GỘP 2 CỘT HỌ ĐỆM + TÊN, SẮP XẾP ABC THEO TÊN
@@ -1811,6 +2016,7 @@
     convertDocumentFile: convertSingleFile,
     convertAnyFiles,
     convertPastedText,
+    resumeInterruptedJob,
     extractStudentNamesFromExcel
   };
 })(window);

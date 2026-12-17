@@ -44,8 +44,16 @@
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
 
+  <script src="/js/offline-queue.js"></script>
   <script src="/js/quiz-template.js"></script>
   <script src="/js/doc-processor.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/sw.js").catch(function () {});
+      });
+    }
+  </script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap');
     html { font-size: 112%; -webkit-font-smoothing: antialiased; }
@@ -286,6 +294,21 @@
       const [editingSvgIdx, setEditingSvgIdx] = useState(null);
       const [busy, setBusy] = useState(false);
       const [statusText, setStatusText] = useState('');
+      const [progress, setProgress] = useState({ done: 0, total: 0, percent: 0, phase: '' });
+      const [paused, setPaused] = useState(false);
+      const [interruptedJob, setInterruptedJob] = useState(null);
+      const jobCtrlRef = useRef(null);
+
+      // Kiểm tra xem có phiên quét bị gián đoạn (do tắt trình duyệt / mất mạng) lưu trong IndexedDB không
+      useEffect(() => {
+        let alive = true;
+        if (window.OfflineQueue && window.OfflineQueue.getLatestActiveJob) {
+          window.OfflineQueue.getLatestActiveJob(createDraftKey).then(job => {
+            if (alive && job) setInterruptedJob(job);
+          }).catch(() => {});
+        }
+        return () => { alive = false; };
+      }, [createDraftKey]);
       const [scanLogs, setScanLogs] = useState([]);
       const [saving, setSaving] = useState(false);
       const [showPasteBox, setShowPasteBox] = useState(false);
@@ -390,21 +413,89 @@
         if (galleryInputRef.current) galleryInputRef.current.value = '';
       };
 
+      const beginResilientJob = () => {
+        const ctrl = window.OfflineQueue ? window.OfflineQueue.createJobController() : null;
+        jobCtrlRef.current = ctrl;
+        setPaused(false);
+        setProgress({ done: 0, total: 0, percent: 0, phase: '' });
+        setBusy(true);
+        return ctrl;
+      };
+
+      const endResilientJob = () => {
+        jobCtrlRef.current = null;
+        setPaused(false);
+        setBusy(false);
+        setStatusText('');
+        setProgress({ done: 0, total: 0, percent: 0, phase: '' });
+      };
+
+      const togglePauseJob = () => {
+        const ctrl = jobCtrlRef.current;
+        if (!ctrl) return;
+        if (ctrl.isPaused()) {
+          ctrl.resume();
+          setPaused(false);
+          setStatusText('▶ Đã tiếp tục trích xuất...');
+        } else {
+          ctrl.pause();
+          setPaused(true);
+          setStatusText('⏸ Đang tạm dừng — bấm Tiếp tục để chạy nốt.');
+        }
+      };
+
+      const cancelActiveJob = () => {
+        const ctrl = jobCtrlRef.current;
+        if (ctrl) ctrl.cancel();
+      };
+
+      const handleResumeInterruptedJob = async () => {
+        if (!interruptedJob || !window.DocProcessor.resumeInterruptedJob) return;
+        const job = interruptedJob;
+        const ctrl = beginResilientJob();
+        setStatusText(`Đang khôi phục phiên quét "${job.label || 'tài liệu'}"...`);
+        try {
+          const result = await window.DocProcessor.resumeInterruptedJob(job, setStatusText, {
+            onProgress: setProgress,
+            controller: ctrl,
+            scopeKey: createDraftKey
+          });
+          setInterruptedJob(null);
+          processExtractedResult(result, `"${job.label || 'phiên khôi phục'}"`);
+        } catch (err) {
+          if (err && err.code === 'USER_CANCELLED') {
+            showNotice('Đã dừng quét', 'Em đã dừng phiên khôi phục. Dữ liệu dở vẫn được giữ an toàn nếu muốn tiếp tục sau.');
+          } else {
+            showNotice('Lỗi khôi phục', err.message || 'Chưa thể khôi phục phiên quét này.');
+          }
+        } finally {
+          endResilientJob();
+        }
+      };
+
       // Bấm quét toàn bộ danh sách ảnh trong hàng đợi
       const scanQueuedImages = async () => {
         if (queuedImages.length === 0) return;
-        setBusy(true);
+        const ctrl = beginResilientJob();
         const batch = queuedImages.slice();
         setStatusText(`Đang quét ${batch.length} ảnh đề cương...`);
         try {
-          const result = await window.DocProcessor.convertPreparedImages(batch, aiSuggest, setStatusText);
+          const result = await window.DocProcessor.convertPreparedImages(batch, aiSuggest, setStatusText, {
+            onProgress: setProgress,
+            controller: ctrl,
+            scopeKey: createDraftKey
+          });
           setQueuedImages([]);
+          setInterruptedJob(null);
           processExtractedResult(result, `${batch.length} ảnh chụp`);
         } catch (err) {
-          showNotice('Lỗi quét ảnh', err.message || 'Không thể chuyển đổi ảnh lúc này.');
+          if (err && err.code === 'USER_CANCELLED') {
+            showNotice('Đã hủy quét', 'Em đã dừng quá trình quét ảnh.');
+          } else {
+            showNotice('Lỗi quét ảnh', err.message || 'Không thể chuyển đổi ảnh lúc này.');
+          }
         } finally {
-          setBusy(false);
-          setStatusText('');
+          endResilientJob();
         }
       };
 
@@ -423,16 +514,24 @@
           const autoTitle = files[0].name.replace(/\.(pdf|docx?|txt|md|jpg|jpeg|png|webp)$/i, '').trim();
           if (autoTitle) setTitle(autoTitle);
         }
-        setBusy(true);
+        const ctrl = beginResilientJob();
         setStatusText(`Đang đọc ${files.length} tệp từ thiết bị...`);
         try {
-          const result = await window.DocProcessor.convertAnyFiles(files, aiSuggest, setStatusText);
+          const result = await window.DocProcessor.convertAnyFiles(files, aiSuggest, setStatusText, {
+            onProgress: setProgress,
+            controller: ctrl,
+            scopeKey: createDraftKey
+          });
+          setInterruptedJob(null);
           processExtractedResult(result, files.length === 1 ? `"${files[0].name}"` : `${files.length} tệp`);
         } catch (err) {
-          showNotice('Lỗi tải tài liệu', err.message || 'Không thể chuyển đổi tệp này.');
+          if (err && err.code === 'USER_CANCELLED') {
+            showNotice('Đã dừng trích xuất', 'Em đã dừng quá trình tải tài liệu.');
+          } else {
+            showNotice('Lỗi tải tài liệu', err.message || 'Không thể chuyển đổi tệp này.');
+          }
         } finally {
-          setBusy(false);
-          setStatusText('');
+          endResilientJob();
           if (docInputRef.current) docInputRef.current.value = '';
         }
       };
@@ -442,20 +541,28 @@
           showNotice('Chưa có nội dung', 'Em hãy dán văn bản đề cương vào khung bên trên trước nhé!');
           return;
         }
-        setBusy(true);
+        const ctrl = beginResilientJob();
         setStatusText('Đang trích xuất câu hỏi từ văn bản dán...');
         try {
-          const result = await window.DocProcessor.convertPastedText(pastedText, aiSuggest, setStatusText);
+          const result = await window.DocProcessor.convertPastedText(pastedText, aiSuggest, setStatusText, {
+            onProgress: setProgress,
+            controller: ctrl,
+            scopeKey: createDraftKey
+          });
+          setInterruptedJob(null);
           processExtractedResult(result, 'văn bản dán');
           if ((result.questions || []).length > 0) {
             setPastedText('');
             setShowPasteBox(false);
           }
         } catch (err) {
-          showNotice('Lỗi chuyển đổi văn bản', err.message || 'Không chuyển đổi được nội dung.');
+          if (err && err.code === 'USER_CANCELLED') {
+            showNotice('Đã dừng trích xuất', 'Em đã dừng quá trình chuyển đổi văn bản.');
+          } else {
+            showNotice('Lỗi chuyển đổi văn bản', err.message || 'Không chuyển đổi được nội dung.');
+          }
         } finally {
-          setBusy(false);
-          setStatusText('');
+          endResilientJob();
         }
       };
 
@@ -529,9 +636,10 @@
         const subjMeta = allSubjects.find(s => s.name.toLowerCase() === finalSubjectName.toLowerCase()) || { name: finalSubjectName, icon: 'book-open', color: 'teal' };
 
         // Sắp xếp chuẩn: Phần I (mcq) -> Phần II (tf) -> Phần III (short)
+        // Quy tắc chặt: Phần I & II chỉ giữ gợi ý (hint), Phần III giữ cả gợi ý và lời giải ngắn gọn (solution)
         const orderedQuestions = [
-          ...questions.filter(q => q.type !== 'tf' && q.type !== 'short'),
-          ...questions.filter(q => q.type === 'tf'),
+          ...questions.filter(q => q.type !== 'tf' && q.type !== 'short').map(q => ({ ...q, solution: '' })),
+          ...questions.filter(q => q.type === 'tf').map(q => ({ ...q, solution: '' })),
           ...questions.filter(q => q.type === 'short')
         ];
 
@@ -772,18 +880,20 @@
                   className="w-full bg-white border border-amber-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 outline-none"
                 />
               </div>
-              <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-2.5">
-                <label className="text-[10px] font-black uppercase text-emerald-800 block mb-1">
-                  📖 Lời giải ngắn gọn (để trống nếu câu lý thuyết đơn giản; chỉ hiện sau khi nộp bài):
-                </label>
-                <textarea
-                  rows={2}
-                  value={q.solution || ''}
-                  onChange={e => updateQuestion(origIdx, { solution: e.target.value })}
-                  placeholder="Lời giải chi tiết từng bước (hỗ trợ công thức toán $...$)..."
-                  className="w-full bg-white border border-emerald-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 outline-none"
-                />
-              </div>
+              {isShort && (
+                <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-2.5">
+                  <label className="text-[10px] font-black uppercase text-emerald-800 block mb-1">
+                    📖 Lời giải ngắn gọn Phần III (chỉ hiện sau khi học sinh bấm Nộp bài):
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={q.solution || ''}
+                    onChange={e => updateQuestion(origIdx, { solution: e.target.value })}
+                    placeholder="Lời giải ngắn gọn, rõ từng bước (hỗ trợ công thức toán $...$)..."
+                    className="w-full bg-white border border-emerald-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 outline-none"
+                  />
+                </div>
+              )}
             </div>
           </div>
         );
@@ -827,6 +937,33 @@
                 </button>
               )}
             </div>
+
+            {interruptedJob && !busy && (
+              <div className="mb-4 p-4 rounded-2xl bg-teal-50 border-2 border-teal-400 flex flex-wrap items-center justify-between gap-3">
+                <div className="text-xs font-bold text-teal-950">
+                  🔄 Phát hiện phiên trích xuất bị ngắt mạng/tắt màn hình giữa chừng: <strong>"{interruptedJob.label || 'Tài liệu'}"</strong> ({interruptedJob.completedBatches || 0}/{interruptedJob.totalBatches || '?'} lô đã xong). Không bị mất câu nào — bấm để chạy tiếp ngay!
+                </div>
+                <div className="flex gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={handleResumeInterruptedJob}
+                    className="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-black text-xs uppercase shadow-sm"
+                  >
+                    ▶ Tiếp tục quét nốt
+                  </button>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      try { await window.OfflineQueue?.deleteJob(interruptedJob.id); } catch (e) {}
+                      setInterruptedJob(null);
+                    }}
+                    className="px-3 py-2 rounded-xl bg-white border border-teal-300 text-teal-900 font-bold text-xs"
+                  >
+                    Bỏ qua
+                  </button>
+                </div>
+              </div>
+            )}
 
             {!isAppendMode && pendingDraft && questions.length === 0 && (
               <div className="mb-5 p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 flex flex-wrap items-center justify-between gap-3">
@@ -1076,9 +1213,48 @@
             )}
 
             {busy && (
-              <div className="mt-4 p-4 rounded-2xl bg-teal-50 border-2 border-teal-300 flex items-center gap-3">
-                <div className="w-7 h-7 border-4 border-teal-600 border-t-transparent rounded-full animate-spin shrink-0"></div>
-                <div className="text-xs sm:text-sm font-extrabold text-teal-900">{statusText || 'Đang xử lý...'}</div>
+              <div className="mt-4 p-4 rounded-2xl bg-teal-50 border-2 border-teal-300 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-3 min-w-0 flex-1">
+                    <div className={`w-7 h-7 border-4 border-teal-600 border-t-transparent rounded-full shrink-0 ${paused ? '' : 'animate-spin'}`}></div>
+                    <div className="min-w-0">
+                      <div className="text-xs sm:text-sm font-extrabold text-teal-950 break-words">{statusText || 'Đang xử lý...'}</div>
+                      <div className="text-[11px] font-semibold text-teal-700 mt-0.5">
+                        🛡️ Chế độ bền bỉ v12: Tắt màn hình hoặc mất mạng sẽ tự lưu tiến độ và chạy tiếp, không bỏ sót câu.
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={togglePauseJob}
+                      className="px-3 py-1.5 rounded-xl bg-white border border-teal-400 text-teal-900 font-black text-[11px] uppercase hover:bg-teal-100"
+                    >
+                      {paused ? '▶ Tiếp tục' : '⏸ Tạm dừng'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={cancelActiveJob}
+                      className="px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 font-black text-[11px] uppercase hover:bg-rose-100"
+                    >
+                      ✕ Dừng
+                    </button>
+                  </div>
+                </div>
+                {progress && progress.total > 0 && (
+                  <div className="space-y-1">
+                    <div className="w-full h-2.5 bg-teal-200/70 rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-gradient-to-r from-teal-600 to-indigo-600 transition-all duration-300"
+                        style={{ width: `${Math.min(100, Math.max(4, progress.percent || 0))}%` }}
+                      />
+                    </div>
+                    <div className="flex justify-between text-[10px] font-black text-teal-800 uppercase">
+                      <span>{progress.phase || 'Đang trích xuất'}</span>
+                      <span>{progress.done}/{progress.total} ({progress.percent || 0}%)</span>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
 

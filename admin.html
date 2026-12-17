@@ -10,6 +10,7 @@
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
 
+  <script src="/js/offline-queue.js"></script>
   <script src="/js/quiz-template.js"></script>
   <script src="/js/doc-processor.js"></script>
   <style>
@@ -116,6 +117,9 @@
       const [questions, setQuestions] = useState(() => isAppend && Array.isArray(editingLesson.questions) ? JSON.parse(JSON.stringify(editingLesson.questions)) : []);
       const [busy, setBusy] = useState(false);
       const [statusText, setStatusText] = useState('');
+      const [progress, setProgress] = useState({ done: 0, total: 0, percent: 0, phase: '' });
+      const [paused, setPaused] = useState(false);
+      const jobCtrlRef = useRef(null);
       const [saving, setSaving] = useState(false);
 
       const imgInputRef = useRef(null);
@@ -132,17 +136,36 @@
         return list;
       })();
 
+      const togglePauseJob = () => {
+        const ctrl = jobCtrlRef.current;
+        if (!ctrl) return;
+        if (ctrl.isPaused()) {
+          ctrl.resume();
+          setPaused(false);
+          setStatusText('▶ Đã tiếp tục trích xuất...');
+        } else {
+          ctrl.pause();
+          setPaused(true);
+          setStatusText('⏸ Đang tạm dừng...');
+        }
+      };
+
       const handleFiles = async (files, mode = 'any') => {
         const list = Array.from(files || []).filter(Boolean);
         if (!list.length) return;
         if (!title.trim() && list.length === 1) {
           setTitle(list[0].name.replace(/\.(pdf|docx?|txt|md|jpg|jpeg|png|webp)$/i, '').trim());
         }
+        const ctrl = window.OfflineQueue ? window.OfflineQueue.createJobController() : null;
+        jobCtrlRef.current = ctrl;
+        setPaused(false);
+        setProgress({ done: 0, total: 0, percent: 0, phase: '' });
         setBusy(true);
         try {
+          const opts = { onProgress: setProgress, controller: ctrl, scopeKey: 'admin_modal' };
           const res = mode === 'image'
-            ? await window.DocProcessor.convertImages(list, aiSuggest, setStatusText)
-            : await window.DocProcessor.convertAnyFiles(list, aiSuggest, setStatusText);
+            ? await window.DocProcessor.convertImages(list, aiSuggest, setStatusText, opts)
+            : await window.DocProcessor.convertAnyFiles(list, aiSuggest, setStatusText, opts);
           const ext = res.questions || [];
           if (ext.length) {
             setQuestions(prev => [...prev, ...ext]);
@@ -151,10 +174,17 @@
             notify('Không tìm thấy câu hỏi nào trong tài liệu.', true);
           }
         } catch (err) {
-          notify(err.message || 'Lỗi đọc tài liệu.', true);
+          if (err && err.code === 'USER_CANCELLED') {
+            notify('Đã dừng quá trình trích xuất.');
+          } else {
+            notify(err.message || 'Lỗi đọc tài liệu.', true);
+          }
         } finally {
+          jobCtrlRef.current = null;
+          setPaused(false);
           setBusy(false);
           setStatusText('');
+          setProgress({ done: 0, total: 0, percent: 0, phase: '' });
           if (imgInputRef.current) imgInputRef.current.value = '';
           if (docInputRef.current) docInputRef.current.value = '';
         }
@@ -186,8 +216,8 @@
               icon: subjMeta.icon,
               color: subjMeta.color,
               questions: [
-                ...questions.filter(q => q.type !== 'tf' && q.type !== 'short'),
-                ...questions.filter(q => q.type === 'tf'),
+                ...questions.filter(q => q.type !== 'tf' && q.type !== 'short').map(q => ({ ...q, solution: '' })),
+                ...questions.filter(q => q.type === 'tf').map(q => ({ ...q, solution: '' })),
                 ...questions.filter(q => q.type === 'short')
               ]
             })
@@ -272,9 +302,32 @@
               </div>
 
               {busy && (
-                <div className="p-3 rounded-xl bg-teal-50 border border-teal-300 flex items-center gap-2.5 text-xs font-extrabold text-teal-900">
-                  <div className="w-5 h-5 border-2 border-teal-600 border-t-transparent rounded-full animate-spin"></div>
-                  <span>{statusText || 'Đang xử lý...'}</span>
+                <div className="p-3.5 rounded-xl bg-teal-50 border border-teal-300 space-y-2 text-xs font-extrabold text-teal-900">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                      <div className={`w-5 h-5 border-2 border-teal-600 border-t-transparent rounded-full shrink-0 ${paused ? '' : 'animate-spin'}`}></div>
+                      <span className="break-words">{statusText || 'Đang xử lý...'}</span>
+                    </div>
+                    <div className="flex gap-1.5 shrink-0">
+                      <button type="button" onClick={togglePauseJob} className="px-2.5 py-1 rounded-lg bg-white border border-teal-400 text-teal-900 font-black text-[11px] uppercase">
+                        {paused ? '▶ Tiếp tục' : '⏸ Tạm dừng'}
+                      </button>
+                      <button type="button" onClick={() => jobCtrlRef.current?.cancel()} className="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-300 text-rose-700 font-black text-[11px] uppercase">
+                        ✕ Dừng
+                      </button>
+                    </div>
+                  </div>
+                  {progress && progress.total > 0 && (
+                    <div className="space-y-1">
+                      <div className="w-full h-2 bg-teal-200/70 rounded-full overflow-hidden">
+                        <div className="h-full bg-teal-600 transition-all duration-300" style={{ width: `${Math.min(100, Math.max(4, progress.percent || 0))}%` }} />
+                      </div>
+                      <div className="flex justify-between text-[10px] font-bold text-teal-800">
+                        <span>{progress.phase || 'Đang trích xuất'}</span>
+                        <span>{progress.done}/{progress.total} ({progress.percent || 0}%)</span>
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -332,9 +385,14 @@
                           ))}
                         </div>
                       )}
-                      {q.solution && (
+                      {q.hint && (
+                        <div className="p-2 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
+                          <strong>💡 Gợi ý:</strong> {q.hint}
+                        </div>
+                      )}
+                      {q.type === 'short' && q.solution && (
                         <div className="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-900">
-                          <strong>📖 Lời giải:</strong> {q.solution}
+                          <strong>📖 Lời giải Phần III:</strong> {q.solution}
                         </div>
                       )}
                     </div>
