@@ -1756,7 +1756,14 @@
       "name": "APO",
       "class": "12TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxpqz2lq_k9nhlg6",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797514849870,
+          "lastSeen": 1797514849870
+        }
+      ],
       "canCapture": false
     },
     {
