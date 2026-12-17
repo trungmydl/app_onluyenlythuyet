@@ -70,10 +70,10 @@
       --wrong-bg: #fee2e2;
       --wrong-border: #dc2626;
       --wrong-text: #991b1b;
-      --selected-bg: #eff6ff;
-      --selected-border: #2563eb;
-      --selected-text: #1e40af;
-      --base-font-size: 16pt;
+      --selected-bg: #dbeafe;
+      --selected-border: #1d4ed8;
+      --selected-text: #1e3a8a;
+      --base-font-size: 12pt;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -194,9 +194,10 @@
     @media (min-width: 768px) { .q-dot { width: 48px; min-height: 33px; font-size: 12px; } }
     .q-dot .q-sub-tag { font-size: 7.5px; font-weight: 800; opacity: 0.85; margin-top: 2px; }
     .q-dot.is-partial { background: #fef3c7; border-color: #f59e0b; color: #b45309; }
-    .q-dot.is-done { background: #2563eb; border-color: #1d4ed8; color: #ffffff; }
+    .q-dot.is-done { background: #1d4ed8; border-color: #1e3a8a; color: #ffffff; }
     .q-dot.is-correct { background: #16a34a; border-color: #15803d; color: #ffffff; }
     .q-dot.is-wrong { background: #dc2626; border-color: #b91c1c; color: #ffffff; }
+    .q-dot.is-selfcheck { background: #1d4ed8; border-color: #1e3a8a; color: #ffffff; }
     .q-dot.is-current { box-shadow: 0 0 0 2.5px #0f172a; transform: scale(1.06); }
 
     /* KHUNG GIỮA */
@@ -241,17 +242,17 @@
     .res-btn-tab.active { background: #0f766e; color: #fff; border-color: #0f766e; }
 
     .question-viewport {
-      flex: 1; overflow-y: auto; padding: 10px 10px 14px;
+      flex: 1; overflow-y: auto; padding: 7px 8px 10px;
       -webkit-overflow-scrolling: touch; touch-action: pan-y;
     }
-    @media (min-width: 768px) { .question-viewport { padding: 16px 24px; } }
+    @media (min-width: 768px) { .question-viewport { padding: 12px 20px; } }
 
     .question-card {
       background: var(--card); max-width: 880px; margin: 0 auto;
-      padding: 16px 14px; border-radius: 10px; border-left: 5px solid var(--primary);
+      padding: 12px 12px; border-radius: 10px; border-left: 4px solid var(--primary);
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.07);
       font-size: var(--base-font-size);
-      line-height: 1.55;
+      line-height: 1.38;
       transition: font-size 0.15s ease;
     }
     .question-card.is-part-2 { border-left-color: #c2410c; }
@@ -262,53 +263,60 @@
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; max-width: 100%; }
 
     /* SHORT ANSWER (PHẦN III) */
-    .short-box { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .short-box { margin-top: 9px; display: flex; flex-direction: column; gap: 6px; }
     .short-label { font-size: 0.8em; font-weight: 800; color: #6b21a8; }
     .short-input {
-      width: 100%; max-width: 340px; padding: 10px 14px;
-      border: 2px solid #cbd5e1; border-radius: 10px;
-      font-size: 0.95em; font-weight: 800; color: #0f172a; background: #fff; outline: none;
+      width: 100%; max-width: 400px; padding: 9px 12px;
+      border: 1.5px solid #cbd5e1; border-radius: 8px;
+      font-size: 0.95em; font-weight: 700; color: #0f172a; background: #fff; outline: none; font-family: inherit;
     }
-    .short-input:focus { border-color: #7e22ce; background: #faf5ff; }
+    .short-textarea {
+      width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px;
+      font-size: 0.95em; font-weight: 600; color: #0f172a; background: #fff; outline: none;
+      resize: vertical; font-family: inherit; line-height: 1.42;
+    }
+    .short-input:focus, .short-textarea:focus { border-color: #7e22ce; background: #faf5ff; }
     .short-input.correct-short { background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-text); }
     .short-input.wrong-short { background: var(--wrong-bg); border-color: var(--wrong-border); color: var(--wrong-text); }
-    .short-key-tag { font-size: 0.85em; font-weight: 800; padding: 6px 10px; border-radius: 8px; display: inline-block; width: fit-content; }
+    .short-textarea.selfcheck-short { background: #eff6ff; border-color: #1d4ed8; color: #1e3a8a; }
+    .short-key-tag { font-size: 0.84em; font-weight: 800; padding: 6px 10px; border-radius: 8px; display: inline-block; width: fit-content; }
     .short-key-tag.ok { background: var(--correct-bg); color: var(--correct-text); }
     .short-key-tag.bad { background: var(--wrong-bg); color: var(--wrong-text); }
-    @media (min-width: 768px) { .question-card { padding: 24px 28px; } }
+    .short-key-tag.info { background: #dbeafe; color: #1e3a8a; }
+    @media (min-width: 768px) { .question-card { padding: 18px 24px; } }
 
-    .question-text { margin-bottom: 14px; line-height: 1.55; word-break: break-word; }
+    .question-text { margin-bottom: 9px; line-height: 1.38; word-break: normal; overflow-wrap: break-word; }
     .q-prefix { color: #b91c1c; font-weight: 800; }
 
-    /* MCQ OPTIONS */
-    .options { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
-    @media (min-width: 680px) { .options { grid-template-columns: 1fr 1fr; gap: 12px; } }
+    /* MCQ OPTIONS — Bỏ vòng tròn radio, thu hẹp khoảng cách giữa các ô để gọn trong khung hình */
+    .options { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 8px; }
+    @media (min-width: 680px) { .options:not(.options-1col) { grid-template-columns: 1fr 1fr; gap: 8px; } }
+    .options.options-1col { grid-template-columns: 1fr !important; }
 
     .option-label {
-      display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px;
-      border: 2px solid var(--border); border-radius: 8px; cursor: pointer;
-      transition: all 0.15s; background: #fff;
-      word-break: break-word; line-height: 1.5;
+      display: flex; align-items: flex-start; gap: 7px; padding: 7px 10px;
+      border: 1.5px solid var(--border); border-radius: 8px; cursor: pointer;
+      transition: all 0.14s; background: #fff; user-select: none;
+      word-break: normal; overflow-wrap: break-word; line-height: 1.35;
     }
     .option-label:hover { border-color: #94a3b8; }
-    .option-label input { margin-top: 0.25em; transform: scale(1.25); cursor: pointer; flex-shrink: 0; }
+    .option-label input { display: none; }
     .opt-letter { font-weight: 800; color: var(--primary); flex-shrink: 0; }
     .option-label.selected-opt { background-color: var(--selected-bg); color: var(--selected-text); border-color: var(--selected-border); font-weight: 600; }
-    .option-label.selected-opt input { accent-color: var(--primary); }
     .option-label.correct-opt { background-color: var(--correct-bg) !important; border-color: var(--correct-border) !important; color: var(--correct-text) !important; font-weight: 700; }
     .option-label.wrong-opt { background-color: var(--wrong-bg) !important; border-color: var(--wrong-border) !important; color: var(--wrong-text) !important; font-weight: 700; }
 
-    /* TRUE / FALSE STATEMENTS */
-    .tf-container { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
-    .tf-row { padding: 11px 12px; border: 2px solid var(--border); border-radius: 8px; background: #f8fafc; }
-    .tf-text { font-weight: 500; margin-bottom: 9px; word-break: break-word; line-height: 1.52; }
-    .tf-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    /* TRUE / FALSE STATEMENTS — Thu hẹp khoảng cách & thu nhỏ nút Đúng/Sai còn ~0.7 lần */
+    .tf-container { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .tf-row { padding: 7px 10px; border: 1.5px solid var(--border); border-radius: 8px; background: #f8fafc; }
+    .tf-text { font-weight: 500; margin-bottom: 5px; word-break: normal; overflow-wrap: break-word; line-height: 1.36; }
+    .tf-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
     .tf-label {
-      display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-      padding: 7px 14px; border: 2px solid var(--border); border-radius: 8px;
-      background: #fff; font-weight: 800; font-size: 0.85em; transition: all 0.15s;
+      display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
+      padding: 4px 9px; border: 1.5px solid var(--border); border-radius: 6px;
+      background: #fff; font-weight: 800; font-size: 0.7em; transition: all 0.14s; user-select: none;
     }
-    .tf-label input { transform: scale(1.15); cursor: pointer; }
+    .tf-label input { transform: scale(0.82); cursor: pointer; margin: 0; }
     .tf-label.selected-opt { background-color: var(--selected-bg); color: var(--selected-text); border-color: var(--selected-border); }
     .tf-row.correct-row { background-color: var(--correct-bg); border-color: var(--correct-border); }
     .tf-row.wrong-row { background-color: var(--wrong-bg); border-color: var(--wrong-border); }
@@ -449,32 +457,7 @@
     .nav-btn:disabled { opacity: 0.38; cursor: not-allowed; }
     .nav-btn:not(:disabled):active { transform: scale(0.96); }
 
-    /* CỘT PHẢI CÂU SAI */
-    .right-wrong-rail {
-      display: none; width: 54px; background: #fff5f5; border-left: 2px solid #fca5a5;
-      flex-direction: column; flex-shrink: 0; z-index: 12;
-    }
-    @media (min-width: 768px) { .right-wrong-rail { width: 70px; } }
-    .right-wrong-rail.visible { display: flex; }
-    .wrong-rail-head {
-      font-size: 9px; font-weight: 900; text-align: center; color: #ffffff;
-      background: #dc2626; padding: 5px 2px; line-height: 1.2; flex-shrink: 0;
-    }
-    .wrong-rail-head.all-right { background: #16a34a; }
-    .btn-next-wrong {
-      background: #991b1b; color: #fff; border: none; padding: 6px 2px;
-      font-size: 9px; font-weight: 900; cursor: pointer; text-align: center;
-      flex-shrink: 0; border-bottom: 1px solid #fecaca;
-    }
-    .btn-next-wrong:hover { background: #7f1d1d; }
-    .wrong-dot {
-      width: 40px; min-height: 30px; border-radius: 8px;
-      border: 1.5px solid #dc2626; background: #fee2e2; color: #991b1b;
-      font-size: 10.5px; font-weight: 900; display: flex; align-items: center;
-      justify-content: center; cursor: pointer; flex-shrink: 0;
-    }
-    @media (min-width: 768px) { .wrong-dot { width: 52px; min-height: 34px; font-size: 11.5px; } }
-    .wrong-dot.is-current { background: #dc2626; color: #fff; box-shadow: 0 0 0 2px #0f172a; transform: scale(1.06); }
+    /* Đã bỏ cột phải SAI để mở rộng tối đa khung đọc câu hỏi (cột trái đã báo đỏ câu sai/chưa làm) */
 
     @media (max-height: 500px) {
       .top-bar { padding: 3px 8px; }
@@ -485,7 +468,7 @@
       .nav-btn { padding: 5px 12px; font-size: 12px; min-width: 82px; }
       .question-viewport { padding: 6px 10px; }
       .question-card { padding: 10px 14px; }
-      .options { grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
+      .options:not(.options-1col) { grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
       .option-label { padding: 8px 10px; }
       .tf-row { padding: 8px 10px; }
       .tf-text { margin-bottom: 5px; }
@@ -493,10 +476,8 @@
     }
     @media (min-width: 1024px) {
       .left-rail { width: 78px; }
-      .right-wrong-rail { width: 82px; }
       .q-dot { width: 56px; min-height: 36px; font-size: 13px; }
-      .wrong-dot { width: 60px; min-height: 36px; font-size: 12px; }
-      .question-card { max-width: 960px; padding: 26px 32px; }
+      .question-card { max-width: 980px; padding: 24px 30px; }
     }
   </style>
 </head>
@@ -511,9 +492,9 @@
       </div>
     </div>
     <div class="top-controls">
-      <div class="font-ctrl" title="Chỉnh cỡ chữ từ 10pt đến 28pt">
+      <div class="font-ctrl" title="Chỉnh cỡ chữ từ 8pt đến 28pt">
         <button type="button" class="font-btn" onclick="changeFontSize(-1)">A-</button>
-        <span class="font-size-tag" id="font-size-label">16pt</span>
+        <span class="font-size-tag" id="font-size-label">12pt</span>
         <button type="button" class="font-btn" onclick="changeFontSize(1)">A+</button>
       </div>
       <span class="score-pill" id="top-score-pill">0/0</span>
@@ -548,11 +529,7 @@
       </footer>
     </main>
 
-    <aside class="right-wrong-rail" id="right-wrong-rail" aria-label="Danh sách câu sai">
-      <div class="wrong-rail-head" id="wrong-rail-head">SAI<br>(0)</div>
-      <button type="button" class="btn-next-wrong" id="btn-next-wrong" onclick="jumpNextWrong()" title="Nhảy tới câu sai tiếp theo">Sai tiếp ⏭</button>
-      <div class="rail-list" id="wrong-rail-list"></div>
-    </aside>
+
   </div>
 </div>
 
@@ -573,8 +550,23 @@
   const SUMMARY_STORE_KEY = 'onluyen_local_history_v1';
   const MAX_SAVED_PER_LESSON = 2;
 
-  let currentFontPt = parseInt(localStorage.getItem('onluyen_font_pt') || '16', 10);
-  if (isNaN(currentFontPt) || currentFontPt < 10 || currentFontPt > 28) currentFontPt = 16;
+  function getDefaultFontPt() {
+    try {
+      return (window.innerWidth <= 540) ? 12 : 14;
+    } catch (e) { return 12; }
+  }
+  const savedFontRaw = localStorage.getItem('onluyen_font_pt_v2');
+  let currentFontPt = savedFontRaw ? parseInt(savedFontRaw, 10) : getDefaultFontPt();
+  if (isNaN(currentFontPt) || currentFontPt < 8 || currentFontPt > 28) currentFontPt = getDefaultFontPt();
+
+  // Nhận diện môn Xã hội (Phần III nhập lời văn và học sinh tự đối chiếu lời giải, không chấm điểm tự động)
+  function isSocialSubject(subj) {
+    const s = String(subj || '').toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+    if (/\b(toan|vat li|vat ly|hoa hoc|sinh hoc|tin hoc|cong nghe|khtn)\b/.test(s)) return false;
+    return /(lich su|dia li|dia ly|ngu van|gdcd|gdkt|kinh te|phap luat|giao duc cong dan|gdqp|quoc phong|tieng anh|ngoai ngu|khxh|xa hoi)/.test(s);
+  }
+  const IS_SOCIAL_SUBJECT = isSocialSubject(LESSON_DATA.subject);
 
   let activeQuestions = [];
   let part1Count = 0;
@@ -590,12 +582,15 @@
   function applyFontSize() {
     document.documentElement.style.setProperty('--base-font-size', currentFontPt + 'pt');
     document.getElementById('font-size-label').textContent = currentFontPt + 'pt';
-    try { localStorage.setItem('onluyen_font_pt', String(currentFontPt)); } catch (e) {}
+    try { localStorage.setItem('onluyen_font_pt_v2', String(currentFontPt)); } catch (e) {}
   }
 
   function changeFontSize(delta) {
-    currentFontPt = Math.min(28, Math.max(10, currentFontPt + delta));
+    currentFontPt = Math.min(28, Math.max(8, currentFontPt + delta));
     applyFontSize();
+    if (typeof renderCurrentQuestion === 'function' && activeQuestions.length > 0) {
+      renderCurrentQuestion();
+    }
   }
 
   // Chuẩn hóa LaTeX & render KaTeX siêu tốc (< 5ms)
@@ -614,8 +609,50 @@
     return s;
   }
 
+  // Tự động sửa lỗi cách chữ tiếng Việt (VD: "Ch ủ trương nh ấ t quán" -> "Chủ trương nhất quán") ngay cả với đề cũ đã tải lên
+  function repairViSpacingRuntime(input) {
+    if (!input || typeof input !== 'string') return input;
+    var parts = input.split(/(\$\$[\s\S]*?\$\$|\$(?:\\.|[^$\\])+\$)/g);
+    var ACC = 'àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ';
+    var VOWEL_ALL = 'aeiouyAEIOUY' + ACC + ACC.toUpperCase();
+    var rOnsetAcc = new RegExp('(^|[\\s(\\[{"\'“‘,;:.!?–—-])((?:ngh|ng|nh|ch|gh|gi|kh|ph|qu|th|tr|[bcdfghklmnpqrstvxđ]))\\s+([' + ACC + '])', 'gi');
+    var rD1 = new RegExp('([a-zA-ZđĐ]+i)\\s+([ềếểễệ])', 'gi');
+    var rD2 = new RegExp('([a-zA-ZđĐ]+ư)\\s+([ờớởỡợ])', 'gi');
+    var rD3 = new RegExp('([a-zA-ZđĐ]+u)\\s+([ồốổỗộầấẩẫậềếểễệ])', 'gi');
+    var rD4 = new RegExp('([a-zA-ZđĐ]+y)\\s+([ềếểễệ])', 'gi');
+    var rD5 = new RegExp('((?:^|[\\s(\\[{"\'“‘])(?:h|t|l|th|kh|d|s|ng|tr|ch|x|q|n|m|v|ph|b|c|đ)o)\\s+([àáảãạằắẳẵặèéẻẽẹ])', 'gi');
+    var rCoda = new RegExp('([a-zA-ZđĐ]*[' + VOWEL_ALL + '])\\s+(ng|nh|ch|[cmnpt])(?=$|[\\s)\\]}"\'”’,;:.!?–—-])', 'g');
+    var rGlide = new RegExp('([' + ACC + '])\\s+([aiou])(?=$|[\\s\\]}"\'”’,;:.!?–—-])', 'g');
+    var rGlideY = new RegExp('([' + ACC + '])\\s+(y)(?=$|[\\s\\]}"\'”’,;:.!?–—-])(?!\\s+(?:tế|học|sĩ|sỹ|bác|khoa|tá|dược|như|nguyên|hệt|chang))', 'gi');
+
+    return parts.map(function (seg, idx) {
+      if (idx % 2 === 1) return seg;
+      var s = seg;
+      for (var pass = 0; pass < 3; pass++) {
+        var prev = s;
+        s = s.replace(rOnsetAcc, '$1$2$3');
+        s = s.replace(rD1, '$1$2');
+        s = s.replace(rD2, function (m, p1, p2, offset, full) {
+          if (/^như$/i.test(p1) && p2 === 'ở') {
+            var after = full.slice(offset + m.length);
+            if (!/^[a-zA-Zà-ỹ]/.test(after)) return m;
+          }
+          return p1 + p2;
+        });
+        s = s.replace(rD3, '$1$2');
+        s = s.replace(rD4, '$1$2');
+        s = s.replace(rD5, '$1$2');
+        s = s.replace(rCoda, function (m, p1, p2) { return (p1.length === 1 && /^[A-Z]$/.test(p1)) ? m : (p1 + p2); });
+        s = s.replace(rGlide, '$1$2');
+        s = s.replace(rGlideY, '$1$2');
+        if (s === prev) break;
+      }
+      return s;
+    }).join('');
+  }
+
   function formatRichText(text) {
-    var s = normalizeLatexString(text);
+    var s = normalizeLatexString(repairViSpacingRuntime(text));
     return s
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
@@ -973,13 +1010,24 @@
     return [0, 1, 2, 3].filter(function (k) { return ans[k] === true || ans[k] === false; }).length;
   }
 
+  let gradedTotalCount = 0;
+  let selfCheckCount = 0;
+
   function evaluateCurrentState() {
     wrongIndices = [];
     evalResults = [];
     let correctCount = 0;
+    gradedTotalCount = 0;
+    selfCheckCount = 0;
 
     activeQuestions.forEach(function (q, idx) {
       const ans = userAnswers[idx];
+      if (q.type === 'short' && IS_SOCIAL_SUBJECT) {
+        selfCheckCount++;
+        evalResults.push({ isCorrect: null, isSelfCheck: true });
+        return;
+      }
+      gradedTotalCount++;
       let isCorrect = false;
       if (q.type === 'mcq') {
         isCorrect = (typeof ans === 'number' && ans === q.answer);
@@ -992,7 +1040,7 @@
         });
         isCorrect = (subRight === 4);
       }
-      evalResults.push({ isCorrect: isCorrect });
+      evalResults.push({ isCorrect: isCorrect, isSelfCheck: false });
       if (isCorrect) correctCount++;
       else wrongIndices.push(idx);
     });
@@ -1008,9 +1056,10 @@
     const strip = document.getElementById('result-strip');
     strip.style.display = 'flex';
     const timeLabel = attemptTime ? (' (' + formatTimeShort(attemptTime) + ')') : '';
+    const selfNote = selfCheckCount > 0 ? (' • Phần III: ' + selfCheckCount + ' câu tự đối chiếu') : '';
     document.getElementById('result-summary-text').innerHTML =
       'Đúng <span class="big-ratio">' + correctCount + '/' + total + '</span>' + timeLabel
-      + (wrongIndices.length > 0 ? ' • Sai ' + wrongIndices.length + ' câu' : ' • Đúng hết!');
+      + (wrongIndices.length > 0 ? ' • Sai ' + wrongIndices.length + ' câu' : ' • Đúng hết!') + selfNote;
 
     const saved = getSavedAttempts();
     const actionsEl = document.getElementById('result-actions');
@@ -1086,7 +1135,8 @@
 
       if (submitted) {
         const ev = evalResults[idx];
-        btn.classList.add(ev && ev.isCorrect ? 'is-correct' : 'is-wrong');
+        if (ev && ev.isSelfCheck) btn.classList.add('is-selfcheck');
+        else btn.classList.add(ev && ev.isCorrect ? 'is-correct' : 'is-wrong');
       } else {
         if (done) btn.classList.add('is-done');
         else if (q.type === 'tf' && getTfSelectedCount(idx) > 0) btn.classList.add('is-partial');
@@ -1113,55 +1163,7 @@
   }
 
   function renderRightWrongRail() {
-    const rail = document.getElementById('right-wrong-rail');
-    const head = document.getElementById('wrong-rail-head');
-    const list = document.getElementById('wrong-rail-list');
-    const nextBtn = document.getElementById('btn-next-wrong');
-
-    if (!submitted) {
-      rail.classList.remove('visible');
-      return;
-    }
-
-    rail.classList.add('visible');
-    list.innerHTML = '';
-
-    if (wrongIndices.length === 0) {
-      head.className = 'wrong-rail-head all-right';
-      head.innerHTML = '✓<br>100%';
-      nextBtn.style.display = 'none';
-      const okDiv = document.createElement('div');
-      okDiv.style.cssText = 'font-size:10px;font-weight:800;color:#15803d;text-align:center;padding:8px 2px;';
-      okDiv.textContent = 'Đúng hết!';
-      list.appendChild(okDiv);
-      return;
-    }
-
-    head.className = 'wrong-rail-head';
-    head.innerHTML = 'SAI<br>(' + wrongIndices.length + ')';
-    nextBtn.style.display = 'block';
-
-    wrongIndices.forEach(function (qIdx) {
-      const q = activeQuestions[qIdx];
-      const code = getShortCode(q);
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'wrong-dot' + (qIdx === currentIndex ? ' is-current' : '');
-      b.textContent = code;
-      b.title = (q._part === 1 ? 'Phần I - Câu ' : (q._part === 2 ? 'Phần II - Câu ' : 'Phần III - Câu ')) + q._partIndex;
-      b.onclick = function () { goToQuestion(qIdx); };
-      list.appendChild(b);
-    });
-
-    const curWrong = list.querySelector('.wrong-dot.is-current');
-    if (curWrong) curWrong.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-  }
-
-  function jumpNextWrong() {
-    if (!submitted || wrongIndices.length === 0) return;
-    const nextIdx = wrongIndices.find(function (idx) { return idx > currentIndex; });
-    const target = nextIdx !== undefined ? nextIdx : wrongIndices[0];
-    goToQuestion(target);
+    // Đã bỏ cột phải SAI theo yêu cầu — cột trái đã hiển thị đỏ cho câu sai / chưa làm
   }
 
   function renderCurrentQuestion() {
@@ -1204,7 +1206,9 @@
     }
 
     if (q.type === 'mcq') {
-      html += '<div class="options">';
+      const hasLongOpt = (q.options || []).some(function (t) { return String(t || '').length > 52; });
+      const useSingleCol = currentFontPt >= 20 || hasLongOpt;
+      html += '<div class="options' + (useSingleCol ? ' options-1col' : '') + '">';
       (q.options || []).forEach(function (optText, optIdx) {
         const checked = ans === optIdx;
         let cls = 'option-label';
@@ -1225,21 +1229,36 @@
     } else if (q.type === 'short') {
       const valStr = typeof ans === 'string' ? ans : '';
       const safeVal = valStr.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      let inpCls = 'short-input';
-      let keyBadgeHtml = '';
-      if (submitted) {
-        const okShort = isShortAnswerCorrect(valStr, q.shortAnswer);
-        inpCls += okShort ? ' correct-short' : ' wrong-short';
-        keyBadgeHtml = okShort
-          ? '<div class="short-key-tag ok">✓ Chính xác (Đáp án: ' + formatRichText(q.shortAnswer || '—') + ')</div>'
-          : '<div class="short-key-tag bad">✗ Chưa đúng — Đáp án đúng: ' + formatRichText(q.shortAnswer || 'Chưa có') + '</div>';
+      if (IS_SOCIAL_SUBJECT) {
+        let taCls = 'short-textarea' + (submitted ? ' selfcheck-short' : '');
+        let refBadgeHtml = '';
+        if (submitted) {
+          const refKey = (q.shortAnswer && String(q.shortAnswer).trim()) ? (' — Ý chính: ' + formatRichText(q.shortAnswer)) : '';
+          refBadgeHtml = '<div class="short-key-tag info">📘 Em hãy đối chiếu câu trả lời với lời giải bên dưới' + refKey + '</div>';
+        }
+        html += '<div class="short-box">'
+          + '<label class="short-label" for="short-inp">Nhập câu trả lời:</label>'
+          + '<textarea id="short-inp" rows="2" class="' + taCls + '" placeholder="Nhập câu trả lời của em..." '
+          + (submitted ? 'disabled' : 'oninput="updateShortAnswer(this.value)"') + '>' + safeVal + '</textarea>'
+          + refBadgeHtml
+          + '</div>';
+      } else {
+        let inpCls = 'short-input';
+        let keyBadgeHtml = '';
+        if (submitted) {
+          const okShort = isShortAnswerCorrect(valStr, q.shortAnswer);
+          inpCls += okShort ? ' correct-short' : ' wrong-short';
+          keyBadgeHtml = okShort
+            ? '<div class="short-key-tag ok">✓ Chính xác (Đáp án: ' + formatRichText(q.shortAnswer || '—') + ')</div>'
+            : '<div class="short-key-tag bad">✗ Chưa đúng — Đáp án đúng: ' + formatRichText(q.shortAnswer || 'Chưa có') + '</div>';
+        }
+        html += '<div class="short-box">'
+          + '<label class="short-label" for="short-inp">Nhập câu trả lời (VD: 1,5 hoặc 250):</label>'
+          + '<input id="short-inp" type="text" class="' + inpCls + '" value="' + safeVal + '" placeholder="Nhập câu trả lời của em..." '
+          + (submitted ? 'disabled' : 'oninput="updateShortAnswer(this.value)"') + '>'
+          + keyBadgeHtml
+          + '</div>';
       }
-      html += '<div class="short-box">'
-        + '<label class="short-label" for="short-inp">Nhập đáp án trả lời ngắn (VD: 1,5 hoặc 250):</label>'
-        + '<input id="short-inp" type="text" class="' + inpCls + '" value="' + safeVal + '" placeholder="Nhập đáp số của em..." '
-        + (submitted ? 'disabled' : 'oninput="updateShortAnswer(this.value)"') + '>'
-        + keyBadgeHtml
-        + '</div>';
     } else {
       html += '<div class="tf-container">';
       (q.statements || []).forEach(function (stmt, sIdx) {
@@ -1280,7 +1299,10 @@
 
     const hintText = (q.hint && q.hint.trim()) ? formatRichText(q.hint) : 'Hãy nhớ lại kiến thức trọng tâm trong sách giáo khoa và các từ khóa chính trong câu hỏi.';
     // Lời giải chỉ hiện sau khi bấm Nộp bài (ưu tiên Phần III)
-    const hasSol = Boolean(q.type === 'short' && q.solution && String(q.solution).trim().length >= 2);
+    const solContent = (q.solution && String(q.solution).trim().length >= 2)
+      ? String(q.solution).trim()
+      : (IS_SOCIAL_SUBJECT && q.type === 'short' && q.shortAnswer && String(q.shortAnswer).trim() ? String(q.shortAnswer).trim() : '');
+    const hasSol = Boolean(q.type === 'short' && solContent.length >= 2);
 
     html += '<div class="hint-area"><div class="aid-btn-row">'
       + '<button type="button" class="btn-hint" onclick="toggleHint()">💡 Gợi ý</button>';
@@ -1295,7 +1317,7 @@
     if (submitted && hasSol) {
       html += '<div class="solution-box" id="cur-solution-box">'
         + '<div class="solution-title">📖 Lời giải ngắn gọn (Phần III):</div>'
-        + '<div>' + formatRichText(q.solution) + '</div>'
+        + '<div>' + formatRichText(solContent) + '</div>'
         + '<div class="hint-disclaimer" style="color:#166534;border-top-color:rgba(22,101,52,0.25);">⚠️ Lời giải của AI có thể sai sót, cần kiểm tra lại.</div>'
         + '</div>';
     }
@@ -1377,6 +1399,7 @@
     submitted = true;
     viewingAttemptIdx = 0;
     const correctCount = evaluateCurrentState();
+    const scoreTotal = gradedTotalCount > 0 ? gradedTotalCount : total;
     const nowMs = Date.now();
 
     clearDraftNow();
@@ -1385,7 +1408,7 @@
       attemptId: 'att_' + nowMs.toString(36),
       time: nowMs,
       correct: correctCount,
-      total: total,
+      total: scoreTotal,
       wrongCount: wrongIndices.length,
       questions: JSON.parse(JSON.stringify(activeQuestions)),
       userAnswers: JSON.parse(JSON.stringify(userAnswers)),
@@ -1399,7 +1422,7 @@
           type: 'ONLUYEN_LOCAL_RESULT',
           lessonId: LESSON_DATA.id,
           correct: correctCount,
-          total: total,
+          total: scoreTotal,
           wrongCount: wrongIndices.length,
           time: nowMs,
           savedCount: savedList.length
@@ -1407,7 +1430,7 @@
       }
     } catch (e) {}
 
-    renderResultHeader(correctCount, total, nowMs);
+    renderResultHeader(correctCount, scoreTotal, nowMs);
     if (wrongIndices.length > 0) currentIndex = wrongIndices[0];
     renderCurrentQuestion();
   }
@@ -1426,8 +1449,9 @@
     userAnswers = JSON.parse(JSON.stringify(att.userAnswers || {}));
     submitted = true;
     const correctCount = evaluateCurrentState();
+    const scoreTotal = gradedTotalCount > 0 ? gradedTotalCount : activeQuestions.length;
     currentIndex = wrongIndices.length > 0 ? wrongIndices[0] : 0;
-    renderResultHeader(correctCount, activeQuestions.length, att.time);
+    renderResultHeader(correctCount, scoreTotal, att.time);
     renderCurrentQuestion();
   }
 
@@ -1444,7 +1468,6 @@
     document.getElementById('btn-submit').style.display = 'inline-block';
     document.getElementById('top-score-pill').style.display = 'none';
     document.getElementById('result-strip').style.display = 'none';
-    document.getElementById('right-wrong-rail').classList.remove('visible');
     renderCurrentQuestion();
     return true;
   }
@@ -1460,7 +1483,6 @@
     document.getElementById('btn-submit').style.display = 'inline-block';
     document.getElementById('top-score-pill').style.display = 'none';
     document.getElementById('result-strip').style.display = 'none';
-    document.getElementById('right-wrong-rail').classList.remove('visible');
     persistDraftNow();
     renderCurrentQuestion();
   }
