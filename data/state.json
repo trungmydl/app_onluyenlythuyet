@@ -450,7 +450,14 @@
       "name": "Đặng Hoàng Hải",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxr7hz4w_ips3e9u",
+          "label": "iPhone",
+          "firstSeen": 1797490610114,
+          "lastSeen": 1797490610114
+        }
+      ],
       "canCapture": false
     },
     {
