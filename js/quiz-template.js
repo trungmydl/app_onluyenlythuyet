@@ -510,7 +510,7 @@
 
     <main class="center-stage">
       <div class="part-banner" id="part-banner">
-        <span id="part-banner-title">PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN</span>
+        <span id="part-banner-title">PHẦN I. TRẮC NGHIỆM LỰA CHỌN</span>
         <span class="part-banner-count" id="part-banner-count"></span>
       </div>
 
@@ -1188,7 +1188,7 @@
     banner.className = isPart3 ? 'part-banner part-3' : (isPart2 ? 'part-banner part-2' : 'part-banner');
     bannerTitle.textContent = isPart3
       ? 'PHẦN III. TRẮC NGHIỆM TRẢ LỜI NGẮN'
-      : (isPart2 ? 'PHẦN II. TRẮC NGHIỆM ĐÚNG SAI' : 'PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN');
+      : (isPart2 ? 'PHẦN II. TRẮC NGHIỆM ĐÚNG SAI' : 'PHẦN I. TRẮC NGHIỆM LỰA CHỌN');
     bannerCount.textContent = 'Câu ' + q._partIndex + '/' + q._partTotal;
 
     card.className = isPart3 ? 'question-card is-part-3' : (isPart2 ? 'question-card is-part-2' : 'question-card');
