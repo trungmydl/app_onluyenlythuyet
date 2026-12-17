@@ -851,7 +851,14 @@
       "name": "Nguyễn Thị Ái My",
       "class": "12B3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxqtlr5c_2bzyoqo",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797467286083,
+          "lastSeen": 1797467286083
+        }
+      ],
       "canCapture": false
     },
     {
