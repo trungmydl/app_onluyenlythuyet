@@ -1099,6 +1099,14 @@
       "canCapture": false
     },
     {
+      "id": "st_mxqubv19_w11xa",
+      "name": "Apo",
+      "class": "12C3",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
       "id": "st_mxpsz63d_0n539",
       "name": "Phạm Văn Bình",
       "class": "12C3",
