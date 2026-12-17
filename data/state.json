@@ -1241,6 +1241,12 @@
           "label": "iPhone",
           "firstSeen": 1797469015829,
           "lastSeen": 1797469015829
+        },
+        {
+          "id": "dev_ios_mxquoqwu_46w939y",
+          "label": "iPhone",
+          "firstSeen": 1797469091057,
+          "lastSeen": 1797469091057
         }
       ],
       "canCapture": false
