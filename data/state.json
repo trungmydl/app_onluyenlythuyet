@@ -978,7 +978,14 @@
       "name": "Trần Thị Kim Hằng",
       "class": "12B3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_win_mxq9ucno_njjlai1",
+          "label": "Máy tính Windows",
+          "firstSeen": 1797512991532,
+          "lastSeen": 1797512991532
+        }
+      ],
       "canCapture": false
     },
     {
