@@ -707,7 +707,14 @@
       "name": "Dương Thị Bích Trâm",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxr7bo3t_xc3wu9l",
+          "label": "iPhone",
+          "firstSeen": 1797490315873,
+          "lastSeen": 1797490315873
+        }
+      ],
       "canCapture": false
     },
     {
