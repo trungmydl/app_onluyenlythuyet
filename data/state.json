@@ -1277,7 +1277,14 @@
       "name": "Đỗ Khánh Ánh Vân",
       "class": "12B3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxs2otis_w4ybnjv",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797542998029,
+          "lastSeen": 1797542998029
+        }
+      ],
       "canCapture": false
     },
     {
