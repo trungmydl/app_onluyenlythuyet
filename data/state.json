@@ -53,7 +53,7 @@
       "id": "st_mxpuer1r_mt7ui",
       "name": "Trần Lâm Hoài Ân",
       "class": "11A1",
-      "maxDevices": 2,
+      "maxDevices": 3,
       "devices": [],
       "canCapture": false
     },
@@ -299,14 +299,7 @@
       "name": "Nguyễn Thị Ngọc Thịnh",
       "class": "11A1",
       "maxDevices": 2,
-      "devices": [
-        {
-          "id": "dev_ios_mxr9vl3l_rmzel00",
-          "label": "iPhone",
-          "firstSeen": 1797494627902,
-          "lastSeen": 1797494627902
-        }
-      ],
+      "devices": [],
       "canCapture": false
     },
     {
