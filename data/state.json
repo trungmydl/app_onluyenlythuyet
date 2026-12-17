@@ -505,7 +505,14 @@
       "name": "Nguyễn Văn Khánh",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxr7c7pm_4ukrkt6",
+          "label": "iPhone",
+          "firstSeen": 1797490341281,
+          "lastSeen": 1797490341281
+        }
+      ],
       "canCapture": false
     },
     {
