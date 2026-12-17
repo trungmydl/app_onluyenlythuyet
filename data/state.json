@@ -551,7 +551,14 @@
       "name": "Lê Vàng Lượng",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxr7c09x_uzb1zvv",
+          "label": "iPhone",
+          "firstSeen": 1797490331596,
+          "lastSeen": 1797490331596
+        }
+      ],
       "canCapture": false
     },
     {
