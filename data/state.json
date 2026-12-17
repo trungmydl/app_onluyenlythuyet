@@ -545,7 +545,14 @@
       "name": "Phạm Ngọc Trúc Ly",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxr7bdp1_att0fev",
+          "label": "iPhone",
+          "firstSeen": 1797490302406,
+          "lastSeen": 1797490302406
+        }
+      ],
       "canCapture": false
     },
     {
