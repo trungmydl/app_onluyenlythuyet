@@ -1889,6 +1889,21 @@
   ],
   "lessons": [
     {
+      "id": "ls_mxrmfriy_qzqg",
+      "grade": "khoi_12",
+      "title": "Ôn tập Trắc nghiệm Lý Hk1",
+      "subject": "Vật lí",
+      "icon": "atom",
+      "color": "sky",
+      "createdBy": "APO",
+      "createdByClass": "12TM",
+      "targetClass": "12TM",
+      "createdAt": 1797515700878,
+      "updatedAt": 1797515700878,
+      "questionCount": 52,
+      "locked": false
+    },
+    {
       "id": "ls_mxrmawa3_wysh",
       "grade": "khoi_12",
       "title": "Ôn Trắc nghiệm Lịch sử  Hk1",
