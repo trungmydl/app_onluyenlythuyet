@@ -40,7 +40,7 @@
       "class": "11A1",
       "maxDevices": 3,
       "devices": [],
-      "canCapture": false
+      "canCapture": true
     },
     {
       "id": "st_mxpuer1r_mt7ui",
