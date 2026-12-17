@@ -451,7 +451,14 @@
       "name": "Dương Diễm Hân",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxr7ak3o_0cpixaa",
+          "label": "iPhone",
+          "firstSeen": 1797490264318,
+          "lastSeen": 1797490264318
+        }
+      ],
       "canCapture": false
     },
     {
