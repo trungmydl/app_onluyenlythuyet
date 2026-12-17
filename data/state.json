@@ -1134,7 +1134,14 @@
       "name": "Phạm Ngọc Danh",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxqw0onq_hfcvlsk",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797471328103,
+          "lastSeen": 1797471328103
+        }
+      ],
       "canCapture": false
     },
     {
