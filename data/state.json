@@ -640,7 +640,14 @@
       "name": "Phan Ngọc Quyền",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxr7ab46_kqpy4fx",
+          "label": "iPhone",
+          "firstSeen": 1797490252510,
+          "lastSeen": 1797490252510
+        }
+      ],
       "canCapture": false
     },
     {
