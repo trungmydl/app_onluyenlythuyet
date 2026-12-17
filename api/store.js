@@ -694,6 +694,16 @@ module.exports = async function handler(req, res) {
       const lessonId = body.lessonId || ('ls_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6));
       const existingIdx = state.lessons.findIndex(l => l.id === lessonId);
 
+      if (!isAdmin && existingIdx >= 0) {
+        const existingLesson = state.lessons[existingIdx];
+        if (normClass(existingLesson.createdByClass) !== normClass(creatorClass)) {
+          return res.status(403).json({ success: false, serverTimeMs, message: 'Em chỉ có thể bổ sung câu hỏi vào bài học của lớp mình!' });
+        }
+        if (state.settings.lockAllIcons || existingLesson.locked) {
+          return res.status(403).json({ success: false, serverTimeMs, message: 'Bài học này đang bị Giáo viên khóa, không thể bổ sung thêm!' });
+        }
+      }
+
       const lessonMeta = {
         id: lessonId,
         grade,

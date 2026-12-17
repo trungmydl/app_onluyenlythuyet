@@ -1,8 +1,11 @@
-// Bộ xử lý tài liệu v8 phía trình duyệt:
-// - Chạy tuần tự 1 luồng ổn định (hạn chế tối đa lỗi 503 và không bao giờ treo vòng lặp)
-// - Tăng tốc bằng làm sạch HTML thừa của Word (giảm 30-50% dung lượng), nén ảnh gọn (280KB), nhịp nghỉ tối ưu 700ms
-// - Lỗi 503 tự động chờ đúng 5 giây (đếm ngược) rồi tiếp tục; phần lỗi tự bỏ qua an toàn
-// - Nạp lười Mammoth / PDF.js / SheetJS chỉ khi cần; lọc Excel nhiều sheet theo đúng lớp & sắp xếp ABC theo tên
+// Bộ xử lý tài liệu v10 phía trình duyệt:
+// - Đọc trực tiếp file Word (.docx) bằng JSZip:
+//   + Chuyển nguyên vẹn Word Equation (OMML <m:oMath>) -> LaTeX ($...$)
+//   + Giải mã trực tiếp công thức MathType OLE (oleObject*.bin / MTEF v5) -> LaTeX ($...$)
+//   + Bóc tách & giữ nguyên ảnh thật (PNG/JPG đồ thị, thí nghiệm, hình vẽ) gắn đúng vào từng câu hỏi
+// - Đọc PDF đa trang bằng PDF.js: KHÔNG gửi gộp 1 lần gây mất trang; tự đọc đủ 100% số trang
+//   (trang chữ sạch gom ~4.200 ký tự/phần siêu nhanh; trang có hình/scan tự kết xuất ảnh JPEG quét từng trang)
+// - Chạy tuần tự 1 luồng ổn định, lỗi 503 tự động đếm ngược 5 giây rồi tiếp tục; lọc Excel nhiều sheet xếp ABC
 
 (function (global) {
   const VI_SPLIT_RX = /[^a-zA-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚÝàáâãèéêìíòóôõùúýĂăĐđĨĩŨũƠơƯưẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞởỠỡỢợỤụỦủỨứỪừỬửỮữỰựỲỳỴỵỶỷỸỹ\s]+/g;
@@ -34,6 +37,10 @@
       document.head.appendChild(s);
     });
     return loadedScripts[url];
+  }
+
+  function ensureJSZip() {
+    return loadExternalScript('https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js', () => Boolean(global.JSZip));
   }
 
   function ensureMammoth() {
@@ -108,7 +115,7 @@
     }
   }
 
-  function compressImageToJpeg(fileOrBlob, maxDim = 1360, targetMaxKB = 280) {
+  function compressImageToJpeg(fileOrBlob, maxDim = 1480, targetMaxKB = 320) {
     return new Promise((resolve, reject) => {
       if (!fileOrBlob) return reject(new Error('Không có dữ liệu ảnh.'));
       if (isHeicFile(fileOrBlob)) {
@@ -181,6 +188,647 @@
     });
   }
 
+  // Nén gọn ảnh minh họa bóc từ file Word (.docx) để lưu nhẹ nhàng & sắc nét trong bài học (<= 95KB)
+  function compressEmbeddedDocImage(blob, maxDim = 860, maxKB = 95) {
+    return new Promise((resolve) => {
+      try {
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onerror = () => { URL.revokeObjectURL(url); resolve(''); };
+        img.onload = () => {
+          let w = img.naturalWidth || img.width;
+          let h = img.naturalHeight || img.height;
+          if (!w || !h || (w < 24 && h < 24)) {
+            URL.revokeObjectURL(url);
+            return resolve('');
+          }
+          const scale = Math.min(1, maxDim / Math.max(w, h));
+          w = Math.max(1, Math.round(w * scale));
+          h = Math.max(1, Math.round(h * scale));
+
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+
+          let q = 0.82;
+          let out = canvas.toDataURL('image/jpeg', q);
+          while (out.length * 0.75 > maxKB * 1024 && q > 0.45) {
+            q -= 0.08;
+            out = canvas.toDataURL('image/jpeg', q);
+          }
+          canvas.width = 0; canvas.height = 0;
+          URL.revokeObjectURL(url);
+          resolve(out);
+        };
+        img.src = url;
+      } catch (e) { resolve(''); }
+    });
+  }
+
+  // =========================================================================
+  // BỘ GIẢI MÃ CÔNG THỨC WORD: OLE2 + MATHTYPE MTEF v5 + WORD EQUATION (OMML)
+  // =========================================================================
+  const MTCODE_MAP = {
+    0x00B1: '\\pm ', 0x00D7: '\\times ', 0x00F7: '\\div ', 0x2212: '-',
+    0x2264: '\\le ', 0x2265: '\\ge ', 0x2260: '\\ne ', 0x2248: '\\approx ',
+    0x221E: '\\infty ', 0x00B0: '^\\circ ', 0x22C5: '\\cdot ', 0x00B7: '\\cdot ',
+    0x2192: '\\to ', 0x2190: '\\leftarrow ', 0x2194: '\\leftrightarrow ',
+    0x21D2: '\\Rightarrow ', 0x21D4: '\\Leftrightarrow ',
+    0x03B1: '\\alpha ', 0x03B2: '\\beta ', 0x03B3: '\\gamma ', 0x03B4: '\\delta ',
+    0x03B5: '\\varepsilon ', 0x03B6: '\\zeta ', 0x03B7: '\\eta ', 0x03B8: '\\theta ',
+    0x03BA: '\\kappa ', 0x03BB: '\\lambda ', 0x03BC: '\\mu ', 0x03BD: '\\nu ',
+    0x03C0: '\\pi ', 0x03C1: '\\rho ', 0x03C3: '\\sigma ', 0x03C4: '\\tau ',
+    0x03C5: '\\upsilon ', 0x03C6: '\\varphi ', 0x03C7: '\\chi ', 0x03C8: '\\psi ',
+    0x03C9: '\\omega ', 0x0393: '\\Gamma ', 0x0394: '\\Delta ', 0x0398: '\\Theta ',
+    0x039B: '\\Lambda ', 0x03A0: '\\Pi ', 0x03A3: '\\Sigma ', 0x03A6: '\\Phi ',
+    0x03A8: '\\Psi ', 0x03A9: '\\Omega ',
+    0x222B: '\\int ', 0x2211: '\\sum ', 0x220F: '\\prod ', 0x221A: '\\sqrt',
+    0x2208: '\\in ', 0x2209: '\\notin ', 0x2282: '\\subset ', 0x2286: '\\subseteq ',
+    0x222A: '\\cup ', 0x2229: '\\cap ', 0x2205: '\\varnothing ',
+    0x22A5: '\\perp ', 0x2225: '\\parallel ', 0x2220: '\\angle ',
+    0x2200: '\\forall ', 0x2203: '\\exists ', 0x2202: '\\partial ',
+    0x2026: '\\ldots ', 0x22EF: '\\cdots ',
+    0xEB01: '', 0xEB02: ' ', 0xEB04: ' ', 0xEB05: ' ',
+    0xEF00: '', 0xEF01: '', 0xEF02: ' ', 0xEF03: ' ', 0xEF04: ' '
+  };
+
+  function extractEquationNativeFromOle(bytes) {
+    if (!bytes || bytes.length < 512) return null;
+    if (bytes[0] !== 0xD0 || bytes[1] !== 0xCF || bytes[2] !== 0x11 || bytes[3] !== 0xE0) return null;
+    const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const sectorSize = 1 << dv.getUint16(30, true);
+    const miniSectorSize = 1 << dv.getUint16(32, true);
+    const firstDirSector = dv.getUint32(48, true);
+    const miniCutoff = dv.getUint32(56, true);
+    const firstMiniFatSector = dv.getUint32(60, true);
+
+    const fat = [];
+    for (let i = 0; i < 109; i++) {
+      const sec = dv.getUint32(76 + i * 4, true);
+      if (sec >= 0xFFFFFFFC) break;
+      const off = (sec + 1) * sectorSize;
+      if (off + sectorSize <= bytes.length) {
+        for (let k = 0; k < sectorSize; k += 4) fat.push(dv.getUint32(off + k, true));
+      }
+    }
+
+    const readChain = (startSec) => {
+      const chunks = [];
+      let sec = startSec;
+      const seen = new Set();
+      while (sec < 0xFFFFFFFC && !seen.has(sec)) {
+        seen.add(sec);
+        const off = (sec + 1) * sectorSize;
+        if (off + sectorSize > bytes.length) break;
+        chunks.push(bytes.subarray(off, off + sectorSize));
+        if (sec >= fat.length) break;
+        sec = fat[sec];
+      }
+      const total = chunks.reduce((s, c) => s + c.length, 0);
+      const out = new Uint8Array(total);
+      let p = 0;
+      chunks.forEach(c => { out.set(c, p); p += c.length; });
+      return out;
+    };
+
+    const dirBytes = readChain(firstDirSector);
+    const dirDv = new DataView(dirBytes.buffer, dirBytes.byteOffset, dirBytes.byteLength);
+    const entries = [];
+    for (let i = 0; i + 128 <= dirBytes.length; i += 128) {
+      const nl = dirDv.getUint16(i + 64, true);
+      if (nl < 2 || nl > 64) continue;
+      let name = '';
+      for (let c = 0; c < nl - 2; c += 2) name += String.fromCharCode(dirDv.getUint16(i + c, true));
+      entries.push({
+        name,
+        type: dirBytes[i + 66],
+        startSec: dirDv.getUint32(i + 116, true),
+        size: dirDv.getUint32(i + 120, true)
+      });
+    }
+
+    const root = entries.find(e => e.type === 5);
+    const miniStream = root ? readChain(root.startSec).subarray(0, root.size) : new Uint8Array(0);
+    const miniFatBytes = firstMiniFatSector < 0xFFFFFFFC ? readChain(firstMiniFatSector) : new Uint8Array(0);
+    const miniFatDv = new DataView(miniFatBytes.buffer, miniFatBytes.byteOffset, miniFatBytes.byteLength);
+    const miniFat = [];
+    for (let k = 0; k + 4 <= miniFatBytes.length; k += 4) miniFat.push(miniFatDv.getUint32(k, true));
+
+    const readMiniChain = (startSec, size) => {
+      const out = new Uint8Array(size);
+      let sec = startSec, written = 0;
+      const seen = new Set();
+      while (sec < 0xFFFFFFFC && !seen.has(sec) && written < size) {
+        seen.add(sec);
+        const off = sec * miniSectorSize;
+        const take = Math.min(miniSectorSize, size - written, Math.max(0, miniStream.length - off));
+        if (take <= 0) break;
+        out.set(miniStream.subarray(off, off + take), written);
+        written += take;
+        if (sec >= miniFat.length) break;
+        sec = miniFat[sec];
+      }
+      return out.subarray(0, written);
+    };
+
+    const eqEnt = entries.find(e => e.name === 'Equation Native');
+    if (!eqEnt) return null;
+    return eqEnt.size < miniCutoff
+      ? readMiniChain(eqEnt.startSec, eqEnt.size)
+      : readChain(eqEnt.startSec).subarray(0, eqEnt.size);
+  }
+
+  function decodeMathTypeMtef5(eqNative) {
+    if (!eqNative || eqNative.length < 34) return '';
+    const hdrLen = eqNative[0] | (eqNative[1] << 8);
+    const mtef = eqNative.subarray(hdrLen);
+    if (mtef.length < 7 || mtef[0] !== 5) return '';
+
+    // Kiểm tra có font VNI- trong bảng font không (để đổi mã 'ñ' 0xF1 -> 'đ')
+    let headerAscii = '';
+    for (let i = 0; i < Math.min(180, mtef.length); i++) headerAscii += String.fromCharCode(mtef[i]);
+    const hasVni = headerAscii.includes('VNI-');
+
+    let pos = 5;
+    while (pos < mtef.length && mtef[pos] !== 0) pos++;
+    pos++;
+    if (pos < mtef.length) pos++; // inline flag
+
+    const u8 = () => (pos < mtef.length ? mtef[pos++] : 0);
+    const u16 = () => {
+      if (pos + 2 > mtef.length) { pos = mtef.length; return 0; }
+      const v = mtef[pos] | (mtef[pos + 1] << 8);
+      pos += 2;
+      return v;
+    };
+    const s16 = () => { const v = u16(); return v >= 32768 ? v - 65536 : v; };
+    const mtefUint = () => { const b = u8(); return b === 255 ? u16() : b; };
+    const skipCstr = () => { while (pos < mtef.length && mtef[pos] !== 0) pos++; if (pos < mtef.length) pos++; };
+    const skipNudge = () => { const b1 = u8(), b2 = u8(); if (b1 === 128 && b2 === 128) { s16(); s16(); } };
+    const readVar = () => { const b = u8(); return (b & 0x80) ? ((b & 0x7F) | (u8() << 8)) : b; };
+    const skipDimArray = () => {
+      const n = u8();
+      let count = 0;
+      while (count < n && pos < mtef.length) {
+        const b = u8();
+        if ((b >> 4) === 0x0F) count++;
+        if (count < n && (b & 0x0F) === 0x0F) count++;
+      }
+    };
+
+    const formatTmpl = (sel, varVal, slots) => {
+      const s = (slots || []).filter(x => x !== null && x !== undefined);
+      const g = (i) => (i < s.length ? s[i] : '');
+      if (sel === 0) return `\\langle ${g(0)} \\rangle`;
+      if (sel === 1) return `\\left(${g(0)}\\right)`;
+      if (sel === 2) return `\\left\\{${g(0)}\\right\\}`;
+      if (sel === 3) return `\\left[${g(0)}\\right]`;
+      if (sel === 4) return `\\left|${g(0)}\\right|`;
+      if (sel === 5) return `\\left\\|${g(0)}\\right\\|`;
+      if (sel === 10) return (s.length >= 2 && g(1).trim()) ? `\\sqrt[${g(1)}]{${g(0)}}` : `\\sqrt{${g(0)}}`;
+      if (sel === 11) return `\\dfrac{${g(0)}}{${g(1)}}`;
+      if (sel === 12) return `\\underline{${g(0)}}`;
+      if (sel === 13) return `\\overline{${g(0)}}`;
+      if (sel === 14) return `\\overrightarrow{${g(0)}}`;
+      if (sel === 15) {
+        const body = g(0), lo = g(1), hi = g(2);
+        const op = (varVal & 0x03) === 2 ? '\\iint' : ((varVal & 0x03) === 3 ? '\\iiint' : ((varVal & 0x04) ? '\\oint' : '\\int'));
+        const lim = (lo.trim() ? `_{${lo}}` : '') + (hi.trim() ? `^{${hi}}` : '');
+        return lim ? `${op}\\limits${lim} ${body}` : `${op} ${body}`;
+      }
+      if (sel === 16) {
+        const body = g(0), lo = g(1), hi = g(2);
+        const lim = (lo.trim() ? `_{${lo}}` : '') + (hi.trim() ? `^{${hi}}` : '');
+        return `\\sum\\limits${lim} ${body}`;
+      }
+      if (sel === 17) {
+        const body = g(0), lo = g(1), hi = g(2);
+        const lim = (lo.trim() ? `_{${lo}}` : '') + (hi.trim() ? `^{${hi}}` : '');
+        return `\\prod\\limits${lim} ${body}`;
+      }
+      if (sel === 23) return g(1).trim() ? `\\lim\\limits_{${g(1)}} ${g(0)}` : `\\lim ${g(0)}`;
+      if (sel === 27) { const sv = g(0).trim() ? g(0) : g(1); return sv.trim() ? `_{${sv}}` : ''; }
+      if (sel === 28) { const sv = (s.length >= 2 && g(1).trim()) ? g(1) : g(0); return sv.trim() ? `^{${sv}}` : ''; }
+      if (sel === 29) { const lo = g(0), hi = g(1); return (lo.trim() ? `_{${lo}}` : '') + (hi.trim() ? `^{${hi}}` : ''); }
+      if (sel === 31) return `\\overrightarrow{${g(0)}}`;
+      if (sel === 33) return `\\widehat{${g(0)}}`;
+      return s.join('');
+    };
+
+    const readList = (collectSlots) => {
+      const out = [];
+      let guard = 0;
+      while (pos < mtef.length && guard++ < 5000) {
+        const rtype = u8();
+        if (rtype === 0) break;
+        else if (rtype === 1) {
+          const opts = u8();
+          if (opts & 0x08) skipNudge();
+          if (opts & 0x04) u16();
+          if (opts & 0x01) { if (collectSlots) out.push(''); continue; }
+          out.push(readList(false));
+        } else if (rtype === 2) {
+          const opts = u8();
+          if (opts & 0x08) skipNudge();
+          u8(); // typeface
+          const mtcode = (opts & 0x20) ? 0 : u16();
+          if (opts & 0x04) u8();
+          if (opts & 0x10) u16();
+          let ch = '';
+          if (hasVni && mtcode === 0x00F1) ch = 'đ';
+          else if (mtcode >= 32 && mtcode < 127) ch = String.fromCharCode(mtcode);
+          else if (MTCODE_MAP[mtcode] !== undefined) ch = MTCODE_MAP[mtcode];
+          else if (mtcode > 127 && mtcode < 0xE000) ch = String.fromCharCode(mtcode);
+
+          if (opts & 0x01) {
+            const embs = readList(true);
+            embs.forEach(e => {
+              if (e === 'BAR') ch = `\\overline{${ch}}`;
+              else if (e === 'VEC') ch = `\\overrightarrow{${ch}}`;
+              else if (e === 'HAT') ch = `\\widehat{${ch}}`;
+              else if (e === 'PRIME') ch = ch + "'";
+              else if (e === 'DPRIME') ch = ch + "''";
+              else if (e === 'DOT') ch = `\\dot{${ch}}`;
+            });
+          }
+          out.push(ch);
+        } else if (rtype === 3) {
+          const opts = u8();
+          if (opts & 0x08) skipNudge();
+          const sel = u8();
+          const v = readVar();
+          u8(); // tmpl_opts
+          const slots = readList(true);
+          out.push(formatTmpl(sel, v, slots));
+        } else if (rtype === 4) {
+          const opts = u8();
+          if (opts & 0x08) skipNudge();
+          u8(); u8();
+          const lines = readList(true);
+          out.push(lines.length > 1 ? `\\begin{cases}${lines.join(' \\\\ ')}\\end{cases}` : lines.join(''));
+        } else if (rtype === 5) {
+          const opts = u8();
+          if (opts & 0x08) skipNudge();
+          u8(); u8(); u8(); u8();
+          const rows = u8(), cols = u8();
+          pos += Math.ceil(((rows + 1) * 2) / 8) + Math.ceil(((cols + 1) * 2) / 8);
+          const cells = readList(true);
+          const rowStrs = [];
+          for (let r = 0; r < rows; r++) rowStrs.push(cells.slice(r * cols, (r + 1) * cols).join(' & '));
+          out.push(`\\begin{pmatrix}${rowStrs.join(' \\\\ ')}\\end{pmatrix}`);
+        } else if (rtype === 6) {
+          const opts = u8();
+          if (opts & 0x08) skipNudge();
+          const emb = u8();
+          const map = { 2: 'DOT', 3: 'DDOT', 8: 'PRIME', 9: 'DPRIME', 12: 'HAT', 17: 'BAR', 19: 'VEC', 20: 'VEC' };
+          out.push(map[emb] || '');
+        } else if (rtype === 7) {
+          const n = u8();
+          for (let k = 0; k < n; k++) { u8(); u16(); }
+        } else if (rtype === 8) { u16(); u8(); }
+        else if (rtype === 9) {
+          const b = u8();
+          if (b === 100) { u8(); s16(); }
+          else if (b === 101) s16();
+          else u8();
+        } else if (rtype >= 10 && rtype <= 14) { /* FULL, SUB, SUB2, SYM, SUBSYM */ }
+        else if (rtype === 15) { mtefUint(); }
+        else if (rtype === 16) {
+          const opts = u8();
+          pos += (opts & 0x01) ? 8 : 6;
+          if (opts & 0x04) skipCstr();
+        } else if (rtype === 17) { u8(); skipCstr(); }
+        else if (rtype === 18) {
+          u8(); skipDimArray(); skipDimArray();
+          const ns = u8();
+          for (let k = 0; k < ns; k++) { const fd = u8(); if (fd !== 0) u8(); }
+        } else if (rtype === 19) { skipCstr(); }
+        else break;
+      }
+      return collectSlots ? out : out.join('');
+    };
+
+    return String(readList(false) || '').replace(/\s+/g, ' ').trim();
+  }
+
+  // Chuyển Word Equation (OMML <m:oMath>) -> LaTeX
+  function ommlNodeToLatex(node) {
+    if (!node) return '';
+    if (node.nodeType === 3) return node.nodeValue || '';
+    const ln = node.localName || '';
+    const childByName = (name) => Array.from(node.childNodes || []).find(c => c.localName === name);
+    const childrenByName = (name) => Array.from(node.childNodes || []).filter(c => c.localName === name);
+    const childrenLatex = (el) => Array.from((el || node).childNodes || []).map(ommlNodeToLatex).join('');
+
+    if (ln === 't') {
+      let t = node.textContent || '';
+      const sym = {
+        '×': '\\times ', '÷': '\\div ', '±': '\\pm ', '≤': '\\le ', '≥': '\\ge ',
+        '≠': '\\ne ', '≈': '\\approx ', '∞': '\\infty ', '·': '\\cdot ', '⋅': '\\cdot ',
+        '→': '\\to ', '⇒': '\\Rightarrow ', '⇔': '\\Leftrightarrow ', '−': '-',
+        'π': '\\pi ', 'μ': '\\mu ', 'α': '\\alpha ', 'β': '\\beta ', 'γ': '\\gamma ',
+        'δ': '\\delta ', 'Δ': '\\Delta ', 'Ω': '\\Omega ', 'φ': '\\varphi ', 'ω': '\\omega ',
+        '∫': '\\int ', '∑': '\\sum ', '∏': '\\prod ', '∈': '\\in ', '°': '^\\circ '
+      };
+      return t.split('').map(c => sym[c] || c).join('');
+    }
+    if (ln === 'f') {
+      return `\\dfrac{${childrenLatex(childByName('num'))}}{${childrenLatex(childByName('den'))}}`;
+    }
+    if (ln === 'sSup') {
+      return `${childrenLatex(childByName('e'))}^{${childrenLatex(childByName('sup'))}}`;
+    }
+    if (ln === 'sSub') {
+      return `${childrenLatex(childByName('e'))}_{${childrenLatex(childByName('sub'))}}`;
+    }
+    if (ln === 'sSubSup') {
+      return `${childrenLatex(childByName('e'))}_{${childrenLatex(childByName('sub'))}}^{${childrenLatex(childByName('sup'))}}`;
+    }
+    if (ln === 'rad') {
+      const deg = childrenLatex(childByName('deg')).trim();
+      const base = childrenLatex(childByName('e'));
+      return deg ? `\\sqrt[${deg}]{${base}}` : `\\sqrt{${base}}`;
+    }
+    if (ln === 'acc') {
+      const pr = childByName('accPr');
+      const chrEl = pr ? Array.from(pr.childNodes || []).find(c => c.localName === 'chr') : null;
+      const ch = chrEl ? (chrEl.getAttribute('m:val') || chrEl.getAttribute('val') || '') : '';
+      const base = childrenLatex(childByName('e'));
+      if (ch === '⃗' || ch === '→') return `\\overrightarrow{${base}}`;
+      if (ch === '^' || ch === '̂') return `\\widehat{${base}}`;
+      return `\\overline{${base}}`;
+    }
+    if (ln === 'bar') {
+      return `\\overline{${childrenLatex(childByName('e'))}}`;
+    }
+    if (ln === 'nary') {
+      const pr = childByName('naryPr');
+      const chrEl = pr ? Array.from(pr.childNodes || []).find(c => c.localName === 'chr') : null;
+      const ch = chrEl ? (chrEl.getAttribute('m:val') || chrEl.getAttribute('val') || '∫') : '∫';
+      const opMap = { '∫': '\\int', '∬': '\\iint', '∭': '\\iiint', '∮': '\\oint', '∑': '\\sum', '∏': '\\prod', '⋃': '\\bigcup', '⋂': '\\bigcap' };
+      const op = opMap[ch] || '\\int';
+      const lo = childrenLatex(childByName('sub')).trim();
+      const hi = childrenLatex(childByName('sup')).trim();
+      const body = childrenLatex(childByName('e'));
+      const lim = (lo ? `_{${lo}}` : '') + (hi ? `^{${hi}}` : '');
+      return lim ? `${op}\\limits${lim} ${body}` : `${op} ${body}`;
+    }
+    if (ln === 'limLow') {
+      return `${childrenLatex(childByName('e'))}\\limits_{${childrenLatex(childByName('lim'))}}`;
+    }
+    if (ln === 'limUpp') {
+      return `${childrenLatex(childByName('e'))}\\limits^{${childrenLatex(childByName('lim'))}}`;
+    }
+    if (ln === 'd') {
+      const pr = childByName('dPr');
+      let beg = '(', end = ')';
+      if (pr) {
+        const bEl = Array.from(pr.childNodes || []).find(c => c.localName === 'begChr');
+        const eEl = Array.from(pr.childNodes || []).find(c => c.localName === 'endChr');
+        if (bEl) beg = bEl.getAttribute('m:val') || bEl.getAttribute('val') || '(';
+        if (eEl) end = eEl.getAttribute('m:val') || eEl.getAttribute('val') || ')';
+      }
+      const inner = childrenByName('e').map(childrenLatex).join(', ');
+      if (beg === '{' && (!end || end === '')) return `\\begin{cases}${inner}\\end{cases}`;
+      return `\\left${beg === '{' ? '\\{' : beg}${inner}\\right${end === '}' ? '\\}' : (end || '.')}`;
+    }
+    if (ln === 'eqArr') {
+      const rows = childrenByName('e').map(childrenLatex);
+      return rows.length > 1 ? `\\begin{cases}${rows.join(' \\\\ ')}\\end{cases}` : rows.join('');
+    }
+    if (ln === 'm') {
+      const rows = childrenByName('mr').map(mr =>
+        Array.from(mr.childNodes || []).filter(c => c.localName === 'e').map(childrenLatex).join(' & ')
+      );
+      return `\\begin{pmatrix}${rows.join(' \\\\ ')}\\end{pmatrix}`;
+    }
+    if (ln === 'rPr' || ln === 'fPr' || ln === 'sSupPr' || ln === 'sSubPr' || ln === 'sSubSupPr' || ln === 'radPr' || ln === 'accPr' || ln === 'naryPr' || ln === 'dPr' || ln === 'barPr' || ln === 'mPr' || ln === 'ctrlPr' || ln === 'argPr') {
+      return '';
+    }
+    return childrenLatex(node);
+  }
+
+  // Trích xuất toàn bộ nội dung Word (.docx): giữ nguyên công thức Word Equation + MathType + ảnh thật PNG/JPG + in đậm/gạch chân
+  async function extractRichDocxWithJSZip(file, onStatus) {
+    await ensureJSZip();
+    const buf = await file.arrayBuffer();
+    const zip = await global.JSZip.loadAsync(buf);
+    const docXmlFile = zip.file('word/document.xml');
+    if (!docXmlFile) throw new Error('Không tìm thấy word/document.xml trong tệp Word.');
+
+    const docXmlStr = await docXmlFile.async('string');
+    const relsFile = zip.file('word/_rels/document.xml.rels');
+    const relsStr = relsFile ? await relsFile.async('string') : '';
+
+    const parser = new DOMParser();
+    const relsMap = {};
+    if (relsStr) {
+      const relsDoc = parser.parseFromString(relsStr, 'application/xml');
+      Array.from(relsDoc.getElementsByTagName('Relationship')).forEach(el => {
+        const id = el.getAttribute('Id');
+        const target = el.getAttribute('Target');
+        if (id && target) relsMap[id] = target.replace(/^\/+/, '');
+      });
+    }
+
+    // 1. Giải mã trước toàn bộ MathType OLE (.bin)
+    const oleLatexByRelId = {};
+    const oleEntries = Object.entries(relsMap).filter(([, t]) => /embeddings\/.*\.bin$/i.test(t));
+    if (oleEntries.length > 0 && onStatus) {
+      onStatus(`Đang giải mã ${oleEntries.length} công thức MathType trong file Word...`);
+    }
+    for (const [rid, target] of oleEntries) {
+      const zipPath = target.startsWith('word/') ? target : ('word/' + target.replace(/^\.\.\//, ''));
+      const f = zip.file(zipPath);
+      if (!f) continue;
+      try {
+        const bytes = await f.async('uint8array');
+        const eqNative = extractEquationNativeFromOle(bytes);
+        if (eqNative) {
+          const tex = decodeMathTypeMtef5(eqNative);
+          if (tex) oleLatexByRelId[rid] = tex;
+        }
+      } catch (e) {}
+    }
+
+    // 2. Bóc tách và nén gọn toàn bộ ảnh thật (PNG/JPG/WEBP/GIF) trong word/media/ (bỏ qua file .wmf là ảnh phụ của MathType)
+    const docImagesMap = {};
+    const imgTokenByRelId = {};
+    let imgCounter = 0;
+    const mediaEntries = Object.entries(relsMap).filter(([, t]) => /media\/.*\.(png|jpe?g|gif|webp)$/i.test(t));
+    if (mediaEntries.length > 0 && onStatus) {
+      onStatus(`Đang trích xuất ${mediaEntries.length} hình ảnh từ file Word...`);
+    }
+    for (const [rid, target] of mediaEntries) {
+      const zipPath = target.startsWith('word/') ? target : ('word/' + target.replace(/^\.\.\//, ''));
+      const f = zip.file(zipPath);
+      if (!f) continue;
+      try {
+        const blob = await f.async('blob');
+        const dataUrl = await compressEmbeddedDocImage(blob, 860, 95);
+        if (dataUrl) {
+          imgCounter++;
+          const tok = `[DOC_IMG_${imgCounter}]`;
+          docImagesMap[tok] = dataUrl;
+          imgTokenByRelId[rid] = tok;
+        }
+      } catch (e) {}
+    }
+
+    // 3. Duyệt cây XML word/document.xml theo đúng thứ tự câu hỏi
+    const xmlDoc = parser.parseFromString(docXmlStr, 'application/xml');
+    const body = xmlDoc.getElementsByTagNameNS('*', 'body')[0];
+    if (!body) throw new Error('Cấu trúc XML của file Word không hợp lệ.');
+
+    const getAttrAny = (el, local) => {
+      if (!el || !el.attributes) return '';
+      for (let i = 0; i < el.attributes.length; i++) {
+        const a = el.attributes[i];
+        if (a.localName === local || a.name === local || a.name.endsWith(':' + local)) return a.value || '';
+      }
+      return '';
+    };
+
+    const walkInline = (node) => {
+      if (!node) return '';
+      const ln = node.localName || '';
+      if (ln === 'oMath' || ln === 'oMathPara') {
+        const tex = ommlNodeToLatex(node).replace(/\s+/g, ' ').trim();
+        return tex ? ` $${tex}$ ` : '';
+      }
+      if (ln === 'object') {
+        // Tìm <o:OLEObject r:id="...">
+        const oles = node.getElementsByTagNameNS('*', 'OLEObject');
+        for (let i = 0; i < oles.length; i++) {
+          const rid = getAttrAny(oles[i], 'id');
+          if (rid && oleLatexByRelId[rid]) return ` $${oleLatexByRelId[rid]}$ `;
+        }
+        // Nếu OLE không phải MathType nhưng có ảnh raster (PNG/JPG) đính kèm
+        const imgs = node.getElementsByTagNameNS('*', 'imagedata');
+        for (let i = 0; i < imgs.length; i++) {
+          const rid = getAttrAny(imgs[i], 'id');
+          if (rid && imgTokenByRelId[rid]) return ` ${imgTokenByRelId[rid]} `;
+        }
+        return '';
+      }
+      if (ln === 'drawing' || ln === 'pict') {
+        const blips = node.getElementsByTagNameNS('*', 'blip');
+        const toks = [];
+        for (let i = 0; i < blips.length; i++) {
+          const rid = getAttrAny(blips[i], 'embed');
+          if (rid && imgTokenByRelId[rid]) toks.push(imgTokenByRelId[rid]);
+        }
+        const vimgs = node.getElementsByTagNameNS('*', 'imagedata');
+        for (let i = 0; i < vimgs.length; i++) {
+          const rid = getAttrAny(vimgs[i], 'id');
+          if (rid && imgTokenByRelId[rid]) toks.push(imgTokenByRelId[rid]);
+        }
+        // Bỏ qua text trong DrawingML fallback trùng lặp, chỉ lấy ảnh thật (nếu có)
+        if (toks.length > 0) return ' ' + Array.from(new Set(toks)).join(' ') + ' ';
+        return '';
+      }
+      if (ln === 'AlternateContent') {
+        const choice = Array.from(node.childNodes || []).find(c => c.localName === 'Choice');
+        const fallback = Array.from(node.childNodes || []).find(c => c.localName === 'Fallback');
+        const cOut = choice ? walkInline(choice) : '';
+        return cOut.trim() ? cOut : (fallback ? walkInline(fallback) : '');
+      }
+      if (ln === 'r') {
+        let isBold = false, isUnderline = false, vertAlign = '';
+        const rPr = Array.from(node.childNodes || []).find(c => c.localName === 'rPr');
+        if (rPr) {
+          Array.from(rPr.childNodes || []).forEach(p => {
+            if (p.localName === 'b') {
+              const v = getAttrAny(p, 'val');
+              if (v !== '0' && v !== 'false') isBold = true;
+            } else if (p.localName === 'u') {
+              const v = getAttrAny(p, 'val');
+              if (v !== 'none') isUnderline = true;
+            } else if (p.localName === 'vertAlign') {
+              vertAlign = getAttrAny(p, 'val');
+            }
+          });
+        }
+        let inner = '';
+        Array.from(node.childNodes || []).forEach(c => {
+          if (c.localName === 'rPr') return;
+          if (c.localName === 't') inner += c.textContent || '';
+          else if (c.localName === 'tab') inner += '\t';
+          else if (c.localName === 'br' || c.localName === 'cr') inner += '\n';
+          else inner += walkInline(c);
+        });
+        if (!inner) return '';
+        if (vertAlign === 'superscript' && inner.trim().length <= 12 && !inner.includes('$')) {
+          inner = `$^{${inner.trim()}}$`;
+        } else if (vertAlign === 'subscript' && inner.trim().length <= 12 && !inner.includes('$')) {
+          inner = `$_{${inner.trim()}}$`;
+        }
+        if (isUnderline && inner.trim()) inner = `<u>${inner}</u>`;
+        if (isBold && inner.trim()) inner = `<b>${inner}</b>`;
+        return inner;
+      }
+      if (ln === 'p') {
+        return Array.from(node.childNodes || []).map(walkInline).join('').replace(/[ \t]+/g, ' ').trim();
+      }
+      if (ln === 'tbl') {
+        const rows = [];
+        Array.from(node.childNodes || []).forEach(tr => {
+          if (tr.localName !== 'tr') return;
+          const cells = [];
+          Array.from(tr.childNodes || []).forEach(tc => {
+            if (tc.localName !== 'tc') return;
+            const cellLines = Array.from(tc.childNodes || []).map(walkInline).filter(Boolean);
+            cells.push(cellLines.join(' '));
+          });
+          if (cells.some(Boolean)) rows.push(cells.join(' | '));
+        });
+        return rows.join('\n');
+      }
+      return Array.from(node.childNodes || []).map(walkInline).join('');
+    };
+
+    const blocks = [];
+    Array.from(body.childNodes || []).forEach(ch => {
+      if (ch.localName === 'p' || ch.localName === 'tbl' || ch.localName === 'sdt') {
+        const txt = walkInline(ch).trim();
+        if (txt) blocks.push(txt);
+      }
+    });
+
+    return {
+      richText: blocks.join('\n'),
+      docImagesMap,
+      mathTypeCount: Object.keys(oleLatexByRelId).length,
+      imageCount: Object.keys(docImagesMap).length
+    };
+  }
+
+  function resolveDocImagesOnQuestions(questions, docImagesMap) {
+    if (!docImagesMap || Object.keys(docImagesMap).length === 0) return questions;
+    return (questions || []).map(q => {
+      const copy = { ...q };
+      let tok = String(copy.image || '').trim();
+      if (!tok && typeof copy.question === 'string') {
+        const m = copy.question.match(/\[DOC_IMG_\d+\]/i);
+        if (m) {
+          tok = m[0].toUpperCase();
+          copy.question = copy.question.replace(/\[DOC_IMG_\d+\]/gi, '').trim();
+        }
+      }
+      if (tok && docImagesMap[tok]) {
+        copy.image = docImagesMap[tok];
+        copy.svg = ''; // Đã có ảnh thật sắc nét từ Word thì không cần vẽ đè SVG
+      } else if (tok && !/^data:image\//i.test(tok)) {
+        copy.image = '';
+      }
+      return copy;
+    });
+  }
+
   // Gọi /api/convert: Lỗi 503 tự chờ ĐÚNG 5 GIÂY rồi tiếp tục (tối đa 4 lần thử)
   async function callConvertApi(payload, onStatus) {
     const MAX_ATTEMPTS = 4;
@@ -235,16 +883,6 @@
     throw new Error('Máy chủ AI đang quá tải tạm thời (503).');
   }
 
-  function fileToDataUrl(file) {
-    return new Promise((resolve, reject) => {
-      const r = new FileReader();
-      r.onload = () => resolve(r.result);
-      r.onerror = () => reject(new Error('Không đọc được tệp từ bộ nhớ máy.'));
-      r.readAsDataURL(file);
-    });
-  }
-
-  // Làm sạch HTML thừa từ Word (.docx) — giữ đúng <b>, <strong>, <u>, <em> để nhận diện đáp án in đậm/gạch chân
   function cleanMammothHtml(html) {
     return String(html || '')
       .replace(/<img[^>]*>/gi, '')
@@ -257,7 +895,7 @@
       .trim();
   }
 
-  function splitTextChunks(text, maxChars = 6500) {
+  function splitTextChunks(text, maxChars = 4300) {
     const clean = String(text || '').trim();
     if (clean.length <= maxChars) return [clean];
     const chunks = [];
@@ -267,10 +905,10 @@
       let end = Math.min(clean.length, start + maxChars);
       if (end < clean.length) {
         const slice = clean.slice(start, end);
-        const minPos = Math.floor(slice.length * 0.45);
+        const minPos = Math.floor(slice.length * 0.42);
         let bestOffset = -1;
 
-        const qMatches = [...slice.matchAll(/(?:<p>\s*|<br>\s*|\n\s*)(?:<[^>]+>)*\s*Câu\s+\d+\s*[:.)\-]/gi)];
+        const qMatches = [...slice.matchAll(/(?:<p>\s*|<br>\s*|\n\s*)(?:<[^>]+>)*\s*(?:Câu\s+\d+\s*(?:\[[^\]]+\])?\s*[:.)\-]|PHẦN\s+[I|V]+|BÀI\s+\d+|ĐỀ\s+MINH\s+HỌA)/gi)];
         for (let i = qMatches.length - 1; i >= 0; i--) {
           if (qMatches[i].index >= minPos) {
             bestOffset = qMatches[i].index;
@@ -296,7 +934,34 @@
     return chunks;
   }
 
-  // Quét tuần tự từng ảnh (ổn định như v6, ít bị 503, KHÔNG bao giờ treo vòng lặp)
+  // Trích xuất dòng chữ sạch từ 1 trang PDF.js theo tọa độ Y
+  function extractPageTextFromItems(textContent) {
+    const items = (textContent && Array.isArray(textContent.items)) ? textContent.items : [];
+    let lines = [];
+    let curLine = '';
+    let lastY = null;
+
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      const str = String(it.str || '');
+      const y = Array.isArray(it.transform) ? Math.round(it.transform[5]) : null;
+      if (lastY !== null && y !== null && Math.abs(y - lastY) > 4) {
+        if (curLine.trim()) lines.push(curLine.trim());
+        curLine = str;
+      } else {
+        curLine += (curLine && !curLine.endsWith(' ') && !str.startsWith(' ') ? ' ' : '') + str;
+      }
+      if (y !== null) lastY = y;
+      if (it.hasEOL) {
+        if (curLine.trim()) lines.push(curLine.trim());
+        curLine = '';
+        lastY = null;
+      }
+    }
+    if (curLine.trim()) lines.push(curLine.trim());
+    return lines.join('\n').trim();
+  }
+
   async function convertPreparedImages(preparedItems, aiSuggest, onStatus) {
     const allQuestions = [];
     const stats = [];
@@ -306,7 +971,7 @@
     for (let i = 0; i < preparedItems.length; i++) {
       const item = preparedItems[i];
       try {
-        const compressed = item.dataUrl ? item : await compressImageToJpeg(item, 1360, 280);
+        const compressed = item.dataUrl ? item : await compressImageToJpeg(item, 1480, 320);
         if (onStatus) {
           onStatus(`Đang quét ảnh ${i + 1}/${preparedItems.length} (${formatBytes(compressed.compressedBytes)}) — đã tách ${allQuestions.length} câu...`);
         }
@@ -347,7 +1012,7 @@
     for (let i = 0; i < files.length; i++) {
       try {
         if (onStatus) onStatus(`Đang nén ảnh ${i + 1}/${files.length}...`);
-        prepared.push(await compressImageToJpeg(files[i], 1360, 280));
+        prepared.push(await compressImageToJpeg(files[i], 1480, 320));
       } catch (e) {
         warnings.push(`Ảnh ${i + 1}: ${e.message}`);
       }
@@ -361,7 +1026,7 @@
   async function convertPastedText(rawText, aiSuggest, onStatus) {
     const clean = String(rawText || '').trim();
     if (!clean) throw new Error('Vui lòng dán nội dung đề cương vào ô trống trước khi chuyển đổi!');
-    const chunks = splitTextChunks(clean, 6500);
+    const chunks = splitTextChunks(clean, 4300);
     const allQuestions = [];
     const warnings = [];
     let totalSkipped = 0;
@@ -376,7 +1041,7 @@
         }, onStatus);
         if (Array.isArray(res.questions)) allQuestions.push(...res.questions);
         totalSkipped += Number(res.skippedCount || 0);
-        if (i < chunks.length - 1) await sleep(700);
+        if (i < chunks.length - 1) await sleep(650);
       } catch (err) {
         if (/api key|gemini_api_key/i.test(err.message || '')) throw err;
         warnings.push(`Đoạn ${i + 1}/${chunks.length}: bỏ qua (${err.message})`);
@@ -397,19 +1062,32 @@
       );
     }
 
-    // Word (.docx): làm sạch HTML rác + tách ~6.500 ký tự + chạy tuần tự 1 luồng (nhanh, ít 503, không bao giờ treo)
+    // 1. FILE WORD (.docx) — Dùng JSZip bóc trực tiếp OMML + MathType MTEF v5 + Ảnh thật PNG/JPG!
     if (name.endsWith('.docx') || mime.includes('wordprocessingml')) {
-      if (onStatus) onStatus(`Đang đọc file Word "${file.name}"...`);
-      await ensureMammoth();
-      const arrayBuf = await file.arrayBuffer();
-      const result = await global.mammoth.convertToHtml({ arrayBuffer: arrayBuf });
-      const cleanHtml = cleanMammothHtml(result.value || '');
-      const plainCheck = cleanHtml.replace(/<[^>]+>/g, '').trim();
+      if (onStatus) onStatus(`Đang phân tích file Word "${file.name}" (công thức & hình ảnh)...`);
+      let richText = '';
+      let docImagesMap = {};
+      let extraMeta = '';
+
+      try {
+        const extractedDocx = await extractRichDocxWithJSZip(file, onStatus);
+        richText = extractedDocx.richText;
+        docImagesMap = extractedDocx.docImagesMap || {};
+        extraMeta = `${extractedDocx.mathTypeCount} công thức MathType, ${extractedDocx.imageCount} ảnh`;
+      } catch (zipErr) {
+        // Dự phòng bằng Mammoth nếu gặp file Word dị biệt
+        await ensureMammoth();
+        const arrayBuf = await file.arrayBuffer();
+        const result = await global.mammoth.convertToHtml({ arrayBuffer: arrayBuf });
+        richText = cleanMammothHtml(result.value || '');
+      }
+
+      const plainCheck = richText.replace(/<[^>]+>/g, '').trim();
       if (!plainCheck) {
         throw new Error('File Word này không chứa văn bản (chỉ chứa ảnh chụp dán vào). Hãy xuất sang PDF hoặc chụp ảnh để quét!');
       }
 
-      const chunks = splitTextChunks(cleanHtml, 6500);
+      const chunks = splitTextChunks(richText, 4300);
       const allQuestions = [];
       const warnings = [];
       let totalSkipped = 0;
@@ -422,9 +1100,12 @@
             textContent: chunks[i],
             aiSuggest: Boolean(aiSuggest)
           }, onStatus);
-          if (Array.isArray(res.questions)) allQuestions.push(...res.questions);
+          if (Array.isArray(res.questions)) {
+            const withRealImgs = resolveDocImagesOnQuestions(res.questions, docImagesMap);
+            allQuestions.push(...withRealImgs);
+          }
           totalSkipped += Number(res.skippedCount || 0);
-          if (i < chunks.length - 1) await sleep(700);
+          if (i < chunks.length - 1) await sleep(650);
         } catch (err) {
           if (/api key|gemini_api_key/i.test(err.message || '')) throw err;
           warnings.push(`Word phần ${i + 1}/${chunks.length}: đã bỏ qua (${err.message})`);
@@ -433,82 +1114,149 @@
 
       return {
         questions: allQuestions,
-        stats: [{ name: file.name, before: formatBytes(file.size), after: `${chunks.length} phần Word`, count: allQuestions.length }],
+        stats: [{ name: file.name, before: formatBytes(file.size), after: `${chunks.length} phần (${extraMeta || 'Word'})`, count: allQuestions.length }],
         warnings,
         totalSkipped
       };
     }
 
-    // PDF (.pdf): <= 1.2 MB gửi trực tiếp; > 1.2 MB tách & quét tuần tự từng trang
+    // 2. FILE PDF (.pdf) — LUÔN dùng PDF.js đọc ĐỦ 100% số trang (không bao giờ cắt cụt khi file nhiều trang dung lượng nhẹ!)
     if (name.endsWith('.pdf') || mime === 'application/pdf') {
-      if (file.size > 25 * 1024 * 1024) {
-        throw new Error('File PDF quá lớn (trên 25 MB). Vui lòng tách nhỏ trước khi tải lên!');
+      if (file.size > 30 * 1024 * 1024) {
+        throw new Error('File PDF quá lớn (trên 30 MB). Vui lòng tách nhỏ trước khi tải lên!');
       }
 
-      if (file.size <= 1.2 * 1024 * 1024) {
-        if (onStatus) onStatus(`Đang trích xuất file PDF (${formatBytes(file.size)})...`);
-        const dataUrl = await fileToDataUrl(file);
-        const res = await callConvertApi({
-          mode: 'pdf',
-          imageBase64: dataUrl,
-          mimeType: 'application/pdf',
-          aiSuggest: Boolean(aiSuggest)
-        }, onStatus);
-        const list = res.questions || [];
-        return {
-          questions: list,
-          stats: [{ name: file.name, before: formatBytes(file.size), after: 'PDF trực tiếp', count: list.length }],
-          warnings: [],
-          totalSkipped: Number(res.skippedCount || 0)
-        };
-      }
-
-      if (onStatus) onStatus(`Đang đọc & tách trang PDF (${formatBytes(file.size)})...`);
+      if (onStatus) onStatus(`Đang mở & kiểm tra số trang PDF "${file.name}"...`);
       await ensurePdfJs();
       const arrayBuf = await file.arrayBuffer();
       const pdf = await global.pdfjsLib.getDocument({ data: arrayBuf }).promise;
+      const numPages = pdf.numPages;
+
+      const OPS = global.pdfjsLib.OPS || {};
+      const imgOpCodes = new Set([
+        OPS.paintImageXObject,
+        OPS.paintInlineImageXObject,
+        OPS.paintImageMaskXObject,
+        OPS.paintJpegXObject
+      ].filter(v => v !== undefined));
+
+      // Bước A: Quét nhanh từng trang để phân loại (Trang văn bản sạch -> gom theo đoạn text siêu nhanh; Trang scan/có hình -> render ảnh JPEG)
+      const pageTasks = []; // { type: 'text', pages: [..], text } | { type: 'image', pageNum }
+      let textBuf = '';
+      let textPages = [];
+
+      const flushTextBuf = () => {
+        const clean = textBuf.trim();
+        if (clean) {
+          const pieces = splitTextChunks(clean, 4300);
+          pieces.forEach((pc, pi) => {
+            pageTasks.push({
+              type: 'text',
+              label: textPages.length === 1
+                ? `Trang ${textPages[0]}`
+                : `Trang ${textPages[0]}–${textPages[textPages.length - 1]}` + (pieces.length > 1 ? ` (${pi + 1}/${pieces.length})` : ''),
+              text: pc
+            });
+          });
+        }
+        textBuf = '';
+        textPages = [];
+      };
+
+      for (let p = 1; p <= numPages; p++) {
+        if (onStatus) onStatus(`Đang đọc cấu trúc trang PDF ${p}/${numPages}...`);
+        const page = await pdf.getPage(p);
+        let pageText = '';
+        let hasRasterImage = false;
+
+        try {
+          const tc = await page.getTextContent();
+          pageText = extractPageTextFromItems(tc);
+        } catch (e) {}
+
+        try {
+          const opList = await page.getOperatorList();
+          const fnArr = opList && opList.fnArray ? opList.fnArray : [];
+          for (let k = 0; k < fnArr.length; k++) {
+            if (imgOpCodes.has(fnArr[k])) { hasRasterImage = true; break; }
+          }
+        } catch (e) {}
+
+        // Nếu trang có nhiều chữ (>= 180 ký tự) và không có ảnh/đồ thị -> xử lý bằng văn bản siêu nhanh & đủ 100% câu!
+        if (pageText.length >= 180 && !hasRasterImage) {
+          textBuf += (textBuf ? '\n' : '') + pageText;
+          textPages.push(p);
+          if (textBuf.length >= 4200 || textPages.length >= 2) {
+            flushTextBuf();
+          }
+        } else {
+          // Trang scan ảnh hoặc có hình vẽ/đồ thị -> đẩy text chờ đi trước rồi quét ảnh trang này
+          flushTextBuf();
+          pageTasks.push({ type: 'image', pageNum: p, label: `Trang ${p}` });
+        }
+      }
+      flushTextBuf();
+
+      // Bước B: Chạy tuần tự từng nhiệm vụ để đảm bảo tách đủ 100% các trang, không sót câu nào
       const allQuestions = [];
       const stats = [];
       const warnings = [];
       let totalSkipped = 0;
 
-      for (let p = 1; p <= pdf.numPages; p++) {
+      for (let idx = 0; idx < pageTasks.length; idx++) {
+        const task = pageTasks[idx];
         try {
-          if (onStatus) onStatus(`PDF: đang quét trang ${p}/${pdf.numPages} — đã tách ${allQuestions.length} câu...`);
-          const page = await pdf.getPage(p);
-          const viewport = page.getViewport({ scale: 1.45 });
-          const canvas = document.createElement('canvas');
-          canvas.width = viewport.width;
-          canvas.height = viewport.height;
-          const ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-          await page.render({ canvasContext: ctx, viewport }).promise;
-
-          let quality = 0.76;
-          let dataUrl = canvas.toDataURL('image/jpeg', quality);
-          let bytes = Math.round((dataUrl.length - 23) * 0.75);
-          while (bytes > 280 * 1024 && quality > 0.54) {
-            quality -= 0.08;
-            dataUrl = canvas.toDataURL('image/jpeg', quality);
-            bytes = Math.round((dataUrl.length - 23) * 0.75);
+          if (onStatus) {
+            onStatus(`PDF (${numPages} trang): đang xử lý ${task.label} [${idx + 1}/${pageTasks.length}] — đã tách ${allQuestions.length} câu...`);
           }
-          canvas.width = 0; canvas.height = 0;
 
-          const res = await callConvertApi({
-            mode: 'image',
-            imageBase64: dataUrl,
-            mimeType: 'image/jpeg',
-            aiSuggest: Boolean(aiSuggest)
-          }, onStatus);
-          const qList = Array.isArray(res.questions) ? res.questions : [];
-          allQuestions.push(...qList);
-          totalSkipped += Number(res.skippedCount || 0);
-          stats.push({ name: `${file.name} (Trang ${p})`, before: 'PDF', after: formatBytes(bytes), count: qList.length });
-          if (p < pdf.numPages) await sleep(700);
+          if (task.type === 'text') {
+            const res = await callConvertApi({
+              mode: 'text',
+              textContent: task.text,
+              aiSuggest: Boolean(aiSuggest)
+            }, onStatus);
+            const qList = Array.isArray(res.questions) ? res.questions : [];
+            if (qList.length > 0) allQuestions.push(...qList);
+            totalSkipped += Number(res.skippedCount || 0);
+            stats.push({ name: `${file.name} (${task.label})`, before: 'PDF chữ', after: `${task.text.length} ký tự`, count: qList.length });
+          } else {
+            const page = await pdf.getPage(task.pageNum);
+            const viewport = page.getViewport({ scale: 1.5 });
+            const canvas = document.createElement('canvas');
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            await page.render({ canvasContext: ctx, viewport }).promise;
+
+            let quality = 0.78;
+            let dataUrl = canvas.toDataURL('image/jpeg', quality);
+            let bytes = Math.round((dataUrl.length - 23) * 0.75);
+            while (bytes > 320 * 1024 && quality > 0.54) {
+              quality -= 0.08;
+              dataUrl = canvas.toDataURL('image/jpeg', quality);
+              bytes = Math.round((dataUrl.length - 23) * 0.75);
+            }
+            canvas.width = 0; canvas.height = 0;
+
+            const res = await callConvertApi({
+              mode: 'image',
+              imageBase64: dataUrl,
+              mimeType: 'image/jpeg',
+              aiSuggest: Boolean(aiSuggest)
+            }, onStatus);
+            const qList = Array.isArray(res.questions) ? res.questions : [];
+            if (qList.length > 0) allQuestions.push(...qList);
+            totalSkipped += Number(res.skippedCount || 0);
+            stats.push({ name: `${file.name} (${task.label})`, before: 'PDF ảnh', after: formatBytes(bytes), count: qList.length });
+          }
+
+          if (idx < pageTasks.length - 1) await sleep(650);
         } catch (err) {
           if (/api key|gemini_api_key/i.test(err.message || '')) throw err;
-          warnings.push(`PDF trang ${p}/${pdf.numPages}: đã bỏ qua (${err.message})`);
+          warnings.push(`PDF ${task.label}: đã bỏ qua (${err.message})`);
         }
       }
 

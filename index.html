@@ -48,7 +48,7 @@
   <script src="/js/doc-processor.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap');
-    html { font-size: 100%; -webkit-font-smoothing: antialiased; }
+    html { font-size: 112%; -webkit-font-smoothing: antialiased; }
     body {
       font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
       background-color: #F3F6FC;
@@ -246,18 +246,44 @@
       try { return new Date(ms).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', hour12: false }); } catch (e) { return ''; }
     };
 
-    // ---------- Màn hình Tạo bài mới (Chụp nhiều ảnh liên tiếp, Chọn nhiều ảnh, Tải PDF/Word, Duyệt tệp Download, Dán chữ) ----------
-    function CreateLessonView({ grade, student, customSubjectsFromServer, onCancel, onSaved, showNotice }) {
-      const [title, setTitle] = useState('');
-      const [subject, setSubject] = useState(BASE_SUBJECTS[0].name);
+    const sanitizeSvgPreview = (rawSvg) => {
+      let s = String(rawSvg || '').trim();
+      if (!s) return '';
+      const st = s.search(/<svg\b/i);
+      const en = s.toLowerCase().lastIndexOf('</svg>');
+      if (st === -1 || en === -1 || en <= st) return '';
+      return s.slice(st, en + 6)
+        .replace(/<script[\s\S]*?<\/script>/gi, '')
+        .replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, '')
+        .replace(/<iframe[\s\S]*?<\/iframe>/gi, '')
+        .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+        .replace(/javascript\s*:/gi, '');
+    };
+
+    // ---------- Màn hình Tạo bài mới / Bổ sung câu hỏi vào bài có sẵn ----------
+    function CreateLessonView({ grade, student, customSubjectsFromServer, editingLesson = null, onCancel, onSaved, showNotice }) {
+      const isAppendMode = Boolean(editingLesson && editingLesson.lesson && editingLesson.lesson.id);
+      const originalCount = isAppendMode && Array.isArray(editingLesson.questions) ? editingLesson.questions.length : 0;
+      const createDraftKey = 'onluyen_create_draft_' + grade;
+
+      const [title, setTitle] = useState(() => isAppendMode ? (editingLesson.lesson.title || '') : '');
+      const [subject, setSubject] = useState(() => isAppendMode ? (editingLesson.lesson.subject || BASE_SUBJECTS[0].name) : BASE_SUBJECTS[0].name);
       const [customSubjectInput, setCustomSubjectInput] = useState('');
       const [localExtraSubjects, setLocalExtraSubjects] = useState(() => {
         try { return JSON.parse(safeGet('onluyen_custom_subjects_v1', '[]')) || []; } catch (e) { return []; }
       });
 
       const [aiSuggest, setAiSuggest] = useState(true);
-      const [queuedImages, setQueuedImages] = useState([]); // Hàng đợi nhiều ảnh chụp / chọn trước khi bấm Quét tất cả
-      const [questions, setQuestions] = useState([]);
+      const [queuedImages, setQueuedImages] = useState([]);
+      const [questions, setQuestions] = useState(() => isAppendMode && Array.isArray(editingLesson.questions) ? JSON.parse(JSON.stringify(editingLesson.questions)) : []);
+      const [pendingDraft, setPendingDraft] = useState(() => {
+        if (isAppendMode) return null;
+        try {
+          const d = JSON.parse(safeGet(createDraftKey, 'null'));
+          return d && Array.isArray(d.questions) && d.questions.length > 0 ? d : null;
+        } catch (e) { return null; }
+      });
+      const [editingSvgIdx, setEditingSvgIdx] = useState(null);
       const [busy, setBusy] = useState(false);
       const [statusText, setStatusText] = useState('');
       const [scanLogs, setScanLogs] = useState([]);
@@ -265,6 +291,21 @@
       const [showPasteBox, setShowPasteBox] = useState(false);
       const [pastedText, setPastedText] = useState('');
       const [isDragging, setIsDragging] = useState(false);
+
+      // Tự động lưu nháp khi đang tạo bài mới (chưa kịp lưu mà đóng máy, hôm sau mở lên chụp tiếp vẫn còn!)
+      useEffect(() => {
+        if (isAppendMode) return;
+        if (questions.length > 0) {
+          try {
+            safeSet(createDraftKey, JSON.stringify({
+              title,
+              subject: subject === ADD_SUBJECT_VALUE ? customSubjectInput : subject,
+              questions,
+              updatedAt: Date.now()
+            }));
+          } catch (e) {}
+        }
+      }, [isAppendMode, title, subject, customSubjectInput, questions]);
 
       const cameraInputRef = useRef(null);
       const galleryInputRef = useRef(null);
@@ -336,7 +377,7 @@
         const errs = [];
         for (let i = 0; i < files.length; i++) {
           try {
-            const c = await window.DocProcessor.compressImageToJpeg(files[i], 1360, 280);
+            const c = await window.DocProcessor.compressImageToJpeg(files[i], 1480, 320);
             added.push(c);
           } catch (e) {
             errs.push(`${files[i].name || `Ảnh ${i + 1}`}: ${e.message}`);
@@ -443,12 +484,12 @@
       const addBlankQuestion = (type) => {
         if (type === 'tf') {
           setQuestions(prev => [...prev, {
-            type: 'tf', question: '',
+            type: 'tf', question: '', svg: '',
             statements: [{ text: '', answer: true }, { text: '', answer: false }, { text: '', answer: true }, { text: '', answer: false }],
-            source: 'paper', hint: ''
+            source: 'paper', hint: '', solution: ''
           }]);
         } else {
-          setQuestions(prev => [...prev, { type: 'mcq', question: '', options: ['', '', '', ''], answer: 0, source: 'paper', hint: '' }]);
+          setQuestions(prev => [...prev, { type: 'mcq', question: '', svg: '', options: ['', '', '', ''], answer: 0, source: 'paper', hint: '', solution: '' }]);
         }
       };
 
@@ -500,6 +541,7 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               action: 'save_lesson',
+              lessonId: isAppendMode ? editingLesson.lesson.id : undefined,
               name: student.name,
               class: student.class,
               deviceId: dev.id,
@@ -514,7 +556,8 @@
           });
           const data = await res.json();
           if (!res.ok || !data.success) throw new Error(data.message || 'Không lưu được bài học.');
-          onSaved(data.lesson, data.lessons, data.settings, orderedQuestions);
+          if (!isAppendMode) safeDel(createDraftKey);
+          onSaved(data.lesson, data.lessons, data.settings, orderedQuestions, isAppendMode);
         } catch (err) {
           showNotice('Lỗi lưu bài học', err.message || 'Không kết nối được máy chủ.');
         } finally {
@@ -551,6 +594,9 @@
                 <span className={`font-black text-sm px-2.5 py-1 rounded-lg ${isTf ? 'text-orange-900 bg-orange-100' : 'text-indigo-950 bg-indigo-100'}`}>
                   Câu {partNumber}
                 </span>
+                {isAppendMode && origIdx >= originalCount && (
+                  <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-teal-600 text-white">✨ Mới thêm</span>
+                )}
                 {badge}
               </div>
               <button
@@ -566,9 +612,65 @@
               rows={2}
               value={q.question || ''}
               onChange={e => updateQuestion(origIdx, { question: e.target.value })}
-              placeholder="Nội dung câu hỏi..."
+              placeholder="Nội dung câu hỏi (công thức toán bọc trong $...$)..."
               className="w-full p-2.5 bg-white border border-slate-200 rounded-xl font-bold text-sm text-slate-800 outline-none focus:border-teal-500 mb-3"
             />
+
+            {/* Xem trước ảnh minh họa gốc trích xuất từ Word (nếu câu có ảnh) */}
+            {q.image && /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(String(q.image)) && (
+              <div className="mb-3 p-3 rounded-xl bg-white border border-slate-200 text-center">
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="text-[10px] font-black uppercase text-teal-700">🖼️ Hình ảnh gốc từ tài liệu:</span>
+                  <button
+                    type="button"
+                    onClick={() => updateQuestion(origIdx, { image: '' })}
+                    className="text-[10px] font-extrabold text-rose-600 bg-rose-50 px-2 py-0.5 rounded border border-rose-200"
+                  >
+                    Xóa hình
+                  </button>
+                </div>
+                <img src={q.image} alt="Hình minh họa" className="max-h-56 max-w-full mx-auto rounded-lg border border-slate-100" />
+              </div>
+            )}
+
+            {/* Xem trước hình vẽ SVG do AI tự vẽ lại (nếu câu có hình) */}
+            {sanitizeSvgPreview(q.svg) && (
+              <div className="mb-3 p-3 rounded-xl bg-white border border-slate-200 text-center">
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="text-[10px] font-black uppercase text-indigo-700">📐 Hình vẽ minh họa (SVG tự động):</span>
+                  <div className="flex gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setEditingSvgIdx(editingSvgIdx === origIdx ? null : origIdx)}
+                      className="text-[10px] font-extrabold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200"
+                    >
+                      {editingSvgIdx === origIdx ? 'Ẩn mã SVG' : 'Sửa SVG'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => updateQuestion(origIdx, { svg: '' })}
+                      className="text-[10px] font-extrabold text-rose-600 bg-rose-50 px-2 py-0.5 rounded border border-rose-200"
+                    >
+                      Xóa hình
+                    </button>
+                  </div>
+                </div>
+                <div
+                  className="inline-block max-w-full overflow-x-auto [&_svg]:max-h-56 [&_svg]:max-w-full [&_svg]:h-auto"
+                  dangerouslySetInnerHTML={{ __html: sanitizeSvgPreview(q.svg) }}
+                />
+              </div>
+            )}
+
+            {editingSvgIdx === origIdx && (
+              <textarea
+                rows={4}
+                value={q.svg || ''}
+                onChange={e => updateQuestion(origIdx, { svg: e.target.value })}
+                placeholder="<svg viewBox='0 0 380 240'>...</svg>"
+                className="w-full p-2 bg-slate-900 text-emerald-300 font-mono text-[11px] rounded-xl mb-3 outline-none"
+              />
+            )}
 
             {!isTf ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 mb-3">
@@ -642,17 +744,31 @@
               </div>
             )}
 
-            <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-2.5">
-              <label className="text-[10px] font-black uppercase text-amber-800 block mb-1">
-                💡 Gợi ý AI (học sinh bấm nút Gợi ý khi học sẽ thấy):
-              </label>
-              <input
-                type="text"
-                value={q.hint || ''}
-                onChange={e => updateQuestion(origIdx, { hint: e.target.value })}
-                placeholder="Gợi ý ngắn gọn giúp nhớ kiến thức..."
-                className="w-full bg-white border border-amber-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 outline-none"
-              />
+            <div className="grid grid-cols-1 gap-2.5">
+              <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-2.5">
+                <label className="text-[10px] font-black uppercase text-amber-800 block mb-1">
+                  💡 Gợi ý (hiện khi học sinh bấm nút Gợi ý trong lúc làm bài):
+                </label>
+                <input
+                  type="text"
+                  value={q.hint || ''}
+                  onChange={e => updateQuestion(origIdx, { hint: e.target.value })}
+                  placeholder="Gợi ý ngắn gọn giúp nhớ kiến thức (không lộ đáp án)..."
+                  className="w-full bg-white border border-amber-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 outline-none"
+                />
+              </div>
+              <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-2.5">
+                <label className="text-[10px] font-black uppercase text-emerald-800 block mb-1">
+                  📖 Lời giải chi tiết (chỉ hiện sau khi học sinh bấm Nộp bài):
+                </label>
+                <textarea
+                  rows={2}
+                  value={q.solution || ''}
+                  onChange={e => updateQuestion(origIdx, { solution: e.target.value })}
+                  placeholder="Lời giải chi tiết từng bước (hỗ trợ công thức toán $...$)..."
+                  className="w-full bg-white border border-emerald-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 outline-none"
+                />
+              </div>
             </div>
           </div>
         );
@@ -676,11 +792,11 @@
                   <Icon name="arrow-left" size={18} />
                 </button>
                 <div>
-                  <span className="text-[11px] font-black uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-md border border-teal-200">
-                    {gradeLabel} • Tạo bài học mới
+                  <span className={`text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-md border ${isAppendMode ? 'text-indigo-700 bg-indigo-50 border-indigo-200' : 'text-teal-700 bg-teal-50 border-teal-200'}`}>
+                    {gradeLabel} • {isAppendMode ? `Bổ sung thêm câu hỏi (đã có ${originalCount} câu)` : 'Tạo bài học mới'}
                   </span>
                   <h2 className="font-black text-lg md:text-xl text-indigo-950 mt-0.5">
-                    Chụp nhiều ảnh hoặc tải PDF / Word
+                    {isAppendMode ? `Bổ sung vào: "${editingLesson.lesson.title}"` : 'Chụp nhiều ảnh hoặc tải PDF / Word'}
                   </h2>
                 </div>
               </div>
@@ -696,6 +812,41 @@
                 </button>
               )}
             </div>
+
+            {!isAppendMode && pendingDraft && questions.length === 0 && (
+              <div className="mb-5 p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 flex flex-wrap items-center justify-between gap-3">
+                <div className="text-xs font-bold text-amber-950">
+                  📝 Em có bản chụp dở <strong>{pendingDraft.questions.length} câu</strong> chưa lưu ({formatShortTime(pendingDraft.updatedAt)}). Em muốn mở tiếp để chụp bổ sung thêm trang không?
+                </div>
+                <div className="flex gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (pendingDraft.title) setTitle(pendingDraft.title);
+                      if (pendingDraft.subject) setSubject(pendingDraft.subject);
+                      setQuestions(pendingDraft.questions);
+                      setPendingDraft(null);
+                    }}
+                    className="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs uppercase shadow-sm"
+                  >
+                    ▶ Tiếp tục chụp thêm
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { safeDel(createDraftKey); setPendingDraft(null); }}
+                    className="px-3 py-2 rounded-xl bg-white border border-amber-300 text-amber-900 font-bold text-xs"
+                  >
+                    Bỏ nháp
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {isAppendMode && (
+              <div className="mb-5 p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-900">
+                ➕ Bài học này hiện đã có <strong>{originalCount} câu</strong>. Em chỉ cần chụp thêm các trang mới (hoặc tải thêm PDF/Word) — câu hỏi mới sẽ tự động nối thêm vào bài, xong bấm <strong>Lưu cập nhật bài học</strong> nhé!
+              </div>
+            )}
 
             {/* Bước 1: Đặt tên & Chọn môn */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
@@ -1010,7 +1161,7 @@
                   className="px-8 py-3.5 bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-700 hover:opacity-95 text-white rounded-2xl font-black text-sm uppercase tracking-wider shadow-2xl flex items-center gap-2 active:scale-95 disabled:opacity-50"
                 >
                   <Icon name="check-circle" size={18} />
-                  {saving ? 'Đang lưu lên hệ thống...' : `LƯU & TẠO ICON BÀI HỌC (${questions.length} CÂU)`}
+                  {saving ? 'Đang lưu lên hệ thống...' : (isAppendMode ? `LƯU CẬP NHẬT BÀI HỌC (TỔNG ${questions.length} CÂU)` : `LƯU & TẠO ICON BÀI HỌC (${questions.length} CÂU)`)}
                 </button>
               </div>
             </div>
@@ -1090,6 +1241,7 @@
 
       const [view, setView] = useState(() => student ? 'folders' : 'login');
       const [selectedGrade, setSelectedGrade] = useState(null);
+      const [editingLesson, setEditingLesson] = useState(null);
       const [activeLessonHtml, setActiveLessonHtml] = useState('');
       const [loadingState, setLoadingState] = useState(false);
       const [modal, setModal] = useState(null);
@@ -1356,6 +1508,43 @@
           } else {
             showNotice('Lỗi tải bài học', 'Mạng yếu, chưa tải được nội dung câu hỏi. Em hãy thử lại!');
           }
+        } finally {
+          setLoadingState(false);
+        }
+      };
+
+      // Mở bài học đã có để chụp thêm trang / bổ sung thêm câu hỏi (CHỈ dành cho HS có quyền chụp)
+      const openAppendLesson = async (e, lessonMeta) => {
+        e.stopPropagation();
+        if (!student?.canCapture) return;
+        if (settings.lockAllIcons || lessonMeta.locked) {
+          showNotice('Bài học đang khóa', 'Bài học này đang bị Giáo viên khóa, chưa thể bổ sung thêm!');
+          return;
+        }
+        setLoadingState(true);
+        try {
+          const dev = getDeviceInfo();
+          const res = await fetch('/api/store', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'get_lesson',
+              lessonId: lessonMeta.id,
+              name: student.name,
+              class: student.class,
+              deviceId: dev.id
+            })
+          });
+          const data = await res.json();
+          if (!data.success) {
+            showNotice('Không mở được bài', data.message || 'Không tải được danh sách câu hỏi hiện có.');
+            return;
+          }
+          setSelectedGrade(lessonMeta.grade || selectedGrade || 'khoi_12');
+          setEditingLesson({ lesson: data.lesson, questions: data.questions || [] });
+          setView('create');
+        } catch (err) {
+          showNotice('Lỗi kết nối', 'Không tải được dữ liệu bài học để bổ sung. Vui lòng thử lại!');
         } finally {
           setLoadingState(false);
         }
@@ -1704,14 +1893,22 @@
               grade={selectedGrade}
               student={student}
               customSubjectsFromServer={settings.customSubjects}
+              editingLesson={editingLesson}
               showNotice={showNotice}
-              onCancel={() => setView('grade')}
-              onSaved={(newLesson, updatedLessons, updatedSettings, questions) => {
-                if (updatedLessons) setLessons(updatedLessons);
+              onCancel={() => { setEditingLesson(null); setView('grade'); }}
+              onSaved={(savedLesson, updatedLessons, updatedSettings, questions, wasAppend) => {
+                if (updatedLessons) {
+                  setLessons(updatedLessons);
+                  safeSet('onluyen_lessons_cache_v1', JSON.stringify(updatedLessons));
+                }
                 if (updatedSettings) setSettings(updatedSettings);
+                try { safeSet('onluyen_qs_cache_' + savedLesson.id, JSON.stringify(questions || [])); } catch (ce) {}
+                setEditingLesson(null);
                 showNotice(
-                  '🎉 Tạo bài học thành công!',
-                  `Đã tạo icon "${newLesson.title}" (${questions.length} câu hỏi) trong danh sách. Bấm Đồng ý để quay lại chọn vào học ngay!`,
+                  wasAppend ? '🎉 Bổ sung câu hỏi thành công!' : '🎉 Tạo bài học thành công!',
+                  wasAppend
+                    ? `Đã cập nhật bài "${savedLesson.title}" lên tổng cộng ${questions.length} câu hỏi. Bấm Đồng ý để quay lại danh sách bài ôn tập!`
+                    : `Đã tạo icon "${savedLesson.title}" (${questions.length} câu hỏi) trong danh sách. Bấm Đồng ý để quay lại chọn vào học ngay!`,
                   () => setView('grade')
                 );
               }}
@@ -1904,7 +2101,7 @@
               {student?.canCapture ? (
                 <button
                   type="button"
-                  onClick={() => setView('create')}
+                  onClick={() => { setEditingLesson(null); setView('create'); }}
                   className="px-5 py-3 bg-gradient-to-r from-teal-600 via-emerald-600 to-indigo-700 hover:opacity-95 text-white rounded-2xl font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg flex items-center gap-2 active:scale-95"
                 >
                   <Icon name="plus-circle" size={18} /> Tạo bài mới (Chụp ảnh / PDF / Word)
@@ -1998,15 +2195,25 @@
                         ) : (
                           <>
                             <div className="flex items-center gap-1.5">
-                              {student?.canCapture && (
-                                <button
-                                  type="button"
-                                  onClick={(e) => handleDeleteLessonByStudent(e, ls)}
-                                  title="Xóa icon bài học này"
-                                  className="p-2 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 transition-all"
-                                >
-                                  <Icon name="trash-2" size={15} />
-                                </button>
+                              {student?.canCapture && normalizeClass(ls.createdByClass) === normalizeClass(student.class) && (
+                                <>
+                                  <button
+                                    type="button"
+                                    onClick={(e) => openAppendLesson(e, ls)}
+                                    title="Chụp thêm trang / bổ sung câu hỏi vào bài này"
+                                    className="px-2.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-600 text-teal-700 hover:text-white border border-teal-200 font-black text-[11px] uppercase flex items-center gap-1 transition-all"
+                                  >
+                                    <Icon name="plus" size={14} /> Thêm
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={(e) => handleDeleteLessonByStudent(e, ls)}
+                                    title="Xóa icon bài học này"
+                                    className="p-2 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 transition-all"
+                                  >
+                                    <Icon name="trash-2" size={15} />
+                                  </button>
+                                </>
                               )}
                               <button
                                 type="button"

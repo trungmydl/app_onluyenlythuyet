@@ -1,4 +1,4 @@
-// Bộ sinh file HTML bài luyện tập độc lập v8
+// Bộ sinh file HTML bài luyện tập độc lập v10
 (function (global) {
   function escapeHtml(str) {
     return String(str == null ? '' : str)
@@ -39,7 +39,7 @@
     };
 
     const jsonData = safeJsonForScript(payload);
-    const hasMath = /\$|\\\(|\\\[/.test(jsonData);
+    const hasMath = /\$|\\\(|\\\[|\\(?:d?frac|int|iint|iiint|oint|sum|lim|prod|sqrt|overline|overrightarrow|vec|times|cdot|pm|le|ge|ne|approx|infty|alpha|beta|gamma|mu|pi|Delta|Omega)\b/.test(jsonData);
 
     return `<!DOCTYPE html>
 <html lang="vi">
@@ -53,10 +53,23 @@
       tex: {
         inlineMath: [['$', '$'], ['\\\\(', '\\\\)']],
         displayMath: [['$$', '$$'], ['\\\\[', '\\\\]']],
+        processEscapes: true,
+        processEnvironments: true,
         macros: { dfrac: ["\\\\frac{#1}{#2}", 2] }
       },
       svg: { fontCache: 'global' },
-      chtml: { scale: 1.0 }
+      chtml: { scale: 1.0 },
+      startup: {
+        ready: function () {
+          window.MathJax.startup.defaultReady();
+          window.MathJax.startup.promise.then(function () {
+            var card = document.getElementById('question-card');
+            if (card && window.MathJax.typesetPromise) {
+              window.MathJax.typesetPromise([card]).catch(function () {});
+            }
+          });
+        }
+      }
     };
   <\/script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"><\/script>` : ''}
@@ -322,22 +335,60 @@
     .tf-label.wrong-choice { background-color: var(--wrong-border) !important; color: #fff !important; border-color: var(--wrong-border) !important; }
     .tf-status-tag { font-size: 0.72em; font-weight: 800; margin-left: auto; }
 
-    /* GỢI Ý AI */
-    .hint-area { margin-top: 14px; padding-top: 10px; border-top: 1px dashed #cbd5e1; }
+    /* KHUNG HÌNH VẼ SVG (TOÁN / LÍ / HÓA / ĐỊA) */
+    .diagram-box {
+      margin: 10px auto 14px;
+      padding: 10px;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .diagram-box svg,
+    .diagram-box img {
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      max-height: 300px;
+      display: inline-block;
+      margin: 0 auto;
+      border-radius: 6px;
+    }
+
+    /* GỢI Ý & LỜI GIẢI CHI TIẾT (LỜI GIẢI CHỈ HIỆN SAU KHI NỘP BÀI) */
+    .hint-area { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #cbd5e1; }
+    .aid-btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .btn-hint {
       background: #fffbeb; border: 1.5px solid #f59e0b; color: #b45309;
       padding: 6px 13px; font-size: 0.78em; font-weight: 800; border-radius: 8px;
       cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
     }
     .btn-hint:hover { background: #fef3c7; }
+    .btn-solution {
+      background: #ecfdf5; border: 1.5px solid #059669; color: #065f46;
+      padding: 6px 13px; font-size: 0.78em; font-weight: 800; border-radius: 8px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn-solution:hover { background: #d1fae5; }
     .hint-box {
-      display: none; margin-top: 8px; padding: 10px 12px;
+      display: none; margin-top: 9px; padding: 11px 13px;
       background-color: #fef3c7; border-left: 4px solid #f59e0b; border-radius: 6px;
-      color: #78350f; font-size: 0.86em; line-height: 1.44;
+      color: #78350f; font-size: 0.88em; line-height: 1.5;
+    }
+    .solution-box {
+      display: block; margin-top: 10px; padding: 12px 14px;
+      background-color: #f0fdf4; border: 1.5px solid #86efac; border-left: 4px solid #16a34a;
+      border-radius: 8px; color: #14532d; font-size: 0.9em; line-height: 1.55;
+      word-break: break-word;
+    }
+    .solution-title {
+      font-weight: 900; color: #166534; margin-bottom: 5px;
+      display: flex; align-items: center; gap: 6px;
     }
     .hint-disclaimer {
-      margin-top: 6px; padding-top: 5px; border-top: 1px dashed rgba(180, 83, 9, 0.35);
-      font-size: 0.8em; font-style: italic; font-weight: 700; color: #9a3412;
+      margin-top: 7px; padding-top: 6px; border-top: 1px dashed rgba(180, 83, 9, 0.35);
+      font-size: 0.78em; font-style: italic; font-weight: 700; color: #9a3412;
     }
 
     /* NAV FOOTER GỌN GÀNG */
@@ -500,24 +551,50 @@
     applyFontSize();
   }
 
-  function toggleFullscreen() {
-    try {
-      const targetDoc = (window.parent && window.parent !== window && window.parent.document) ? window.parent.document : document;
-      if (targetDoc.fullscreenElement) {
-        targetDoc.exitFullscreen().catch(function () {});
-      } else if (targetDoc.documentElement && targetDoc.documentElement.requestFullscreen) {
-        targetDoc.documentElement.requestFullscreen().catch(function () {});
-      }
-    } catch (e) {}
-  }
+
 
   function formatRichText(text) {
-    return String(text == null ? '' : text)
+    var s = String(text == null ? '' : text);
+    s = s
+      .replace(new RegExp(String.fromCharCode(12) + '(?=[a-zA-Z])', 'g'), '\\\\f')
+      .replace(new RegExp(String.fromCharCode(8) + '(?=[a-zA-Z])', 'g'), '\\\\b')
+      .replace(new RegExp(String.fromCharCode(9) + '(?=(?:imes|ext|an|heta|o\\\\b|au|frac|dfrac))', 'g'), '\\\\t')
+      .replace(new RegExp(String.fromCharCode(13) + '(?=(?:ight|ho|angle))', 'g'), '\\\\r');
+    if (/\\\\(?:int|iint|iiint|oint|dfrac|frac|sqrt|sum|lim|overline|overrightarrow)\\b/.test(s) && !/\\$|\\\\\\(|\\\\\\[/.test(s)) {
+      s = s.replace(/(\\\\(?:d?frac|sqrt|i?i?int|oint|sum|lim|overline|overrightarrow)[^.,;!?]*)/g, '$$$1$$');
+    }
+    return s
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .split(String.fromCharCode(13)).join('')
       .split(String.fromCharCode(10)).join('<br>');
+  }
+
+  function typesetMathSafe(el) {
+    if (!el) return;
+    if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+      try {
+        if (typeof window.MathJax.typesetClear === 'function') window.MathJax.typesetClear([el]);
+      } catch (e) {}
+      window.MathJax.typesetPromise([el]).catch(function () {});
+    }
+  }
+
+  function sanitizeSvgSafe(rawSvg) {
+    var s = String(rawSvg || '').trim();
+    if (!s) return '';
+    var st = s.search(/<svg\b/i);
+    var en = s.toLowerCase().lastIndexOf('</svg>');
+    if (st === -1 || en === -1 || en <= st) return '';
+    s = s.slice(st, en + 6);
+    s = s
+      .replace(/<script[\s\S]*?<\/script>/gi, '')
+      .replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, '')
+      .replace(/<iframe[\s\S]*?<\/iframe>/gi, '')
+      .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+      .replace(/javascript\s*:/gi, '');
+    return s;
   }
 
   function formatTimeShort(ms) {
@@ -916,6 +993,13 @@
     card.className = isPart2 ? 'question-card is-part-2' : 'question-card';
 
     let html = '<div class="question-text"><span class="q-prefix">Câu ' + q._partIndex + ':</span> ' + formatRichText(q.question) + '</div>';
+    const cleanImg = (typeof q.image === 'string' && /^data:image\\/(png|jpeg|jpg|webp|gif);base64,/i.test(q.image.trim())) ? q.image.trim() : '';
+    const cleanSvg = cleanImg ? '' : sanitizeSvgSafe(q.svg || '');
+    if (cleanImg) {
+      html += '<div class="diagram-box"><img src="' + cleanImg + '" alt="Hình minh họa"></div>';
+    } else if (cleanSvg) {
+      html += '<div class="diagram-box">' + cleanSvg + '</div>';
+    }
 
     if (q.type === 'mcq') {
       html += '<div class="options">';
@@ -975,12 +1059,31 @@
     }
 
     const hintText = (q.hint && q.hint.trim()) ? formatRichText(q.hint) : 'Hãy nhớ lại kiến thức trọng tâm trong sách giáo khoa và các từ khóa chính trong câu hỏi.';
-    html += '<div class="hint-area">'
-      + '<button type="button" class="btn-hint" onclick="toggleHint()">💡 Gợi ý</button>'
+    const hasSol = Boolean(q.solution && String(q.solution).trim());
+    const solText = hasSol
+      ? formatRichText(q.solution)
+      : (q.type === 'mcq' && typeof q.answer === 'number'
+          ? ('Đáp án đúng là <strong>' + LETTERS[q.answer] + '</strong>. ' + hintText)
+          : 'Xem lại các ý Đúng / Sai đã đối chiếu ở trên và phần gợi ý để củng cố kiến thức.');
+
+    html += '<div class="hint-area"><div class="aid-btn-row">'
+      + '<button type="button" class="btn-hint" onclick="toggleHint()">💡 Gợi ý</button>';
+    if (submitted) {
+      html += '<button type="button" class="btn-solution" id="btn-toggle-sol" onclick="toggleSolution()">📖 Ẩn lời giải</button>';
+    }
+    html += '</div>'
       + '<div class="hint-box" id="cur-hint-box">'
       + '<strong>Gợi ý ôn bài:</strong><br>' + hintText
       + '<div class="hint-disclaimer">⚠️ Gợi ý do AI tạo ra có thể mắc sai sót, cần kiểm tra lại.</div>'
-      + '</div></div>';
+      + '</div>';
+    if (submitted) {
+      html += '<div class="solution-box" id="cur-solution-box">'
+        + '<div class="solution-title">📖 Lời giải chi tiết:</div>'
+        + '<div>' + solText + '</div>'
+        + '<div class="hint-disclaimer" style="color:#166534;border-top-color:rgba(22,101,52,0.25);">⚠️ Lời giải hỗ trợ tham khảo (nếu AI tạo ra có thể có sai sót, hãy đối chiếu lại).</div>'
+        + '</div>';
+    }
+    html += '</div>';
 
     card.innerHTML = html;
 
@@ -991,15 +1094,25 @@
     renderLeftRail();
     renderRightWrongRail();
 
-    if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
-      window.MathJax.typesetPromise([card]).catch(function () {});
-    }
+    typesetMathSafe(card);
   }
 
   function toggleHint() {
     const box = document.getElementById('cur-hint-box');
     if (!box) return;
-    box.style.display = box.style.display === 'block' ? 'none' : 'block';
+    const opening = box.style.display !== 'block';
+    box.style.display = opening ? 'block' : 'none';
+    if (opening) typesetMathSafe(box);
+  }
+
+  function toggleSolution() {
+    const box = document.getElementById('cur-solution-box');
+    const btn = document.getElementById('btn-toggle-sol');
+    if (!box) return;
+    const isHidden = box.style.display === 'none';
+    box.style.display = isHidden ? 'block' : 'none';
+    if (btn) btn.textContent = isHidden ? '📖 Ẩn lời giải' : '📖 Xem lời giải';
+    if (isHidden) typesetMathSafe(box);
   }
 
   function selectMcq(optIdx) {

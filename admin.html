@@ -14,6 +14,7 @@
   <script src="/js/doc-processor.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap');
+    html { font-size: 112%; -webkit-font-smoothing: antialiased; }
     body {
       font-family: 'Be Vietnam Pro', sans-serif;
       background-color: #F1F5F9;
@@ -90,14 +91,29 @@
     const gradeLabel = (g) => g === 'khoi_10' ? 'Khối 10' : (g === 'khoi_11' ? 'Khối 11' : 'Khối 12');
 
     // -------- Modal tạo bài học ngay trong Admin --------
-    function AdminCreateLessonModal({ adminPassword, customSubjects, classesList = [], onClose, onSaved, notify }) {
-      const [grade, setGrade] = useState('khoi_12');
-      const [targetClass, setTargetClass] = useState('ALL');
-      const [title, setTitle] = useState('');
-      const [subject, setSubject] = useState(BASE_SUBJECTS[0].name);
+        const sanitizeSvgPreview = (rawSvg) => {
+      let s = String(rawSvg || '').trim();
+      if (!s) return '';
+      const st = s.search(/<svg\b/i);
+      const en = s.toLowerCase().lastIndexOf('</svg>');
+      if (st === -1 || en === -1 || en <= st) return '';
+      return s.slice(st, en + 6)
+        .replace(/<script[\s\S]*?<\/script>/gi, '')
+        .replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, '')
+        .replace(/<iframe[\s\S]*?<\/iframe>/gi, '')
+        .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+        .replace(/javascript\s*:/gi, '');
+    };
+
+    function AdminCreateLessonModal({ adminPassword, customSubjects, classesList = [], editingLesson = null, onClose, onSaved, notify }) {
+      const isAppend = Boolean(editingLesson && editingLesson.lesson && editingLesson.lesson.id);
+      const [grade, setGrade] = useState(() => isAppend ? (editingLesson.lesson.grade || 'khoi_12') : 'khoi_12');
+      const [targetClass, setTargetClass] = useState(() => isAppend ? (editingLesson.lesson.targetClass || 'ALL') : 'ALL');
+      const [title, setTitle] = useState(() => isAppend ? (editingLesson.lesson.title || '') : '');
+      const [subject, setSubject] = useState(() => isAppend ? (editingLesson.lesson.subject || BASE_SUBJECTS[0].name) : BASE_SUBJECTS[0].name);
       const [customSubjectInput, setCustomSubjectInput] = useState('');
       const [aiSuggest, setAiSuggest] = useState(true);
-      const [questions, setQuestions] = useState([]);
+      const [questions, setQuestions] = useState(() => isAppend && Array.isArray(editingLesson.questions) ? JSON.parse(JSON.stringify(editingLesson.questions)) : []);
       const [busy, setBusy] = useState(false);
       const [statusText, setStatusText] = useState('');
       const [saving, setSaving] = useState(false);
@@ -162,6 +178,7 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               action: 'save_lesson',
+              lessonId: isAppend ? editingLesson.lesson.id : undefined,
               adminPassword,
               grade,
               targetClass,
@@ -170,7 +187,10 @@
               isCustomSubject: !isBase,
               icon: subjMeta.icon,
               color: subjMeta.color,
-              questions
+              questions: [
+                ...questions.filter(q => q.type !== 'tf'),
+                ...questions.filter(q => q.type === 'tf')
+              ]
             })
           });
           const data = await res.json();
@@ -190,7 +210,7 @@
           <div className="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden border border-slate-200">
             <div className="px-5 py-4 bg-gradient-to-r from-indigo-950 to-teal-800 text-white flex items-center justify-between">
               <h3 className="font-black text-base uppercase flex items-center gap-2">
-                <Icon name="plus-circle" size={18} /> Admin tạo bài ôn tập mới
+                <Icon name="plus-circle" size={18} /> {isAppend ? `Bổ sung câu hỏi vào: "${editingLesson.lesson.title}"` : 'Admin tạo bài ôn tập mới'}
               </h3>
               <button type="button" onClick={onClose} className="p-1.5 rounded-lg bg-white/15 hover:bg-rose-600 text-white font-black">✕</button>
             </div>
@@ -273,6 +293,14 @@
                         <button type="button" onClick={() => setQuestions(prev => prev.filter((_, i) => i !== idx))} className="text-rose-600 font-bold hover:underline">Xóa</button>
                       </div>
                       <p className="font-bold text-slate-800">{q.question}</p>
+                      {q.image && /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(String(q.image)) && (
+                        <div className="p-2 bg-white border border-slate-200 rounded-lg text-center">
+                          <img src={q.image} alt="Hình minh họa" className="max-h-40 max-w-full inline-block rounded" />
+                        </div>
+                      )}
+                      {sanitizeSvgPreview(q.svg) && (
+                        <div className="p-2 bg-white border border-slate-200 rounded-lg text-center [&_svg]:max-h-40 [&_svg]:max-w-full [&_svg]:inline-block" dangerouslySetInnerHTML={{ __html: sanitizeSvgPreview(q.svg) }} />
+                      )}
                       {q.type === 'mcq' ? (
                         <div className="grid grid-cols-2 gap-1.5">
                           {(q.options || []).map((o, oi) => (
@@ -297,6 +325,11 @@
                               </div>
                             </div>
                           ))}
+                        </div>
+                      )}
+                      {q.solution && (
+                        <div className="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-900">
+                          <strong>📖 Lời giải:</strong> {q.solution}
                         </div>
                       )}
                     </div>
@@ -357,6 +390,7 @@
       const [lessonSearch, setLessonSearch] = useState('');
       const [previewHtml, setPreviewHtml] = useState('');
       const [showCreateModal, setShowCreateModal] = useState(false);
+      const [editingLessonModal, setEditingLessonModal] = useState(null);
 
       const notify = (msg, isErr = false) => {
         setToast({ msg, isErr });
@@ -606,6 +640,7 @@
           const data = await res.json();
           if (!data.success) throw new Error(data.message || 'Không tải được nội dung bài.');
           if (mode === 'download') window.QuizTemplateEngine.downloadLessonHtml(data.lesson, data.questions);
+          else if (mode === 'append') { setEditingLessonModal({ lesson: data.lesson, questions: data.questions || [] }); setShowCreateModal(true); }
           else setPreviewHtml(window.QuizTemplateEngine.buildLessonHtml(data.lesson, data.questions, { mode: 'practice' }));
         } catch (err) { notify(err.message, true); } finally { setLoading(false); }
       };
@@ -701,7 +736,8 @@
               customSubjects={settings.customSubjects}
               classesList={classes}
               notify={notify}
-              onClose={() => setShowCreateModal(false)}
+              editingLesson={editingLessonModal}
+              onClose={() => { setShowCreateModal(false); setEditingLessonModal(null); }}
               onSaved={(updatedLessons, updatedSettings) => {
                 setStateData(prev => prev ? { ...prev, lessons: updatedLessons, settings: updatedSettings || prev.settings } : prev);
               }}
@@ -1227,7 +1263,7 @@
                   <div className="flex flex-wrap gap-2">
                     <button
                       type="button"
-                      onClick={() => setShowCreateModal(true)}
+                      onClick={() => { setEditingLessonModal(null); setShowCreateModal(true); }}
                       className="px-4 py-2.5 bg-teal-600 hover:bg-teal-500 text-white rounded-xl font-black text-xs uppercase flex items-center gap-1.5 shadow"
                     >
                       <Icon name="plus-circle" size={16} /> Admin tạo bài mới
@@ -1281,6 +1317,9 @@
                           >
                             <Icon name={ls.locked ? 'lock' : 'unlock'} size={13} />
                             {ls.locked ? 'Đang khóa' : 'Khóa riêng'}
+                          </button>
+                          <button type="button" onClick={() => handlePreviewOrDownloadLesson(ls, 'append')} title="Chụp/tải thêm câu hỏi vào bài này" className="py-1.5 px-2.5 rounded-xl bg-emerald-100 hover:bg-emerald-600 text-emerald-800 hover:text-white font-black text-[11px] uppercase">
+                            + Thêm
                           </button>
                           <button type="button" onClick={() => handlePreviewOrDownloadLesson(ls, 'preview')} className="py-1.5 px-2.5 rounded-xl bg-indigo-100 hover:bg-indigo-600 text-indigo-800 hover:text-white font-black text-[11px] uppercase">
                             Xem
