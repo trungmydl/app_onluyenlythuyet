@@ -134,12 +134,13 @@ function isLessonVisibleToStudentClass(lesson, studentClass) {
   if (!lesson) return false;
   const sc = normClass(studentClass);
   if (!sc) return false;
+  const targetCls = normClass(lesson.targetClass || '');
+  if (targetCls === 'ALL') return true;
   const creatorCls = normClass(lesson.createdByClass);
   if (creatorCls === 'ADMIN' || !creatorCls) {
-    const targetCls = normClass(lesson.targetClass || '');
-    return !targetCls || targetCls === 'ALL' || targetCls === sc;
+    return !targetCls || targetCls === sc;
   }
-  return creatorCls === sc;
+  return creatorCls === sc || (targetCls && targetCls === sc);
 }
 
 // --------- Fallback /tmp ----------
@@ -580,9 +581,11 @@ module.exports = async function handler(req, res) {
           name: student.name,
           class: student.class,
           canCapture: Boolean(student.canCapture),
+          canForward: Boolean(student.canCapture && student.canForward),
           maxDevices: devCheck.maxDev,
           usedDevices: (student.devices || []).length
         },
+        availableClasses: state.classes || [],
         lessons: classLessons
       });
     }
@@ -784,6 +787,102 @@ module.exports = async function handler(req, res) {
       });
     }
 
+    // 4b. Chuyển tiếp (sao chép hoặc chuyển hẳn) bài học sang lớp khác — CHỈ dành cho HS được Admin cấp quyền chụp + chuyển tiếp
+    if (action === 'student_forward_lesson') {
+      const { state, sha } = await loadState();
+      const appAccess = evaluateAppAccess(state.settings, serverTimeMs);
+      if (!appAccess.allowed) {
+        return res.status(200).json({ success: false, lockedByTime: true, serverTimeMs, message: appAccess.reason });
+      }
+
+      const student = findStudent(state, body.name, body.class);
+      if (!student) {
+        return res.status(403).json({ success: false, serverTimeMs, message: 'Học sinh không có trong danh sách!' });
+      }
+      if (!student.canCapture || !student.canForward) {
+        return res.status(403).json({ success: false, serverTimeMs, message: 'Em chưa được Giáo viên cấp quyền chuyển tiếp đề sang lớp khác!' });
+      }
+      const devCheck = checkStudentDeviceAccess(student, String(body.deviceId || '').trim());
+      if (!devCheck.ok) {
+        return res.status(403).json({ success: false, deviceLimitExceeded: true, serverTimeMs, message: devCheck.message });
+      }
+
+      const lid = String(body.lessonId || '').trim();
+      const destClassRaw = String(body.destClass || '').trim();
+      const destClass = destClassRaw.toUpperCase() === 'ALL' ? 'ALL' : normClass(destClassRaw);
+      const mode = body.mode === 'move' ? 'move' : 'copy';
+
+      if (!destClass) {
+        return res.status(400).json({ success: false, serverTimeMs, message: 'Vui lòng chọn lớp nhận bài!' });
+      }
+      if (destClass !== 'ALL' && destClass === normClass(student.class)) {
+        return res.status(400).json({ success: false, serverTimeMs, message: 'Lớp nhận phải khác lớp hiện tại!' });
+      }
+
+      const targetIdx = state.lessons.findIndex(l => l.id === lid);
+      if (targetIdx < 0) {
+        return res.status(404).json({ success: false, serverTimeMs, message: 'Không tìm thấy bài học cần chuyển tiếp.' });
+      }
+      const orig = state.lessons[targetIdx];
+      if (!isLessonVisibleToStudentClass(orig, student.class)) {
+        return res.status(403).json({ success: false, serverTimeMs, message: 'Em không có quyền chuyển tiếp bài học của lớp khác!' });
+      }
+      if (state.settings.lockAllIcons || orig.locked) {
+        return res.status(403).json({ success: false, serverTimeMs, message: 'Bài học đang bị Giáo viên khóa!' });
+      }
+
+      // Tự động cập nhật khối theo tên lớp đích (VD: 11A1 -> khoi_11) nếu có
+      let nextGrade = orig.grade;
+      const gMatch = destClass.match(/10|11|12/);
+      if (gMatch) nextGrade = 'khoi_' + gMatch[0];
+
+      if (mode === 'move') {
+        if (normClass(orig.createdByClass) !== normClass(student.class)) {
+          return res.status(403).json({ success: false, serverTimeMs, message: 'Chỉ có thể chuyển hẳn bài do lớp mình tạo. Hãy chọn chế độ Sao chép sang lớp đích!' });
+        }
+        state.lessons[targetIdx] = {
+          ...orig,
+          grade: nextGrade,
+          createdByClass: destClass === 'ALL' ? 'ADMIN' : destClass,
+          targetClass: destClass,
+          forwardedFrom: student.class,
+          forwardedBy: student.name,
+          updatedAt: serverTimeMs
+        };
+        await saveState(state, sha, `Student ${student.name} moved lesson ${lid} to ${destClass}`);
+      } else {
+        const detail = await loadLessonDetail(lid);
+        if (!detail || !Array.isArray(detail.questions)) {
+          return res.status(404).json({ success: false, serverTimeMs, message: 'Không đọc được nội dung câu hỏi của bài học này.' });
+        }
+        const newId = 'ls_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+        const clonedMeta = {
+          ...orig,
+          id: newId,
+          grade: nextGrade,
+          createdByClass: destClass === 'ALL' ? 'ADMIN' : destClass,
+          targetClass: destClass,
+          forwardedFrom: student.class,
+          forwardedBy: student.name,
+          createdAt: serverTimeMs,
+          updatedAt: serverTimeMs
+        };
+        await saveLessonDetail(newId, { ...detail, id: newId, updatedAt: serverTimeMs });
+        state.lessons.unshift(clonedMeta);
+        await saveState(state, sha, `Student ${student.name} forwarded lesson ${lid} to ${destClass}`);
+      }
+
+      const classLessons = state.lessons.filter(l => isLessonVisibleToStudentClass(l, student.class));
+      return res.status(200).json({
+        success: true,
+        serverTimeMs,
+        lessons: classLessons,
+        message: mode === 'move'
+          ? `Đã chuyển hẳn bài "${orig.title}" sang lớp ${destClass === 'ALL' ? 'tất cả các lớp' : destClass}!`
+          : `Đã chuyển tiếp bài "${orig.title}" sang lớp ${destClass === 'ALL' ? 'tất cả các lớp' : destClass}!`
+      });
+    }
+
     // ============== CÁC HÀNH ĐỘNG CỦA ADMIN ==============
     if (action.startsWith('admin_')) {
       const providedPwd = String(body.adminPassword || '').trim();
@@ -867,6 +966,10 @@ module.exports = async function handler(req, res) {
 
         if (body.op === 'toggle_capture') {
           st.canCapture = !st.canCapture;
+          if (!st.canCapture) st.canForward = false;
+        } else if (body.op === 'toggle_forward') {
+          st.canForward = !st.canForward;
+          if (st.canForward) st.canCapture = true;
         } else if (body.op === 'increase_device') {
           st.maxDevices = parseMaxDevices(st.maxDevices) + 1;
         } else if (body.op === 'decrease_device') {
@@ -892,7 +995,7 @@ module.exports = async function handler(req, res) {
         state.students.forEach(s => {
           if (cls && cls !== 'ALL' && normClass(s.class) !== cls) return;
           if (op === 'grant_capture_all') s.canCapture = true;
-          else if (op === 'revoke_capture_all') s.canCapture = false;
+          else if (op === 'revoke_capture_all') { s.canCapture = false; s.canForward = false; }
           else if (op === 'reset_devices_all') s.devices = [];
         });
         await saveState(state, sha, `Bulk action ${op} on ${cls || 'ALL'}`);

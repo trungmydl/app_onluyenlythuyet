@@ -302,23 +302,13 @@
               </div>
 
               {busy && (
-                <div className="p-3.5 rounded-xl bg-teal-50 border border-teal-300 space-y-2 text-xs font-extrabold text-teal-900">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                      <div className={`w-5 h-5 border-2 border-teal-600 border-t-transparent rounded-full shrink-0 ${paused ? '' : 'animate-spin'}`}></div>
-                      <span className="break-words">{statusText || 'Đang xử lý...'}</span>
-                    </div>
-                    <div className="flex gap-1.5 shrink-0">
-                      <button type="button" onClick={togglePauseJob} className="px-2.5 py-1 rounded-lg bg-white border border-teal-400 text-teal-900 font-black text-[11px] uppercase">
-                        {paused ? '▶ Tiếp tục' : '⏸ Tạm dừng'}
-                      </button>
-                      <button type="button" onClick={() => jobCtrlRef.current?.cancel()} className="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-300 text-rose-700 font-black text-[11px] uppercase">
-                        ✕ Dừng
-                      </button>
-                    </div>
+                <div className="p-3.5 rounded-xl bg-teal-50 border border-teal-300 flex flex-col gap-2.5 text-xs font-extrabold text-teal-900">
+                  <div className="flex items-start gap-2.5 w-full">
+                    <div className={`w-5 h-5 mt-0.5 border-2 border-teal-600 border-t-transparent rounded-full shrink-0 ${paused ? '' : 'animate-spin'}`}></div>
+                    <span className="flex-1 leading-relaxed break-normal">{statusText || 'Đang xử lý...'}</span>
                   </div>
                   {progress && progress.total > 0 && (
-                    <div className="space-y-1">
+                    <div className="space-y-1 w-full">
                       <div className="w-full h-2 bg-teal-200/70 rounded-full overflow-hidden">
                         <div className="h-full bg-teal-600 transition-all duration-300" style={{ width: `${Math.min(100, Math.max(4, progress.percent || 0))}%` }} />
                       </div>
@@ -328,6 +318,14 @@
                       </div>
                     </div>
                   )}
+                  <div className="flex items-center justify-end gap-2 w-full">
+                    <button type="button" onClick={togglePauseJob} className="px-3 py-1.5 rounded-lg bg-white border border-teal-400 text-teal-900 font-black text-[11px] uppercase">
+                      {paused ? '▶ Tiếp tục' : '⏸ Tạm dừng'}
+                    </button>
+                    <button type="button" onClick={() => jobCtrlRef.current?.cancel()} className="px-3 py-1.5 rounded-lg bg-rose-50 border border-rose-300 text-rose-700 font-black text-[11px] uppercase">
+                      ✕ Dừng
+                    </button>
+                  </div>
                 </div>
               )}
 
@@ -624,6 +622,7 @@
           else if (op === 'increase_device') notify('Đã tăng giới hạn +1 thiết bị!');
           else if (op === 'decrease_device') notify('Đã giảm giới hạn -1 thiết bị!');
           else if (op === 'toggle_capture') notify('Đã cập nhật quyền chụp & xóa bài học!');
+        else if (op === 'toggle_forward') notify('Đã cập nhật quyền chuyển tiếp đề sang lớp khác!');
           else if (op === 'delete') notify('Đã xóa học sinh!');
         } catch (err) { notify(err.message, true); } finally { setLoading(false); }
       };
@@ -1141,17 +1140,33 @@
                                 <span className="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-900 font-black text-xs">{st.class}</span>
                               </td>
                               <td className="py-3 px-3 text-center">
-                                <button
-                                  type="button"
-                                  onClick={() => handleStudentOp(st.id, 'toggle_capture')}
-                                  className={`px-3 py-1.5 rounded-xl font-black text-[11px] uppercase border transition-all ${
-                                    st.canCapture
-                                      ? 'bg-amber-400 text-slate-950 border-amber-500 shadow-sm hover:bg-amber-300'
-                                      : 'bg-slate-100 text-slate-500 border-slate-200 hover:bg-teal-50 hover:text-teal-700 hover:border-teal-300'
-                                  }`}
-                                >
-                                  {st.canCapture ? '📸 Đã cấp quyền chụp' : 'Cấp quyền chụp'}
-                                </button>
+                                <div className="inline-flex flex-wrap items-center justify-center gap-1.5">
+                                  <button
+                                    type="button"
+                                    onClick={() => handleStudentOp(st.id, 'toggle_capture')}
+                                    className={`px-3 py-1.5 rounded-xl font-black text-[11px] uppercase border transition-all ${
+                                      st.canCapture
+                                        ? 'bg-amber-400 text-slate-950 border-amber-500 shadow-sm hover:bg-amber-300'
+                                        : 'bg-slate-100 text-slate-500 border-slate-200 hover:bg-teal-50 hover:text-teal-700 hover:border-teal-300'
+                                    }`}
+                                  >
+                                    {st.canCapture ? '📸 Đã cấp quyền chụp' : 'Cấp quyền chụp'}
+                                  </button>
+                                  {st.canCapture && (
+                                    <button
+                                      type="button"
+                                      onClick={() => handleStudentOp(st.id, 'toggle_forward')}
+                                      title="Cấp quyền chuyển tiếp icon (đề) từ lớp này sang lớp khác"
+                                      className={`px-2.5 py-1.5 rounded-xl font-black text-[11px] uppercase border transition-all ${
+                                        st.canForward
+                                          ? 'bg-indigo-600 text-white border-indigo-700 shadow-sm hover:bg-indigo-500'
+                                          : 'bg-white text-indigo-700 border-indigo-300 hover:bg-indigo-50'
+                                      }`}
+                                    >
+                                      {st.canForward ? '↗ Đã cấp chuyển tiếp' : '↗ Chuyển tiếp'}
+                                    </button>
+                                  )}
+                                </div>
                               </td>
                               <td className="py-3 px-3 text-center">
                                 <div className="inline-flex items-center gap-1">

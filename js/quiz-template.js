@@ -70,9 +70,9 @@
       --wrong-bg: #fee2e2;
       --wrong-border: #dc2626;
       --wrong-text: #991b1b;
-      --selected-bg: #eff6ff;
-      --selected-border: #2563eb;
-      --selected-text: #1e40af;
+      --selected-bg: #dbeafe;
+      --selected-border: #1d4ed8;
+      --selected-text: #1e3a8a;
       --base-font-size: 16pt;
     }
 
@@ -194,7 +194,7 @@
     @media (min-width: 768px) { .q-dot { width: 48px; min-height: 33px; font-size: 12px; } }
     .q-dot .q-sub-tag { font-size: 7.5px; font-weight: 800; opacity: 0.85; margin-top: 2px; }
     .q-dot.is-partial { background: #fef3c7; border-color: #f59e0b; color: #b45309; }
-    .q-dot.is-done { background: #2563eb; border-color: #1d4ed8; color: #ffffff; }
+    .q-dot.is-done { background: #1d4ed8; border-color: #1e3a8a; color: #ffffff; }
     .q-dot.is-correct { background: #16a34a; border-color: #15803d; color: #ffffff; }
     .q-dot.is-wrong { background: #dc2626; border-color: #b91c1c; color: #ffffff; }
     .q-dot.is-current { box-shadow: 0 0 0 2.5px #0f172a; transform: scale(1.06); }
@@ -251,7 +251,7 @@
       padding: 16px 14px; border-radius: 10px; border-left: 5px solid var(--primary);
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.07);
       font-size: var(--base-font-size);
-      line-height: 1.55;
+      line-height: 1.48;
       transition: font-size 0.15s ease;
     }
     .question-card.is-part-2 { border-left-color: #c2410c; }
@@ -277,18 +277,19 @@
     .short-key-tag.bad { background: var(--wrong-bg); color: var(--wrong-text); }
     @media (min-width: 768px) { .question-card { padding: 24px 28px; } }
 
-    .question-text { margin-bottom: 14px; line-height: 1.55; word-break: break-word; }
+    .question-text { margin-bottom: 14px; line-height: 1.48; word-break: normal; overflow-wrap: break-word; }
     .q-prefix { color: #b91c1c; font-weight: 800; }
 
-    /* MCQ OPTIONS */
+    /* MCQ OPTIONS — Tự co giãn thông minh 1 cột khi chữ to hoặc đáp án dài */
     .options { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
-    @media (min-width: 680px) { .options { grid-template-columns: 1fr 1fr; gap: 12px; } }
+    @media (min-width: 680px) { .options:not(.options-1col) { grid-template-columns: 1fr 1fr; gap: 12px; } }
+    .options.options-1col { grid-template-columns: 1fr !important; }
 
     .option-label {
-      display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px;
+      display: flex; align-items: flex-start; gap: 10px; padding: 10px 13px;
       border: 2px solid var(--border); border-radius: 8px; cursor: pointer;
       transition: all 0.15s; background: #fff;
-      word-break: break-word; line-height: 1.5;
+      word-break: normal; overflow-wrap: break-word; line-height: 1.42;
     }
     .option-label:hover { border-color: #94a3b8; }
     .option-label input { margin-top: 0.25em; transform: scale(1.25); cursor: pointer; flex-shrink: 0; }
@@ -301,7 +302,7 @@
     /* TRUE / FALSE STATEMENTS */
     .tf-container { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     .tf-row { padding: 11px 12px; border: 2px solid var(--border); border-radius: 8px; background: #f8fafc; }
-    .tf-text { font-weight: 500; margin-bottom: 9px; word-break: break-word; line-height: 1.52; }
+    .tf-text { font-weight: 500; margin-bottom: 8px; word-break: normal; overflow-wrap: break-word; line-height: 1.45; }
     .tf-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .tf-label {
       display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
@@ -449,32 +450,7 @@
     .nav-btn:disabled { opacity: 0.38; cursor: not-allowed; }
     .nav-btn:not(:disabled):active { transform: scale(0.96); }
 
-    /* CỘT PHẢI CÂU SAI */
-    .right-wrong-rail {
-      display: none; width: 54px; background: #fff5f5; border-left: 2px solid #fca5a5;
-      flex-direction: column; flex-shrink: 0; z-index: 12;
-    }
-    @media (min-width: 768px) { .right-wrong-rail { width: 70px; } }
-    .right-wrong-rail.visible { display: flex; }
-    .wrong-rail-head {
-      font-size: 9px; font-weight: 900; text-align: center; color: #ffffff;
-      background: #dc2626; padding: 5px 2px; line-height: 1.2; flex-shrink: 0;
-    }
-    .wrong-rail-head.all-right { background: #16a34a; }
-    .btn-next-wrong {
-      background: #991b1b; color: #fff; border: none; padding: 6px 2px;
-      font-size: 9px; font-weight: 900; cursor: pointer; text-align: center;
-      flex-shrink: 0; border-bottom: 1px solid #fecaca;
-    }
-    .btn-next-wrong:hover { background: #7f1d1d; }
-    .wrong-dot {
-      width: 40px; min-height: 30px; border-radius: 8px;
-      border: 1.5px solid #dc2626; background: #fee2e2; color: #991b1b;
-      font-size: 10.5px; font-weight: 900; display: flex; align-items: center;
-      justify-content: center; cursor: pointer; flex-shrink: 0;
-    }
-    @media (min-width: 768px) { .wrong-dot { width: 52px; min-height: 34px; font-size: 11.5px; } }
-    .wrong-dot.is-current { background: #dc2626; color: #fff; box-shadow: 0 0 0 2px #0f172a; transform: scale(1.06); }
+    /* Đã bỏ cột phải SAI để mở rộng tối đa khung đọc câu hỏi (cột trái đã báo đỏ câu sai/chưa làm) */
 
     @media (max-height: 500px) {
       .top-bar { padding: 3px 8px; }
@@ -485,7 +461,7 @@
       .nav-btn { padding: 5px 12px; font-size: 12px; min-width: 82px; }
       .question-viewport { padding: 6px 10px; }
       .question-card { padding: 10px 14px; }
-      .options { grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
+      .options:not(.options-1col) { grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
       .option-label { padding: 8px 10px; }
       .tf-row { padding: 8px 10px; }
       .tf-text { margin-bottom: 5px; }
@@ -493,10 +469,8 @@
     }
     @media (min-width: 1024px) {
       .left-rail { width: 78px; }
-      .right-wrong-rail { width: 82px; }
       .q-dot { width: 56px; min-height: 36px; font-size: 13px; }
-      .wrong-dot { width: 60px; min-height: 36px; font-size: 12px; }
-      .question-card { max-width: 960px; padding: 26px 32px; }
+      .question-card { max-width: 980px; padding: 24px 30px; }
     }
   </style>
 </head>
@@ -548,11 +522,7 @@
       </footer>
     </main>
 
-    <aside class="right-wrong-rail" id="right-wrong-rail" aria-label="Danh sách câu sai">
-      <div class="wrong-rail-head" id="wrong-rail-head">SAI<br>(0)</div>
-      <button type="button" class="btn-next-wrong" id="btn-next-wrong" onclick="jumpNextWrong()" title="Nhảy tới câu sai tiếp theo">Sai tiếp ⏭</button>
-      <div class="rail-list" id="wrong-rail-list"></div>
-    </aside>
+
   </div>
 </div>
 
@@ -574,7 +544,7 @@
   const MAX_SAVED_PER_LESSON = 2;
 
   let currentFontPt = parseInt(localStorage.getItem('onluyen_font_pt') || '16', 10);
-  if (isNaN(currentFontPt) || currentFontPt < 8 || currentFontPt > 28) currentFontPt = 15;
+  if (isNaN(currentFontPt) || currentFontPt < 10 || currentFontPt > 28) currentFontPt = 16;
 
   let activeQuestions = [];
   let part1Count = 0;
@@ -596,6 +566,9 @@
   function changeFontSize(delta) {
     currentFontPt = Math.min(28, Math.max(10, currentFontPt + delta));
     applyFontSize();
+    if (typeof renderCurrentQuestion === 'function' && activeQuestions.length > 0) {
+      renderCurrentQuestion();
+    }
   }
 
   // Chuẩn hóa LaTeX & render KaTeX siêu tốc (< 5ms)
@@ -614,8 +587,50 @@
     return s;
   }
 
+  // Tự động sửa lỗi cách chữ tiếng Việt (VD: "Ch ủ trương nh ấ t quán" -> "Chủ trương nhất quán") ngay cả với đề cũ đã tải lên
+  function repairViSpacingRuntime(input) {
+    if (!input || typeof input !== 'string') return input;
+    var parts = input.split(/(\$\$[\s\S]*?\$\$|\$(?:\\.|[^$\\])+\$)/g);
+    var ACC = 'àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ';
+    var VOWEL_ALL = 'aeiouyAEIOUY' + ACC + ACC.toUpperCase();
+    var rOnsetAcc = new RegExp('(^|[\\s(\\[{"\'“‘,;:.!?–—-])((?:ngh|ng|nh|ch|gh|gi|kh|ph|qu|th|tr|[bcdfghklmnpqrstvxđ]))\\s+([' + ACC + '])', 'gi');
+    var rD1 = new RegExp('([a-zA-ZđĐ]+i)\\s+([ềếểễệ])', 'gi');
+    var rD2 = new RegExp('([a-zA-ZđĐ]+ư)\\s+([ờớởỡợ])', 'gi');
+    var rD3 = new RegExp('([a-zA-ZđĐ]+u)\\s+([ồốổỗộầấẩẫậềếểễệ])', 'gi');
+    var rD4 = new RegExp('([a-zA-ZđĐ]+y)\\s+([ềếểễệ])', 'gi');
+    var rD5 = new RegExp('((?:^|[\\s(\\[{"\'“‘])(?:h|t|l|th|kh|d|s|ng|tr|ch|x|q|n|m|v|ph|b|c|đ)o)\\s+([àáảãạằắẳẵặèéẻẽẹ])', 'gi');
+    var rCoda = new RegExp('([a-zA-ZđĐ]*[' + VOWEL_ALL + '])\\s+(ng|nh|ch|[cmnpt])(?=$|[\\s)\\]}"\'”’,;:.!?–—-])', 'g');
+    var rGlide = new RegExp('([' + ACC + '])\\s+([aiou])(?=$|[\\s\\]}"\'”’,;:.!?–—-])', 'g');
+    var rGlideY = new RegExp('([' + ACC + '])\\s+(y)(?=$|[\\s\\]}"\'”’,;:.!?–—-])(?!\\s+(?:tế|học|sĩ|sỹ|bác|khoa|tá|dược|như|nguyên|hệt|chang))', 'gi');
+
+    return parts.map(function (seg, idx) {
+      if (idx % 2 === 1) return seg;
+      var s = seg;
+      for (var pass = 0; pass < 3; pass++) {
+        var prev = s;
+        s = s.replace(rOnsetAcc, '$1$2$3');
+        s = s.replace(rD1, '$1$2');
+        s = s.replace(rD2, function (m, p1, p2, offset, full) {
+          if (/^như$/i.test(p1) && p2 === 'ở') {
+            var after = full.slice(offset + m.length);
+            if (!/^[a-zA-Zà-ỹ]/.test(after)) return m;
+          }
+          return p1 + p2;
+        });
+        s = s.replace(rD3, '$1$2');
+        s = s.replace(rD4, '$1$2');
+        s = s.replace(rD5, '$1$2');
+        s = s.replace(rCoda, function (m, p1, p2) { return (p1.length === 1 && /^[A-Z]$/.test(p1)) ? m : (p1 + p2); });
+        s = s.replace(rGlide, '$1$2');
+        s = s.replace(rGlideY, '$1$2');
+        if (s === prev) break;
+      }
+      return s;
+    }).join('');
+  }
+
   function formatRichText(text) {
-    var s = normalizeLatexString(text);
+    var s = normalizeLatexString(repairViSpacingRuntime(text));
     return s
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
@@ -1113,55 +1128,7 @@
   }
 
   function renderRightWrongRail() {
-    const rail = document.getElementById('right-wrong-rail');
-    const head = document.getElementById('wrong-rail-head');
-    const list = document.getElementById('wrong-rail-list');
-    const nextBtn = document.getElementById('btn-next-wrong');
-
-    if (!submitted) {
-      rail.classList.remove('visible');
-      return;
-    }
-
-    rail.classList.add('visible');
-    list.innerHTML = '';
-
-    if (wrongIndices.length === 0) {
-      head.className = 'wrong-rail-head all-right';
-      head.innerHTML = '✓<br>100%';
-      nextBtn.style.display = 'none';
-      const okDiv = document.createElement('div');
-      okDiv.style.cssText = 'font-size:10px;font-weight:800;color:#15803d;text-align:center;padding:8px 2px;';
-      okDiv.textContent = 'Đúng hết!';
-      list.appendChild(okDiv);
-      return;
-    }
-
-    head.className = 'wrong-rail-head';
-    head.innerHTML = 'SAI<br>(' + wrongIndices.length + ')';
-    nextBtn.style.display = 'block';
-
-    wrongIndices.forEach(function (qIdx) {
-      const q = activeQuestions[qIdx];
-      const code = getShortCode(q);
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'wrong-dot' + (qIdx === currentIndex ? ' is-current' : '');
-      b.textContent = code;
-      b.title = (q._part === 1 ? 'Phần I - Câu ' : (q._part === 2 ? 'Phần II - Câu ' : 'Phần III - Câu ')) + q._partIndex;
-      b.onclick = function () { goToQuestion(qIdx); };
-      list.appendChild(b);
-    });
-
-    const curWrong = list.querySelector('.wrong-dot.is-current');
-    if (curWrong) curWrong.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-  }
-
-  function jumpNextWrong() {
-    if (!submitted || wrongIndices.length === 0) return;
-    const nextIdx = wrongIndices.find(function (idx) { return idx > currentIndex; });
-    const target = nextIdx !== undefined ? nextIdx : wrongIndices[0];
-    goToQuestion(target);
+    // Đã bỏ cột phải SAI theo yêu cầu — cột trái đã hiển thị đỏ cho câu sai / chưa làm
   }
 
   function renderCurrentQuestion() {
@@ -1186,7 +1153,7 @@
     banner.className = isPart3 ? 'part-banner part-3' : (isPart2 ? 'part-banner part-2' : 'part-banner');
     bannerTitle.textContent = isPart3
       ? 'PHẦN III. TRẮC NGHIỆM TRẢ LỜI NGẮN'
-      : (isPart2 ? 'PHẦN II. TRẮC NGHIỆM ĐÚNG SAI' : 'PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN');
+      : (isPart2 ? 'PHẦN II. TRẮC NGHIỆM ĐÚNG SAI' : 'PHẦN I. TRẮC NGHIỆM LỰA CHỌN');
     bannerCount.textContent = 'Câu ' + q._partIndex + '/' + q._partTotal;
 
     card.className = isPart3 ? 'question-card is-part-3' : (isPart2 ? 'question-card is-part-2' : 'question-card');
@@ -1204,7 +1171,9 @@
     }
 
     if (q.type === 'mcq') {
-      html += '<div class="options">';
+      const hasLongOpt = (q.options || []).some(function (t) { return String(t || '').length > 52; });
+      const useSingleCol = currentFontPt >= 20 || hasLongOpt;
+      html += '<div class="options' + (useSingleCol ? ' options-1col' : '') + '">';
       (q.options || []).forEach(function (optText, optIdx) {
         const checked = ans === optIdx;
         let cls = 'option-label';
@@ -1444,7 +1413,6 @@
     document.getElementById('btn-submit').style.display = 'inline-block';
     document.getElementById('top-score-pill').style.display = 'none';
     document.getElementById('result-strip').style.display = 'none';
-    document.getElementById('right-wrong-rail').classList.remove('visible');
     renderCurrentQuestion();
     return true;
   }
@@ -1460,7 +1428,6 @@
     document.getElementById('btn-submit').style.display = 'inline-block';
     document.getElementById('top-score-pill').style.display = 'none';
     document.getElementById('result-strip').style.display = 'none';
-    document.getElementById('right-wrong-rail').classList.remove('visible');
     persistDraftNow();
     renderCurrentQuestion();
   }

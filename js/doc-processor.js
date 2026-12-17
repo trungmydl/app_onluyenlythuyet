@@ -1402,30 +1402,111 @@
     return chunks;
   }
 
+  // Tự động nối lại tiếng Việt bị tách chữ từ PDF (VD: "Th ế h ệ tr ẻ Vi ệ t Nam" -> "Thế hệ trẻ Việt Nam")
+  // Bỏ qua tuyệt đối các công thức LaTeX $...$ và $$...$$
+  function repairBrokenVietnameseSpacing(input) {
+    if (!input || typeof input !== 'string') return input;
+    const parts = input.split(/(\$\$[\s\S]*?\$\$|\$(?:\\.|[^$\\])+\$)/g);
+    return parts.map((seg, idx) => (idx % 2 === 1 ? seg : repairPlainViSegment(seg))).join('');
+  }
+
+  function repairPlainViSegment(text) {
+    if (!text) return text;
+    let s = text;
+    const ACC = 'àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ';
+    const VOWEL_ALL = 'aeiouyAEIOUY' + ACC + ACC.toUpperCase();
+
+    const rOnsetAcc = new RegExp(
+      '(^|[\\s(\\[{"\'“‘,;:.!?–—-])((?:ngh|ng|nh|ch|gh|gi|kh|ph|qu|th|tr|[bcdfghklmnpqrstvxđ]))\\s+([' + ACC + '])',
+      'gi'
+    );
+    const rDiphthong1 = new RegExp('([a-zA-ZđĐ]+i)\\s+([ềếểễệ])', 'gi');
+    const rDiphthong2 = new RegExp('([a-zA-ZđĐ]+ư)\\s+([ờớởỡợ])', 'gi');
+    const rDiphthong3 = new RegExp('([a-zA-ZđĐ]+u)\\s+([ồốổỗộầấẩẫậềếểễệ])', 'gi');
+    const rDiphthong4 = new RegExp('([a-zA-ZđĐ]+y)\\s+([ềếểễệ])', 'gi');
+    const rDiphthong5 = new RegExp('((?:^|[\\s(\\[{"\'“‘])(?:h|t|l|th|kh|d|s|ng|tr|ch|x|q|n|m|v|ph|b|c|đ)o)\\s+([àáảãạằắẳẵặèéẻẽẹ])', 'gi');
+    const rCoda = new RegExp('([a-zA-ZđĐ]*[' + VOWEL_ALL + '])\\s+(ng|nh|ch|[cmnpt])(?=$|[\\s)\\]}"\'”’,;:.!?–—-])', 'g');
+    const rTrailingGlide = new RegExp('([' + ACC + '])\\s+([aiou])(?=$|[\\s\\]}"\'”’,;:.!?–—-])', 'g');
+    const rTrailingY = new RegExp(
+      '([' + ACC + '])\\s+(y)(?=$|[\\s\\]}"\'”’,;:.!?–—-])(?!\\s+(?:tế|học|sĩ|sỹ|bác|khoa|tá|dược|như|nguyên|hệt|chang))',
+      'gi'
+    );
+
+    for (let pass = 0; pass < 3; pass++) {
+      const prev = s;
+      s = s.replace(rOnsetAcc, '$1$2$3');
+      s = s.replace(rDiphthong1, '$1$2');
+      s = s.replace(rDiphthong2, (m, p1, p2, offset, full) => {
+        if (/^như$/i.test(p1) && p2 === 'ở') {
+          const after = full.slice(offset + m.length);
+          if (!/^[a-zA-Zà-ỹ]/.test(after)) return m;
+        }
+        return p1 + p2;
+      });
+      s = s.replace(rDiphthong3, '$1$2');
+      s = s.replace(rDiphthong4, '$1$2');
+      s = s.replace(rDiphthong5, '$1$2');
+      s = s.replace(rCoda, (m, p1, p2) => (p1.length === 1 && /^[A-Z]$/.test(p1) ? m : p1 + p2));
+      s = s.replace(rTrailingGlide, '$1$2');
+      s = s.replace(rTrailingY, '$1$2');
+      if (s === prev) break;
+    }
+    return s;
+  }
+
   function extractPageTextFromItems(textContent) {
     const items = (textContent && Array.isArray(textContent.items)) ? textContent.items : [];
     const lines = [];
     let curLine = '';
     let lastY = null;
+    let lastEndX = null;
+    let lastFontSize = 12;
 
     for (let i = 0; i < items.length; i++) {
       const it = items[i];
       const str = String(it.str || '');
-      const y = Array.isArray(it.transform) ? Math.round(it.transform[5]) : null;
-      if (lastY !== null && y !== null && Math.abs(y - lastY) > 4) {
-        if (curLine.trim()) lines.push(curLine.trim());
+      if (!str && !it.hasEOL) continue;
+
+      const tf = Array.isArray(it.transform) ? it.transform : null;
+      const x = tf ? Number(tf[4]) : null;
+      const y = tf ? Math.round(Number(tf[5])) : null;
+      const fontSize = tf ? (Math.hypot(Number(tf[0]) || 0, Number(tf[1]) || 0) || lastFontSize || 12) : lastFontSize;
+      const itemWidth = typeof it.width === 'number' && it.width >= 0 ? it.width : 0;
+
+      if (lastY !== null && y !== null && Math.abs(y - lastY) > Math.max(4, fontSize * 0.45)) {
+        if (curLine.trim()) lines.push(repairBrokenVietnameseSpacing(curLine.trim()));
         curLine = str;
+        lastEndX = x !== null ? (x + itemWidth) : null;
       } else {
-        curLine += (curLine && !curLine.endsWith(' ') && !str.startsWith(' ') ? ' ' : '') + str;
+        if (curLine && str) {
+          let needSpace = false;
+          if (!curLine.endsWith(' ') && !str.startsWith(' ')) {
+            if (x !== null && lastEndX !== null) {
+              const gap = x - lastEndX;
+              // Chỉ chèn khoảng trắng khi khoảng cách thực sự lớn hơn ngưỡng kerning chữ tiếng Việt
+              needSpace = gap > Math.max(1.8, fontSize * 0.22);
+            } else {
+              needSpace = true;
+            }
+          }
+          curLine += (needSpace ? ' ' : '') + str;
+        } else {
+          curLine += str;
+        }
+        if (x !== null) {
+          lastEndX = Math.max(lastEndX !== null ? lastEndX : -Infinity, x + itemWidth);
+        }
       }
       if (y !== null) lastY = y;
+      if (fontSize > 2) lastFontSize = fontSize;
       if (it.hasEOL) {
-        if (curLine.trim()) lines.push(curLine.trim());
+        if (curLine.trim()) lines.push(repairBrokenVietnameseSpacing(curLine.trim()));
         curLine = '';
         lastY = null;
+        lastEndX = null;
       }
     }
-    if (curLine.trim()) lines.push(curLine.trim());
+    if (curLine.trim()) lines.push(repairBrokenVietnameseSpacing(curLine.trim()));
     return lines.join('\n').trim();
   }
 
@@ -1517,14 +1598,16 @@
     return res;
   }
 
-  async function recoverUnparsedBlocksWithAi(unparsedBlocks, docImagesMap, aiSuggest, onStatus, controller) {
+  async function recoverUnparsedBlocksWithAi(unparsedBlocks, docImagesMap, aiSuggest, onStatus, controller, onProgress) {
     if (!Array.isArray(unparsedBlocks) || unparsedBlocks.length === 0) return [];
     const joined = unparsedBlocks.join('\n\n');
     const chunks = splitTextChunks(joined, 3200);
     const recovered = [];
     for (let i = 0; i < chunks.length; i++) {
       if (controller) await controller.checkState(onStatus);
-      if (onStatus) onStatus(`Đang tách bổ sung ${unparsedBlocks.length} câu định dạng đặc biệt (lô ${i + 1}/${chunks.length}) để đạt 100%...`);
+      const pct = Math.max(5, Math.round((i / chunks.length) * 100));
+      if (onProgress) onProgress({ done: i, total: chunks.length, percent: pct, phase: `Tách bổ sung lô ${i + 1}/${chunks.length}` });
+      if (onStatus) onStatus(`Tách bổ sung ${unparsedBlocks.length} câu (lô ${i + 1}/${chunks.length})...`);
       const res = await callConvertApiResilient(
         { mode: 'text', textContent: chunks[i], aiSuggest: Boolean(aiSuggest) },
         onStatus,
@@ -1534,19 +1617,20 @@
       if (Array.isArray(res?.questions)) {
         recovered.push(...resolveDocImagesOnQuestions(res.questions, docImagesMap));
       }
+      if (onProgress) onProgress({ done: i + 1, total: chunks.length, percent: Math.round(((i + 1) / chunks.length) * 100), phase: `Tách bổ sung lô ${i + 1}/${chunks.length}` });
       if (i < chunks.length - 1) await sleep(250);
     }
     return recovered;
   }
 
   async function convertPastedText(rawText, aiSuggest, onStatus, options = {}) {
-    const { controller } = options;
-    const clean = String(rawText || '').trim();
+    const { onProgress, controller } = options;
+    const clean = repairBrokenVietnameseSpacing(String(rawText || '').trim());
     if (!clean) throw new Error('Vui lòng dán nội dung đề cương vào ô trống trước khi chuyển đổi!');
 
     const { questions: localQs, unparsedBlocks } = parseExamTextLocally(clean);
     if (localQs.length >= 2) {
-      const recovered = await recoverUnparsedBlocksWithAi(unparsedBlocks, {}, aiSuggest, onStatus, controller);
+      const recovered = await recoverUnparsedBlocksWithAi(unparsedBlocks, {}, aiSuggest, onStatus, controller, onProgress);
       const enriched = await enrichQuestionsResilient(localQs, aiSuggest, onStatus, { ...options, sourceLabel: 'Văn bản dán' });
       return { questions: orderByParts([...enriched.questions, ...recovered]), stats: [], warnings: [], totalSkipped: 0 };
     }
@@ -1613,10 +1697,11 @@
         throw new Error('File Word này không chứa văn bản (chỉ chứa ảnh chụp dán vào). Hãy xuất sang PDF hoặc chụp ảnh để quét!');
       }
 
+      richText = repairBrokenVietnameseSpacing(richText);
       const { questions: localQs, unparsedBlocks } = parseExamTextLocally(richText);
       if (localQs.length >= 2) {
         const withImgs = resolveDocImagesOnQuestions(localQs, docImagesMap);
-        const recovered = await recoverUnparsedBlocksWithAi(unparsedBlocks, docImagesMap, aiSuggest, onStatus, controller);
+        const recovered = await recoverUnparsedBlocksWithAi(unparsedBlocks, docImagesMap, aiSuggest, onStatus, controller, onProgress);
         const enriched = await enrichQuestionsResilient(withImgs, aiSuggest, onStatus, { ...options, sourceLabel: file.name });
         const finalQs = orderByParts([...enriched.questions, ...recovered]);
         return {
@@ -1686,7 +1771,8 @@
 
       for (let p = 1; p <= numPages; p++) {
         if (controller) await controller.checkState(onStatus);
-        if (onStatus) onStatus(`Đang đọc nhanh trang PDF ${p}/${numPages}...`);
+        if (onProgress) onProgress({ done: p, total: numPages, percent: Math.max(5, Math.round((p / numPages) * 100)), phase: `Đọc trang PDF ${p}/${numPages}` });
+        if (onStatus) onStatus(`Đang đọc trang PDF ${p}/${numPages}...`);
         const page = await pdf.getPage(p);
         let pageText = '';
         let hasRasterImage = false;
@@ -1721,7 +1807,7 @@
         const { questions: localQs, unparsedBlocks } = parseExamTextLocally(mergedText);
 
         if (localQs.length >= 2) {
-          const recovered = await recoverUnparsedBlocksWithAi(unparsedBlocks, {}, aiSuggest, onStatus, controller);
+          const recovered = await recoverUnparsedBlocksWithAi(unparsedBlocks, {}, aiSuggest, onStatus, controller, onProgress);
           const enriched = await enrichQuestionsResilient(localQs, aiSuggest, onStatus, { ...options, sourceLabel: `${file.name} (${textPagesJoined.length} trang chữ)` });
           allQuestions.push(...enriched.questions, ...recovered);
           stats.push({
