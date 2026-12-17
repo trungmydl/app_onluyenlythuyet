@@ -436,6 +436,14 @@
       "canCapture": false
     },
     {
+      "id": "st_mxrl0ul2_4bvg5",
+      "name": "APO",
+      "class": "12B2",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
       "id": "st_mxpuehf0_fjxqk",
       "name": "Nguyễn Hữu Bình",
       "class": "12B2",
