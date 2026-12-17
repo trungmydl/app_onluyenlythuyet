@@ -1746,6 +1746,21 @@
   ],
   "lessons": [
     {
+      "id": "ls_mxrhfzto_pu0s",
+      "grade": "khoi_12",
+      "title": "LS 12- BẢN HS- ĐỀ CƯƠNG KTCKI 2026 (1)",
+      "subject": "Lịch sử",
+      "icon": "landmark",
+      "color": "amber",
+      "createdBy": "Tạ Phương Ngọc",
+      "createdByClass": "12A",
+      "targetClass": "12A",
+      "createdAt": 1797507313567,
+      "updatedAt": 1797507313567,
+      "questionCount": 143,
+      "locked": false
+    },
+    {
       "id": "ls_mxr9mnzl_qcii",
       "grade": "khoi_11",
       "title": "Ôn Tập Sinh Học - 11A1",
