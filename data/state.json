@@ -916,6 +916,12 @@
           "label": "Máy tính Windows",
           "firstSeen": 1797512239406,
           "lastSeen": 1797512239406
+        },
+        {
+          "id": "dev_and_mxpqz2lq_k9nhlg6",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797512484066,
+          "lastSeen": 1797512484066
         }
       ],
       "canCapture": true
