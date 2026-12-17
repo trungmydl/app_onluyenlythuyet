@@ -704,7 +704,14 @@
       "name": "Nguyễn Quốc Thái",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxr7bqxq_jdkw5ha",
+          "label": "iPhone",
+          "firstSeen": 1797490338341,
+          "lastSeen": 1797490338341
+        }
+      ],
       "canCapture": false
     },
     {
