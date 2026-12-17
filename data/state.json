@@ -95,7 +95,14 @@
       "name": "Trần Nguyễn Anh Khôi",
       "class": "11A1",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxr212rx_cffn1vh",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797481424146,
+          "lastSeen": 1797481424146
+        }
+      ],
       "canCapture": false
     },
     {
