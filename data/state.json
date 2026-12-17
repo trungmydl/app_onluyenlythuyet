@@ -430,7 +430,14 @@
       "name": "Đỗ Tạ Hoàng Anh",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxrhbgc5_ckw786n",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797507102225,
+          "lastSeen": 1797507102225
+        }
+      ],
       "canCapture": false
     },
     {
