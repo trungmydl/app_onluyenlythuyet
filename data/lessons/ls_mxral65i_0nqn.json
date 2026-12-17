@@ -1,0 +1,147 @@
+{
+  "id": "ls_mxral65i_0nqn",
+  "grade": "khoi_12",
+  "title": "THỬ NGHIỆM",
+  "subject": "Toán học",
+  "icon": "calculator",
+  "color": "blue",
+  "createdBy": "APO",
+  "createdByClass": "12B3",
+  "targetClass": "12B3",
+  "createdAt": 1797495797738,
+  "updatedAt": 1797495797738,
+  "questionCount": 13,
+  "locked": false,
+  "questions": [
+    {
+      "type": "short",
+      "question": "Tính giới hạn $\\lim_{x \\to +\\infty} \\left(\\sqrt{x^2 - 3x + 2} - x\\right)$.",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "-1,5",
+      "source": "ai",
+      "hint": "Nhân lượng liên hợp cho biểu thức $\\sqrt{x^2 - 3x + 2} - x$.",
+      "solution": "Nhân lượng liên hợp ta được $\\lim_{x \\to +\\infty} \\dfrac{-3x + 2}{\\sqrt{x^2 - 3x + 2} + x}$.\\nChia cả tử và mẫu cho $x > 0$: $\\lim_{x \\to +\\infty} \\dfrac{-3 + \\frac{2}{x}}{\\sqrt{1 - \\frac{3}{x} + \\frac{2}{x^2}} + 1} = \\dfrac{-3}{2}$."
+    },
+    {
+      "type": "short",
+      "question": "Tính giới hạn $\\lim_{x \\to +\\infty} \\left(x - \\sqrt{x^2 + 2x}\\right)$.",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "-1",
+      "source": "ai",
+      "hint": "Nhân lượng liên hợp rồi chia cả tử và mẫu cho $x$.",
+      "solution": "Nhân lượng liên hợp ta được $\\lim_{x \\to +\\infty} \\dfrac{-2x}{x + \\sqrt{x^2 + 2x}}$.\\nChia cả tử và mẫu cho $x > 0$: $\\lim_{x \\to +\\infty} \\dfrac{-2}{1 + \\sqrt{1 + \\frac{2}{x}}} = \\dfrac{-2}{2} = -1$."
+    },
+    {
+      "type": "short",
+      "question": "Tính giới hạn $\\lim_{x \\to -\\infty} \\left(\\sqrt{x^2 + 6x} - x\\right)$.",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "+∞",
+      "source": "ai",
+      "hint": "Đặt $x$ ra ngoài căn, chú ý $\\sqrt{x^2} = -x$ khi $x \\to -\\infty$.",
+      "solution": "Với $x < 0$, $\\sqrt{x^2 + 6x} - x = -x\\sqrt{1 + \\frac{6}{x}} - x = -x\\left(\\sqrt{1 + \\frac{6}{x}} + 1\\right)$.\\nKhi $x \\to -\\infty$, $-x \\to +\\infty$ và $\\sqrt{1 + \\frac{6}{x}} + 1 \\to 2$, nên giới hạn bằng $+\\infty$."
+    },
+    {
+      "type": "short",
+      "question": "Tính giới hạn $\\lim_{x \\to -\\infty} \\left(\\sqrt{x^2 + 6x} + x - 1\\right)$.",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "-4",
+      "source": "ai",
+      "hint": "Nhân lượng liên hợp cho $\\sqrt{x^2 + 6x} + x$.",
+      "solution": "Ta có $\\lim_{x \\to -\\infty} \\left(\\sqrt{x^2 + 6x} + x\\right) = \\lim_{x \\to -\\infty} \\dfrac{6x}{\\sqrt{x^2 + 6x} - x} = \\lim_{x \\to -\\infty} \\dfrac{6}{-\\sqrt{1 + \\frac{6}{x}} - 1} = -3$.\\nDo đó giới hạn cần tìm bằng $-3 - 1 = -4$."
+    },
+    {
+      "type": "short",
+      "question": "Tính giới hạn $\\lim_{x \\to +\\infty} \\left(\\sqrt{x^2 + 2x} - \\sqrt{x^2 - 4x}\\right)$.",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "3",
+      "source": "ai",
+      "hint": "Nhân lượng liên hợp cho hiệu hai căn thức.",
+      "solution": "Nhân lượng liên hợp ta được $\\lim_{x \\to +\\infty} \\dfrac{6x}{\\sqrt{x^2 + 2x} + \\sqrt{x^2 - 4x}}$.\\nChia cả tử và mẫu cho $x > 0$: $\\lim_{x \\to +\\infty} \\dfrac{6}{\\sqrt{1 + \\frac{2}{x}} + \\sqrt{1 - \\frac{4}{x}}} = \\dfrac{6}{2} = 3$."
+    },
+    {
+      "type": "short",
+      "question": "Tính giới hạn $\\lim_{x \\to -\\infty} \\dfrac{2x - 3}{\\sqrt{x^2 + 1} + 2 + x}$.",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "-∞",
+      "source": "ai",
+      "hint": "Nhân liên hợp ở mẫu để khử dạng vô định $\\sqrt{x^2+1}+x$.",
+      "solution": "Ta có $\\lim_{x \\to -\\infty} (\\sqrt{x^2 + 1} + x) = \\lim_{x \\to -\\infty} \\dfrac{1}{\\sqrt{x^2 + 1} - x} = 0$, nên mẫu tiến tới $2$.\\nTử thức $2x - 3 \\to -\\infty$ khi $x \\to -\\infty$, do đó giới hạn bằng $-\\infty$."
+    },
+    {
+      "type": "short",
+      "question": "Tính giới hạn $\\lim_{x \\to +\\infty} \\dfrac{\\sqrt{4x^2 + 1} - \\sqrt{x^2 + 5}}{2x - 7}$.",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "0,5",
+      "source": "ai",
+      "hint": "Chia cả tử và mẫu cho $x$ (với $x > 0$).",
+      "solution": "Chia cả tử và mẫu cho $x > 0$: $\\lim_{x \\to +\\infty} \\dfrac{\\sqrt{4 + \\frac{1}{x^2}} - \\sqrt{1 + \\frac{5}{x^2}}}{2 - \\frac{7}{x}} = \\dfrac{2 - 1}{2} = \\dfrac{1}{2}$."
+    },
+    {
+      "type": "short",
+      "question": "Tìm tham số thực $a$ biết $\\lim_{x \\to +\\infty} \\left(x - \\sqrt{x^2 + ax + 2}\\right) = 3$.",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "-6",
+      "source": "ai",
+      "hint": "Nhân lượng liên hợp để tính giới hạn theo $a$ rồi cho bằng $3$.",
+      "solution": "Ta có $\\lim_{x \\to +\\infty} \\left(x - \\sqrt{x^2 + ax + 2}\\right) = \\lim_{x \\to +\\infty} \\dfrac{-ax - 2}{x + \\sqrt{x^2 + ax + 2}} = -\\dfrac{a}{2}$.\\nTheo đề bài, $-\\dfrac{a}{2} = 3 \\Leftrightarrow a = -6$."
+    },
+    {
+      "type": "short",
+      "question": "Tìm tham số thực $a$ biết $\\lim_{x \\to -\\infty} \\left(\\sqrt{x^2 + ax + 5} + x\\right) = 5$.",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "-10",
+      "source": "ai",
+      "hint": "Nhân lượng liên hợp, chú ý $\\sqrt{x^2} = -x$ khi $x \\to -\\infty$.",
+      "solution": "Ta có $\\lim_{x \\to -\\infty} \\left(\\sqrt{x^2 + ax + 5} + x\\right) = \\lim_{x \\to -\\infty} \\dfrac{ax + 5}{\\sqrt{x^2 + ax + 5} - x} = -\\dfrac{a}{2}$.\\nTheo đề bài, $-\\dfrac{a}{2} = 5 \\Leftrightarrow a = -10$."
+    },
+    {
+      "type": "short",
+      "question": "Tính giới hạn $\\lim_{x \\to -\\infty} \\left(x^3 + 2x^2 - 1\\right)$.",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "-∞",
+      "source": "ai",
+      "hint": "Đặt $x^3$ làm nhân tử chung.",
+      "solution": "Ta có $\\lim_{x \\to -\\infty} x^3\\left(1 + \\dfrac{2}{x} - \\dfrac{1}{x^3}\\right)$.\\nVì $\\lim_{x \\to -\\infty} x^3 = -\\infty$ và $\\lim_{x \\to -\\infty} \\left(1 + \\dfrac{2}{x} - \\dfrac{1}{x^3}\\right) = 1 > 0$ nên giới hạn bằng $-\\infty$."
+    },
+    {
+      "type": "short",
+      "question": "Tính giới hạn $\\lim_{x \\to +\\infty} \\left(x^3 + 2x^2 - 1\\right)$.",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "+∞",
+      "source": "ai",
+      "hint": "Đặt $x^3$ làm nhân tử chung.",
+      "solution": "Ta có $\\lim_{x \\to +\\infty} x^3\\left(1 + \\dfrac{2}{x} - \\dfrac{1}{x^3}\\right)$.\\nVì $\\lim_{x \\to +\\infty} x^3 = +\\infty$ và $\\lim_{x \\to +\\infty} \\left(1 + \\dfrac{2}{x} - \\dfrac{1}{x^3}\\right) = 1 > 0$ nên giới hạn bằng $+\\infty$."
+    },
+    {
+      "type": "short",
+      "question": "Tính giới hạn $\\lim_{x \\to +\\infty} \\dfrac{x^3 + 2x^2}{3x^2 + 1}$.",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "+∞",
+      "source": "ai",
+      "hint": "Chia cả tử và mẫu cho $x^2$.",
+      "solution": "Chia cả tử và mẫu cho $x^2$: $\\lim_{x \\to +\\infty} \\dfrac{x + 2}{3 + \\frac{1}{x^2}}$.\\nKhi $x \\to +\\infty$, tử tiến tới $+\\infty$ và mẫu tiến tới $3 > 0$ nên giới hạn bằng $+\\infty$."
+    },
+    {
+      "type": "short",
+      "question": "Tính giới hạn $\\lim_{x \\to -\\infty} \\dfrac{x^3 + 2x^2}{3x^2 + 1}$.",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "-∞",
+      "source": "ai",
+      "hint": "Chia cả tử và mẫu cho $x^2$.",
+      "solution": "Chia cả tử và mẫu cho $x^2$: $\\lim_{x \\to -\\infty} \\dfrac{x + 2}{3 + \\frac{1}{x^2}}$.\\nKhi $x \\to -\\infty$, tử tiến tới $-\\infty$ và mẫu tiến tới $3 > 0$ nên giới hạn bằng $-\\infty$."
+    }
+  ]
+}
