@@ -73,7 +73,7 @@
       --selected-bg: #dbeafe;
       --selected-border: #1d4ed8;
       --selected-text: #1e3a8a;
-      --base-font-size: 16pt;
+      --base-font-size: 12pt;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -197,6 +197,7 @@
     .q-dot.is-done { background: #1d4ed8; border-color: #1e3a8a; color: #ffffff; }
     .q-dot.is-correct { background: #16a34a; border-color: #15803d; color: #ffffff; }
     .q-dot.is-wrong { background: #dc2626; border-color: #b91c1c; color: #ffffff; }
+    .q-dot.is-selfcheck { background: #1d4ed8; border-color: #1e3a8a; color: #ffffff; }
     .q-dot.is-current { box-shadow: 0 0 0 2.5px #0f172a; transform: scale(1.06); }
 
     /* KHUNG GIỮA */
@@ -241,17 +242,17 @@
     .res-btn-tab.active { background: #0f766e; color: #fff; border-color: #0f766e; }
 
     .question-viewport {
-      flex: 1; overflow-y: auto; padding: 10px 10px 14px;
+      flex: 1; overflow-y: auto; padding: 7px 8px 10px;
       -webkit-overflow-scrolling: touch; touch-action: pan-y;
     }
-    @media (min-width: 768px) { .question-viewport { padding: 16px 24px; } }
+    @media (min-width: 768px) { .question-viewport { padding: 12px 20px; } }
 
     .question-card {
       background: var(--card); max-width: 880px; margin: 0 auto;
-      padding: 16px 14px; border-radius: 10px; border-left: 5px solid var(--primary);
+      padding: 12px 12px; border-radius: 10px; border-left: 4px solid var(--primary);
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.07);
       font-size: var(--base-font-size);
-      line-height: 1.48;
+      line-height: 1.38;
       transition: font-size 0.15s ease;
     }
     .question-card.is-part-2 { border-left-color: #c2410c; }
@@ -262,54 +263,60 @@
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; max-width: 100%; }
 
     /* SHORT ANSWER (PHẦN III) */
-    .short-box { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .short-box { margin-top: 9px; display: flex; flex-direction: column; gap: 6px; }
     .short-label { font-size: 0.8em; font-weight: 800; color: #6b21a8; }
     .short-input {
-      width: 100%; max-width: 340px; padding: 10px 14px;
-      border: 2px solid #cbd5e1; border-radius: 10px;
-      font-size: 0.95em; font-weight: 800; color: #0f172a; background: #fff; outline: none;
+      width: 100%; max-width: 400px; padding: 9px 12px;
+      border: 1.5px solid #cbd5e1; border-radius: 8px;
+      font-size: 0.95em; font-weight: 700; color: #0f172a; background: #fff; outline: none; font-family: inherit;
     }
-    .short-input:focus { border-color: #7e22ce; background: #faf5ff; }
+    .short-textarea {
+      width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px;
+      font-size: 0.95em; font-weight: 600; color: #0f172a; background: #fff; outline: none;
+      resize: vertical; font-family: inherit; line-height: 1.42;
+    }
+    .short-input:focus, .short-textarea:focus { border-color: #7e22ce; background: #faf5ff; }
     .short-input.correct-short { background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-text); }
     .short-input.wrong-short { background: var(--wrong-bg); border-color: var(--wrong-border); color: var(--wrong-text); }
-    .short-key-tag { font-size: 0.85em; font-weight: 800; padding: 6px 10px; border-radius: 8px; display: inline-block; width: fit-content; }
+    .short-textarea.selfcheck-short { background: #eff6ff; border-color: #1d4ed8; color: #1e3a8a; }
+    .short-key-tag { font-size: 0.84em; font-weight: 800; padding: 6px 10px; border-radius: 8px; display: inline-block; width: fit-content; }
     .short-key-tag.ok { background: var(--correct-bg); color: var(--correct-text); }
     .short-key-tag.bad { background: var(--wrong-bg); color: var(--wrong-text); }
-    @media (min-width: 768px) { .question-card { padding: 24px 28px; } }
+    .short-key-tag.info { background: #dbeafe; color: #1e3a8a; }
+    @media (min-width: 768px) { .question-card { padding: 18px 24px; } }
 
-    .question-text { margin-bottom: 14px; line-height: 1.48; word-break: normal; overflow-wrap: break-word; }
+    .question-text { margin-bottom: 9px; line-height: 1.38; word-break: normal; overflow-wrap: break-word; }
     .q-prefix { color: #b91c1c; font-weight: 800; }
 
-    /* MCQ OPTIONS — Tự co giãn thông minh 1 cột khi chữ to hoặc đáp án dài */
-    .options { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
-    @media (min-width: 680px) { .options:not(.options-1col) { grid-template-columns: 1fr 1fr; gap: 12px; } }
+    /* MCQ OPTIONS — Bỏ vòng tròn radio, thu hẹp khoảng cách giữa các ô để gọn trong khung hình */
+    .options { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 8px; }
+    @media (min-width: 680px) { .options:not(.options-1col) { grid-template-columns: 1fr 1fr; gap: 8px; } }
     .options.options-1col { grid-template-columns: 1fr !important; }
 
     .option-label {
-      display: flex; align-items: flex-start; gap: 10px; padding: 10px 13px;
-      border: 2px solid var(--border); border-radius: 8px; cursor: pointer;
-      transition: all 0.15s; background: #fff;
-      word-break: normal; overflow-wrap: break-word; line-height: 1.42;
+      display: flex; align-items: flex-start; gap: 7px; padding: 7px 10px;
+      border: 1.5px solid var(--border); border-radius: 8px; cursor: pointer;
+      transition: all 0.14s; background: #fff; user-select: none;
+      word-break: normal; overflow-wrap: break-word; line-height: 1.35;
     }
     .option-label:hover { border-color: #94a3b8; }
-    .option-label input { margin-top: 0.25em; transform: scale(1.25); cursor: pointer; flex-shrink: 0; }
+    .option-label input { display: none; }
     .opt-letter { font-weight: 800; color: var(--primary); flex-shrink: 0; }
     .option-label.selected-opt { background-color: var(--selected-bg); color: var(--selected-text); border-color: var(--selected-border); font-weight: 600; }
-    .option-label.selected-opt input { accent-color: var(--primary); }
     .option-label.correct-opt { background-color: var(--correct-bg) !important; border-color: var(--correct-border) !important; color: var(--correct-text) !important; font-weight: 700; }
     .option-label.wrong-opt { background-color: var(--wrong-bg) !important; border-color: var(--wrong-border) !important; color: var(--wrong-text) !important; font-weight: 700; }
 
-    /* TRUE / FALSE STATEMENTS */
-    .tf-container { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
-    .tf-row { padding: 11px 12px; border: 2px solid var(--border); border-radius: 8px; background: #f8fafc; }
-    .tf-text { font-weight: 500; margin-bottom: 8px; word-break: normal; overflow-wrap: break-word; line-height: 1.45; }
-    .tf-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    /* TRUE / FALSE STATEMENTS — Thu hẹp khoảng cách & thu nhỏ nút Đúng/Sai còn ~0.7 lần */
+    .tf-container { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .tf-row { padding: 7px 10px; border: 1.5px solid var(--border); border-radius: 8px; background: #f8fafc; }
+    .tf-text { font-weight: 500; margin-bottom: 5px; word-break: normal; overflow-wrap: break-word; line-height: 1.36; }
+    .tf-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
     .tf-label {
-      display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-      padding: 7px 14px; border: 2px solid var(--border); border-radius: 8px;
-      background: #fff; font-weight: 800; font-size: 0.85em; transition: all 0.15s;
+      display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
+      padding: 4px 9px; border: 1.5px solid var(--border); border-radius: 6px;
+      background: #fff; font-weight: 800; font-size: 0.7em; transition: all 0.14s; user-select: none;
     }
-    .tf-label input { transform: scale(1.15); cursor: pointer; }
+    .tf-label input { transform: scale(0.82); cursor: pointer; margin: 0; }
     .tf-label.selected-opt { background-color: var(--selected-bg); color: var(--selected-text); border-color: var(--selected-border); }
     .tf-row.correct-row { background-color: var(--correct-bg); border-color: var(--correct-border); }
     .tf-row.wrong-row { background-color: var(--wrong-bg); border-color: var(--wrong-border); }
@@ -485,9 +492,9 @@
       </div>
     </div>
     <div class="top-controls">
-      <div class="font-ctrl" title="Chỉnh cỡ chữ từ 10pt đến 28pt">
+      <div class="font-ctrl" title="Chỉnh cỡ chữ từ 8pt đến 28pt">
         <button type="button" class="font-btn" onclick="changeFontSize(-1)">A-</button>
-        <span class="font-size-tag" id="font-size-label">16pt</span>
+        <span class="font-size-tag" id="font-size-label">12pt</span>
         <button type="button" class="font-btn" onclick="changeFontSize(1)">A+</button>
       </div>
       <span class="score-pill" id="top-score-pill">0/0</span>
@@ -503,7 +510,7 @@
 
     <main class="center-stage">
       <div class="part-banner" id="part-banner">
-        <span id="part-banner-title">PHẦN I. TRẮC NGHIỆM LỰA CHỌN</span>
+        <span id="part-banner-title">PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN</span>
         <span class="part-banner-count" id="part-banner-count"></span>
       </div>
 
@@ -543,8 +550,23 @@
   const SUMMARY_STORE_KEY = 'onluyen_local_history_v1';
   const MAX_SAVED_PER_LESSON = 2;
 
-  let currentFontPt = parseInt(localStorage.getItem('onluyen_font_pt') || '16', 10);
-  if (isNaN(currentFontPt) || currentFontPt < 10 || currentFontPt > 28) currentFontPt = 16;
+  function getDefaultFontPt() {
+    try {
+      return (window.innerWidth <= 540) ? 12 : 14;
+    } catch (e) { return 12; }
+  }
+  const savedFontRaw = localStorage.getItem('onluyen_font_pt_v2');
+  let currentFontPt = savedFontRaw ? parseInt(savedFontRaw, 10) : getDefaultFontPt();
+  if (isNaN(currentFontPt) || currentFontPt < 8 || currentFontPt > 28) currentFontPt = getDefaultFontPt();
+
+  // Nhận diện môn Xã hội (Phần III nhập lời văn và học sinh tự đối chiếu lời giải, không chấm điểm tự động)
+  function isSocialSubject(subj) {
+    const s = String(subj || '').toLowerCase()
+      .normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd');
+    if (/\\b(toan|vat li|vat ly|hoa hoc|sinh hoc|tin hoc|cong nghe|khtn)\\b/.test(s)) return false;
+    return /(lich su|dia li|dia ly|ngu van|gdcd|gdkt|kinh te|phap luat|giao duc cong dan|gdqp|quoc phong|tieng anh|ngoai ngu|khxh|xa hoi)/.test(s);
+  }
+  const IS_SOCIAL_SUBJECT = isSocialSubject(LESSON_DATA.subject);
 
   let activeQuestions = [];
   let part1Count = 0;
@@ -560,11 +582,11 @@
   function applyFontSize() {
     document.documentElement.style.setProperty('--base-font-size', currentFontPt + 'pt');
     document.getElementById('font-size-label').textContent = currentFontPt + 'pt';
-    try { localStorage.setItem('onluyen_font_pt', String(currentFontPt)); } catch (e) {}
+    try { localStorage.setItem('onluyen_font_pt_v2', String(currentFontPt)); } catch (e) {}
   }
 
   function changeFontSize(delta) {
-    currentFontPt = Math.min(28, Math.max(10, currentFontPt + delta));
+    currentFontPt = Math.min(28, Math.max(8, currentFontPt + delta));
     applyFontSize();
     if (typeof renderCurrentQuestion === 'function' && activeQuestions.length > 0) {
       renderCurrentQuestion();
@@ -590,18 +612,18 @@
   // Tự động sửa lỗi cách chữ tiếng Việt (VD: "Ch ủ trương nh ấ t quán" -> "Chủ trương nhất quán") ngay cả với đề cũ đã tải lên
   function repairViSpacingRuntime(input) {
     if (!input || typeof input !== 'string') return input;
-    var parts = input.split(/(\$\$[\s\S]*?\$\$|\$(?:\\.|[^$\\])+\$)/g);
+    var parts = input.split(new RegExp('(\\\\$\\\\$[\\\\s\\\\S]*?\\\\$\\\\$|\\\\$(?:\\\\\\\\.|[^\\\\$\\\\\\\\])+\\\\$)', 'g'));
     var ACC = 'àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ';
     var VOWEL_ALL = 'aeiouyAEIOUY' + ACC + ACC.toUpperCase();
-    var rOnsetAcc = new RegExp('(^|[\\s(\\[{"\'“‘,;:.!?–—-])((?:ngh|ng|nh|ch|gh|gi|kh|ph|qu|th|tr|[bcdfghklmnpqrstvxđ]))\\s+([' + ACC + '])', 'gi');
-    var rD1 = new RegExp('([a-zA-ZđĐ]+i)\\s+([ềếểễệ])', 'gi');
-    var rD2 = new RegExp('([a-zA-ZđĐ]+ư)\\s+([ờớởỡợ])', 'gi');
-    var rD3 = new RegExp('([a-zA-ZđĐ]+u)\\s+([ồốổỗộầấẩẫậềếểễệ])', 'gi');
-    var rD4 = new RegExp('([a-zA-ZđĐ]+y)\\s+([ềếểễệ])', 'gi');
-    var rD5 = new RegExp('((?:^|[\\s(\\[{"\'“‘])(?:h|t|l|th|kh|d|s|ng|tr|ch|x|q|n|m|v|ph|b|c|đ)o)\\s+([àáảãạằắẳẵặèéẻẽẹ])', 'gi');
-    var rCoda = new RegExp('([a-zA-ZđĐ]*[' + VOWEL_ALL + '])\\s+(ng|nh|ch|[cmnpt])(?=$|[\\s)\\]}"\'”’,;:.!?–—-])', 'g');
-    var rGlide = new RegExp('([' + ACC + '])\\s+([aiou])(?=$|[\\s\\]}"\'”’,;:.!?–—-])', 'g');
-    var rGlideY = new RegExp('([' + ACC + '])\\s+(y)(?=$|[\\s\\]}"\'”’,;:.!?–—-])(?!\\s+(?:tế|học|sĩ|sỹ|bác|khoa|tá|dược|như|nguyên|hệt|chang))', 'gi');
+    var rOnsetAcc = new RegExp('(^|[\\\\s(\\\\[{"\\'“‘,;:.!?–—-])((?:ngh|ng|nh|ch|gh|gi|kh|ph|qu|th|tr|[bcdfghklmnpqrstvxđ]))\\\\s+([' + ACC + '])', 'gi');
+    var rD1 = new RegExp('([a-zA-ZđĐ]+i)\\\\s+([ềếểễệ])', 'gi');
+    var rD2 = new RegExp('([a-zA-ZđĐ]+ư)\\\\s+([ờớởỡợ])', 'gi');
+    var rD3 = new RegExp('([a-zA-ZđĐ]+u)\\\\s+([ồốổỗộầấẩẫậềếểễệ])', 'gi');
+    var rD4 = new RegExp('([a-zA-ZđĐ]+y)\\\\s+([ềếểễệ])', 'gi');
+    var rD5 = new RegExp('((?:^|[\\\\s(\\\\[{"\\'“‘])(?:h|t|l|th|kh|d|s|ng|tr|ch|x|q|n|m|v|ph|b|c|đ)o)\\\\s+([àáảãạằắẳẵặèéẻẽẹ])', 'gi');
+    var rCoda = new RegExp('([a-zA-ZđĐ]*[' + VOWEL_ALL + '])\\\\s+(ng|nh|ch|[cmnpt])(?=$|[\\\\s)\\\\]}"\\'”’,;:.!?–—-])', 'g');
+    var rGlide = new RegExp('([' + ACC + '])\\\\s+([aiou])(?=$|[\\\\s\\\\]}"\\'”’,;:.!?–—-])', 'g');
+    var rGlideY = new RegExp('([' + ACC + '])\\\\s+(y)(?=$|[\\\\s\\\\]}"\\'”’,;:.!?–—-])(?!\\\\s+(?:tế|học|sĩ|sỹ|bác|khoa|tá|dược|như|nguyên|hệt|chang))', 'gi');
 
     return parts.map(function (seg, idx) {
       if (idx % 2 === 1) return seg;
@@ -988,13 +1010,24 @@
     return [0, 1, 2, 3].filter(function (k) { return ans[k] === true || ans[k] === false; }).length;
   }
 
+  let gradedTotalCount = 0;
+  let selfCheckCount = 0;
+
   function evaluateCurrentState() {
     wrongIndices = [];
     evalResults = [];
     let correctCount = 0;
+    gradedTotalCount = 0;
+    selfCheckCount = 0;
 
     activeQuestions.forEach(function (q, idx) {
       const ans = userAnswers[idx];
+      if (q.type === 'short' && IS_SOCIAL_SUBJECT) {
+        selfCheckCount++;
+        evalResults.push({ isCorrect: null, isSelfCheck: true });
+        return;
+      }
+      gradedTotalCount++;
       let isCorrect = false;
       if (q.type === 'mcq') {
         isCorrect = (typeof ans === 'number' && ans === q.answer);
@@ -1007,7 +1040,7 @@
         });
         isCorrect = (subRight === 4);
       }
-      evalResults.push({ isCorrect: isCorrect });
+      evalResults.push({ isCorrect: isCorrect, isSelfCheck: false });
       if (isCorrect) correctCount++;
       else wrongIndices.push(idx);
     });
@@ -1023,9 +1056,10 @@
     const strip = document.getElementById('result-strip');
     strip.style.display = 'flex';
     const timeLabel = attemptTime ? (' (' + formatTimeShort(attemptTime) + ')') : '';
+    const selfNote = selfCheckCount > 0 ? (' • Phần III: ' + selfCheckCount + ' câu tự đối chiếu') : '';
     document.getElementById('result-summary-text').innerHTML =
       'Đúng <span class="big-ratio">' + correctCount + '/' + total + '</span>' + timeLabel
-      + (wrongIndices.length > 0 ? ' • Sai ' + wrongIndices.length + ' câu' : ' • Đúng hết!');
+      + (wrongIndices.length > 0 ? ' • Sai ' + wrongIndices.length + ' câu' : ' • Đúng hết!') + selfNote;
 
     const saved = getSavedAttempts();
     const actionsEl = document.getElementById('result-actions');
@@ -1101,7 +1135,8 @@
 
       if (submitted) {
         const ev = evalResults[idx];
-        btn.classList.add(ev && ev.isCorrect ? 'is-correct' : 'is-wrong');
+        if (ev && ev.isSelfCheck) btn.classList.add('is-selfcheck');
+        else btn.classList.add(ev && ev.isCorrect ? 'is-correct' : 'is-wrong');
       } else {
         if (done) btn.classList.add('is-done');
         else if (q.type === 'tf' && getTfSelectedCount(idx) > 0) btn.classList.add('is-partial');
@@ -1153,7 +1188,7 @@
     banner.className = isPart3 ? 'part-banner part-3' : (isPart2 ? 'part-banner part-2' : 'part-banner');
     bannerTitle.textContent = isPart3
       ? 'PHẦN III. TRẮC NGHIỆM TRẢ LỜI NGẮN'
-      : (isPart2 ? 'PHẦN II. TRẮC NGHIỆM ĐÚNG SAI' : 'PHẦN I. TRẮC NGHIỆM LỰA CHỌN');
+      : (isPart2 ? 'PHẦN II. TRẮC NGHIỆM ĐÚNG SAI' : 'PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN');
     bannerCount.textContent = 'Câu ' + q._partIndex + '/' + q._partTotal;
 
     card.className = isPart3 ? 'question-card is-part-3' : (isPart2 ? 'question-card is-part-2' : 'question-card');
@@ -1194,21 +1229,36 @@
     } else if (q.type === 'short') {
       const valStr = typeof ans === 'string' ? ans : '';
       const safeVal = valStr.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      let inpCls = 'short-input';
-      let keyBadgeHtml = '';
-      if (submitted) {
-        const okShort = isShortAnswerCorrect(valStr, q.shortAnswer);
-        inpCls += okShort ? ' correct-short' : ' wrong-short';
-        keyBadgeHtml = okShort
-          ? '<div class="short-key-tag ok">✓ Chính xác (Đáp án: ' + formatRichText(q.shortAnswer || '—') + ')</div>'
-          : '<div class="short-key-tag bad">✗ Chưa đúng — Đáp án đúng: ' + formatRichText(q.shortAnswer || 'Chưa có') + '</div>';
+      if (IS_SOCIAL_SUBJECT) {
+        let taCls = 'short-textarea' + (submitted ? ' selfcheck-short' : '');
+        let refBadgeHtml = '';
+        if (submitted) {
+          const refKey = (q.shortAnswer && String(q.shortAnswer).trim()) ? (' — Ý chính: ' + formatRichText(q.shortAnswer)) : '';
+          refBadgeHtml = '<div class="short-key-tag info">📘 Em hãy đối chiếu câu trả lời với lời giải bên dưới' + refKey + '</div>';
+        }
+        html += '<div class="short-box">'
+          + '<label class="short-label" for="short-inp">Nhập câu trả lời:</label>'
+          + '<textarea id="short-inp" rows="2" class="' + taCls + '" placeholder="Nhập câu trả lời của em..." '
+          + (submitted ? 'disabled' : 'oninput="updateShortAnswer(this.value)"') + '>' + safeVal + '</textarea>'
+          + refBadgeHtml
+          + '</div>';
+      } else {
+        let inpCls = 'short-input';
+        let keyBadgeHtml = '';
+        if (submitted) {
+          const okShort = isShortAnswerCorrect(valStr, q.shortAnswer);
+          inpCls += okShort ? ' correct-short' : ' wrong-short';
+          keyBadgeHtml = okShort
+            ? '<div class="short-key-tag ok">✓ Chính xác (Đáp án: ' + formatRichText(q.shortAnswer || '—') + ')</div>'
+            : '<div class="short-key-tag bad">✗ Chưa đúng — Đáp án đúng: ' + formatRichText(q.shortAnswer || 'Chưa có') + '</div>';
+        }
+        html += '<div class="short-box">'
+          + '<label class="short-label" for="short-inp">Nhập câu trả lời (VD: 1,5 hoặc 250):</label>'
+          + '<input id="short-inp" type="text" class="' + inpCls + '" value="' + safeVal + '" placeholder="Nhập câu trả lời của em..." '
+          + (submitted ? 'disabled' : 'oninput="updateShortAnswer(this.value)"') + '>'
+          + keyBadgeHtml
+          + '</div>';
       }
-      html += '<div class="short-box">'
-        + '<label class="short-label" for="short-inp">Nhập đáp án trả lời ngắn (VD: 1,5 hoặc 250):</label>'
-        + '<input id="short-inp" type="text" class="' + inpCls + '" value="' + safeVal + '" placeholder="Nhập đáp số của em..." '
-        + (submitted ? 'disabled' : 'oninput="updateShortAnswer(this.value)"') + '>'
-        + keyBadgeHtml
-        + '</div>';
     } else {
       html += '<div class="tf-container">';
       (q.statements || []).forEach(function (stmt, sIdx) {
@@ -1249,7 +1299,10 @@
 
     const hintText = (q.hint && q.hint.trim()) ? formatRichText(q.hint) : 'Hãy nhớ lại kiến thức trọng tâm trong sách giáo khoa và các từ khóa chính trong câu hỏi.';
     // Lời giải chỉ hiện sau khi bấm Nộp bài (ưu tiên Phần III)
-    const hasSol = Boolean(q.type === 'short' && q.solution && String(q.solution).trim().length >= 2);
+    const solContent = (q.solution && String(q.solution).trim().length >= 2)
+      ? String(q.solution).trim()
+      : (IS_SOCIAL_SUBJECT && q.type === 'short' && q.shortAnswer && String(q.shortAnswer).trim() ? String(q.shortAnswer).trim() : '');
+    const hasSol = Boolean(q.type === 'short' && solContent.length >= 2);
 
     html += '<div class="hint-area"><div class="aid-btn-row">'
       + '<button type="button" class="btn-hint" onclick="toggleHint()">💡 Gợi ý</button>';
@@ -1264,7 +1317,7 @@
     if (submitted && hasSol) {
       html += '<div class="solution-box" id="cur-solution-box">'
         + '<div class="solution-title">📖 Lời giải ngắn gọn (Phần III):</div>'
-        + '<div>' + formatRichText(q.solution) + '</div>'
+        + '<div>' + formatRichText(solContent) + '</div>'
         + '<div class="hint-disclaimer" style="color:#166534;border-top-color:rgba(22,101,52,0.25);">⚠️ Lời giải của AI có thể sai sót, cần kiểm tra lại.</div>'
         + '</div>';
     }
@@ -1346,6 +1399,7 @@
     submitted = true;
     viewingAttemptIdx = 0;
     const correctCount = evaluateCurrentState();
+    const scoreTotal = gradedTotalCount > 0 ? gradedTotalCount : total;
     const nowMs = Date.now();
 
     clearDraftNow();
@@ -1354,7 +1408,7 @@
       attemptId: 'att_' + nowMs.toString(36),
       time: nowMs,
       correct: correctCount,
-      total: total,
+      total: scoreTotal,
       wrongCount: wrongIndices.length,
       questions: JSON.parse(JSON.stringify(activeQuestions)),
       userAnswers: JSON.parse(JSON.stringify(userAnswers)),
@@ -1368,7 +1422,7 @@
           type: 'ONLUYEN_LOCAL_RESULT',
           lessonId: LESSON_DATA.id,
           correct: correctCount,
-          total: total,
+          total: scoreTotal,
           wrongCount: wrongIndices.length,
           time: nowMs,
           savedCount: savedList.length
@@ -1376,7 +1430,7 @@
       }
     } catch (e) {}
 
-    renderResultHeader(correctCount, total, nowMs);
+    renderResultHeader(correctCount, scoreTotal, nowMs);
     if (wrongIndices.length > 0) currentIndex = wrongIndices[0];
     renderCurrentQuestion();
   }
@@ -1395,8 +1449,9 @@
     userAnswers = JSON.parse(JSON.stringify(att.userAnswers || {}));
     submitted = true;
     const correctCount = evaluateCurrentState();
+    const scoreTotal = gradedTotalCount > 0 ? gradedTotalCount : activeQuestions.length;
     currentIndex = wrongIndices.length > 0 ? wrongIndices[0] : 0;
-    renderResultHeader(correctCount, activeQuestions.length, att.time);
+    renderResultHeader(correctCount, scoreTotal, att.time);
     renderCurrentQuestion();
   }
 
