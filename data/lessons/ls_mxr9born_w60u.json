@@ -1,7 +1,7 @@
 {
   "id": "ls_mxr9born_w60u",
   "grade": "khoi_11",
-  "title": "HK1",
+  "title": "Ôn tập trắc nghiệm Lịch Sử",
   "subject": "Lịch sử",
   "icon": "landmark",
   "color": "amber",
@@ -9,7 +9,7 @@
   "createdByClass": "11A1",
   "targetClass": "11A1",
   "createdAt": 1797493675698,
-  "updatedAt": 1797493675698,
+  "updatedAt": 1797494423955,
   "questionCount": 83,
   "locked": false,
   "questions": [
