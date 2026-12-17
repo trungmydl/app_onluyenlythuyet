@@ -1,0 +1,1437 @@
+{
+  "id": "ls_mxr9born_w60u",
+  "grade": "khoi_11",
+  "title": "HK1",
+  "subject": "Lịch sử",
+  "icon": "landmark",
+  "color": "amber",
+  "createdBy": "Võ Thị Thu Ngân",
+  "createdByClass": "11A1",
+  "targetClass": "11A1",
+  "createdAt": 1797493675698,
+  "updatedAt": 1797493675698,
+  "questionCount": 83,
+  "locked": false,
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "Chính sách cai trị của thực dân phương Tây cũng đưa ra một số tác động tích cực đối với khu vực Đông Nam Á, ngoại trừ việc",
+      "image": "",
+      "svg": "",
+      "options": [
+        "du nhập nền sản xuất công nghiệp.",
+        "gắn kết khu vực với thị trường thế giới.",
+        "thúc đẩy phát triển một số yếu tố về văn hóa.",
+        "các mâu thuẫn xã hội được giải quyết triệt để."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Các mâu thuẫn xã hội trong thời kỳ thuộc địa không thể được giải quyết triệt để.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nội dung nào sau đây phản ánh đúng tác động tích cực từ chính sách cai trị của thực dân phương Tây đến khu vực Đông Nam Á?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Kinh tế phát triển với tốc độ nhanh, quy mô lớn.",
+        "Gắn kết Đông Nam Á với thị trường thế giới.",
+        "Đặt cơ sở hình thành nền văn hóa truyền thống.",
+        "Giải quyết triệt để các mâu thuẫn trong xã hội."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Thực dân phương Tây đã mở cửa thị trường thuộc địa gắn với thị trường thế giới.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Từ giữa những năm 50 đến giữa những năm 60 của thế kỷ XX, nhóm năm nước sáng lập ASEAN đã tiến hành chiến lược kinh tế nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Công nghiệp hóa thay thế nhập khẩu.",
+        "Công nghiệp hóa lấy xuất khẩu làm chủ đạo.",
+        "Công nghiệp hóa, điện khí hóa toàn quốc.",
+        "Quốc hữu hóa các doanh nghiệp nước ngoài."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Giai đoạn đầu các nước này ưu tiên thay thế hàng nhập khẩu.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nội dung nào sau đây không phản ánh đúng hạn chế của chiến lược công nghiệp hóa thay thế nhập khẩu được tiến hành ở năm nước sáng lập ASEAN trong những năm 50 - 60 của thế kỷ XX?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Đời sống nhân dân gặp nhiều khó khăn.",
+        "Chi phí sản xuất cao dẫn đến tình trạng thua lỗ.",
+        "Phụ thuộc nhiều vào vốn và thị trường bên ngoài.",
+        "Thiếu nguồn vốn, nguyên liệu và công nghệ sản xuất."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Đời sống nhân dân gặp khó khăn không phải là hạn chế trực tiếp của chiến lược sản xuất này.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Từ giữa thập niên 80 của thế kỷ XX, Chính phủ Bru-nây thi hành chính sách",
+      "image": "",
+      "svg": "",
+      "options": [
+        "phát triển đất nước theo con đường xã hội chủ nghĩa.",
+        "cải cách đất nước, lấy đổi mới về chính trị làm trọng tâm.",
+        "xây dựng nền kinh tế kế hoạch hóa tập trung, quan liêu, bao cấp.",
+        "đa dạng hoá nền kinh tế, gia tăng sản xuất hàng tiêu dùng và xuất khẩu."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Bru-nây tập trung đa dạng hóa nền kinh tế thay vì chỉ phụ thuộc vào dầu mỏ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Quốc gia nào ở Đông Nam Á được coi là một trong 4 “con rồng” của kinh tế châu Á?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Việt Nam.",
+        "Thái Lan.",
+        "Xin-ga-po.",
+        "In-đô-nê-xi-a."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Đây là quốc đảo nhỏ bé nhưng có nền kinh tế phát triển hàng đầu khu vực.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đến cuối những năm 80 của thế kỷ XX, các nước Việt Nam, Lào, Campuchia bắt đầu",
+      "image": "",
+      "svg": "",
+      "options": [
+        "lựa chọn con đường phát triển đất nước theo hướng xã hội chủ nghĩa.",
+        "tiến hành công nghiệp hóa, từng bước chuyển sang nền kinh tế thị trường.",
+        "đẩy mạnh xây dựng nền kinh tế kế hoạch hóa tập trung, quan liêu, bao cấp.",
+        "cải cách đất nước một cách toàn diện, trong đó đổi mới chính trị là trọng tâm."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Các nước bắt đầu tiến hành công cuộc cải cách, chuyển đổi kinh tế.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Từ giữa những năm 60 đến cuối những năm 80 của thế kỷ XX, nhóm năm nước sáng lập ASEAN đã tiến hành chiến lược kinh tế nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Công nghiệp hóa thay thế nhập khẩu.",
+        "Công nghiệp hóa lấy xuất khẩu làm chủ đạo.",
+        "Công nghiệp hóa, điện khí hóa toàn quốc.",
+        "Quốc hữu hóa các doanh nghiệp nước ngoài."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Sau giai đoạn thay thế nhập khẩu là chiến lược hướng về xuất khẩu.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Chính sách nô dịch, áp đặt văn hóa ngoại lai của chính quyền thực dân tác động như thế nào đến nền văn hóa các dân tộc ở Đông Nam Á?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Cư dân Đông Nam Á được khai hóa văn minh.",
+        "Thúc đẩy sự hòa hợp tôn giáo ở nhiều nước.",
+        "Xói mòn những giá trị văn hóa truyền thống.",
+        "Đặt cơ sở hình thành nền văn hóa truyền thống."
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Ảnh hưởng của văn hóa thực dân tới văn hóa truyền thống.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nội dung nào sau đây phản ánh không đúng về chính sách công nghiệp hóa được nhóm 5 nước sáng lập ASEAN thực hiện trong những năm 60 của thế kỉ XX?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Tận dụng tốt nguồn vốn và công nghệ nước ngoài.",
+        "Đẩy mạnh xuất khẩu, phát triển ngoại thương.",
+        "Mở cửa kinh tế, thu hút vốn đầu tư nước ngoài.",
+        "Từng bước giải quyết các vấn đề sắc tộc, tôn giáo."
+      ],
+      "answer": 3,
+      "source": "paper",
+      "hint": "Xem xét các đặc điểm chiến lược kinh tế hướng ngoại hay hướng nội.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Một trong những nhiệm vụ đặt ra cho các nước Đông Nam Á sau khi giành độc lập là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "tái thiết đất nước, khắc phục hậu quả chiến tranh.",
+        "hợp tác, giúp đỡ nhau xây dựng chủ nghĩa xã hội",
+        "liên minh quân sự chống lại các nước xã hội chủ nghĩa.",
+        "nhanh chóng vươn lên phát triển kinh tế đứng đầu thế giới."
+      ],
+      "answer": 0,
+      "source": "paper",
+      "hint": "Nhiệm vụ chung của các quốc gia sau khi thoát khỏi ách thuộc địa.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nội dung nào sau đây là một trong những chính sách phát triển kinh tế của ba nước Việt Nam, Lào, Cam-pu-chia được thực hiện từ những năm 80 của thế kỉ XX?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Lựa chọn con đường phát triển đất nước theo hướng xã hội chủ nghĩa.",
+        "Tiến hành công nghiệp hóa, từng bước chuyển sang nền kinh tế thị trường.",
+        "Đẩy mạnh xây dựng nền kinh tế kế hoạch hóa tập trung, quan liêu, bao cấp.",
+        "Cải cách đất nước một cách toàn diện, trong đó đổi mới chính trị là trọng tâm."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Công cuộc đổi mới kinh tế ở Đông Dương từ thập niên 80.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Việt Nam được coi là “cầu nối” giữa Trung Quốc với khu vực nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Đông Bắc Á.",
+        "Đông Nam Á.",
+        "Tây Nam Á.",
+        "Nam Á."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Vị trí địa lí chiến lược của Việt Nam trong khu vực.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nội dung nào sau đây không phản ánh đúng vị trí địa lí chiến lược của Việt Nam?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Là cầu nối giữa Trung Quốc với khu vực Đông Nam Á.",
+        "Nằm trên các trục đường giao thông quốc tế huyết mạch.",
+        "Là cầu nối giữa Đông Nam Á lục địa với Đông Nam Á hải đảo.",
+        "Kiểm soát tuyến đường thương mại giữa Ấn Độ và Đông Nam Á."
+      ],
+      "answer": 3,
+      "source": "paper",
+      "hint": "Xác định điểm không phù hợp về tuyến đường thương mại.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong lịch sử Việt Nam, chiến tranh bảo vệ Tổ quốc có vai trò quyết định đối với",
+      "image": "",
+      "svg": "",
+      "options": [
+        "sự sinh tồn và phát triển của dân tộc Việt Nam.",
+        "chính sách đối nội, đối ngoại của đất nước.",
+        "chiều hướng phát triển kinh tế của đất nước.",
+        "tình hình văn hóa - xã hội của quốc gia."
+      ],
+      "answer": 0,
+      "source": "paper",
+      "hint": "Ý nghĩa lịch sử của các cuộc kháng chiến bảo vệ Tổ quốc.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Người đã chỉ huy nhân dân Đại Cồ Việt tiến hành cuộc kháng chiến chống Tống năm 981 là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Đinh Bộ Lĩnh.",
+        "Lê Hoàn.",
+        "Ngô Quyền.",
+        "Lý Công Uẩn."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Nhân vật lịch sử lãnh đạo kháng chiến chống Tống lần thứ nhất.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong cuộc kháng chiến chống Tống (1075-1077), quân và dân nhà Lý đã sử dụng nghệ thuật quân sự nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Đánh nhanh, thắng nhanh.",
+        "Chủ động tiến công.",
+        "Vây thành, diệt viện.",
+        "Vườn không nhà trống."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Chủ động tấn công để chế ngự kẻ thù.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cuộc kháng chiến chống Tống của quân dân nhà Lý đặt dưới sự lãnh đạo của",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Lê Long Đĩnh.",
+        "Lý Thường Kiệt.",
+        "Lê Lợi.",
+        "Lê Hoàn."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Vị danh tướng kiệt xuất thời Lý.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trận quyết chiến chiến lược trong cuộc kháng chiến chống quân xâm lược Tống thời Lý diễn ra tại",
+      "image": "",
+      "svg": "",
+      "options": [
+        "sông Bạch Đằng.",
+        "sông Như Nguyệt.",
+        "đồn Ngọc Hồi - Đống Đa.",
+        "bến Đông Bộ Đầu."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Nhớ về phòng tuyến sông Như Nguyệt thời Lý.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nội dung nào dưới đây phản ánh đúng ý nghĩa của cuộc kháng chiến chống Tống năm 981?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Nền độc lập của đất nước Đại Cồ Việt được giữ vững.",
+        "Đất nước được thống nhất, thoát ra khỏi chiến tranh loạn lạc.",
+        "Khiến cho nhà Tống sợ hãi, từ bỏ tham vọng xâm lược nước ta.",
+        "Chấm dứt thời Bắc thuộc, mở ra thời kì độc lập, tự chủ cho dân tộc."
+      ],
+      "answer": 0,
+      "source": "paper",
+      "hint": "Kết quả của cuộc kháng chiến thời Tiền Lê.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cuộc kháng chiến chống Tống thời Tiền Lê kết thúc thắng lợi là bởi",
+      "image": "",
+      "svg": "",
+      "options": [
+        "quân dân Đại Cồ Việt đã chiến đấu anh dũng.",
+        "Lê Hoàn đề nghị giảng hòa để giảm bớt hao tổn.",
+        "nhà Tống bị hao tổn binh lực nên chủ động rút quân.",
+        "nhà Tống nhận thấy việc xâm lược Đại Việt là phi nghĩa."
+      ],
+      "answer": 0,
+      "source": "paper",
+      "hint": "Nguyên nhân thắng lợi của quân dân Đại Cồ Việt.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Sau cuộc tập kích trên đất nhà Tống, Lý Thường Kiệt nhanh chóng rút quân về nước để",
+      "image": "",
+      "svg": "",
+      "options": [
+        "chuẩn bị lực lượng tiến công tiếp.",
+        "kêu gọi Chăm-pa cùng đánh Tống.",
+        "chuẩn bị phòng tuyến chặn giặc.",
+        "kêu gọi nhân dân rút lui, sơ tán."
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Mục đích của việc rút quân về nước.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Lý Thường Kiệt chọn khúc sông Như Nguyệt làm phòng tuyến chặn quân Tống xâm lược vì dòng sông này",
+      "image": "",
+      "svg": "",
+      "options": [
+        "nằm ở ven biển có thể chặn giặc từ biển vào.",
+        "là biên giới tự nhiên ngăn cách Đại Việt và Tống.",
+        "chặn ngang con đường bộ để tiến vào Thăng Long.",
+        "là con đường thủy duy nhất để tiến vào Đại Việt."
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Vị trí chiến lược của sông Như Nguyệt.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Khi quân Mông Cổ tiến vào Thăng Long (năm 1258), vua Trần đã chỉ đạo nhân dân thực hiện chủ trương",
+      "image": "",
+      "svg": "",
+      "options": [
+        "kiên quyết chống trả để bảo vệ Kinh đô.",
+        "“Vườn không nhà trống”.",
+        "tấn công trước để chặn thế mạnh của giặc.",
+        "đầu hàng quân giặc để tránh tổn thất."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Kế sách nổi tiếng thời Trần khi giặc mạnh.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Tác giả của câu nói: “Đầu thần chưa rơi xuống đất, xin bệ hạ đừng lo” là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Trần Bình Trọng.",
+        "Trần Thủ Độ.",
+        "Trần Quốc Tuấn.",
+        "Trần Khánh Dư."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Câu nói nổi tiếng của một vị tướng thời Trần.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Dòng sông nào sau đây ba lần ghi danh quân dân Việt Nam chiến thắng quân xâm lược?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Sông Đà",
+        "Sông Bạch Đằng",
+        "Sông Hồng",
+        "Sông Mê – công"
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Nơi diễn ra các trận thủy chiến lịch sử.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nội dung nào không thể hiện chính xác nguyên nhân ba lần giặc Mông-Nguyên thất bại trong cuộc xâm lược Đại Việt?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Đường lối quân sự của Đại Việt rất độc đáo, linh hoạt, sáng tạo.",
+        "Lực lượng quân Mông-Nguyên ít, khí thế chiến đấu kém cỏi.",
+        "Đại Việt có đội ngũ tướng lĩnh tài giỏi với nhiều danh tiếng kiệt xuất.",
+        "Nhân dân Đại Việt có lòng yêu nước, đoàn kết chống ngoại xâm."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Tìm ý sai về nguyên nhân thắng lợi.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "“Cuộc bại trận năm Giáp Thìn” của quân Xiêm là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Chi Lăng – Xương Giang.",
+        "Ngọc Hồi – Đống Đa.",
+        "Rạch Gầm – Xoài Mút.",
+        "Chương Dương, Hàm Tử."
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Chiến thắng của Nguyễn Huệ trước quân Xiêm năm 1785.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nguyễn Huệ lựa chọn đoạn sông Tiền từ Rạch Gầm đến Xoài Mút làm nơi quyết chiến với quân Xiêm, vì",
+      "image": "",
+      "svg": "",
+      "options": [
+        "nơi này là biên giới tự nhiên ngăn cách lãnh thổ Việt - Xiêm.",
+        "đoạn sông này chắn ngang mọi con đường tiến vào Thăng Long.",
+        "quân Xiêm chỉ tiến sang xâm lược Đại Việt theo con đường thủy.",
+        "nơi này có địa thế hiểm trở, phù hợp cho bố trí trận địa mai phục."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Xem xét địa hình và chiến thuật quân sự của Nguyễn Huệ tại Rạch Gầm - Xoài Mút.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Thắng lợi của cuộc kháng chiến chống quân Thanh xâm lược thế kỷ XVIII gắn liền với sự lãnh đạo của vương triều nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Nhà Tiền Lê.",
+        "Nhà Lý.",
+        "Nhà Tây Sơn.",
+        "Nhà Hồ."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Nhớ lại triều đại của Quang Trung - Nguyễn Huệ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trận quyết chiến chiến lược trong cuộc kháng chiến chống quân xâm lược Thanh năm 1789 diễn ra tại",
+      "image": "",
+      "svg": "",
+      "options": [
+        "sông Bạch Đằng.",
+        "sông Như Nguyệt.",
+        "đồn Ngọc Hồi - Đống Đa.",
+        "cửa ải Chi Lăng."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Địa danh gắn liền với chiến thắng mùa xuân Kỷ Dậu 1789.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cuộc kháng chiến nào sau đây của nhân dân ta chống lại kẻ thù xâm lược đến từ phương Tây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "kháng chiến chống quân Mông Cổ.",
+        "kháng chiến chống thực dân Pháp.",
+        "kháng chiến chống quân Thanh.",
+        "kháng chiến chống quân Tống."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Phân biệt các cuộc kháng chiến chống phong kiến phương Bắc và thực dân phương Tây.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Một trong những cuộc kháng chiến không thành công của dân tộc Việt Nam trước cách mạng tháng Tám năm 1945 là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "kháng chiến chống quân Thanh thế kỷ XVIII.",
+        "kháng chiến chống quân Tống thế kỷ XI.",
+        "kháng chiến chống thực dân Pháp thế kỷ XIX.",
+        "kháng chiến chống quân Nam Hán thế kỷ X."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Xem xét các cuộc kháng chiến chống thực dân Pháp thế kỷ XIX.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong công cuộc xây dựng và bảo vệ Tổ quốc Việt Nam hiện nay, chúng ta có thể vận dụng bài học kinh nghiệm nào từ thắng lợi của ba lần kháng chiến chống quân xâm lược Mông - Nguyên dưới thời Trần?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Tiến công giặc một cách thần tốc, bất ngờ.",
+        "Tập trung vào việc xây dựng thành lũy kiên cố.",
+        "Bồi dưỡng sức dân, củng cố khối đoàn kết dân tộc.",
+        "Chủ động tấn công để chặn trước thế mạnh của giặc."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Bài học về sức mạnh đoàn kết toàn dân tộc.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trận Bạch Đằng năm 938 (do Ngô Quyền lãnh đạo) với trận Bạch Đằng năm 1288 (do Trần Quốc Tuấn lãnh đạo) đều",
+      "image": "",
+      "svg": "",
+      "options": [
+        "diễn ra khi giặc từ ngoài biển tiến vào.",
+        "diễn ra khi quân giặc rút lui về nước.",
+        "giết chết được chủ tướng của quân giặc.",
+        "sử dụng kế sách “đóng cọc gỗ”."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Điểm chung về nghệ thuật quân sự trong hai trận Bạch Đằng.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nội dung nào dưới đây không phản ánh đúng nét độc đáo trong cách đánh của quân Tây Sơn khi chiến đấu với quân Mãn Thanh xâm lược (1788 - 1789)?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Rút lui nhằm tránh thế giặc mạnh và bảo toàn lực lượng.",
+        "Chú trọng xây dựng phòng tuyến tại Tam Điệp - Biện Sơn.",
+        "Chủ động tấn công để chặn trước thế mạnh của giặc Thanh.",
+        "Tiến công bí mật, thần tốc, táo bạo vào các căn cứ của giặc."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Xem xét chiến lược chủ động tấn công của Quang Trung.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nguyên nhân chủ quan nào dẫn đến thắng lợi của các cuộc chiến tranh bảo vệ Tổ quốc trong lịch sử Việt Nam?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Quân giặc gặp nhiều khó khăn trong quá trình xâm lược.",
+        "Tinh thần yêu nước, đoàn kết, ý chí bất khuất của người Việt.",
+        "Các cuộc chiến tranh xâm lược của ngoại bang mang tính phi nghĩa.",
+        ""
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Nguyên nhân chủ quan xuất phát từ nội lực dân tộc.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nội dung nào dưới đây không phản ánh đúng nguyên nhân dẫn đến sự diệt vong của Nhà nước Âu Lạc?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Nội bộ Nhà nước Âu Lạc mất đoàn kết.",
+        "Nước Âu Lạc không có thành lũy kiên cố, vũ khí thô sơ.",
+        "Triệu Đà dùng kế nội gián để phá hoại, do thám tình hình.",
+        "An Dương Vương chủ quan, thiếu cảnh giác trước kẻ thù."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Xem xét các yếu tố quân sự và nội bộ thời An Dương Vương.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cuộc kháng chiến chống quân Nam Hán (938) của Ngô Quyền có điểm khác biệt nào so với các cuộc đấu tranh khác của nhân dân Việt Nam thời Bắc thuộc?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Lần đầu tiên khôi phục được độc lập dân tộc.",
+        "Lần đầu tiên thành lập chính quyền mới, tự trị.",
+        "Buộc chính quyền phương Bắc công nhận độc lập.",
+        "Mở ra thời kỳ độc lập, tự chủ lâu dài cho dân tộc."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Ý nghĩa lịch sử của chiến thắng Bạch Đằng năm 938.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nguyên nhân chủ quan dẫn đến thất bại của cuộc kháng chiến chống quân Minh dưới triều Hồ và kháng chiến chống Pháp dưới triều Nguyễn là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "triều đình không huy động được sức mạnh toàn dân.",
+        "kháng chiến không có sự lãnh đạo của triều đình.",
+        "triều đình lơ là, mất cảnh giác, không có sự phòng bị.",
+        "tương quan lực lượng chênh lệch không có lợi cho ta."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Vai trò của nhân dân trong các cuộc kháng chiến chống ngoại xâm.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nội dung nào sau đây lý giải không đúng về nhận định: “Với vị trí địa chiến lược quan trọng, trong nhiều thế kỷ, Việt Nam là quốc gia thường xuyên trở thành đối tượng nhòm ngó, can thiệp và xâm lược của các thế lực bên ngoài”?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Nằm trên tuyến đường giao thông, giao thương lâu đời và quan trọng giữa các nước lớn.",
+        "Là trung tâm kinh tế - tài chính duy nhất của thế giới, nhiều nước lớn muốn giao thương.",
+        "Là địa bàn tiền tiêu của Đông Nam Á từ phía bắc, cửa ngõ tiến vào bán đảo Trung Ấn.",
+        "Liền kề Trung Quốc, án ngữ biển Đông, là cầu nối giữa Đông Nam Á lục địa với hải đảo."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Đánh giá vị trí địa chiến lược của Việt Nam trong lịch sử.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cuộc kháng chiến chống quân Nam Hán (938) của Ngô Quyền có điểm khác biệt nào so với các cuộc đấu tranh khác của nhân dân Việt Nam thời Bắc thuộc?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Lần đầu tiên khôi phục được độc lập dân tộc.",
+        "Lần đầu tiên thành lập chính quyền mới, tự trị.",
+        "Buộc chính quyền phương Bắc công nhận độc lập.",
+        "Mở ra thời kỳ độc lập, tự chủ lâu dài cho dân tộc."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Ý nghĩa lịch sử của chiến thắng Bạch Đằng năm 938.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cuộc khởi nghĩa đầu tiên của nhân dân Âu Lạc chống lại ách đô hộ của phong kiến phương Bắc là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "khởi nghĩa Bà Triệu.",
+        "khởi nghĩa Lý Bí.",
+        "khởi nghĩa Hai Bà Trưng.",
+        "khởi nghĩa Phùng Hưng."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Xác định mốc thời gian các cuộc khởi nghĩa thời Bắc thuộc.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Khởi nghĩa của Hai Bà Trưng (40 – 43) đã đánh bại quân xâm lược nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Nhà Hán.",
+        "Nhà Tùy.",
+        "Nhà Ngô.",
+        "Nhà Lương."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Kẻ thù trực tiếp của Hai Bà Trưng là ai?",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Khởi nghĩa Hai Bà Trưng (40 – 43) bùng nổ trong bối cảnh lịch sử nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Nhà Đông Hán đặt ách cai trị nặng nề lên đất nước ta.",
+        "Một số vùng lãnh thổ của nước ta đã được giải phóng.",
+        "",
+        ""
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Chính sách cai trị của nhà Hán đối với nước ta.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cuộc khởi nghĩa của Bà Triệu (năm 248) đã chống lại ách đô hộ của triều đại phong kiến phương Bắc nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Nhà Hán",
+        "Nhà Ngô",
+        "Nhà Đường",
+        "Nhà Minh"
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Bà Triệu khởi nghĩa chống lại nhà Ngô vào năm 248.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Năm 544, khởi nghĩa của Lý Bí thắng lợi đã thành lập ra nhà nước",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Vạn Xuân",
+        "Đại Ngu",
+        "Đại Việt",
+        "Đại Cồ Việt"
+      ],
+      "answer": 0,
+      "source": "paper",
+      "hint": "Nhà nước do Lý Bí thành lập năm 544 có tên là gì?",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cuộc đấu tranh chống ngoại xâm nào sau đây của nhân dân ta diễn ra trong thời kỳ Bắc thuộc?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Khởi nghĩa Lam Sơn",
+        "Khởi nghĩa Phùng Hưng",
+        "Kháng chiến chống quân Xiêm",
+        "Kháng chiến chống quân Thanh"
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Thời kỳ Bắc thuộc kéo dài từ năm 179 TCN đến năm 938.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Lãnh đạo cuộc khởi nghĩa Lam Sơn là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Nguyễn Trãi",
+        "Lê Lợi",
+        "Lê Lai",
+        "Đinh Liệt"
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Người lãnh đạo cuộc khởi nghĩa Lam Sơn là ai?",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Thắng lợi của cuộc khởi nghĩa nào sau đây đã đưa đến sự thành lập vương triều Lê sơ?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Khởi nghĩa Lý Bí",
+        "Khởi nghĩa Lam Sơn",
+        "Khởi nghĩa Phùng Hưng",
+        "Khởi nghĩa Hai Bà Trưng"
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Vương triều Lê sơ được thành lập sau thắng lợi của cuộc khởi nghĩa nào?",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Từ một cuộc khởi nghĩa địa phương đã phát triển thành phong trào dân tộc rộng lớn là một trong những đặc điểm nổi bật của",
+      "image": "",
+      "svg": "",
+      "options": [
+        "phong trào Tây Sơn",
+        "khởi nghĩa Lam Sơn",
+        "kháng chiến chống Nam Hán",
+        "khởi nghĩa Hai Bà Trưng"
+      ],
+      "answer": 3,
+      "source": "paper",
+      "hint": "Cuộc khởi nghĩa nào bắt đầu từ địa phương rồi lan rộng cả nước?",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Khởi nghĩa Lam Sơn (1418 - 1427) nổ ra trong bối cảnh nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Nhà Hồ tiến hành cải cách đất nước thành công",
+        "Nhà Trần khủng hoảng, suy yếu trầm trọng",
+        "Nhà Minh thi hành chính sách cai trị hà khắc",
+        "Nhà Minh lâm vào khủng hoảng, suy yếu"
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Chính sách cai trị của nhà Minh đối với nước ta thời bấy giờ như thế nào?",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Thắng lợi quân sự nào sau đây của khởi nghĩa Lam Sơn (1418 – 1427) đã buộc quân Minh phải chấp nhận thất bại, rút quân về nước?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Ngọc Hồi – Đống Đa",
+        "Tốt Động - Chúc Động",
+        "Rạch Gầm – Xoài Mút",
+        "Chi Lăng - Xương Giang"
+      ],
+      "answer": 3,
+      "source": "paper",
+      "hint": "Trận đánh quyết định cuối cùng của khởi nghĩa Lam Sơn là gì?",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Một trong những điểm độc đáo của cuộc khởi nghĩa Hai Bà Trưng (40 - 43) là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "khởi nghĩa khi chính quyền Đông Hán suy yếu",
+        "thu hút đông đảo nhân dân tham gia",
+        "lực lượng thủy binh giữ vai trò tiên phong",
+        "nhiều nữ tướng tham gia chỉ huy khởi nghĩa"
+      ],
+      "answer": 3,
+      "source": "paper",
+      "hint": "Lực lượng chỉ huy của cuộc khởi nghĩa Hai Bà Trưng có gì đặc biệt?",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Một trong những đặc điểm của cuộc khởi nghĩa Phùng Hưng (cuối thế kỉ VIII) là gì?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Do triều đình phong kiến lãnh đạo",
+        "Chống lại ách cai trị của nhà Đường",
+        "Nhằm mục đích bảo vệ độc lập dân tộc",
+        "Giành được thắng lợi trọn vẹn và lâu dài"
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Phùng Hưng lãnh đạo nhân dân chống lại ách cai trị của triều đại nào?",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ai là tác giả của câu nói nổi tiếng: “Tôi muốn cưỡi cơn gió mạnh, đạp luồng sóng dữ, chém cá kình ở bể Đông, chứ không thèm bắt chước người đời cúi đầu cong lưng để làm tì thiếp người ta”?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Lê Chân",
+        "Bùi Thị Xuân",
+        "Triệu Thị Trinh",
+        "Nguyễn Thị Định"
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Đây là câu nói nổi tiếng của vị nữ anh hùng nào?",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cuộc khởi nghĩa nào sau đây của quân dân Việt Nam có đặc điểm độc đáo: sự khởi đầu và kết thúc cuộc khởi nghĩa là một hội thề lịch sử?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Khởi nghĩa Mai Thúc Loan",
+        "Khởi nghĩa Hai Bà Trưng",
+        "Khởi nghĩa Lam Sơn",
+        "Khởi nghĩa Bà Triệu"
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Hội thề Lũng Nhai và hội thề Đông Quan gắn liền với cuộc khởi nghĩa nào?",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "“Bốn xin vẹn vẹn sở công lênh này”. Những câu thơ trên là lời thề mở đầu cho cuộc khởi nghĩa nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Khởi nghĩa Hai Bà Trưng",
+        "Khởi nghĩa Lý Bí",
+        "Khởi nghĩa Bà Triệu",
+        "Khởi nghĩa Phùng Hưng"
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Nhớ về lời thề của nữ tướng trong cuộc khởi nghĩa chống quân Ngô.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nhân vật lịch sử nào được đề cập đến trong câu đố dân gian dưới đây? “Lấy Dạ Trạch làm nơi kháng chiến, Mong ngày về đánh chiếm Long Biên. Nhiều năm kham khổ liên miên. Hỏi ai ngang dọc khắp miền sậy lau?”",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Mai Thúc Loan",
+        "Triệu Thị Trinh",
+        "Triệu Quang Phục",
+        "Dương Đình Nghệ"
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Vị tướng gắn liền với căn cứ Dạ Trạch và cuộc kháng chiến chống quân Lương.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Một trong những đóng góp to lớn của phong trào Tây Sơn (1771-1802) đối với lịch sử dân tộc Việt Nam là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "lật đổ ách đô hộ tàn bạo của nhà Minh ở Việt Nam",
+        "thống nhất hoàn toàn đất nước về mặt nhà nước",
+        "đánh tan quân xâm lược, bảo vệ nền độc lập dân tộc",
+        "ngăn chặn được nguy cơ Pháp xâm lược Việt Nam"
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Phong trào Tây Sơn có vai trò quan trọng trong việc xóa bỏ chia cắt Đàng Trong - Đàng Ngoài.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Phong trào Tây Sơn bùng nổ nhằm thực hiện một trong những nhiệm vụ nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Giải quyết mâu thuẫn giai cấp",
+        "Giải phóng dân tộc khỏi ách đô hộ",
+        "Chống âm mưu đồng hóa của phương Bắc",
+        "Ngăn chặn sự xâm lược của phương Tây"
+      ],
+      "answer": 0,
+      "source": "paper",
+      "hint": "Mục tiêu ban đầu của phong trào Tây Sơn là lật đổ chính quyền phong kiến thối nát.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Năm 1426, nghĩa quân Lam Sơn đánh tan trên 5 vạn quân Minh trong trận",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Tốt Động – Chúc Động",
+        "Chi Lăng – Xương Giang",
+        "Ngọc Hồi – Đống Đa",
+        "Rạch Gầm – Xoài Mút"
+      ],
+      "answer": 0,
+      "source": "paper",
+      "hint": "Trận đánh lớn năm 1426 tại vùng ngoại thành Thăng Long.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nội dung nào dưới đây không phản ánh đúng ý nghĩa của phong trào Tây Sơn (1771 - 1789)?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Từ một cuộc khởi nghĩa địa phương đã phát triển thành phong trào dân tộc rộng lớn.",
+        "Lật đổ chính quyền phong kiến Nguyễn - Trịnh, xóa bỏ tình trạng chia cắt đất nước.",
+        "Đập tan các thế lực ngoại xâm hùng mạnh, bảo vệ vững chắc nền độc lập dân tộc.",
+        "Đập tan âm mưu thủ tiêu nền văn hóa Đại Việt, mở ra thời kì phát triển mới của đất nước."
+      ],
+      "answer": 3,
+      "source": "paper",
+      "hint": "Xem xét mục tiêu chính của phong trào Tây Sơn là gì.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Một trong những đặc điểm nổi bật về nghệ thuật quân sự của các cuộc khởi nghĩa trong lịch sử Việt Nam từ thế kỉ III TCN đến cuối thế kỉ XIX là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "lấy ít địch nhiều",
+        "lấy lực thắng thế",
+        "tiên phát chế nhân",
+        "vườn không nhà trống"
+      ],
+      "answer": 0,
+      "source": "paper",
+      "hint": "Đặc điểm chung của các cuộc chiến tranh giữ nước của dân tộc ta.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Các cuộc khởi nghĩa của nhân dân ta thời kì Bắc thuộc đều diễn ra trong bối cảnh lịch sử nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Chính quyền phương Bắc suy yếu",
+        "Đất nước bị mất độc lập, tự chủ",
+        "Lực lượng vũ trang của ta lớn mạnh",
+        "Nhân dân Việt Nam đã bị đồng hóa"
+      ],
+      "answer": 0,
+      "source": "paper",
+      "hint": "Thời cơ thuận lợi nhất để các cuộc khởi nghĩa nổ ra là khi nào?",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nội dung nào sau đây không phải là bài học lịch sử của các cuộc khởi nghĩa và chiến tranh giải phóng dân tộc của nhân dân ta (từ thế kỉ III TCN đến cuối thế kỉ XIX)?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Xây dựng lực lượng chống giặc ngoại xâm",
+        "Xây dựng khối đại đoàn kết toàn dân",
+        "Nghệ thuật quân sự đánh giặc giữ nước",
+        "Nâng cao sức năng lực lãnh đạo của Đảng"
+      ],
+      "answer": 3,
+      "source": "paper",
+      "hint": "Xem xét mốc thời gian của các cuộc khởi nghĩa trong đề bài.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nghệ thuật quân sự nào dưới đây trong kháng chiến chống quân xâm lược Tống thời Lý được kế thừa và phát huy trong cuộc khởi nghĩa Lam Sơn?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Kế sách “tiên phát chế nhân”",
+        "Kế sách “thanh dã”",
+        "Kế sách “vườn không nhà trống”",
+        "Kế sách “đánh nhanh thắng nhanh”"
+      ],
+      "answer": 0,
+      "source": "paper",
+      "hint": "Lý Thường Kiệt đã chủ động tấn công sang đất Tống để chặn thế mạnh của địch.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Một trong những điểm khác biệt của cuộc khởi nghĩa Lam Sơn (1418 – 1427) so với cuộc kháng chiến chống quân Tống xâm lược (1075 – 1077) là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "sử dụng kế sách “tiên phát chế nhân”.",
+        "diễn ra khi đất nước bị mất độc lập.",
+        "được đông đảo nhân dân tham gia.",
+        "sử dụng kế sách “vườn không nhà trống”."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Xem xét bối cảnh lịch sử và tình trạng độc lập của đất nước khi bắt đầu các cuộc chiến.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nhận xét nào sau đây không đúng về các cuộc khởi nghĩa của nhân dân Việt Nam trong thời kì Bắc thuộc?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Thể hiện tinh thần yêu nước, ý chí tự chủ và tinh thần dân tộc của người Việt.",
+        "Để lại nhiều bài học kinh nghiệm cho các cuộc đấu tranh yêu nước sau này.",
+        "Minh chứng cho tinh thần bất khuất không cam chịu làm nô lệ của người Việt.",
+        "Mâu thuẫn giữa nông dân với địa chủ là nguyên nhân bùng nổ các cuộc đấu tranh."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Xem xét nguyên nhân chủ yếu dẫn đến các cuộc khởi nghĩa trong thời Bắc thuộc.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Với việc đánh đổ các tập đoàn phong kiến Lê - Trịnh, Nguyễn, phong trào Tây Sơn đã có đóng góp gì cho lịch sử dân tộc?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Hoàn thành việc thống nhất đất nước sau nhiều thế kỉ bị chia cắt.",
+        "Xóa bỏ sự chia cắt Đàng Trong - Đàng Ngoài, bước đầu thống nhất đất nước.",
+        "Hoàn thành sự nghiệp thống nhất đất nước và bảo vệ vững chắc độc lập dân tộc.",
+        "Thiết lập vương triều mới (Tây Sơn) tiến bộ hơn chính quyền Lê - Trịnh, Nguyễn."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Xem xét kết quả của phong trào Tây Sơn đối với tình trạng chia cắt Đàng Trong - Đàng Ngoài.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đọc đoạn trích sau đây: “Ở Việt Nam, từ năm 1858, khi thực dân Pháp nổ súng tấn công Đà Nẵng, cuộc chiến đấu chống xâm lược của nhân dân Việt Nam làm thất bại kế hoạch “đánh nhanh thắng nhanh” của thực dân Pháp. Các cuộc khởi nghĩa lan rộng ra các tỉnh Nam Kì và Bắc Kì, thu hút sự tham gia của đông đảo các tầng lớp quần chúng nhân dân với những hình thức đấu tranh phong phú. Thực dân Pháp phải trải qua 26 năm mới áp đặt được nền bảo hộ trên đất nước Việt Nam” (Sách giáo viên Lịch sử 11, Bộ kết nối tri thức với cuộc sống, tr.91 – 92).",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Khi xâm lược Việt Nam vào nửa cuối thế kỉ XIX, thực dân Pháp đã chọn Đà Nẵng là điểm tấn công đầu tiên.",
+          "answer": true
+        },
+        {
+          "text": "Khi xâm lược Việt Nam, thực dân Pháp thực hiện kế hoạch “đánh nhanh thắng nhanh” và đã nhanh chóng hoàn thành xâm lược Việt Nam trong khoảng thời gian ngắn.",
+          "answer": false
+        },
+        {
+          "text": "Trong quá trình xâm lược, thực dân Pháp liên tục vấp phải sự kháng cự quyết liệt của các tầng lớp nhân dân Việt Nam.",
+          "answer": true
+        },
+        {
+          "text": "Năm 1884, thực dân Pháp đã áp đặt được nền bảo hộ trên đất nước Việt Nam.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Dựa vào nội dung đoạn trích và kiến thức lịch sử về quá trình Pháp xâm lược Việt Nam.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Cho đoạn tư liệu sau: “Khi nước triều lên, Quyền sai người đem thuyền nhẹ ra khiêu chiến, giả thua chạy để dụ địch đuổi theo. Hoằng Tháo quả nhiên tiến quân vào. Khi binh thuyền đã vào trong vùng cắm cọc, nước triều rút, cọc nhô lên. Quyền bèn tiến quân ra đánh, ai nấy đều liều chết chiến đấu. Quân Hoằng Tháo không kịp sửa thuyền mà nước triều rút rất gấp, thuyền đều mắc vào cọc mà lật úp, rối loạn tan vỡ”.",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Đoạn tư liệu trên mô tả chiến thuật của Ngô Quyền trong trận Bạch Đằng năm 938.",
+          "answer": true
+        },
+        {
+          "text": "Chiến thuật chủ chốt được nhắc đến là việc sử dụng bãi cọc ngầm để tiêu diệt địch khi nước triều rút.",
+          "answer": true
+        },
+        {
+          "text": "Quân của Hoằng Tháo đã chủ động rút lui khi nhận ra bãi cọc ngầm.",
+          "answer": false
+        },
+        {
+          "text": "Chiến thắng này đã chấm dứt hoàn toàn ách đô hộ của phong kiến phương Bắc, mở ra thời kì độc lập lâu dài.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Đoạn tư liệu mô tả chiến thuật của Ngô Quyền trong trận Bạch Đằng năm 938.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Cho đoạn tư liệu sau, chọn đúng hoặc sai ở mỗi ý a) b) c) d) (Ngô Sĩ Liên và các sử thần triều Hậu Lê, Đại Việt sử kí toàn thư, Tập 1, NXB Khoa học xã hội, Hà Nội, 1998, tr.203)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Đoạn trích cung cấp thông tin về diễn biến của cuộc kháng chiến chống quân Nam Hán do Ngô Quyền lãnh đạo.",
+          "answer": true
+        },
+        {
+          "text": "Các cuộc kháng chiến chống ngoại xâm trong lịch sử dân tộc chỉ được tái hiện qua tác phẩm Đại Việt sử kí toàn thư.",
+          "answer": false
+        },
+        {
+          "text": "Hoằng Tháo đã phối hợp chặt chẽ với Ngô Quyền về thủy binh trong cuộc kháng chiến chống quân xâm lược bên ngoài.",
+          "answer": false
+        },
+        {
+          "text": "Kế sách cắm cọc dưới lòng sông, lợi dụng thủy triều được nhắc đến trong đoạn trích là kế sách đánh giặc độc đáo, chưa từng có ở giai đoạn trước và sau đó trong lịch sử chống ngoại xâm của dân tộc.",
+          "answer": false
+        }
+      ],
+      "source": "ai",
+      "hint": "Dựa vào kiến thức lịch sử về chiến thắng Bạch Đằng năm 938 của Ngô Quyền.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Cho đoạn tư liệu sau, chọn đúng hoặc sai ở mỗi ý a) b) c) d) (SGK Lịch sử 11, bộ kết nối tri thức, trang 44-45). “Chiến tranh bảo vệ tổ quốc có vai trò quan trọng đối với sự sinh tồn và phát triển của dân tộc Việt Nam. Thắng lợi của những cuộc kháng chiến góp phần bảo vệ vững chắc nền độc lập, giữ gìn bản sắc văn hóa và tạo điều kiện thuận lợi cho quá trình xây dựng đất nước….Chiến tranh bảo vệ tổ quốc còn có ý nghĩa to lớn trong việc hình thành và nâng cao lòng tự hào, ý thức tự cường và tô đậm những truyền thống tốt đẹp của dân tộc, đồng thời để lại nhiều bài học kinh nghiệm sâu sắc….”",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Tất cả các cuộc chiến tranh bảo vệ tổ quốc trong lịch sử dân tộc đều giành được thắng lợi.",
+          "answer": false
+        },
+        {
+          "text": "Chiến tranh bảo vệ tổ quốc góp phần hình thành truyền thống yêu nước.",
+          "answer": true
+        },
+        {
+          "text": "Chiến tranh bảo vệ tổ quốc tác động lớn đến tiến trình lịch sử dân tộc và quản lý đất nước.",
+          "answer": true
+        },
+        {
+          "text": "Chiến tranh bảo vệ tổ quốc thúc đẩy phát triển kinh tế và mở rộng lãnh thổ quốc gia.",
+          "answer": false
+        }
+      ],
+      "source": "ai",
+      "hint": "Phân tích vai trò và ý nghĩa của các cuộc chiến tranh bảo vệ Tổ quốc trong lịch sử.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Cho đoạn tư liệu sau, chọn đúng hoặc sai ở mỗi ý a) b) c) d) (Trương Hữu Quýnh, “Tác dụng của kháng chiến chống ngoại xâm đối với sự hình thành của dân tộc Việt Nam”, Tạp chí Nghiên cứu Lịch sử, số 5, 1981, tr.23). “Trong kháng chiến chống ngoại xâm, nhất là đối với một kẻ thù hung bạo và có tiềm lực mạnh, tổ tiên chúng ta còn phải chú ý đặc biệt đến việc củng cố nội bộ lãnh thổ. Phải xây dựng đường sá, cầu cống, vét sông, khơi nguồn thường xuyên để có thể nhanh chóng chuyển quân rút lui chiến lược hay tổng phản công nhanh chóng,…”",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Đoạn trích cung cấp thông tin về ý nghĩa của chiến tranh bảo vệ Tổ quốc trong việc hình thành nên truyền thống dân tộc.",
+          "answer": false
+        },
+        {
+          "text": "Kháng chiến chống ngoại xâm có tác động lớn đến chính sách quản lý đất nước của các vương triều trong lịch sử.",
+          "answer": true
+        },
+        {
+          "text": "Việc xây dựng đường sá, cầu cống, vét sông, khơi nguồn của tổ tiên ta chỉ nhằm mục đích phục vụ cho kháng chiến.",
+          "answer": false
+        },
+        {
+          "text": "Củng cố nội bộ lãnh thổ là chính sách quan trọng của cha ông ta khi luôn phải đối phó với kẻ thù xâm lược hùng mạnh.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Phân tích mối quan hệ giữa công tác hậu cần, hạ tầng và chiến lược quân sự.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Cho đoạn tư liệu sau: “Lịch sử chống ngoại xâm vừa thử thách, vừa tôi luyện dân tộc ta. Những cuộc chiến tranh yêu nước đã tạo nên cho dân tộc ta một bản lĩnh kiên cường, một sức sống bền bỉ, mãnh liệt, đã hun đúc nên nhiều truyền thống tốt đẹp, tiêu biểu là: lòng yêu nước tha thiết, ý chí độc lập tự chủ mạnh mẽ, tinh thần đoàn kết keo sơn, chí quật cường bất khuất, trí thông minh sáng tạo,…” (Theo Phan Huy Lê, …, Một số trận quyết chiến chiến lược trong lịch sử dân tộc, NXB Hồng Đức, 2019, tr.15). Chọn đúng hoặc sai ở mỗi ý a) b) c) d):",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Đoạn trích cho thấy vai trò quan trọng của chiến tranh bảo vệ Tổ quốc đối với sự sinh tồn của quốc gia, dân tộc.",
+          "answer": true
+        },
+        {
+          "text": "Các truyền thống tốt đẹp, tiêu biểu của dân tộc Việt Nam chỉ có thể được hình thành qua các cuộc kháng chiến chống ngoại xâm.",
+          "answer": false
+        },
+        {
+          "text": "Tinh thần đoàn kết là truyền thống tiêu biểu của dân tộc Việt Nam được hun đúc nên từ lịch sử chống ngoại xâm.",
+          "answer": true
+        },
+        {
+          "text": "Đoạn trích phản ánh các nội dung khác nhau của khái niệm “truyền thống dân tộc”.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Đọc kỹ đoạn trích về vai trò của chiến tranh đối với truyền thống dân tộc.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Cho đoạn tư liệu sau: “Cuộc khởi nghĩa Tây Sơn là cuộc nông dân khởi nghĩa duy nhất trong thời phong kiến Việt Nam đã đánh bại kẻ thù trong và ngoài nước (…). Phong trào đã lật đổ nền thống trị của các tập đoàn phong kiến phản động, kết thúc tình trạng phân chia đất nước kéo dài trên hai thế kỷ, đánh tan quân xâm lược Xiêm và Thanh, đặt cơ sở cho công cuộc khôi phục quốc gia thống nhất sau này”. (Phan Huy Lê, Tìm hiểu thêm về phong trào nông dân Tây Sơn, NXB Giáo dục, Hà Nội, 1961, tr.37). Chọn đúng hoặc sai ở mỗi ý a) b) c) d):",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Đoạn trích phản ánh đóng góp của phong trào Tây Sơn đối với lịch sử dân tộc thế kỷ XVIII.",
+          "answer": true
+        },
+        {
+          "text": "Khởi nghĩa Tây Sơn là cuộc khởi nghĩa nông dân duy nhất trong lịch sử phong kiến Việt Nam.",
+          "answer": false
+        },
+        {
+          "text": "Một trong những công lao to lớn của phong trào Tây Sơn là lật đổ các tập đoàn phong kiến phản động, thống nhất hoàn toàn quốc gia.",
+          "answer": true
+        },
+        {
+          "text": "Khởi nghĩa Tây Sơn đã đánh tan quân xâm lược đến từ phương Tây, bảo vệ vững chắc độc lập dân tộc.",
+          "answer": false
+        }
+      ],
+      "source": "ai",
+      "hint": "Nắm vững vai trò và ý nghĩa lịch sử của phong trào Tây Sơn.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Cho đoạn tư liệu sau: “Ninh Kiều máu chảy thành sông, hôi tanh muôn dặm / Tốt Động thây phơi đầy nội, thổi để nghìn thu / Tâm phúc giặc, Trần Hiệp phải bêu đầu / Sâu một dân, Lý Lượng cũng bỏ mạng / Vương Thông gỡ rối mà lửa lại càng bừng / Mã Anh cứu nguy mà giận càng thêm dữ” (Trích “Bình Ngô đại cáo” - Nguyễn Trãi). Chọn đúng hoặc sai ở mỗi ý a) b) c) d):",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Đoạn thơ trên phản ánh về cuộc kháng chiến chống quân xâm lược Tống của vương triều Lý.",
+          "answer": false
+        },
+        {
+          "text": "Chiến thắng quân sự nổi bật được nhắc đến trong đoạn thơ trên là chiến thắng Tốt Động – Chúc Động.",
+          "answer": true
+        },
+        {
+          "text": "Vương Thông, Mã Anh là những vị tướng chỉ huy tài giỏi của quân ta trong khởi nghĩa Lam Sơn.",
+          "answer": false
+        },
+        {
+          "text": "Bình Ngô đại cáo được coi là bản tuyên ngôn độc lập thứ hai của nước ta sau “Nam quốc sơn hà”.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Nhớ lại kiến thức về khởi nghĩa Lam Sơn và tác phẩm Bình Ngô đại cáo.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Dựa vào đoạn tư liệu về cuộc kháng chiến chống quân Thanh, hãy chọn đúng hoặc sai ở mỗi ý sau:",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Đoạn trích phản ánh thắng lợi của nghĩa quân Lam Sơn trong cuộc kháng chiến chống quân Thanh.",
+          "answer": false
+        },
+        {
+          "text": "Thắng lợi quân sự được nhắc đến trong đoạn trích diễn ra ở Ngọc Hồi, Đống Đa.",
+          "answer": true
+        },
+        {
+          "text": "Tôn Sĩ Nghị là vị tướng chỉ huy của quân ta trong cuộc kháng chiến chống quân Thanh.",
+          "answer": false
+        },
+        {
+          "text": "Đoạn trích chủ yếu nhằm phản ánh tinh thần đoàn kết của quân ta trong các trận quyết chiến chiến lược với kẻ thù.",
+          "answer": false
+        }
+      ],
+      "source": "ai",
+      "hint": "Nhớ lại kiến thức về cuộc kháng chiến chống Thanh của vua Quang Trung.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Cho đoạn tư liệu về Tiền Lý và Phùng Hưng, hãy chọn đúng hoặc sai ở mỗi ý sau:",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Đoạn tư liệu 1 nhắc đến nhân vật Lý Bí.",
+          "answer": true
+        },
+        {
+          "text": "Phùng Hưng lãnh đạo cuộc khởi nghĩa chống lại chế độ đô hộ của nhà Lương.",
+          "answer": false
+        },
+        {
+          "text": "Các cuộc khởi nghĩa được nhắc đến trong 2 đoạn tư liệu trên đều giành được thắng lợi, lập được chính quyền tự chủ trong một khoảng thời gian.",
+          "answer": true
+        },
+        {
+          "text": "Cuộc khởi nghĩa của Phùng Hưng thắng lợi đã mở đường cho sự thành lập của nhà Đinh, nhà Lý ở Đại Việt sau này.",
+          "answer": false
+        }
+      ],
+      "source": "ai",
+      "hint": "Đối chiếu các nhân vật lịch sử với triều đại đô hộ tương ứng.",
+      "solution": ""
+    },
+    {
+      "type": "short",
+      "question": "Phân tích những nguyên nhân dẫn đến bùng nổ cuộc khởi nghĩa Lam Sơn (1418 – 1427).",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "Chính sách cai trị tàn bạo của nhà Minh và tinh thần yêu nước của nhân dân Đại Việt.",
+      "source": "ai",
+      "hint": "Xem xét chính sách cai trị của nhà Minh và tinh thần yêu nước của nhân dân Đại Việt.",
+      "solution": "Nguyên nhân chính:\n1. Chính sách cai trị tàn bạo, bóc lột nặng nề của nhà Minh khiến đời sống nhân dân cực khổ.\n2. Mâu thuẫn dân tộc sâu sắc giữa nhân dân Đại Việt và quân xâm lược Minh.\n3. Tinh thần yêu nước, ý chí độc lập tự chủ của nhân dân ta luôn sục sôi."
+    },
+    {
+      "type": "short",
+      "question": "Tại sao phong trào Tây Sơn từ một cuộc khởi nghĩa nông dân địa phương lại phát triển thành phong trào giải phóng dân tộc rộng lớn?",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "Nhờ khẩu hiệu hợp lòng dân, mục tiêu thống nhất đất nước và nhiệm vụ bảo vệ độc lập dân tộc.",
+      "source": "ai",
+      "hint": "Liên hệ mục tiêu của phong trào Tây Sơn với lợi ích của nhân dân và dân tộc.",
+      "solution": "Phong trào phát triển nhờ:\n1. Đề ra khẩu hiệu 'Lấy của nhà giàu chia cho người nghèo' phù hợp nguyện vọng nông dân.\n2. Đánh đổ các tập đoàn phong kiến thối nát (Nguyễn, Trịnh) thống nhất đất nước.\n3. Đánh bại quân xâm lược (Xiêm, Thanh) bảo vệ độc lập dân tộc."
+    },
+    {
+      "type": "short",
+      "question": "Bài học về nghệ thuật quân sự 'đánh nhanh, thắng nhanh' và 'chủ động tạo thời cơ' của Quang Trung gợi mở giải pháp gì cho học sinh trong việc giải quyết thách thức học tập và công việc?",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "Rèn luyện kỹ năng giải quyết vấn đề dứt khoát và luôn chủ động chuẩn bị để nắm bắt cơ hội.",
+      "source": "ai",
+      "hint": "Liên hệ tư duy chiến lược của Quang Trung với kỹ năng quản lý thời gian và lập kế hoạch.",
+      "solution": "Bài học vận dụng:\n1. 'Đánh nhanh, thắng nhanh': Rèn luyện kỹ năng giải quyết vấn đề dứt khoát, tập trung nguồn lực vào mục tiêu trọng tâm.\n2. 'Chủ động tạo thời cơ': Luôn chuẩn bị kiến thức, kỹ năng sẵn sàng để nắm bắt cơ hội khi xuất hiện."
+    }
+  ]
+}
