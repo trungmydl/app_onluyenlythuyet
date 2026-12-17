@@ -1750,7 +1750,7 @@
       "class": "12TM",
       "maxDevices": 2,
       "devices": [],
-      "canCapture": false
+      "canCapture": true
     },
     {
       "id": "st_mxrlnt0s_j9j5t",
