@@ -532,7 +532,14 @@
       "name": "Trần Thị Ngọc Mai",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxr1vbt9_1riza1p",
+          "label": "iPhone",
+          "firstSeen": 1797481155359,
+          "lastSeen": 1797481155359
+        }
+      ],
       "canCapture": false
     },
     {
