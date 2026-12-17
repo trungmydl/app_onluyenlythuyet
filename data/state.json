@@ -1889,6 +1889,21 @@
   ],
   "lessons": [
     {
+      "id": "ls_mxrmawa3_wysh",
+      "grade": "khoi_12",
+      "title": "Ôn Trắc nghiệm Lịch sử  Hk1",
+      "subject": "Lịch sử",
+      "icon": "landmark",
+      "color": "amber",
+      "createdBy": "APO",
+      "createdByClass": "12TM",
+      "targetClass": "12TM",
+      "createdAt": 1797515473765,
+      "updatedAt": 1797515473765,
+      "questionCount": 143,
+      "locked": false
+    },
+    {
       "id": "ls_mxrhfzto_pu0s",
       "grade": "khoi_12",
       "title": "LS 12- BẢN HS- ĐỀ CƯƠNG KTCKI 2026 (1)",
