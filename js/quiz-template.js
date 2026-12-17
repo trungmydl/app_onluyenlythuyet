@@ -529,7 +529,7 @@
 
     <main class="center-stage">
       <div class="part-banner" id="part-banner">
-        <span id="part-banner-title">PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN</span>
+        <span id="part-banner-title">PHẦN I. TRẮC NGHIỆM LỰA CHỌN</span>
         <span class="part-banner-count" id="part-banner-count"></span>
       </div>
 
@@ -574,7 +574,7 @@
   const MAX_SAVED_PER_LESSON = 2;
 
   let currentFontPt = parseInt(localStorage.getItem('onluyen_font_pt') || '16', 10);
-  if (isNaN(currentFontPt) || currentFontPt < 10 || currentFontPt > 28) currentFontPt = 16;
+  if (isNaN(currentFontPt) || currentFontPt < 8 || currentFontPt > 28) currentFontPt = 15;
 
   let activeQuestions = [];
   let part1Count = 0;
