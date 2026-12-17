@@ -909,7 +909,7 @@
       "id": "st_mxpnwrgh_5kofq",
       "name": "APO",
       "class": "12B3",
-      "maxDevices": 3,
+      "maxDevices": 4,
       "devices": [
         {
           "id": "dev_and_mxpqz2lq_k9nhlg6",
