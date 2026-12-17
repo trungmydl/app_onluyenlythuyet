@@ -39,7 +39,14 @@
       "name": "APO",
       "class": "11A1",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxpvbt98_60ih24x",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797494365703,
+          "lastSeen": 1797494365703
+        }
+      ],
       "canCapture": false
     },
     {
