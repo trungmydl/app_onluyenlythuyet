@@ -1752,6 +1752,14 @@
       "canCapture": false
     },
     {
+      "id": "st_mxrlxbg0_7hk8o",
+      "name": "APO",
+      "class": "12TM",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
       "id": "st_mxrlnt0s_f44ln",
       "name": "Nguyễn Hoài Thi Ca",
       "class": "12TM",
