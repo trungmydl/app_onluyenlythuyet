@@ -1139,7 +1139,14 @@
       "name": "Phan Thị Thanh Thúy",
       "class": "12B3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxr733wp_9cxi871",
+          "label": "iPhone",
+          "firstSeen": 1797494140067,
+          "lastSeen": 1797494140067
+        }
+      ],
       "canCapture": false
     },
     {
