@@ -1110,7 +1110,14 @@
       "name": "Nguyễn An Phúc",
       "class": "12B3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxrrhth0_5u0tg9c",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797524194746,
+          "lastSeen": 1797524194746
+        }
+      ],
       "canCapture": false
     },
     {
