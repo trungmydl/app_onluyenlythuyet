@@ -790,7 +790,14 @@
       "name": "Lê Thị Anh Thư",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxrif1ie_aq8nnoe",
+          "label": "iPhone",
+          "firstSeen": 1797508949038,
+          "lastSeen": 1797508949038
+        }
+      ],
       "canCapture": false
     },
     {
