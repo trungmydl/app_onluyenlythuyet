@@ -1369,7 +1369,14 @@
       "name": "Phạm Ngọc Thành",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxqtf041_vgecn5x",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797466957660,
+          "lastSeen": 1797466957660
+        }
+      ],
       "canCapture": false
     },
     {
