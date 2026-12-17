@@ -1,0 +1,2503 @@
+{
+  "id": "ls_mxr96qb8_3d4m",
+  "grade": "khoi_12",
+  "title": "Hk1",
+  "subject": "Lịch sử",
+  "icon": "landmark",
+  "color": "amber",
+  "createdBy": "APO",
+  "createdByClass": "12B3",
+  "targetClass": "12B3",
+  "createdAt": 1797493444411,
+  "updatedAt": 1797493444411,
+  "questionCount": 143,
+  "locked": false,
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "S ự ki ệ n nào sau đây đánh d ấ u th ờ i cơ cách m ạ ng chín mu ồ i đ ể Đ ả ng C ộ ng s ả n Đông\nDương phát đ ộ ng T ổ ng kh ở i nghĩa tháng Tám năm 1945 trên c ả nư ớ c?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Nh ậ t đ ả o chính l ậ t đ ổ Pháp trên toàn Đông Dương (9 - 3 - 1945).",
+        "M ỹ ném hai qu ả bom nguyên t ử xu ố ng Nh ậ t B ả n (tháng 8 - 1945).",
+        "Phát xít Đ ứ c đ ầ u hàng Đ ồ ng minh vô đi ề u ki ệ n (9 - 5 - 1945).",
+        "Phát xít Nh ậ t tuyên b ố đ ầ u hàng Đ ồ ng minh không đi ề u ki ệ n (15 - 8 - 1945)."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Phát xít Nhật đầu hàng Đồng minh không điều kiện tạo ra thời cơ chín muồi.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "H ộ i ngh ị toàn qu ố c c ủ a Đ ả ng C ộ ng s ả n Đông Dương h ọ p t ừ ngày 14 đ ế n ngày 15 - 8 -\n1945 di ễ n ra t ạ i đ ị a đi ể m nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Pác Bó (Cao B ằ ng).",
+        "Tân Trào (Tuyên Quang).",
+        "B ắ c Sơn (L ạ ng Sơn).",
+        "Đình B ả ng (B ắ c Ninh)."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Hội nghị họp tại Thủ đô khu giải phóng Tân Trào.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đ ạ i h ộ i Qu ố c dân h ọ p t ạ i Tân Trào (16, 17 - 8 - 1945) đã quy ế t đ ị nh c ử ra Ủ y ban Dân t ộ c\ngi ả i phóng Vi ệ t Nam do ai làm Ch ủ t ị ch?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Trư ờ ng Chinh.",
+        "Ph ạ m Văn Đ ồ ng.",
+        "H ồ Chí Minh.",
+        "Võ Nguyên Giáp."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Lãnh tụ kiệt xuất của cách mạng Việt Nam làm Chủ tịch Ủy ban Dân tộc giải phóng.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Chi ề u ngày 16 - 8 - 1945, theo l ệ nh c ủ a Ủ y ban Kh ở i nghĩa toàn qu ố c, m ộ t đơn v ị Gi ả i\nphóng quân do Võ Nguyên Giáp ch ỉ huy xu ấ t phát t ừ Tân Trào ti ế n v ề gi ả i phóng đ ị a phương nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Th ị xã Cao B ằ ng.",
+        "Th ị xã Thái Nguyên.",
+        "Th ị xã Yên Bái.",
+        "Th ị xã Tuyên Quang."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Đơn vị Giải phóng quân tiến về giải phóng một thị xã ở trung du miền núi Bắc Bộ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ngày 18 - 8 - 1945, b ố n t ỉ nh nào sau đây giành đư ợ c chính quy ề n ở t ỉ nh l ị s ớ m nh ấ t c ả\nnư ớ c?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "B ắ c Giang, Thanh Hóa, Tuyên Quang, Qu ả ng Nam.",
+        "B ắ c Giang, H ả i Dương, Hà Tĩnh, Qu ả ng Nam.",
+        "H ả i Dương, Hà Tĩnh, Hưng Yên, Qu ả ng Bình.",
+        "B ắ c Giang, B ắ c Ninh, Hòa Bình, Nam Đ ị nh."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Bốn tỉnh đầu tiên giành chính quyền ở tỉnh lỵ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong T ổ ng kh ở i nghĩa tháng Tám năm 1945, nhân dân Hà N ộ i giành đư ợ c chính quy ề n\nvào ngày nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Ngày 18 - 8 - 1945.",
+        "Ngày 19 - 8 - 1945.",
+        "Ngày 23 - 8 - 1945.",
+        "Ngày 25 - 8 - 1945."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Ngày khởi nghĩa thắng lợi tại Thủ đô Hà Nội.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Hai đ ị a phương cu ố i cùng giành đư ợ c chính quy ề n trong T ổ ng kh ở i nghĩa tháng Tám\nnăm 1945 (ngày 28 - 8 - 1945) là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "An Giang và Hà Tiên.",
+        "An Giang và Vĩnh Long.",
+        "Đ ồ ng Nai Thư ợ ng và Hà Tiên.",
+        "B ế n Tre và Hà Tiên."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Hai tỉnh cuối cùng giải phóng ngày 28/8/1945 thuộc Nam Bộ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "S ự ki ệ n nào sau đây đánh d ấ u ch ế đ ộ phong ki ế n ở Vi ệ t Nam hoàn toàn s ụ p đ ổ ?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Kh ở i nghĩa giành chính quy ề n ở Hu ế th ắ ng l ợ i (23 - 8 - 1945).",
+        "Vua B ả o Đ ạ i tuyên b ố thoái v ị (30 - 8 - 1945).",
+        "H ồ Chí Minh đ ọ c Tuyên ngôn Đ ộ c l ậ p (2 - 9 - 1945).",
+        "T ổ ng kh ở i nghĩa giành th ắ ng l ợ i trên c ả nư ớ c (28 - 8 - 1945)."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Sự kiện gắn liền với quyết định thoái vị của vị vua cuối cùng triều Nguyễn.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "B ả n Tuyên ngôn Đ ộ c l ậ p ngày 2 - 9 - 1945 đã tuyên b ố v ớ i toàn th ể qu ố c dân và th ế gi ớ i\ns ự ra đ ờ i c ủ a nhà nư ớ c nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Vi ệ t Nam Dân ch ủ C ộ ng hòa.",
+        "C ộ ng hòa xã h ộ i ch ủ nghĩa Vi ệ t Nam.",
+        "Vi ệ t Nam C ộ ng hòa.",
+        "C ộ ng hòa mi ề n Nam Vi ệ t Nam."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Tên nước Việt Nam sau khi Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong T ổ ng kh ở i nghĩa tháng Tám năm 1945, nhân dân Vi ệ t Nam đã giành chính\nquy ề n t ừ tay k ẻ thù nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Th ự c dân Pháp.",
+        "Tri ề u đình nhà Nguy ễ n.",
+        "Chính ph ủ Tr ầ n Tr ọ ng Kim.",
+        "Quân phi ệ t Nh ậ t B ả n."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Kẻ thù trực tiếp đảo chính Pháp tháng 3/1945 và đầu hàng Đồng minh tháng 8/1945.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Phương pháp đ ấ u tranh cơ b ả n đư ợ c s ử d ụ ng trong T ổ ng kh ở i nghĩa tháng Tám năm\n1945 ở Vi ệ t Nam là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "đ ấ u tranh chính tr ị k ế t h ợ p v ớ i đ ấ u tranh báo chí.",
+        "đ ấ u tranh chính tr ị k ế t h ợ p v ớ i đ ấ u tranh vũ trang.",
+        "đ ấ u tranh vũ trang k ế t h ợ p v ớ i đ ấ u tranh ngo ạ i giao.",
+        "đ ấ u tranh chính tr ị k ế t h ợ p v ớ i đ ấ u tranh ngh ị trư ờ ng."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Sự kết hợp giữa lực lượng quần chúng và lực lượng vũ trang.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Hành đ ộ ng nào sau đây th ể hi ệ n s ự nh ạ y bén, k ị p th ờ i c ủ a Trung ương Đ ả ng C ộ ng s ả n\nĐông Dương và T ổ ng b ộ Vi ệ t Minh ngay khi nh ậ n đư ợ c thông tin Nh ậ t B ả n s ắ p đ ầ u hàng Đ ồ ng minh?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Thành l ậ p Ủ y ban Dân t ộ c gi ả i phóng Vi ệ t Nam.",
+        "Tri ệ u t ậ p H ộ i ngh ị toàn qu ố c c ủ a Đ ả ng ở Tân Trào.",
+        "Tri ệ u t ậ p Đ ạ i h ộ i Qu ố c dân ở Tân Trào.",
+        "Thành l ậ p Ủ y ban Kh ở i nghĩa toàn qu ố c và ban b ố Quân l ệ nh s ố 1."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Lệnh khởi nghĩa được phát ra ngay đêm 13/8/1945.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đ ạ i h ộ i Qu ố c dân h ọ p t ạ i Tân Trào (16, 17 - 8 - 1945) có ý nghĩa như th ế nào đ ố i v ớ i\nti ế n trình Cách m ạ ng tháng Tám năm 1945?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Thông qua k ế ho ạ ch lãnh đ ạ o toàn dân T ổ ng kh ở i nghĩa c ủ a Đ ả ng.",
+        "Th ể hi ệ n ý chí th ố ng nh ấ t đoàn k ế t và nguy ệ n v ọ ng c ủ a toàn dân t ộ c trư ớ c gi ờ T ổ ng kh ở i nghĩa.",
+        "Đánh d ấ u cu ộ c T ổ ng kh ở i nghĩa giành chính quy ề n đã b ắ t đ ầ u bùng n ổ trong c ả nư ớ c.",
+        "Quy ế t đ ị nh nh ữ ng chính sách đ ố i n ộ i, đ ố i ngo ạ i quan tr ọ ng sau khi giành chính quy ề n."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Nhớ lại ý nghĩa Đại hội Quốc dân Tân Trào.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nhân dân Vi ệ t Nam ph ả i ti ế n hành T ổ ng kh ở i nghĩa giành chính quy ề n trư ớ c khi quân\nĐ ồ ng minh vào Đông Dương gi ả i giáp quân Nh ậ t vì",
+      "image": "",
+      "svg": "",
+      "options": [
+        "lúc đó quân Đ ồ ng minh chưa chu ẩ n b ị xong l ự c lư ợ ng đ ể ti ế n vào Đông Dương.",
+        "k ẻ thù cũ đã ngã g ụ c nhưng k ẻ thù m ớ i chưa k ị p đ ế n, so sánh l ự c lư ợ ng có l ợ i nh ấ t cho cách m ạ ng.",
+        "quân Nh ậ t đang c ấ u k ế t ch ặ t ch ẽ v ớ i chính ph ủ Tr ầ n Tr ọ ng Kim đ ể đàn áp cách m ạ ng.",
+        "phe Đ ồ ng minh đã công nh ậ n n ề n đ ộ c l ậ p và ch ủ quy ề n c ủ a nhân dân Vi ệ t Nam."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Chớp thời cơ ngàn năm có một trước khi Đồng minh vào.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trư ớ c khi nh ậ n đư ợ c l ệ nh T ổ ng kh ở i nghĩa c ủ a Trung ương (13 - 8 - 1945), nhi ề u c ấ p b ộ\nĐ ả ng và t ổ ch ứ c Vi ệ t Minh ở đ ị a phương đã ch ủ đ ộ ng phát đ ộ ng nhân dân kh ở i nghĩa vì",
+      "image": "",
+      "svg": "",
+      "options": [
+        "bi ế t tin H ồ ng quân Liên Xô đã tiêu di ệ t toàn b ộ đ ạ o quân Quan Đông c ủ a Nh ậ t.",
+        "quân Nh ậ t ở các đ ị a phương đã đ ầ u hàng l ự c lư ợ ng vũ trang cách m ạ ng.",
+        "v ậ n d ụ ng linh ho ạ t ch ỉ th ị “Nh ậ t - Pháp b ắ n nhau và hành đ ộ ng c ủ a chúng ta”.",
+        "nh ậ n đư ợ c s ự h ỗ tr ợ tr ự c ti ế p v ề vũ khí c ủ a quân đ ộ i Đ ồ ng minh."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Chủ động sáng tạo dựa trên tinh thần tự lực cánh sinh.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong Cách m ạ ng tháng Tám năm 1945, th ắ ng l ợ i c ủ a cu ộ c kh ở i nghĩa ở các đô th ị\nl ớ n (Hà N ộ i, Hu ế , Sài Gòn) có ý nghĩa quy ế t đ ị nh vì đây là nơi",
+      "image": "",
+      "svg": "",
+      "options": [
+        "t ậ p trung các cơ quan đ ầ u não chính tr ị , kinh t ế c ủ a k ẻ thù.",
+        "có l ự c lư ợ ng vũ trang cách m ạ ng hùng h ậ u và trang b ị hi ệ n đ ạ i nh ấ t.",
+        "đ ặ t cơ quan ch ỉ huy t ố i cao c ủ a Trung ương Đ ả ng và T ổ ng b ộ Vi ệ t Minh.",
+        "quân phi ệ t Nh ậ t B ả n không b ố trí l ự c lư ợ ng quân s ự ch ố t gi ữ ."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Vai trò của các đô thị lớn là trung tâm đầu não kẻ thù.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nh ậ n xét nào sau đây là đúng khi đánh giá v ề vai trò c ủ a l ự c lư ợ ng chính tr ị trong\nCách m ạ ng tháng Tám năm 1945 ở Vi ệ t Nam?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Là l ự c lư ợ ng xung kích, h ỗ tr ợ qu ầ n chúng n ổ i d ậ y giành chính quy ề n.",
+        "Là l ự c lư ợ ng cơ b ả n, quy ế t đ ị nh th ắ ng l ợ i c ủ a cu ộ c T ổ ng kh ở i nghĩa.",
+        "Ch ỉ đóng vai trò tuyên truy ề n, v ậ n đ ộ ng binh lính đ ị ch đ ầ u hàng.",
+        "Ho ạ t đ ộ ng ch ủ y ế u ở vùng r ừ ng núi và căn c ứ đ ị a cách m ạ ng."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Lực lượng chính trị đóng vai trò cơ bản, quyết định.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nguyên nhân khách quan nào sau đây t ạ o đi ề u ki ệ n thu ậ n l ợ i cho th ắ ng l ợ i c ủ a Cách\nm ạ ng tháng Tám năm 1945 ở Vi ệ t Nam?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Truy ề n th ố ng yêu nư ớ c n ồ ng nàn, tinh th ầ n đoàn k ế t c ủ a dân t ộ c Vi ệ t Nam.",
+        "S ự lãnh đ ạ o đúng đ ắ n, sáng t ạ o c ủ a Đ ả ng C ộ ng s ả n Đông Dương.",
+        "Quá trình chu ẩ n b ị chu đáo v ề m ọ i m ặ t trong su ố t 15 năm c ủ a Đ ả ng và nhân dân.",
+        "Chi ế n th ắ ng c ủ a quân Đ ồ ng minh và H ồ ng quân Liên Xô đ ố i v ớ i ch ủ nghĩa phát xít."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Nguyên nhân khách quan liên quan đến chiến thắng phát xít.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ý nghĩa qu ố c t ế quan tr ọ ng c ủ a Cách m ạ ng tháng Tám năm 1945 ở Vi ệ t Nam là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "m ở ra k ỉ nguyên m ớ i trong l ị ch s ử dân t ộ c: k ỉ nguyên đ ộ c l ậ p, t ự do.",
+        "đưa Đ ả ng C ộ ng s ả n Đông Dương t ừ ho ạ t đ ộ ng bí m ậ t tr ở thành đ ả ng c ầ m quy ề n.",
+        "góp ph ầ n làm tan rã h ệ th ố ng thu ộ c đ ị a c ủ a ch ủ nghĩa th ự c dân trên th ế gi ớ i.",
+        "ch ấ m d ứ t vĩnh vi ễ n ch ế đ ộ quân ch ủ chuyên ch ế t ồ n t ạ i hơn m ộ t nghìn năm."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Cổ vũ phong trào giải phóng thuộc địa thế giới.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nh ậ n xét nào sau đây là không đúng v ề cu ộ c Cách m ạ ng tháng Tám năm 1945 ở Vi ệ t\nNam?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Đây là cu ộ c cách m ạ ng gi ả i phóng dân t ộ c đi ể n hình, mang tính nhân dân sâu s ắ c.",
+        "Đây là cu ộ c cách m ạ ng di ễ n ra nhanh, g ọ n, ít đ ổ máu b ằ ng phương pháp hòa bình.",
+        "Đây là cu ộ c cách m ạ ng có s ự k ế t h ợ p hài hòa gi ữ a kh ở i nghĩa ở nông thôn và thành th ị .",
+        "Đây là cu ộ c cách m ạ ng đi t ừ kh ở i nghĩa t ừ ng ph ầ n ti ế n lên t ổ ng kh ở i nghĩa."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Cách mạng tháng Tám không phải ít đổ máu bằng hòa bình.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đo ạ n trích trong b ả n Tuyên ngôn Đ ộ c l ậ p (2 - 9 - 1945): “Nư ớ c Vi ệ t Nam có\nquy ề n hư ở ng t ự do và đ ộ c l ậ p, và s ự th ậ t đã thành m ộ t nư ớ c t ự do, đ ộ c l ậ p” kh ẳ ng đ ị nh đi ề u gì?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Quy ề n bình đ ẳ ng tuy ệ t đ ố i gi ữ a các giai c ấ p trong xã h ộ i Vi ệ t Nam m ớ i.",
+        "Ch ủ quy ề n c ủ a dân t ộ c Vi ệ t Nam trên c ả phương di ệ n pháp lí và th ự c ti ễ n.",
+        "S ự công nh ậ n chính th ứ c c ủ a các cư ờ ng qu ố c Đ ồ ng minh đ ố i v ớ i Vi ệ t Nam.",
+        "Vi ệ t Nam s ẵ n sàng liên minh quân s ự v ớ i các nư ớ c ch ố ng ch ủ nghĩa th ự c dân."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Khẳng định về cả pháp lí lẫn thực tiễn.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Y ế u t ố nào dư ớ i đây đóng vai trò quy ế t đ ị nh làm cho cu ộ c T ổ ng kh ở i nghĩa\ntháng Tám năm 1945 ở Vi ệ t Nam di ễ n ra nhanh chóng và ít đ ổ máu?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Quân phi ệ t Nh ậ t B ả n t ự nguy ệ n trao tr ả đ ộ c l ậ p cho chính ph ủ cách m ạ ng.",
+        "S ự k ế t h ợ p gi ữ a ngh ệ thu ậ t ch ớ p th ờ i cơ v ớ i đ ấ u tranh chính tr ị , binh v ậ n khôn khéo.",
+        "S ự chi vi ệ n k ị p th ờ i v ề vũ khí và c ố v ấ n quân s ự c ủ a phe Đ ồ ng minh.",
+        "Chính ph ủ thân Nh ậ t Tr ầ n Tr ọ ng Kim ch ủ đ ộ ng gi ả i tán và giao n ộ p chính quy ề n."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Sự kết hợp thời cơ và các mặt trận đấu tranh.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Bài h ọ c kinh nghi ệ m nào c ủ a Cách m ạ ng tháng Tám năm 1945 có ý nghĩa hàng\nđ ầ u đ ố i v ớ i công cu ộ c xây d ự ng và phát tri ể n đ ấ t nư ớ c Vi ệ t Nam hi ệ n nay?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "K ế t h ợ p ch ặ t ch ẽ gi ữ a đ ấ u tranh chính tr ị v ớ i đ ấ u tranh vũ trang.",
+        "Xây d ự ng và phát huy s ứ c m ạ nh c ủ a kh ố i đ ạ i đoàn k ế t toàn dân t ộ c.",
+        "Đi t ừ kh ở i nghĩa t ừ ng ph ầ n ti ế n lên t ổ ng kh ở i nghĩa giành th ắ ng l ợ i.",
+        "Xây d ự ng căn c ứ đ ị a cách m ạ ng v ữ ng ch ắ c ở vùng r ừ ng núi hi ể m y ế u."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Bài học về sức mạnh khối đại đoàn kết.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "T ừ bài h ọ c n ắ m b ắ t th ờ i cơ trong Cách m ạ ng tháng Tám năm 1945, Đ ả ng và Nhà\nnư ớ c Vi ệ t Nam v ậ n d ụ ng như th ế nào trong th ờ i kì h ộ i nh ậ p qu ố c t ế hi ệ n nay?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Ch ờ đ ợ i s ự giúp đ ỡ t ừ bên ngoài đ ể gi ả i quy ế t các khó khăn trong nư ớ c.",
+        "Ch ủ đ ộ ng d ự báo tình hình, t ậ n d ụ ng cơ h ộ i bên ngoài k ế t h ợ p phát huy n ộ i l ự c.",
+        "Ch ỉ t ậ p trung phát tri ể n quan h ệ đ ố i ngo ạ i v ớ i các nư ớ c l ớ n trong khu v ự c.",
+        "H ạ n ch ế m ở c ử a th ị trư ờ ng đ ể tránh nguy cơ b ị ph ụ thu ộ c vào nư ớ c ngoài."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Chủ động dự báo, tận dụng cơ hội và nội lực.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đi ể m khác bi ệ t cơ b ả n v ề hình thái phát tri ể n c ủ a Cách m ạ ng tháng Tám năm\n1945 ở Vi ệ t Nam so v ớ i Cách m ạ ng tháng Mư ờ i Nga năm 1917 là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "di ễ n ra đ ồ ng th ờ i và k ế t h ợ p hài hòa gi ữ a kh ở i nghĩa ở nông thôn và thành th ị .",
+        "b ắ t đ ầ u t ừ các trung tâm đô th ị l ớ n r ồ i t ỏ a v ề các vùng nông thôn.",
+        "l ấ y nông thôn bao vây thành th ị , dùng đ ấ u tranh vũ trang là ch ủ y ế u.",
+        "giành chính quy ề n thông qua con đư ờ ng đ ấ u tranh ngh ị trư ờ ng hòa bình. PH Ầ N II. CÂU TR Ắ C NGHI Ệ M ĐÚNG - SAI (3 CÂU) Thí sinh tr ả l ờ i t ừ câu 1 đ ế n câu 3. Trong m ỗ i ý a), b), c), d) ở m ỗ i câu, thí sinh ch ọ n đúng ho ặ c sai."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "So sánh phương pháp khởi nghĩa giữa Cách mạng tháng Tám và Cách mạng tháng Mười Nga.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Th ự c dân Pháp m ở đ ầ u cu ộ c chi ế n tranh xâm lư ợ c Vi ệ t Nam l ầ n th ứ hai vào đêm 22,\nr ạ ng sáng 23 - 9 - 1945 b ằ ng hành đ ộ ng nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "G ử i t ố i h ậ u thư đòi Chính ph ủ Vi ệ t Nam gi ả i tán l ự c lư ợ ng t ự v ệ .",
+        "Đánh úp tr ụ s ở Ủ y ban hành chính Nam B ộ và cơ quan t ự v ệ Sài Gòn.",
+        "M ở cu ộ c ti ế n công quy mô l ớ n lên căn c ứ đ ị a Vi ệ t B ắ c.",
+        "Cho quân đ ổ b ộ lên thành ph ố H ả i Phòng và th ị xã L ạ ng Sơn."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Hành động mở đầu cuộc chiến tranh xâm lược Việt Nam lần thứ hai của Pháp ở Nam Bộ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ngày 6 - 3 - 1946, Ch ủ t ị ch H ồ Chí Minh thay m ặ t Chính ph ủ Vi ệ t Nam Dân ch ủ C ộ ng\nhòa kí v ớ i đ ạ i di ệ n Chính ph ủ Pháp văn ki ệ n nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "T ạ m ư ớ c Vi ệ t - Pháp.",
+        "Hi ệ p ư ớ c Hoa - Pháp.",
+        "Hi ệ p đ ị nh Sơ b ộ .",
+        "Hi ệ p đ ị nh Giơ - ne - vơ."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Văn kiện Chủ tịch Hồ Chí Minh kí với đại diện Chính phủ Pháp ngày 6-3-1946.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trư ớ c hành đ ộ ng b ộ i ư ớ c và g ử i t ố i h ậ u thư c ủ a th ự c dân Pháp, ngày 19 - 12 - 1946, Ch ủ\nt ị ch H ồ Chí Minh đã ra văn ki ệ n nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Ch ỉ th ị Kháng chi ế n ki ế n qu ố c.",
+        "L ờ i kêu g ọ i toàn qu ố c kháng chi ế n.",
+        "Tác ph ẩ m Kháng chi ế n nh ấ t đ ị nh th ắ ng l ợ i.",
+        "Quân l ệ nh s ố 1 phát đ ộ ng t ổ ng ti ế n công."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Lời kêu gọi toàn quốc chống thực dân Pháp cuối năm 1946.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Chi ế n d ị ch ph ả n công l ớ n đ ầ u tiên c ủ a quân đ ộ i nhân dân Vi ệ t Nam trong cu ộ c kháng\nchi ế n ch ố ng th ự c dân Pháp (1945 - 1954) là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Chi ế n d ị ch Vi ệ t B ắ c thu - đông năm 1947.",
+        "Chi ế n d ị ch Biên gi ớ i thu - đông năm 1950.",
+        "Chi ế n d ị ch Hòa Bình đông - xuân 1951 - 1952.",
+        "Chi ế n d ị ch Đi ệ n Biên Ph ủ năm 1954."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Chiến dịch phản công lớn đầu tiên trong kháng chiến chống Pháp.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong Chi ế n d ị ch Biên gi ớ i thu - đông năm 1950, quân đ ộ i nhân dân Vi ệ t Nam ch ọ n c ứ\nđi ể m nào làm m ụ c tiêu ti ế n công m ở màn?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Cao B ằ ng.",
+        "Th ấ t Khê.",
+        "Đông Khê.",
+        "Đình L ậ p."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Cứ điểm then chốt mở màn chiến dịch Biên giới thu - đông 1950.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đ ạ i h ộ i đ ạ i bi ể u toàn qu ố c l ầ n th ứ II c ủ a Đ ả ng (2 - 1951) quy ế t đ ị nh đưa Đ ả ng ra ho ạ t\nđ ộ ng công khai ở Vi ệ t Nam v ớ i tên g ọ i m ớ i là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Đ ả ng C ộ ng s ả n Đông Dương.",
+        "Đ ả ng Lao đ ộ ng Vi ệ t Nam.",
+        "Đ ả ng C ộ ng s ả n Vi ệ t Nam.",
+        "Đông Dương C ộ ng s ả n đ ả ng."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Tên gọi mới của Đảng tại Đại hội II (2-1951).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Tháng 7 - 1953, đư ợ c s ự th ỏ a thu ậ n c ủ a M ỹ , th ự c dân Pháp đ ề ra k ế ho ạ ch quân s ự nào\nnh ằ m giành th ắ ng l ợ i quy ế t đ ị nh trong vòng 18 tháng?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "K ế ho ạ ch Rơ - ve.",
+        "K ế ho ạ ch Đ ờ Lát đơ Tát - xi - nhi.",
+        "K ế ho ạ ch Na - va.",
+        "K ế ho ạ ch Xta - lây - Tay - lo."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Kế hoạch quân sự của Pháp-Mỹ năm 1953.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Chi ế n d ị ch Đi ệ n Biên Ph ủ năm 1954 di ễ n ra trong 56 ngày đêm và đư ợ c chia thành m ấ y\nđ ợ t ti ế n công?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "2 đ ợ t.",
+        "3 đ ợ t.",
+        "4 đ ợ t.",
+        "5 đ ợ t."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Số đợt tấn công trong chiến dịch Điện Biên Phủ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Văn b ả n pháp lí qu ố c t ế nào sau đây đư ợ c kí k ế t ngày 21 - 7 - 1954 đã ch ấ m d ứ t cu ộ c\nchi ế n tranh xâm lư ợ c c ủ a th ự c dân Pháp ở Đông Dương?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Hi ệ p đ ị nh Sơ b ộ .",
+        "Hi ệ p đ ị nh Giơ - ne - vơ.",
+        "Hi ệ p đ ị nh Pa - ri.",
+        "T ạ m ư ớ c Vi ệ t - Pháp."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Hiệp định đánh dấu sự kết thúc chiến tranh ở Đông Dương năm 1954.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong cu ộ c Ti ế n công chi ế n lư ợ c Đông - Xuân 1953 - 1954, quân dân Vi ệ t Nam th ự c\nhi ệ n k ế sách quân s ự nào đ ể đ ố i phó v ớ i K ế ho ạ ch Na - va?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Vây thành, di ệ t vi ệ n.",
+        "Đánh nhanh, th ắ ng nhanh.",
+        "Đi ề u đ ị ch đ ể đánh đ ị ch.",
+        "Đánh ch ắ c, ti ế n ch ắ c."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Kế sách khoét sâu nhược điểm phân tán binh lực của địch.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "S ự ki ệ n nào sau đây đánh d ấ u mi ề n B ắ c Vi ệ t Nam hoàn toàn đư ợ c gi ả i phóng sau cu ộ c\nkháng chi ế n ch ố ng th ự c dân Pháp (1945 - 1954)?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Chi ế n th ắ ng Đi ệ n Biên Ph ủ (7 - 5 - 1954).",
+        "Hi ệ p đ ị nh Giơ - ne - vơ đư ợ c kí k ế t (21 - 7 - 1954).",
+        "B ộ đ ộ i ta ti ế n vào ti ế p qu ả n Th ủ đô Hà N ộ i (10 - 10 - 1954).",
+        "Toán lính Pháp cu ố i cùng rút kh ỏ i đ ả o Cát Bà, H ả i Phòng (16 - 5 - 1955)."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Sự kiện tiếp quản thủ đô năm 1954 ở miền Bắc.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Vi ệ c kí k ế t Hi ệ p đ ị nh Sơ b ộ (6 - 3 - 1946) gi ữ a đ ạ i di ệ n Chính ph ủ Vi ệ t Nam Dân ch ủ\nC ộ ng hòa v ớ i đ ạ i di ệ n Chính ph ủ Pháp có tác d ụ ng nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Đu ổ i nhanh 20 v ạ n quân Trung Hoa Dân qu ố c v ề nư ớ c, tránh cùng lúc đ ố i phó nhi ề u k ẻ thù.",
+        "Bu ộ c th ự c dân Pháp công nh ậ n n ề n đ ộ c l ậ p, th ố ng nh ấ t hoàn toàn c ủ a nư ớ c Vi ệ t Nam.",
+        "Ch ấ m d ứ t vĩnh vi ễ n m ọ i hành đ ộ ng xung đ ộ t quân s ự gi ữ a Vi ệ t Nam và th ự c dân Pháp.",
+        "T ạ o đi ề u ki ệ n đ ể Vi ệ t Nam ti ế n hành T ổ ng tuy ể n c ử b ầ u Qu ố c h ộ i khóa I."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Hiệp định giúp ta tránh phải đối phó nhiều kẻ thù cùng lúc.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cu ộ c chi ế n đ ấ u c ủ a quân dân Vi ệ t Nam ở các đô th ị phía B ắ c vĩ tuy ế n 16 (t ừ 19 - 12 -\n1946 đ ế n 17 - 2 - 1947) có ý nghĩa quan tr ọ ng là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "tiêu di ệ t toàn b ộ quân vi ễ n chinh Pháp ở khu v ự c B ắ c B ộ .",
+        "làm th ấ t b ạ i m ộ t bư ớ c k ế ho ạ ch “đánh nhanh, th ắ ng nhanh” c ủ a Pháp.",
+        "bu ộ c th ự c dân Pháp ph ả i rút quân kh ỏ i các đô th ị l ớ n ở mi ề n B ắ c.",
+        "m ở ra giai đo ạ n ph ả n công chi ế n lư ợ c c ủ a quân đ ộ i nhân dân Vi ệ t Nam."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Chiến đấu giam chân địch ở các đô thị để làm thất bại bước đầu kế hoạch Pháp.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đi ể m khác bi ệ t cơ b ả n c ủ a Chi ế n d ị ch Biên gi ớ i thu - đông năm 1950 so v ớ i Chi ế n\nd ị ch Vi ệ t B ắ c thu - đông năm 1947 c ủ a quân dân Vi ệ t Nam là v ề",
+      "image": "",
+      "svg": "",
+      "options": [
+        "đ ị a hình tác chi ế n ch ủ y ế u ở vùng r ừ ng núi.",
+        "lo ạ i hình chi ế n d ị ch (ch ủ đ ộ ng ti ế n công đ ị ch).",
+        "đ ố i tư ợ ng tác chi ế n là quân vi ễ n chinh Pháp.",
+        "l ự c lư ợ ng nòng c ố t là b ộ đ ộ i ch ủ l ự c Vi ệ t Nam."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Khác biệt về quyền chủ động mở chiến dịch tiến công.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Th ắ ng l ợ i c ủ a Chi ế n d ị ch Biên gi ớ i thu - đông năm 1950 đã t ạ o ra bư ớ c chuy ể n bi ế n\nnào cho cu ộ c kháng chi ế n ch ố ng th ự c dân Pháp?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Làm phá s ả n hoàn toàn k ế ho ạ ch Na - va c ủ a th ự c dân Pháp và can thi ệ p M ỹ .",
+        "Quân đ ộ i Vi ệ t Nam giành đư ợ c th ế ch ủ đ ộ ng trên chi ế n trư ờ ng chính B ắ c B ộ .",
+        "Bu ộ c th ự c dân Pháp ph ả i kí Hi ệ p đ ị nh Giơ - ne - vơ ch ấ m d ứ t chi ế n tranh.",
+        "M ở đ ầ u th ờ i kì k ế t h ợ p đ ấ u tranh quân s ự v ớ i đ ấ u tranh ngo ạ i giao."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Ý nghĩa quan trọng nhất của chiến dịch Biên giới 1950.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong giai đo ạ n 1951 - 1953, vi ệ c Qu ố c h ộ i thông qua Lu ậ t C ả i cách ru ộ ng đ ấ t (12 -\n1953) nh ằ m m ụ c đích tr ự c ti ế p nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Xóa b ỏ hoàn toàn giai c ấ p đ ị a ch ủ phong ki ế n trên ph ạ m vi c ả nư ớ c.",
+        "B ồ i dư ỡ ng s ứ c dân, nh ấ t là nông dân đ ể đ ẩ y m ạ nh kháng chi ế n.",
+        "Hoàn thành tri ệ t đ ể nhi ệ m v ụ cách m ạ ng xã h ộ i ch ủ nghĩa ở h ậ u phương.",
+        "Chuy ể n n ề n kinh t ế kháng chi ế n sang cơ ch ế k ế ho ạ ch hóa t ậ p trung."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Mục đích trực tiếp của cải cách ruộng đất giai đoạn kháng chiến chống Pháp.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cu ộ c Ti ế n công chi ế n lư ợ c Đông - Xuân 1953 - 1954 c ủ a quân dân Vi ệ t Nam k ế t thúc\nth ắ ng l ợ i có ý nghĩa",
+      "image": "",
+      "svg": "",
+      "options": [
+        "bu ộ c th ự c dân Pháp ph ả i kí Hi ệ p đ ị nh Giơ - ne - vơ v ề Đông Dương.",
+        "đ ậ p tan hoàn toàn ý chí xâm lư ợ c c ủ a th ự c dân Pháp và can thi ệ p M ỹ .",
+        "bư ớ c đ ầ u làm phá s ả n K ế ho ạ ch Na - va, bu ộ c đ ị ch ph ả i phân tán binh l ự c.",
+        "gi ả i phóng hoàn toàn khu v ự c Tây B ắ c và Thư ợ ng Lào."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Kết quả bước đầu của cuộc tiến công chiến lược Đông - Xuân 1953 - 1954.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Chi ế n th ắ ng Đi ệ n Biên Ph ủ năm 1954 là th ắ ng l ợ i quân s ự l ớ n nh ấ t c ủ a nhân dân Vi ệ t\nNam trong cu ộ c kháng chi ế n ch ố ng Pháp (1945 - 1954) vì đã",
+      "image": "",
+      "svg": "",
+      "options": [
+        "d ẫ n t ớ i s ự s ụ p đ ổ hoàn toàn c ủ a ch ủ nghĩa th ự c dân cũ trên toàn th ế gi ớ i.",
+        "làm phá s ả n bư ớ c đ ầ u K ế ho ạ ch Na - va c ủ a th ự c dân Pháp có M ỹ giúp đ ỡ .",
+        "đ ậ p tan hoàn toàn K ế ho ạ ch Na - va, t ạ o cơ s ở quy ế t đ ị nh cho vi ệ c kí Hi ệ p đ ị nh Giơ - ne - vơ.",
+        "làm th ấ t b ạ i hoàn toàn âm mưu c ủ a M ỹ mu ố n thay chân Pháp ở Đông Dương."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Điện Biên Phủ quyết định việc ký hiệp định Giơ-ne-vơ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "N ộ i dung nào sau đây ph ả n ánh đúng tính ch ấ t dân ch ủ c ủ a cu ộ c kháng chi ế n ch ố ng\nth ự c dân Pháp (1945 - 1954) ở Vi ệ t Nam?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Ti ế n hành kháng chi ế n ch ố ng ngo ạ i xâm k ế t h ợ p v ớ i t ừ ng bư ớ c xây d ự ng ch ế đ ộ m ớ i.",
+        "Xóa b ỏ tri ệ t đ ể m ọ i giai c ấ p bóc l ộ t ngay trong nh ữ ng năm đ ầ u kháng chi ế n.",
+        "Hoàn thành m ụ c tiêu “ngư ờ i cày có ru ộ ng” trên ph ạ m vi c ả nư ớ c trư ớ c năm 1954.",
+        "Ch ỉ t ậ p trung gi ả i quy ế t nhi ệ m v ụ đ ấ u tranh giai c ấ p ở vùng t ự do."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Tính chất dân chủ thể hiện qua việc bồi dưỡng sức dân và xây dựng chế độ mới.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nhân t ố quy ế t đ ị nh hàng đ ầ u đưa cu ộ c kháng chi ế n ch ố ng th ự c dân Pháp (1945 -\n1954) c ủ a nhân dân Vi ệ t Nam đi đ ế n th ắ ng l ợ i là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "s ự vi ệ n tr ợ to l ớ n c ủ a Liên Xô, Trung Qu ố c và các nư ớ c dân ch ủ nhân dân.",
+        "tinh th ầ n đoàn k ế t chi ế n đ ấ u c ủ a nhân dân ba nư ớ c Đông Dương.",
+        "s ự lãnh đ ạ o sáng su ố t c ủ a Đ ả ng, đ ứ ng đ ầ u là Ch ủ t ị ch H ồ Chí Minh.",
+        "s ự ủ ng h ộ c ủ a nhân dân Pháp và phong trào hòa bình th ế gi ớ i."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Nhân tố quyết định mọi thắng lợi của cách mạng Việt Nam.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nguyên t ắ c b ấ t di b ấ t d ị ch c ủ a Đ ả ng và Chính ph ủ Vi ệ t Nam Dân ch ủ C ộ ng hòa\nkhi th ự c hi ệ n sách lư ợ c nhân như ợ ng v ớ i quân Trung Hoa Dân qu ố c và Pháp (t ừ tháng 9 - 1945 đ ế n\ntrư ớ c 19 - 12 - 1946) là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "không ch ấ p nh ậ n n ằ m trong kh ố i Liên hi ệ p Pháp dư ớ i b ấ t kì hình th ứ c nào.",
+        "gi ữ v ữ ng đ ộ c l ậ p, ch ủ quy ề n dân t ộ c và s ự lãnh đ ạ o c ủ a Đ ả ng.",
+        "t ạ m gác m ọ i nhi ệ m v ụ xây d ự ng ch ế đ ộ m ớ i đ ể d ồ n s ứ c cho ngo ạ i giao.",
+        "ch ỉ nhân như ợ ng v ề m ặ t quân s ự , tuy ệ t đ ố i không nhân như ợ ng v ề kinh t ế ."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Nguyên tắc ngoại giao: kiên quyết về chiến lược, linh hoạt về sách lược.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đi ể m tương đ ồ ng v ề ngh ệ thu ậ t quân s ự gi ữ a Chi ế n d ị ch Biên gi ớ i thu - đông\n(1950) và Chi ế n d ị ch Đi ệ n Biên Ph ủ (1954) là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "t ậ p trung l ự c lư ợ ng, ch ủ đ ộ ng ti ế n công vào h ệ th ố ng phòng ng ự m ạ nh c ủ a đ ị ch.",
+        "l ấ y chi ế n tranh du kích làm hình th ứ c tác chi ế n ch ủ y ế u đ ể tiêu hao sinh l ự c đ ị ch.",
+        "k ế t h ợ p ti ế n công quân s ự v ớ i n ổ i d ậ y c ủ a qu ầ n chúng ở các đô th ị l ớ n.",
+        "th ự c hi ệ n phương châm “đánh nhanh, th ắ ng nhanh” đ ể giành th ắ ng l ợ i quy ế t đ ị nh."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Cả hai chiến dịch đều tập trung lực lượng tiến công vào cụm cứ điểm mạnh của địch.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "T ừ th ự c ti ễ n kí k ế t Hi ệ p đ ị nh Sơ b ộ (1946) và Hi ệ p đ ị nh Giơ - ne - vơ (1954), bài\nh ọ c kinh nghi ệ m nào đư ợ c rút ra cho ho ạ t đ ộ ng đ ố i ngo ạ i c ủ a Vi ệ t Nam hi ệ n nay?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Kiên đ ị nh m ụ c tiêu đ ộ c l ậ p, ch ủ quy ề n nhưng linh ho ạ t, m ề m d ẻ o v ề sách lư ợ c.",
+        "Luôn d ự a vào s ự dàn x ế p c ủ a các cư ờ ng qu ố c đ ể gi ả i quy ế t các tranh ch ấ p qu ố c t ế .",
+        "Ch ỉ đàm phán ngo ạ i giao khi đã giành đư ợ c th ắ ng l ợ i quân s ự hoàn toàn.",
+        "H ạ n ch ế kí k ế t các th ỏ a thu ậ n song phương đ ể tránh b ị ràng bu ộ c v ề pháp lí."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Vận dụng bài học ngoại giao: Cứng rắn về nguyên tắc, mềm dẻo về sách lược.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đi ể m khác bi ệ t gi ữ a Chi ế n d ị ch Đi ệ n Biên Ph ủ (1954) so v ớ i cu ộ c T ổ ng kh ở i\nnghĩa tháng Tám năm 1945 v ề vai trò c ủ a l ự c lư ợ ng vũ trang là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "l ự c lư ợ ng vũ trang gi ữ vai trò nòng c ố t, quy ế t đ ị nh th ắ ng l ợ i quân s ự trên chi ế n trư ờ ng.",
+        "l ự c lư ợ ng vũ trang ch ỉ đóng vai trò xung kích, h ỗ tr ợ cho l ự c lư ợ ng chính tr ị .",
+        "l ự c lư ợ ng vũ trang đư ợ c t ổ ch ứ c dư ớ i hình th ứ c các đ ộ i t ự v ệ và du kích đ ị a phương.",
+        "l ự c lư ợ ng vũ trang ho ạ t đ ộ ng ch ủ y ế u ở vùng đô th ị và đ ồ ng b ằ ng."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Lực lượng vũ trang đóng vai trò quyết định thắng lợi quân sự trực tiếp.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Th ắ ng l ợ i c ủ a nhân dân Vi ệ t Nam trong cu ộ c kháng chi ế n ch ố ng th ự c dân Pháp\n(1945 - 1954) c ổ vũ m ạ nh m ẽ phong trào gi ả i phóng dân t ộ c ở châu Á, châu Phi và M ỹ La - tinh vì",
+      "image": "",
+      "svg": "",
+      "options": [
+        "ch ứ ng minh m ộ t nư ớ c thu ộ c đ ị a nh ỏ y ế u hoàn toàn có th ể đánh th ắ ng m ộ t nư ớ c th ự c dân hùng m ạ nh.",
+        "tr ự c ti ế p cung c ấ p vũ khí và l ự c lư ợ ng quân s ự cho phong trào đ ấ u tranh ở các nư ớ c thu ộ c đ ị a.",
+        "đã xóa b ỏ hoàn toàn h ệ th ố ng thu ộ c đ ị a c ủ a ch ủ nghĩa th ự c dân ki ể u cũ trên toàn th ế gi ớ i.",
+        "bu ộ c các nư ớ c đ ế qu ố c ph ả i t ự nguy ệ n trao tr ả đ ộ c l ậ p cho t ấ t c ả các nư ớ c thu ộ c đ ị a. PH Ầ N II. CÂU TR Ắ C NGHI Ệ M ĐÚNG - SAI (3 CÂU) Thí sinh tr ả l ờ i t ừ câu 1 đ ế n câu 3. Trong m ỗ i ý a), b), c), d) ở m ỗ i câu, thí sinh ch ọ n đúng ho ặ c sai."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Nước thuộc địa nhỏ bé thắng nước thực dân hùng mạnh.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Âm mưu cơ b ả n c ủ a đ ế qu ố c M ỹ đ ố i v ớ i mi ề n Nam Vi ệ t Nam sau Hi ệ p đ ị nh Giơ - ne - vơ\nnăm 1954 là bi ế n mi ề n Nam thành",
+      "image": "",
+      "svg": "",
+      "options": [
+        "khu kinh t ế , khoa h ọ c tr ọ ng đi ể m ở Đông Nam Á.",
+        "thu ộ c đ ị a ki ể u m ớ i và căn c ứ quân s ự c ủ a M ỹ .",
+        "trung tâm giao thương hàng h ả i l ớ n nh ấ t châu Á.",
+        "qu ố c gia trung l ậ p, không liên k ế t ở khu v ự c."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Âm mưu của Mỹ ở miền Nam.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "H ộ i ngh ị Ban Ch ấ p hành Trung ương Đ ả ng Lao đ ộ ng Vi ệ t Nam l ầ n th ứ 15 (1 - 1959) xác\nđ ị nh con đư ờ ng cơ b ả n c ủ a cách m ạ ng mi ề n Nam là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "đ ấ u tranh chính tr ị hòa bình đòi thi hành Hi ệ p đ ị nh Giơ - ne - vơ.",
+        "s ử d ụ ng b ạ o l ự c cách m ạ ng đ ể đánh đ ổ ách th ố ng tr ị c ủ a M ỹ - Di ệ m.",
+        "đ ẩ y m ạ nh đ ấ u tranh ngh ị trư ờ ng và ngo ạ i giao qu ố c t ế .",
+        "t ậ p trung xây d ự ng l ự c lư ợ ng vũ trang chính quy hi ệ n đ ạ i."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Nghị quyết 15 xác định con đường bạo lực cách mạng.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Th ắ ng l ợ i c ủ a phong trào Đ ồ ng kh ở i (1959 - 1960) ở mi ề n Nam Vi ệ t Nam đã d ẫ n đ ế n s ự\nra đ ờ i c ủ a t ổ ch ứ c nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "M ặ t tr ậ n Liên hi ệ p qu ố c dân Vi ệ t Nam.",
+        "M ặ t tr ậ n Vi ệ t Nam Đ ộ c l ậ p Đ ồ ng minh.",
+        "M ặ t tr ậ n Dân t ộ c gi ả i phóng mi ề n Nam Vi ệ t Nam.",
+        "Chính ph ủ Cách m ạ ng lâm th ờ i C ộ ng hòa mi ề n Nam Vi ệ t Nam."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Sự ra đời của Mặt trận dân tộc ở miền Nam.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong nh ữ ng năm 1961 - 1965, đ ế qu ố c M ỹ th ự c hi ệ n chi ế n lư ợ c chi ế n tranh nào sau\nđây ở mi ề n Nam Vi ệ t Nam?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Chi ế n tranh đơn phương.",
+        "Chi ế n tranh đ ặ c bi ệ t.",
+        "Chi ế n tranh c ụ c b ộ .",
+        "Vi ệ t Nam hóa chi ế n tranh."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Chiến lược chiến tranh của Mỹ giai đoạn 1961 - 1965.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Chi ế n th ắ ng nào sau đây c ủ a quân dân mi ề n Nam (1 - 1963) đã m ở ra kh ả năng đánh b ạ i\nchi ế n thu ậ t “tr ự c thăng v ậ n” và “thi ế t xa v ậ n” c ủ a M ỹ ?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Chi ế n th ắ ng Ấ p B ắ c (M ỹ Tho).",
+        "Chi ế n th ắ ng Bình Giã (Bà R ị a).",
+        "Chi ế n th ắ ng Ba Gia (Qu ả ng Ngãi).",
+        "Chi ế n th ắ ng Đ ồ ng Xoài (Bình Phư ớ c)."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Chiến thắng đánh bại chiến thuật trực thăng vận, thiết xa vận năm 1963.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Chi ế n lư ợ c “Chi ế n tranh c ụ c b ộ ” (1965 - 1968) c ủ a M ỹ ở mi ề n Nam Vi ệ t Nam đư ợ c\nti ế n hành b ằ ng l ự c lư ợ ng ch ủ y ế u nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Quân đ ộ i Sài Gòn dư ớ i s ự ch ỉ huy c ủ a c ố v ấ n M ỹ .",
+        "Quân đ ộ i M ỹ , quân đ ồ ng minh c ủ a M ỹ và quân đ ộ i Sài Gòn.",
+        "Quân đ ộ i các nư ớ c đ ồ ng minh c ủ a M ỹ ở khu v ự c châu Á.",
+        "L ự c lư ợ ng bi ệ t kích và quân đ ộ i tay sai ở Đông Dương."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Lực lượng chủ yếu trong chiến lược Chiến tranh cục bộ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Chi ế n th ắ ng nào sau đây c ủ a quân dân mi ề n Nam (8 - 1965) đư ợ c coi là “ Ấ p B ắ c” đ ố i v ớ i\nquân M ỹ , m ở đ ầ u cao trào “Tìm M ỹ mà đánh, lùng ng ụ y mà di ệ t”?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Chi ế n th ắ ng Núi Thành (Qu ả ng Nam).",
+        "Chi ế n th ắ ng V ạ n Tư ờ ng (Qu ả ng Ngãi).",
+        "Chi ế n th ắ ng Plây Me (Gia Lai).",
+        "Chi ế n th ắ ng Bàu Bàng (Bình Dương)."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Trận mở đầu cao trào tìm Mỹ mà đánh ở Quảng Ngãi, tháng 8 - 1965.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cu ộ c T ổ ng ti ế n công và n ổ i d ậ y Xuân M ậ u Thân năm 1968 c ủ a quân dân Vi ệ t Nam t ậ p\ntrung tr ọ ng tâm vào đ ị a bàn nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Vùng r ừ ng núi chi ế n lư ợ c.",
+        "Vùng nông thôn đ ồ ng b ằ ng.",
+        "Các đô th ị ở mi ề n Nam.",
+        "Vùng ven bi ể n mi ề n Trung."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Địa bàn trọng tâm của Tổng tiến công và nổi dậy Xuân Mậu Thân 1968.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Tr ậ n “Đi ệ n Biên Ph ủ trên không” cu ố i năm 1972 c ủ a quân dân mi ề n B ắ c đã đánh b ạ i\ncu ộ c t ậ p kích chi ế n lư ợ c b ằ ng máy bay B - 52 c ủ a M ỹ vào",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Hà N ộ i, H ả i Phòng và m ộ t s ố thành ph ố .",
+        "Thanh Hóa, Ngh ệ An và Qu ả ng Bình.",
+        "Thái Nguyên, Vi ệ t Trì và Nam Đ ị nh.",
+        "Vĩnh Linh, Qu ả ng Tr ị và Th ừ a Thiên Hu ế ."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Điện Biên Phủ trên không cuối năm 1972 đánh bại B-52 ở đâu.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Chi ế n d ị ch m ở màn cho cu ộ c T ổ ng ti ế n công và n ổ i d ậ y Xuân 1975 gi ả i phóng hoàn\ntoàn mi ề n Nam Vi ệ t Nam là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Chi ế n d ị ch Đư ờ ng 14 - Phư ớ c Long.",
+        "Chi ế n d ị ch Tây Nguyên.",
+        "Chi ế n d ị ch Hu ế - Đà N ẵ ng.",
+        "Chi ế n d ị ch H ồ Chí Minh."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Chiến dịch mở màn Tổng tiến công và nổi dậy Xuân 1975.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Lá c ờ cách m ạ ng tung bay trên nóc Dinh Đ ộ c L ậ p, báo hi ệ u s ự toàn th ắ ng c ủ a Chi ế n\nd ị ch H ồ Chí Minh l ị ch s ử vào th ờ i đi ể m nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "11 gi ờ 30 phút ngày 30 - 4 - 1975.",
+        "17 gi ờ 30 phút ngày 26 - 4 - 1975.",
+        "11 gi ờ 30 phút ngày 29 - 3 - 1975.",
+        "17 gi ờ 30 phút ngày 2 - 5 - 1975."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Thời điểm cờ cách mạng tung bay trên Dinh Độc Lập.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đ ặ c đi ể m l ớ n nh ấ t, đ ộ c đáo nh ấ t c ủ a cách m ạ ng Vi ệ t Nam trong th ờ i kì 1954 - 1975 là\nm ộ t Đ ả ng lãnh đ ạ o nhân dân",
+      "image": "",
+      "svg": "",
+      "options": [
+        "hoàn thành cu ộ c cách m ạ ng dân t ộ c dân ch ủ nhân dân trên c ả nư ớ c.",
+        "ti ế n hành đ ồ ng th ờ i hai chi ế n lư ợ c cách m ạ ng ở hai mi ề n Nam - B ắ c.",
+        "đưa c ả nư ớ c cùng ti ế n lên xây d ự ng ch ủ nghĩa xã h ộ i.",
+        "t ậ p trung toàn l ự c cho m ặ t tr ậ n đ ấ u tranh ngo ạ i giao."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Đặc điểm lớn nhất, độc đáo nhất của cách mạng Việt Nam 1954 - 1975.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Th ắ ng l ợ i c ủ a phong trào Đ ồ ng kh ở i (1959 - 1960) đã t ạ o ra bư ớ c ngo ặ t nào đ ố i v ớ i\ncách m ạ ng mi ề n Nam Vi ệ t Nam?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Chuy ể n cách m ạ ng mi ề n Nam t ừ th ế gi ữ gìn l ự c lư ợ ng sang th ế ti ế n công.",
+        "Làm s ụ p đ ổ hoàn toàn chính quy ề n tay sai Ngô Đình Di ệ m.",
+        "Làm phá s ả n hoàn toàn chi ế n lư ợ c “Chi ế n tranh đ ặ c bi ệ t” c ủ a M ỹ .",
+        "Bu ộ c M ỹ ph ả i tuyên b ố ch ấ m d ứ t chi ế n tranh phá ho ạ i mi ề n B ắ c."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Bước ngoặt của phong trào Đồng khởi đối với cách mạng miền Nam.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong th ờ i kì 1954 - 1975, cách m ạ ng xã h ộ i ch ủ nghĩa ở mi ề n B ắ c gi ữ vai trò quy ế t\nđ ị nh nh ấ t đ ố i v ớ i s ự phát tri ể n c ủ a cách m ạ ng c ả nư ớ c vì mi ề n B ắ c",
+      "image": "",
+      "svg": "",
+      "options": [
+        "tr ự c ti ế p đánh th ắ ng các chi ế n lư ợ c chi ế n tranh xâm lư ợ c c ủ a M ỹ .",
+        "xây d ự ng h ậ u phương v ữ ng m ạ nh, chi vi ệ n s ứ c ngư ờ i, s ứ c c ủ a cho mi ề n Nam.",
+        "giành th ắ ng l ợ i trong các tr ậ n quy ế t chi ế n chi ế n lư ợ c k ế t thúc chi ế n tranh.",
+        "tr ự c ti ế p đàm phán v ớ i M ỹ đ ể kí k ế t Hi ệ p đ ị nh Giơ - ne - vơ."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Vai trò của miền Bắc trong thời kì 1954 - 1975.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đi ể m gi ố ng nhau cơ b ả n gi ữ a chi ế n lư ợ c “Chi ế n tranh đ ặ c bi ệ t” (1961 - 1965) và\n“Vi ệ t Nam hóa chi ế n tranh” (1969 - 1973) c ủ a M ỹ ở mi ề n Nam Vi ệ t Nam là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "s ử d ụ ng l ự c lư ợ ng quân đ ộ i vi ễ n chinh M ỹ làm nòng c ố t trên chi ế n trư ờ ng.",
+        "m ở r ộ ng chi ế n tranh xâm lư ợ c sang toàn b ộ bán đ ả o Đông Dương.",
+        "s ử d ụ ng l ự c lư ợ ng quân đ ộ i Sài Gòn làm công c ụ ch ủ y ế u đ ể ti ế n hành chi ế n tranh.",
+        "k ế t h ợ p ti ế n công quân s ự ở mi ề n Nam v ớ i đánh phá mi ề n B ắ c b ằ ng máy bay B - 52."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Điểm giống nhau cơ bản giữa Chiến tranh đặc biệt và Việt Nam hóa chiến tranh.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cu ộ c T ổ ng ti ế n công và n ổ i d ậ y Xuân M ậ u Thân năm 1968 c ủ a quân dân Vi ệ t Nam\nđã bu ộ c chính quy ề n M ỹ ph ả i",
+      "image": "",
+      "svg": "",
+      "options": [
+        "rút toàn b ộ quân vi ễ n chinh M ỹ và quân đ ồ ng minh v ề nư ớ c.",
+        "tuyên b ố “phi M ỹ hóa” chi ế n tranh xâm lư ợ c và ch ấ p nh ậ n đàm phán ở Pa - ri.",
+        "kí Hi ệ p đ ị nh Pa - ri v ề ch ấ m d ứ t chi ế n tranh, l ậ p l ạ i hòa bình ở Vi ệ t Nam.",
+        "ng ừ ng vi ệ n tr ợ kinh t ế và quân s ự cho chính quy ề n Sài Gòn."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Tác động của Tổng tiến công và nổi dậy Xuân Mậu Thân 1968 với chính quyền Mỹ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cu ộ c Ti ế n công chi ế n lư ợ c năm 1972 c ủ a quân dân mi ề n Nam Vi ệ t Nam đã ch ọ c\nth ủ ng ba phòng tuy ế n m ạ nh nh ấ t c ủ a đ ị ch ở",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Qu ả ng Tr ị , Tây Nguyên và Đông Nam B ộ .",
+        "Th ừ a Thiên Hu ế , Đà N ẵ ng và Tây Nguyên.",
+        "Qu ả ng Tr ị , Bình Đ ị nh và Đ ồ ng b ằ ng sông C ử u Long.",
+        "Tây Nguyên, Phan Rang và Xuân L ộ c."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Ba phòng tuyến mạnh nhất của địch là Quảng Trị, Tây Nguyên và Đông Nam Bộ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ý nghĩa l ị ch s ử quan tr ọ ng nh ấ t c ủ a chi ế n th ắ ng “Đi ệ n Biên Ph ủ trên không” (12 -\n1972) c ủ a quân dân mi ề n B ắ c là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "làm th ấ t b ạ i âm mưu ngăn ch ặ n s ự chi vi ệ n t ừ mi ề n B ắ c vào mi ề n Nam.",
+        "bu ộ c M ỹ ph ả i tuyên b ố ng ừ ng h ẳ n các ho ạ t đ ộ ng ch ố ng phá mi ề n B ắ c.",
+        "bu ộ c M ỹ ph ả i tr ở l ạ i bàn đàm phán và kí Hi ệ p đ ị nh Pa - ri (1973).",
+        "b ả o v ệ v ữ ng ch ắ c công cu ộ c xây d ự ng ch ủ nghĩa xã h ộ i ở mi ề n B ắ c."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Điện Biên Phủ trên không buộc Mỹ phải trở lại bàn đàm phán Pa-ri.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "H ộ i ngh ị Ban Ch ấ p hành Trung ương Đ ả ng l ầ n th ứ 21 (7 - 1973) nh ấ n m ạ nh cách m ạ ng\nmi ề n Nam ph ả i ti ế p t ụ c con đư ờ ng b ạ o l ự c cách m ạ ng vì",
+      "image": "",
+      "svg": "",
+      "options": [
+        "M ỹ chưa rút quân đ ộ i vi ễ n chinh v ề nư ớ c theo đi ề u kho ả n Hi ệ p đ ị nh Pa - ri.",
+        "M ỹ và chính quy ề n Sài Gòn ngang nhiên phá ho ạ i Hi ệ p đ ị nh Pa - ri.",
+        "quân đ ộ i Sài Gòn đang m ở các cu ộ c hành quân quy mô l ớ n ra mi ề n B ắ c.",
+        "nhân dân mi ề n Nam chưa giành đư ợ c quy ề n làm ch ủ ở vùng nông thôn."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Nghị quyết 21 nhấn mạnh bạo lực cách mạng do địch phá hoại Hiệp định Pa-ri.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Chi ế n th ắ ng Đư ờ ng 14 - Phư ớ c Long (cu ố i năm 1974 - đ ầ u năm 1975) có giá tr ị như\nm ộ t “đòn trinh sát chi ế n lư ợ c” vì đã cho th ấ y",
+      "image": "",
+      "svg": "",
+      "options": [
+        "quân đ ộ i Sài Gòn đã tan rã hoàn toàn và không còn kh ả năng phòng ng ự .",
+        "s ự suy y ế u c ủ a quân đ ộ i Sài Gòn và kh ả năng can thi ệ p tr ở l ạ i c ủ a M ỹ r ấ t h ạ n ch ế .",
+        "M ỹ đã ch ấ m d ứ t hoàn toàn vi ệ c vi ệ n tr ợ kinh t ế , quân s ự cho chính quy ề n Sài Gòn.",
+        "th ờ i cơ gi ả i phóng hoàn toàn mi ề n Nam đã chín mu ồ i ngay trong tháng 1 - 1975."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Phước Long là đòn trinh sát chiến lược cho thấy khả năng can thiệp của Mỹ rất hạn chế.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đi ể m tương đ ồ ng trong các chi ế n lư ợ c chi ế n tranh th ự c dân m ớ i mà đ ế qu ố c M ỹ\nth ự c hi ệ n ở mi ề n Nam Vi ệ t Nam (1954 - 1975) là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "quân đ ộ i vi ễ n chinh M ỹ luôn gi ữ vai trò xung kích, tr ự c ti ế p chi ế n đ ấ u.",
+        "đ ề u nh ằ m bi ế n mi ề n Nam Vi ệ t Nam thành thu ộ c đ ị a ki ể u m ớ i và căn c ứ quân s ự .",
+        "đ ề u đư ợ c ti ế n hành đ ồ ng th ờ i v ớ i chi ế n tranh phá ho ạ i mi ề n B ắ c b ằ ng không quân.",
+        "đ ề u s ử d ụ ng qu ố c sách l ậ p “ ấ p chi ế n lư ợ c” làm xương s ố ng c ủ a chi ế n tranh."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Mục đích chung của các chiến lược chiến tranh mới là biến miền Nam thành thuộc địa kiểu mới.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nét n ổ i b ậ t v ề ngh ệ thu ậ t ch ỉ đ ạ o chi ế n tranh cách m ạ ng c ủ a Đ ả ng Lao đ ộ ng\nVi ệ t Nam trong cu ộ c T ổ ng ti ế n công và n ổ i d ậ y Xuân 1975 là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "l ự a ch ọ n đúng đ ị a bàn chi ế n lư ợ c và ch ủ đ ộ ng t ạ o th ờ i cơ, ch ớ p th ờ i cơ ti ế n công.",
+        "đi t ừ kh ở i nghĩa t ừ ng ph ầ n ở nông thôn ti ế n lên t ổ ng ti ế n công ở đô th ị .",
+        "k ế t h ợ p đánh ch ắ c, ti ế n ch ắ c v ớ i bao vây chia c ắ t dài ngày.",
+        "l ấ y đ ấ u tranh ngo ạ i giao làm đòn b ẩ y quy ế t đ ị nh th ắ ng l ợ i quân s ự ."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Nghệ thuật chỉ đạo Xuân 1975 là lựa chọn đúng bàn chiến lược và chớp thời cơ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đi ể m khác bi ệ t v ề cách th ứ c k ế t thúc cu ộ c kháng chi ế n ch ố ng M ỹ , c ứ u nư ớ c\n(1954 - 1975) so v ớ i cu ộ c kháng chi ế n ch ố ng th ự c dân Pháp (1945 - 1954) c ủ a nhân dân Vi ệ t Nam là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "k ế t h ợ p s ứ c m ạ nh dân t ộ c v ớ i s ứ c m ạ nh th ờ i đ ạ i đ ể giành th ắ ng l ợ i.",
+        "k ế t thúc b ằ ng m ộ t th ắ ng l ợ i quân s ự quy ế t đ ị nh, đánh đ ổ hoàn toàn chính quy ề n tay sai.",
+        "huy đ ộ ng t ố i đa s ứ c m ạ nh c ủ a h ậ u phương mi ề n B ắ c cho ti ề n tuy ế n.",
+        "có s ự ph ố i h ợ p chi ế n đ ấ u c ủ a nhân dân ba nư ớ c Đông Dương."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Kháng chiến chống Mỹ kết thúc bằng chiến dịch Hồ Chí Minh đánh đổ chính quyền Sài Gòn.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Th ự c ti ễ n qua hai cu ộ c kháng chi ế n ch ố ng Pháp (1945 - 1954) và ch ố ng M ỹ\n(1954 - 1975) c ủ a nhân dân Vi ệ t Nam cho th ấ y, đ ấ u tranh ngo ạ i giao mu ố n giành đư ợ c th ắ ng l ợ i quy ế t\nđ ị nh c ầ n ph ả i",
+      "image": "",
+      "svg": "",
+      "options": [
+        "d ự a trên cơ s ở th ự c l ự c và nh ữ ng th ắ ng l ợ i quân s ự trên chi ế n trư ờ ng.",
+        "ch ờ đ ợ i s ự dàn x ế p và đ ồ ng thu ậ n c ủ a các cư ờ ng qu ố c trên th ế gi ớ i.",
+        "đ ặ t đ ấ u tranh ngo ạ i giao lên trên đ ấ u tranh quân s ự và chính tr ị .",
+        "nhân như ợ ng t ố i đa các yêu sách c ủ a đ ố i phương đ ể gi ữ v ữ ng hòa bình."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Đấu tranh ngoại giao phải dựa trên cơ sở thực lực và thắng lợi quân sự.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Th ắ ng l ợ i c ủ a cu ộ c kháng chi ế n ch ố ng M ỹ , c ứ u nư ớ c (1954 - 1975) c ủ a nhân\ndân Vi ệ t Nam có ý nghĩa th ờ i đ ạ i sâu s ắ c vì đã",
+      "image": "",
+      "svg": "",
+      "options": [
+        "giáng đòn m ạ nh m ẽ vào tham v ọ ng bá ch ủ toàn c ầ u và ch ủ nghĩa th ự c dân m ớ i c ủ a M ỹ .",
+        "làm s ụ p đ ổ hoàn toàn h ệ th ố ng thu ộ c đ ị a c ủ a ch ủ nghĩa th ự c dân cũ ở châu Á.",
+        "ch ấ m d ứ t tình tr ạ ng đ ố i đ ầ u Đông - Tây và cu ộ c Chi ế n tranh l ạ nh trên th ế gi ớ i.",
+        "m ở đ ầ u phong trào đ ấ u tranh gi ả i phóng dân t ộ c c ủ a nhân dân các nư ớ c M ỹ La - tinh. PH Ầ N II. CÂU TR Ắ C NGHI Ệ M ĐÚNG - SAI (3 CÂU) Thí sinh tr ả l ờ i t ừ câu 1 đ ế n câu 3. Trong m ỗ i ý a), b), c), d) ở m ỗ i câu, thí sinh ch ọ n đúng ho ặ c sai."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Ý nghĩa thời đại: giáng đòn mạnh vào tham vọng bá chủ toàn cầu của Mỹ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "T ừ tháng 5 - 1975, chính quy ề n Pôn P ố t ở Cam - pu - chia đã có hành đ ộ ng khiêu khích,\nxâm ph ạ m vùng bi ể n đ ả o nào sau đây c ủ a Vi ệ t Nam?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Đ ả o Cát Bà và đ ả o B ạ ch Long Vĩ.",
+        "Đ ả o Phú Qu ố c và đ ả o Th ổ Chu.",
+        "Đ ả o C ồ n C ỏ và đ ả o Lý Sơn.",
+        "Đ ả o Côn Sơn và đ ả o Phú Quý."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Các hòn đảo thuộc vùng biển Tây Nam phía nam Tổ quốc.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cu ộ c chi ế n đ ấ u b ả o v ệ T ổ qu ố c ở vùng biên gi ớ i Tây Nam c ủ a quân dân Vi ệ t Nam di ễ n\nra trong kho ả ng th ờ i gian nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "T ừ năm 1975 đ ế n năm 1979.",
+        "T ừ năm 1979 đ ế n năm 1989.",
+        "T ừ năm 1975 đ ế n năm 1985.",
+        "T ừ năm 1977 đ ế n năm 1988."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Giai đoạn từ sau tháng 4-1975 đến đầu năm 1979.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đáp l ạ i l ờ i kêu g ọ i c ủ a M ặ t tr ậ n Đoàn k ế t dân t ộ c c ứ u nư ớ c Cam - pu - chia, quân tình\nnguy ệ n Vi ệ t Nam đã ph ố i h ợ p v ớ i quân dân Cam - pu - chia gi ả i phóng Th ủ đô Phôm Pênh vào ngày\nnào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Ngày 22 - 12 - 1978.",
+        "Ngày 7 - 1 - 1979.",
+        "Ngày 17 - 2 - 1979.",
+        "Ngày 5 - 3 - 1979."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Ngày giải phóng Thủ đô Phnôm Pênh đầu năm 1979.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Sáng ngày 17 - 2 - 1979, quân đ ộ i Trung Qu ố c đã huy đ ộ ng hàng ch ụ c v ạ n quân t ấ n công\nd ọ c tuy ế n biên gi ớ i phía B ắ c Vi ệ t Nam t ừ",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Móng Cái (Qu ả ng Ninh) đ ế n Phong Th ổ (Lai Châu).",
+        "Đ ồ ng Đăng (L ạ ng Sơn) đ ế n Bát Xát (Lào Cai).",
+        "Trùng Khánh (Cao B ằ ng) đ ế n Mư ờ ng Khương (Lào Cai).",
+        "Bình Liêu (Qu ả ng Ninh) đ ế n V ị Xuyên (Hà Tuyên)."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Phạm vi toàn tuyến biên giới từ Quảng Ninh đến Lai Châu.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong cu ộ c chi ế n đ ấ u b ả o v ệ T ổ qu ố c ở biên gi ớ i phía B ắ c (1979 - 1989), m ặ t tr ậ n nào\nsau đây là đ ị a bàn tr ọ ng đi ể m di ễ n ra các tr ậ n chi ế n ác li ệ t kéo dài đ ế n năm 1989?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Móng Cái (Qu ả ng Ninh).",
+        "V ị Xuyên (Hà Tuyên).",
+        "Đ ồ ng Đăng (L ạ ng Sơn).",
+        "Trà Lĩnh (Cao B ằ ng)."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Địa danh nổi tiếng với chiến trường ác liệt thuộc Hà Giang xưa.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Năm 1982, Chính ph ủ nư ớ c C ộ ng hòa xã h ộ i ch ủ nghĩa Vi ệ t Nam quy ế t đ ị nh thành l ậ p\nhuy ệ n đ ả o Hoàng Sa tr ự c thu ộ c t ỉ nh/thành ph ố nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "T ỉ nh Khánh Hòa.",
+        "T ỉ nh Qu ả ng Nam - Đà N ẵ ng.",
+        "T ỉ nh Th ừ a Thiên Hu ế .",
+        "T ỉ nh Qu ả ng Ngãi."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Đơn vị hành chính cũ quản lý Hoàng Sa trước khi tách tỉnh.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Năm 1994, Vi ệ t Nam là qu ố c gia th ứ 63 phê chu ẩ n văn ki ệ n pháp lí qu ố c t ế quan tr ọ ng\nnào sau đây đ ể b ả o v ệ ch ủ quy ề n bi ể n đ ả o?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Hi ế n chương Liên h ợ p qu ố c.",
+        "Công ư ớ c c ủ a Liên h ợ p qu ố c v ề Lu ậ t Bi ể n (UNCLOS) năm 1982.",
+        "Tuyên b ố v ề ứ ng x ử c ủ a các bên ở Bi ể n Đông (DOC).",
+        "Hi ệ p ư ớ c Thân thi ệ n và H ợ p tác ở Đông Nam Á (TAC)."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Công ước quốc tế quan trọng nhất về luật biển năm 1982.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Tháng 3 - 1988, quân đ ộ i Trung Qu ố c huy đ ộ ng l ự c lư ợ ng l ớ n t ấ n công các đ ả o nào thu ộ c\nqu ầ n đ ả o Trư ờ ng Sa c ủ a Vi ệ t Nam?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Song T ử Tây, Sinh T ồ n, Nam Y ế t.",
+        "G ạ c Ma, Cô Lin, Len Đao.",
+        "Trư ờ ng Sa L ớ n, Sơn Ca, Phan Vinh.",
+        "Đá Lát, Đá Tây, Đá L ớ n."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Ba đảo, bãi đá ngầm bị tấn công ngày 14-3-1988.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Năm 2012, Qu ố c h ộ i nư ớ c C ộ ng hòa xã h ộ i ch ủ nghĩa Vi ệ t Nam đã thông qua văn b ả n\npháp lí nào đ ể b ả o v ệ v ữ ng ch ắ c ch ủ quy ề n bi ể n đ ả o và phát tri ể n kinh t ế bi ể n?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Lu ậ t Biên gi ớ i qu ố c gia.",
+        "Lu ậ t Bi ể n Vi ệ t Nam.",
+        "Lu ậ t Tài nguyên, môi trư ờ ng bi ể n và h ả i đ ả o.",
+        "Lu ậ t C ả nh sát bi ể n Vi ệ t Nam."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Văn bản luật cao nhất của Việt Nam về biển thông qua năm 2012.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "M ộ t trong nh ữ ng bài h ọ c l ị ch s ử xuyên su ố t c ủ a các cu ộ c kháng chi ế n b ả o v ệ T ổ qu ố c\nt ừ năm 1945 đ ế n nay là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "c ủ ng c ố , tăng cư ờ ng kh ố i đ ạ i đoàn k ế t toàn dân.",
+        "ch ủ đ ộ ng liên minh quân s ự ch ặ t ch ẽ v ớ i các nư ớ c l ớ n.",
+        "ưu tiên phát tri ể n công nghi ệ p n ặ ng đ ể tăng ti ề m l ự c qu ố c phòng.",
+        "l ấ y đ ấ u tranh ngo ạ i giao làm nhân t ố quy ế t đ ị nh m ọ i th ắ ng l ợ i."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Sức mạnh cội nguồn từ khối đại đoàn kết toàn dân tộc.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong giai đo ạ n 1975 - 1979, Quân đ ộ i nhân dân Vi ệ t Nam đã ph ả i tr ự c ti ế p chi ế n đ ấ u\nb ả o v ệ ch ủ quy ề n lãnh th ổ ở biên gi ớ i Tây Nam ch ố ng l ạ i l ự c lư ợ ng nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Quân vi ễ n chinh Pháp.",
+        "Quân xâm lư ợ c M ỹ .",
+        "Quân Khơ - me Đ ỏ (Pôn P ố t).",
+        "Quân đ ộ i Trung Hoa Dân qu ố c."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Lực lượng phản động cầm quyền ở Cam-pu-chia thời kỳ này.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Sau th ắ ng l ợ i c ủ a cu ộ c kháng chi ế n ch ố ng M ỹ , c ứ u nư ớ c (4 - 1975), nhân dân Vi ệ t\nNam ti ế n hành cu ộ c đ ấ u tranh b ả o v ệ T ổ qu ố c trong b ố i c ả nh thu ậ n l ợ i cơ b ả n nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Đ ấ t nư ớ c đã hoàn toàn đ ộ c l ậ p, th ố ng nh ấ t v ề m ặ t lãnh th ổ và Nhà nư ớ c.",
+        "H ậ u qu ả c ủ a chi ế n tranh đ ể l ạ i trên c ả nư ớ c đã đư ợ c kh ắ c ph ụ c hoàn toàn.",
+        "Vi ệ t Nam đã bình thư ờ ng hóa quan h ệ ngo ạ i giao v ớ i t ấ t c ả các nư ớ c l ớ n.",
+        "M ỹ đã d ỡ b ỏ hoàn toàn chính sách bao vây, c ấ m v ậ n kinh t ế đ ố i v ớ i Vi ệ t Nam."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Thắng lợi lịch sử đem lại non sông thu về một mối.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cu ộ c chi ế n đ ấ u b ả o v ệ biên gi ớ i Tây Nam (1975 - 1979) và biên gi ớ i phía B ắ c (1979 -\n1989) c ủ a nhân dân Vi ệ t Nam mang tính ch ấ t là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "cu ộ c chi ế n tranh gi ả i phóng dân t ộ c ch ố ng ch ủ nghĩa th ự c dân m ớ i.",
+        "cu ộ c chi ế n tranh t ự v ệ chính đáng đ ể b ả o v ệ đ ộ c l ậ p, ch ủ quy ề n lãnh th ổ .",
+        "cu ộ c xung đ ộ t biên gi ớ i c ụ c b ộ nh ằ m m ở r ộ ng ph ạ m vi ả nh hư ở ng.",
+        "cu ộ c chi ế n tranh ủ y nhi ệ m ch ị u s ự chi ph ố i tr ự c ti ế p c ủ a Tr ậ t t ự hai c ự c I - an - ta."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Tính chất chính nghĩa bảo vệ độc lập, chủ quyền Tổ quốc.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đi ể m khác bi ệ t n ổ i b ậ t c ủ a cu ộ c chi ế n đ ấ u b ả o v ệ biên gi ớ i Tây Nam (1975 - 1979) so\nv ớ i cu ộ c chi ế n đ ấ u b ả o v ệ biên gi ớ i phía B ắ c (1979 - 1989) c ủ a quân dân Vi ệ t Nam là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "có s ự ph ố i h ợ p v ớ i l ự c lư ợ ng cách m ạ ng và nhân dân nư ớ c b ạ n đánh đ ổ ch ế đ ộ di ệ t ch ủ ng.",
+        "di ễ n ra dư ớ i s ự lãnh đ ạ o sáng su ố t, linh ho ạ t c ủ a Đ ả ng C ộ ng s ả n Vi ệ t Nam.",
+        "huy đ ộ ng s ứ c m ạ nh c ủ a toàn quân, toàn dân đ ể b ả o v ệ v ữ ng ch ắ c ch ủ quy ề n T ổ qu ố c.",
+        "làm th ấ t b ạ i âm mưu “đánh nhanh, th ắ ng nhanh” c ủ a các th ế l ự c xâm lư ợ c."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Nhiệm vụ giúp đỡ nhân dân Campuchia thoát khỏi nạn diệt chủng.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ch ủ trương nh ấ t quán c ủ a Đ ả ng và Nhà nư ớ c Vi ệ t Nam trong vi ệ c gi ả i quy ế t các\ntranh ch ấ p ch ủ quy ề n bi ể n đ ả o ở Bi ể n Đông hi ệ n nay là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "kiên quy ế t, kiên trì đ ấ u tranh b ằ ng các bi ệ n pháp hòa bình phù h ợ p v ớ i lu ậ t pháp qu ố c t ế .",
+        "s ẵ n sàng s ử d ụ ng bi ệ n pháp quân s ự đ ể gi ả i quy ế t d ứ t đi ể m m ọ i tranh ch ấ p.",
+        "ch ỉ gi ả i quy ế t tranh ch ấ p thông qua đàm phán song phương, không đưa ra di ễ n đàn qu ố c t ế .",
+        "tham gia các liên minh quân s ự khu v ự c đ ể t ạ o th ế răn đe đ ố i v ớ i bên ngoài."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Đấu tranh bằng biện pháp hòa bình trên cơ sở luật pháp quốc tế.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cu ộ c đ ấ u tranh b ả o v ệ T ổ qu ố c c ủ a nhân dân Vi ệ t Nam t ừ sau tháng 4 - 1975 đ ế n nay\ncó ý nghĩa qu ố c t ế quan tr ọ ng nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Góp ph ầ n làm s ụ p đ ổ hoàn toàn h ệ th ố ng thu ộ c đ ị a c ủ a ch ủ nghĩa đ ế qu ố c.",
+        "Góp ph ầ n b ả o v ệ hòa bình, ổ n đ ị nh ở khu v ự c Đông Nam Á và trên th ế gi ớ i.",
+        "Đánh d ấ u s ự s ụ p đ ổ c ủ a Tr ậ t t ự th ế gi ớ i hai c ự c I - an - ta và Chi ế n tranh l ạ nh.",
+        "M ở đ ầ u phong trào đ ấ u tranh gi ả i phóng dân t ộ c ở các nư ớ c châu Á."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Bảo vệ hòa bình, ổn định ở khu vực Đông Nam Á và thế giới.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đi ể m khác bi ệ t l ớ n nh ấ t c ủ a cu ộ c đ ấ u tranh b ả o v ệ T ổ qu ố c t ừ sau tháng 4 - 1975 đ ế n\nnay so v ớ i các cu ộ c kháng chi ế n trong giai đo ạ n 1945 - 1975 là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "đư ợ c ti ế n hành trong đi ề u ki ệ n đ ấ t nư ớ c đã th ố ng nh ấ t, đ ộ c l ậ p, đi lên ch ủ nghĩa xã h ộ i.",
+        "luôn k ế t h ợ p ch ặ t ch ẽ gi ữ a đ ấ u tranh quân s ự v ớ i đ ấ u tranh chính tr ị và ngo ạ i giao.",
+        "phát huy cao đ ộ tinh th ầ n yêu nư ớ c và s ứ c m ạ nh c ủ a kh ố i đ ạ i đoàn k ế t toàn dân.",
+        "k ế t h ợ p s ứ c m ạ nh c ủ a dân t ộ c v ớ i s ứ c m ạ nh c ủ a th ờ i đ ạ i đ ể giành th ắ ng l ợ i."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Bối cảnh đất nước đã thống nhất, độc lập và đi lên chủ nghĩa xã hội.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "N ộ i dung nào sau đây không ph ả n ánh đúng ý nghĩa l ị ch s ử c ủ a cu ộ c đ ấ u tranh b ả o v ệ\nT ổ qu ố c Vi ệ t Nam t ừ sau tháng 4 - 1975 đ ế n nay?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "B ả o v ệ v ữ ng ch ắ c đ ộ c l ậ p, ch ủ quy ề n, th ố ng nh ấ t và toàn v ẹ n lãnh th ổ c ủ a T ổ qu ố c.",
+        "T ạ o đi ề u ki ệ n thu ậ n l ợ i cho công cu ộ c xây d ự ng ch ủ nghĩa xã h ộ i trên c ả nư ớ c.",
+        "Kh ẳ ng đ ị nh ý chí đ ộ c l ậ p, t ự ch ủ và tinh th ầ n đoàn k ế t qu ố c t ế trong sáng c ủ a Vi ệ t Nam.",
+        "Hoàn thành cu ộ c cách m ạ ng dân t ộ c dân ch ủ nhân dân trên ph ạ m vi c ả nư ớ c."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Cách mạng dân tộc dân chủ nhân dân đã hoàn thành từ năm 1975.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong các cu ộ c kháng chi ế n b ả o v ệ T ổ qu ố c t ừ năm 1945 đ ế n nay, bài h ọ c “k ế t h ợ p\ns ứ c m ạ nh dân t ộ c v ớ i s ứ c m ạ nh th ờ i đ ạ i” đư ợ c hi ể u là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "coi s ứ c m ạ nh th ờ i đ ạ i là nhân t ố quy ế t đ ị nh, s ứ c m ạ nh dân t ộ c là đi ề u ki ệ n h ỗ tr ợ .",
+        "phát huy n ộ i l ự c c ủ a dân t ộ c làm nhân t ố quy ế t đ ị nh, đ ồ ng th ờ i tranh th ủ s ự ủ ng h ộ qu ố c t ế .",
+        "ch ỉ d ự a vào s ứ c m ạ nh n ộ i t ạ i c ủ a dân t ộ c, không c ầ n s ự giúp đ ỡ t ừ bên ngoài.",
+        "hòa nh ậ p hoàn toàn vào các liên minh chính tr ị - quân s ự c ủ a khu v ự c và th ế gi ớ i."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Nội lực dân tộc giữ vai trò quyết định, kết hợp sự tranh thủ ủng hộ quốc tế.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "N ộ i dung nào sau đây ph ả n ánh không đúng bài h ọ c kinh nghi ệ m c ủ a các cu ộ c kháng\nchi ế n b ả o v ệ T ổ qu ố c t ừ năm 1945 đ ế n nay?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Không ng ừ ng phát huy tinh th ầ n yêu nư ớ c c ủ a các t ầ ng l ớ p nhân dân.",
+        "C ủ ng c ố , tăng cư ờ ng kh ố i đ ạ i đoàn k ế t toàn dân t ộ c.",
+        "Phát tri ể n sáng t ạ o ngh ệ thu ậ t chi ế n tranh nhân dân, xây d ự ng n ề n qu ố c phòng toàn dân.",
+        "Luôn ưu tiên gi ả i quy ế t các tranh ch ấ p qu ố c t ế b ằ ng bi ệ n pháp b ạ o l ự c quân s ự ."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Việt Nam luôn kiên trì giải quyết tranh chấp bằng biện pháp hòa bình.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "S ự ki ệ n Vi ệ t Nam phê chu ẩ n Công ư ớ c c ủ a Liên h ợ p qu ố c v ề Lu ậ t Bi ể n\n(UNCLOS 1982) vào năm 1994 và ban hành Lu ậ t Bi ể n Vi ệ t Nam (2012) th ể hi ệ n đi ề u gì?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Vi ệ t Nam hoàn t ấ t vi ệ c phân đ ị nh toàn b ộ ranh gi ớ i trên bi ể n v ớ i các nư ớ c láng gi ề ng.",
+        "Cơ s ở pháp lí v ữ ng ch ắ c đ ể Vi ệ t Nam kh ẳ ng đ ị nh và b ả o v ệ ch ủ quy ề n, quy ề n ch ủ quy ề n bi ể n đ ả o.",
+        "Vi ệ t Nam t ừ b ỏ vi ệ c gi ả i quy ế t các tranh ch ấ p ở Bi ể n Đông thông qua đàm phán hòa bình.",
+        "Bi ể n Đông tr ở thành vùng bi ể n thu ộ c ch ủ quy ề n riêng bi ệ t c ủ a qu ố c gia Vi ệ t Nam."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Cơ sở pháp lý quốc tế và quốc gia để bảo vệ chủ quyền biển đảo.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ho ạ t đ ộ ng nào sau đây c ủ a Vi ệ t Nam hi ệ n nay th ể hi ệ n s ự v ậ n d ụ ng sáng t ạ o bài\nh ọ c k ế t h ợ p gi ữ a xây d ự ng kinh t ế v ớ i c ủ ng c ố qu ố c phòng - an ninh trong b ả o v ệ ch ủ quy ề n bi ể n đ ả o?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Phát tri ể n kinh t ế bi ể n b ề n v ữ ng g ắ n v ớ i tăng cư ờ ng th ế tr ậ n qu ố c phòng toàn dân trên bi ể n.",
+        "T ậ p trung toàn b ộ ngân sách nhà nư ớ c cho vi ệ c mua s ắ m vũ khí, khí tài h ả i quân.",
+        "H ạ n ch ế h ợ p tác kinh t ế bi ể n v ớ i nư ớ c ngoài đ ể đ ả m b ả o bí m ậ t an ninh qu ố c gia.",
+        "Ch ỉ chú tr ọ ng khai thác tài nguyên d ầ u khí mà không quan tâm đ ế n b ả o v ệ môi trư ờ ng bi ể n."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Phát triển kinh tế biển kết hợp với thế trận quốc phòng toàn dân.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong b ố i c ả nh cu ộ c cách m ạ ng khoa h ọ c - công ngh ệ phát tri ể n m ạ nh m ẽ hi ệ n\nnay, bài h ọ c “phát tri ể n sáng t ạ o ngh ệ thu ậ t chi ế n tranh nhân dân, xây d ự ng n ề n qu ố c phòng toàn dân”\nđòi h ỏ i Vi ệ t Nam ph ả i",
+      "image": "",
+      "svg": "",
+      "options": [
+        "xây d ự ng th ế tr ậ n qu ố c phòng toàn dân hi ệ n đ ạ i, có chi ế n lư ợ c b ả o v ệ T ổ qu ố c t ừ s ớ m, t ừ xa.",
+        "duy trì l ự c lư ợ ng quân đ ộ i thư ờ ng tr ự c v ớ i quy mô l ớ n nh ấ t khu v ự c Đông Nam Á.",
+        "t ậ p trung phát tri ể n các lo ạ i hình chi ế n tranh du kích truy ề n th ố ng ở vùng r ừ ng núi.",
+        "gi ả m đ ầ u tư cho phát tri ể n kinh t ế đ ể d ồ n ngu ồ n l ự c cho công nghi ệ p qu ố c phòng."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Xây dựng thế trận quốc phòng toàn dân hiện đại, bảo vệ từ sớm, từ xa.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "T ừ th ự c ti ễ n cu ộ c đ ấ u tranh b ả o v ệ biên gi ớ i Tây Nam và biên gi ớ i phía B ắ c\n(1975 - 1989), bài h ọ c nào có giá tr ị th ự c ti ễ n sâu s ắ c đ ố i v ớ i chính sách đ ố i ngo ạ i c ủ a Vi ệ t Nam hi ệ n\nnay?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Duy trì đư ờ ng l ố i đ ố i ngo ạ i đ ộ c l ậ p, t ự ch ủ , hòa bình, h ữ u ngh ị , h ợ p tác v ớ i các nư ớ c láng gi ề ng.",
+        "Đóng c ử a biên gi ớ i, h ạ n ch ế giao lưu kinh t ế và văn hóa v ớ i các qu ố c gia có chung đư ờ ng biên.",
+        "D ự a vào s ự b ả o tr ợ an ninh c ủ a các cư ờ ng qu ố c ngoài khu v ự c đ ể gi ữ v ữ ng biên gi ớ i.",
+        "Ch ỉ thi ế t l ậ p quan h ệ ngo ạ i giao v ớ i các nư ớ c có cùng ch ế đ ộ chính tr ị - xã h ộ i."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Đường lối đối ngoại độc lập, tự chủ, hòa bình, hữu nghị với láng giềng.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Th ế h ệ tr ẻ Vi ệ t Nam hi ệ n nay có th ể v ậ n d ụ ng bài h ọ c “không ng ừ ng phát huy\ntinh th ầ n yêu nư ớ c” t ừ các cu ộ c kháng chi ế n b ả o v ệ T ổ qu ố c (t ừ năm 1945 đ ế n nay) thông qua hành\nđ ộ ng thi ế t th ự c nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Ra s ứ c h ọ c t ậ p, rèn luy ệ n, làm ch ủ khoa h ọ c - công ngh ệ và tích c ự c đ ấ u tranh ph ả n bác các lu ậ n đi ệ u xuyên t ạ c ch ủ quy ề n đ ấ t nư ớ c.",
+        "Ch ỉ t ậ p trung phát tri ể n kinh t ế cá nhân, không c ầ n quan tâm đ ế n các v ấ n đ ề chính tr ị - xã h ộ i c ủ a đ ấ t nư ớ c.",
+        "T ẩ y chay toàn b ộ các s ả n ph ẩ m văn hóa và hàng hóa đ ế n t ừ các qu ố c gia phát tri ể n trên th ế gi ớ i.",
+        "Ch ỉ tham gia các ho ạ t đ ộ ng b ả o v ệ T ổ qu ố c khi đ ấ t nư ớ c x ả y ra chi ế n tranh xâm lư ợ c. PH Ầ N II. CÂU TR Ắ C NGHI Ệ M ĐÚNG - SAI (3 CÂU) Thí sinh tr ả l ờ i t ừ câu 1 đ ế n câu 3. Trong m ỗ i ý a), b), c), d) ở m ỗ i câu, thí sinh ch ọ n đúng ho ặ c sai."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Vận dụng bài học yêu nước và tinh thần tự chủ của thanh niên.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đ ạ i h ộ i đ ạ i bi ể u toàn qu ố c nào c ủ a Đ ả ng C ộ ng s ả n Vi ệ t Nam (12 - 1986) đã m ở đ ầ u cho\ncông cu ộ c Đ ổ i m ớ i toàn di ệ n đ ấ t nư ớ c?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Đ ạ i h ộ i l ầ n th ứ V (1982).",
+        "Đ ạ i h ộ i l ầ n th ứ VI (1986).",
+        "Đ ạ i h ộ i l ầ n th ứ VII (1991).",
+        "Đ ạ i h ộ i l ầ n th ứ VIII (1996)."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Đại hội đánh dấu mốc mở đầu công cuộc Đổi mới toàn diện là năm 1986.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "N ộ i dung cơ b ả n c ủ a đư ờ ng l ố i Đ ổ i m ớ i do Đ ả ng C ộ ng s ả n Vi ệ t Nam đ ề ra trong giai\nđo ạ n 1986 - 1995 xác đ ị nh tr ọ ng tâm là đ ổ i m ớ i trên lĩnh v ự c nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Chính tr ị .",
+        "Kinh t ế .",
+        "Văn hóa.",
+        "Đ ố i ngo ạ i."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Đổi mới toàn diện nhưng trọng tâm đầu tiên là lĩnh vực kinh tế.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong giai đo ạ n 1986 - 1995, v ề kinh t ế , Đ ả ng C ộ ng s ả n Vi ệ t Nam ch ủ trương kiên\nquy ế t xóa b ỏ cơ ch ế qu ả n lí nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Kinh t ế th ị trư ờ ng đ ị nh hư ớ ng xã h ộ i ch ủ nghĩa.",
+        "T ậ p trung quan liêu, bao c ấ p.",
+        "Kinh t ế hàng hóa nhi ề u thành ph ầ n.",
+        "H ợ p tác hóa nông nghi ệ p và ti ể u th ủ công nghi ệ p."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Cơ chế quản lý cũ cần xóa bỏ là tập trung quan liêu, bao cấp.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ba chương trình kinh t ế l ớ n đư ợ c đ ề ra trong đư ờ ng l ố i Đ ổ i m ớ i c ủ a Đ ả ng C ộ ng s ả n\nVi ệ t Nam giai đo ạ n 1986 - 1995 g ồ m",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Lương th ự c - Th ự c ph ẩ m, Công nghi ệ p nh ẹ và Th ủ y h ả i s ả n.",
+        "Lương th ự c - Th ự c ph ẩ m, Công nghi ệ p n ặ ng và Hàng xu ấ t kh ẩ u.",
+        "Lương th ự c - Th ự c ph ẩ m, Hàng tiêu dùng và Hàng xu ấ t kh ẩ u.",
+        "Công nghi ệ p n ặ ng, Nông nghi ệ p và D ị ch v ụ du l ị ch."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Ba chương trình kinh tế lớn gắn liền với lương thực, thực phẩm, hàng tiêu dùng và xuất khẩu.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong giai đo ạ n 1986 - 1995, đư ờ ng l ố i đ ổ i m ớ i c ủ a Đ ả ng xác đ ị nh lĩnh v ự c nào sau đây\nlà “qu ố c sách hàng đ ầ u”?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Công nghi ệ p n ặ ng và giao thông v ậ n t ả i.",
+        "Khoa h ọ c và công ngh ệ , giáo d ụ c và đào t ạ o.",
+        "Thương m ạ i đi ệ n t ử và kinh t ế đ ố i ngo ạ i.",
+        "Qu ố c phòng - an ninh và đ ố i ngo ạ i đa phương."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Lĩnh vực được xác định là quốc sách hàng đầu cùng với giáo dục và đào tạo.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đ ạ i h ộ i đ ạ i bi ể u toàn qu ố c l ầ n th ứ VIII c ủ a Đ ả ng C ộ ng s ả n Vi ệ t Nam (1996) xác đ ị nh\nđ ấ t nư ớ c chuy ể n sang th ờ i kì đ ẩ y m ạ nh",
+      "image": "",
+      "svg": "",
+      "options": [
+        "h ợ p tác hóa nông nghi ệ p và c ả i t ạ o công thương nghi ệ p.",
+        "công nghi ệ p hóa, hi ệ n đ ạ i hóa đ ấ t nư ớ c.",
+        "kh ắ c ph ụ c h ậ u qu ả chi ế n tranh và ổ n đ ị nh đ ờ i s ố ng.",
+        "phát tri ể n kinh t ế tri th ứ c và chuy ể n đ ổ i s ố ."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Đại hội VIII xác định thời kỳ đẩy mạnh công nghiệp hóa, hiện đại hóa.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "V ề đ ố i ngo ạ i, đư ờ ng l ố i đ ổ i m ớ i c ủ a Đ ả ng C ộ ng s ả n Vi ệ t Nam giai đo ạ n 1996 - 2006\nđ ặ t tr ọ ng tâm vào ch ủ trương nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Phá th ế bao vây, c ấ m v ậ n c ủ a các th ế l ự c thù đ ị ch.",
+        "H ộ i nh ậ p kinh t ế qu ố c t ế và khu v ự c.",
+        "H ộ i nh ậ p qu ố c t ế toàn di ệ n, sâu r ộ ng trên m ọ i lĩnh v ự c.",
+        "Ưu tiên h ợ p tác toàn di ệ n v ớ i các nư ớ c xã h ộ i ch ủ nghĩa."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Trọng tâm đối ngoại giai đoạn này là hội nhập kinh tế quốc tế và khu vực.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đ ạ i h ộ i đ ạ i bi ể u toàn qu ố c nào c ủ a Đ ả ng C ộ ng s ả n Vi ệ t Nam (2006) ch ủ trương đ ẩ y\nm ạ nh toàn di ệ n công cu ộ c Đ ổ i m ớ i, s ớ m đưa nư ớ c ta ra kh ỏ i tình tr ạ ng kém phát tri ể n?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Đ ạ i h ộ i l ầ n th ứ VII (1991).",
+        "Đ ạ i h ộ i l ầ n th ứ VIII (1996).",
+        "Đ ạ i h ộ i l ầ n th ứ IX (2001).",
+        "Đ ạ i h ộ i l ầ n th ứ X (2006)."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Đại hội năm 2006 là Đại hội lần thứ X của Đảng.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ch ủ trương đ ổ i m ớ i v ề kinh t ế c ủ a Đ ả ng C ộ ng s ả n Vi ệ t Nam trong giai đo ạ n t ừ năm\n2006 đ ế n nay là đ ẩ y m ạ nh công nghi ệ p hóa, hi ệ n đ ạ i hóa g ắ n v ớ i phát tri ể n",
+      "image": "",
+      "svg": "",
+      "options": [
+        "kinh t ế bao c ấ p.",
+        "kinh t ế tri th ứ c.",
+        "kinh t ế t ự cung t ự c ấ p.",
+        "kinh t ế k ế ho ạ ch hóa."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Chủ trương đổi mới kinh tế từ 2006 liên quan đến nền kinh tế dựa trên tri thức và công nghệ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "V ề văn hóa, đư ờ ng l ố i đ ổ i m ớ i c ủ a Đ ả ng C ộ ng s ả n Vi ệ t Nam giai đo ạ n 1996 - 2006\nxác đ ị nh xây d ự ng và phát tri ể n n ề n văn hóa",
+      "image": "",
+      "svg": "",
+      "options": [
+        "tiên ti ế n, đ ậ m đà b ả n s ắ c dân t ộ c.",
+        "mang tính ch ấ t dân t ộ c, khoa h ọ c, đ ạ i chúng.",
+        "th ố ng nh ấ t theo khuôn m ẫ u văn hóa khu v ự c.",
+        "hi ệ n đ ạ i, ti ế p thu toàn b ộ văn hóa phương Tây."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Văn hóa Việt Nam thời kỳ 1996 - 2006 định hướng xây dựng nền văn hóa tiên tiến, đậm đà bản sắc.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "V ề chính tr ị , trong giai đo ạ n 1996 - 2006, Đ ả ng C ộ ng s ả n Vi ệ t Nam ch ủ trương đ ẩ y\nm ạ nh c ả i cách t ổ ch ứ c và ho ạ t đ ộ ng c ủ a",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Nhà nư ớ c pháp quy ề n xã h ộ i ch ủ nghĩa.",
+        "H ộ i đ ồ ng tương tr ợ kinh t ế .",
+        "các t ậ p đoàn kinh t ế tư nhân.",
+        "h ệ th ố ng qu ả n lí hành chính bao c ấ p."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Đổi mới chính trị giai đoạn 1996 - 2006 tập trung xây dựng Nhà nước pháp quyền XHCN.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Công cu ộ c Đ ổ i m ớ i ở Vi ệ t Nam (t ừ năm 1986 đ ế n nay) đư ợ c ti ế n hành xu ấ t phát t ừ\nyêu c ầ u nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Yêu c ầ u s ố ng còn c ủ a s ự nghi ệ p xây d ự ng ch ủ nghĩa xã h ộ i và phù h ợ p v ớ i xu th ế th ờ i đ ạ i.",
+        "Tình hình kinh t ế - xã h ộ i trong nư ớ c đang phát tri ể n ổ n đ ị nh, c ầ n m ở r ộ ng quy mô.",
+        "S ứ c ép và yêu c ầ u b ắ t bu ộ c t ừ các t ổ ch ứ c tài chính qu ố c t ế và các nư ớ c phương Tây.",
+        "S ự vi ệ n tr ợ to l ớ n c ủ a Liên Xô và các nư ớ c Đông Âu dành cho Vi ệ t Nam."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Đổi mới 1986 bắt nguồn từ yêu cầu sống còn của đất nước trước khủng hoảng kinh tế - xã hội.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Quan đi ể m c ố t lõi c ủ a Đ ả ng C ộ ng s ả n Vi ệ t Nam v ề m ụ c tiêu c ủ a công cu ộ c Đ ổ i m ớ i\nđư ợ c đ ề ra t ừ Đ ạ i h ộ i VI (1986) là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "thay đ ổ i m ụ c tiêu ch ủ nghĩa xã h ộ i đ ể chuy ể n sang con đư ờ ng tư b ả n ch ủ nghĩa.",
+        "không thay đ ổ i m ụ c tiêu ch ủ nghĩa xã h ộ i mà th ự c hi ệ n m ụ c tiêu đó có hi ệ u qu ả hơn.",
+        "ưu tiên đ ổ i m ớ i h ệ th ố ng chính tr ị trư ớ c r ồ i m ớ i ti ế n hành đ ổ i m ớ i kinh t ế .",
+        "xóa b ỏ hoàn toàn vai trò qu ả n lí c ủ a Nhà nư ớ c đ ố i v ớ i n ề n kinh t ế th ị trư ờ ng."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Đại hội VI (1986) xác định đổi mới không thay đổi mục tiêu CNXH mà làm cho mục tiêu đó hiệu quả hơn.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong giai đo ạ n đ ầ u c ủ a công cu ộ c Đ ổ i m ớ i (1986 - 1995), Đ ả ng C ộ ng s ả n Vi ệ t Nam\nt ậ p trung th ự c hi ệ n Ba chương trình kinh t ế l ớ n nh ằ m m ụ c đích tr ự c ti ế p nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Đưa Vi ệ t Nam tr ở thành nư ớ c công nghi ệ p phát tri ể n theo hư ớ ng hi ệ n đ ạ i.",
+        "Gi ả i quy ế t nh ữ ng nhu c ầ u c ấ p bách v ề đ ờ i s ố ng nhân dân, đ ẩ y lùi l ạ m phát, thoát kh ỏ i kh ủ ng ho ả ng.",
+        "Hoàn thành vi ệ c xây d ự ng cơ s ở v ậ t ch ấ t - kĩ thu ậ t c ủ a ch ủ nghĩa xã h ộ i.",
+        "C ạ nh tranh tr ự c ti ế p v ề xu ấ t kh ẩ u công ngh ệ cao v ớ i các nư ớ c phát tri ể n."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Ba chương trình kinh tế lớn giai đoạn 1986 - 1995 giải quyết nhu cầu cấp bách về lương thực, thực phẩm, hàng tiêu dùng và xuất khẩu.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ý nghĩa quan tr ọ ng nh ấ t c ủ a công cu ộ c Đ ổ i m ớ i giai đo ạ n kh ở i đ ầ u (1986 - 1995) đ ố i\nv ớ i s ự phát tri ể n c ủ a Vi ệ t Nam là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "đưa Vi ệ t Nam tr ở thành nư ớ c có thu nh ậ p trung bình cao trên th ế gi ớ i.",
+        "t ừ ng bư ớ c đưa đ ấ t nư ớ c ra kh ỏ i kh ủ ng ho ả ng, t ạ o cơ s ở bư ớ c vào giai đo ạ n đ ổ i m ớ i toàn di ệ n hơn.",
+        "hoàn thành s ự nghi ệ p công nghi ệ p hóa, hi ệ n đ ạ i hóa đ ấ t nư ớ c.",
+        "gia nh ậ p T ổ ch ứ c Thương m ạ i Th ế gi ớ i (WTO) và h ộ i nh ậ p sâu r ộ ng toàn c ầ u."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Ý nghĩa giai đoạn đầu đổi mới là đưa đất nước ra khỏi khủng hoảng trầm trọng.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ý nghĩa c ủ a công cu ộ c Đ ổ i m ớ i đ ấ t nư ớ c trong giai đo ạ n 1996 - 2006 là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "m ở đ ầ u th ờ i kì đ ổ i m ớ i toàn di ệ n và đ ồ ng b ộ trên c ả nư ớ c.",
+        "t ạ o n ề n t ả ng đ ể Vi ệ t Nam đ ẩ y m ạ nh công nghi ệ p hóa, hi ệ n đ ạ i hóa và h ộ i nh ậ p qu ố c t ế sâu r ộ ng.",
+        "chính th ứ c xóa b ỏ hoàn toàn ch ế đ ộ tem phi ế u và cơ ch ế bao c ấ p.",
+        "đưa Vi ệ t Nam tr ở thành nư ớ c công nghi ệ p theo hư ớ ng hi ệ n đ ạ i."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Giai đoạn 1996 - 2006 tạo nền tảng đẩy mạnh CNH, HĐH và hội nhập quốc tế.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đi ể m phát tri ể n m ớ i trong ch ủ trương đ ố i ngo ạ i c ủ a Đ ả ng C ộ ng s ả n Vi ệ t Nam giai\nđo ạ n t ừ năm 2006 đ ế n nay so v ớ i giai đo ạ n 1996 - 2006 là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "b ắ t đ ầ u th ự c hi ệ n đa phương hóa, đa d ạ ng hóa quan h ệ đ ố i ngo ạ i.",
+        "chuy ể n t ừ “h ộ i nh ậ p kinh t ế qu ố c t ế ” sang “ch ủ đ ộ ng, tích c ự c h ộ i nh ậ p qu ố c t ế toàn di ệ n, sâu r ộ ng”.",
+        "chú tr ọ ng phá th ế bao vây, c ấ m v ậ n c ủ a các th ế l ự c thù đ ị ch bên ngoài.",
+        "ch ỉ t ậ p trung thi ế t l ậ p quan h ệ đ ố i tác v ớ i các nư ớ c trong khu v ự c Đông Nam Á."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Điểm mới đối ngoại từ 2006 là chủ động, tích cực hội nhập quốc tế toàn diện, sâu rộng.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong đư ờ ng l ố i đ ổ i m ớ i giai đo ạ n t ừ năm 2006 đ ế n nay, Đ ả ng C ộ ng s ả n Vi ệ t Nam\nxác đ ị nh vai trò c ủ a văn hóa là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "lĩnh v ự c ph ụ tr ợ cho s ự tăng trư ở ng kinh t ế và m ở r ộ ng đ ố i ngo ạ i.",
+        "s ứ c m ạ nh n ộ i sinh, đ ộ ng l ự c phát tri ể n đ ấ t nư ớ c và b ả o v ệ T ổ qu ố c.",
+        "y ế u t ố quy ế t đ ị nh tr ự c ti ế p đ ế n t ố c đ ộ công nghi ệ p hóa đ ấ t nư ớ c.",
+        "công c ụ duy nh ấ t đ ể gi ả i quy ế t các v ấ n đ ề b ấ t bình đ ẳ ng xã h ộ i."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Từ 2006 đến nay, văn hóa được xác định là sức mạnh nội sinh, động lực phát triển.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đi ể m khác bi ệ t cơ b ả n c ủ a n ề n kinh t ế Vi ệ t Nam sau năm 1986 so v ớ i th ờ i kì trư ớ c\nnăm 1986 là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "chuy ể n t ừ n ề n kinh t ế t ậ p trung, bao c ấ p sang n ề n kinh t ế th ị trư ờ ng đ ị nh hư ớ ng xã h ộ i ch ủ nghĩa.",
+        "chuy ể n t ừ n ề n kinh t ế th ị trư ờ ng t ự do sang n ề n kinh t ế k ế ho ạ ch hóa t ậ p trung.",
+        "xóa b ỏ hoàn toàn s ở h ữ u nhà nư ớ c đ ể phát tri ể n kinh t ế tư b ả n tư nhân.",
+        "ch ỉ t ậ p trung phát tri ể n s ả n xu ấ t nông nghi ệ p đ ể đ ả m b ả o an ninh lương th ự c."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Nền kinh tế Việt Nam chuyển đổi từ bao cấp sang kinh tế thị trường định hướng XHCN.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "N ộ i dung nào sau đây ph ả n ánh đúng m ố i quan h ệ gi ữ a đ ổ i m ớ i kinh t ế và đ ổ i m ớ i\nchính tr ị trong đư ờ ng l ố i c ủ a Đ ả ng C ộ ng s ả n Vi ệ t Nam (t ừ năm 1986 đ ế n nay)?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Đ ổ i m ớ i kinh t ế là tr ọ ng tâm, đ ồ ng th ờ i t ừ ng bư ớ c đ ổ i m ớ i chính tr ị tích c ự c, v ữ ng ch ắ c.",
+        "Đ ổ i m ớ i chính tr ị là tr ọ ng tâm, đi trư ớ c m ộ t bư ớ c đ ể m ở đư ờ ng cho đ ổ i m ớ i kinh t ế .",
+        "Ch ỉ t ậ p trung đ ổ i m ớ i kinh t ế , gi ữ nguyên hoàn toàn cơ c ấ u và phương th ứ c ho ạ t đ ộ ng chính tr ị .",
+        "Ti ế n hành đ ồ ng lo ạ t, tri ệ t đ ể đa nguyên chính tr ị song song v ớ i t ự do hóa kinh t ế ."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Đổi mới kinh tế là trọng tâm, đồng thời từng bước đổi mới chính trị vững chắc.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Phương châm đ ố i ngo ạ i “Vi ệ t Nam mu ố n là b ạ n v ớ i t ấ t c ả các nư ớ c trong c ộ ng\nđ ồ ng th ế gi ớ i, ph ấ n đ ấ u vì hòa bình, đ ộ c l ậ p và phát tri ể n” đư ợ c đ ề ra trong giai đo ạ n 1986 - 1995 cho\nth ấ y s ự chuy ể n bi ế n nào trong tư duy đ ố i ngo ạ i c ủ a Đ ả ng?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Chuy ể n t ừ đ ố i đ ầ u sang đ ố i tho ạ i, h ợ p tác đa phương hóa, đa d ạ ng hóa vì l ợ i ích qu ố c gia - dân t ộ c.",
+        "Chuy ể n t ừ h ợ p tác v ớ i các nư ớ c xã h ộ i ch ủ nghĩa sang liên minh v ớ i các nư ớ c tư b ả n phương Tây.",
+        "T ừ b ỏ nguyên t ắ c đ ộ c l ậ p, t ự ch ủ đ ể tranh th ủ ngu ồ n v ố n đ ầ u tư t ừ bên ngoài.",
+        "Ch ỉ thi ế t l ậ p quan h ệ ngo ạ i giao v ớ i các nư ớ c có ti ề m l ự c kinh t ế l ớ n."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Chuyển đổi tư duy đối ngoại 1986-1995",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "S ự phát tri ể n trong tư duy lí lu ậ n c ủ a Đ ả ng C ộ ng s ả n Vi ệ t Nam qua ba giai đo ạ n\nĐ ổ i m ớ i (1986 - 1995, 1996 - 2006, 2006 đ ế n nay) đư ợ c th ể hi ệ n rõ nh ấ t ở đi ể m nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Đư ờ ng l ố i đ ổ i m ớ i ngày càng toàn di ệ n, đ ồ ng b ộ , đi vào chi ề u sâu và phù h ợ p v ớ i th ự c ti ễ n đ ấ t nư ớ c, th ờ i đ ạ i.",
+        "M ụ c tiêu đ ộ c l ậ p dân t ộ c và ch ủ nghĩa xã h ộ i đư ợ c đi ề u ch ỉ nh thay đ ổ i qua t ừ ng kì Đ ạ i h ộ i.",
+        "Tr ọ ng tâm c ủ a công cu ộ c Đ ổ i m ớ i chuy ể n d ầ n t ừ lĩnh v ự c kinh t ế sang lĩnh v ự c quân s ự .",
+        "Vai trò qu ả n lí c ủ a Nhà nư ớ c đ ố i v ớ i n ề n kinh t ế th ị trư ờ ng ngày càng đư ợ c thu h ẹ p hoàn toàn."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Đường lối đổi mới toàn diện, đồng bộ qua các kì đại hội",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Vi ệ c Đ ả ng C ộ ng s ả n Vi ệ t Nam ch ủ trương đ ẩ y m ạ nh công nghi ệ p hóa, hi ệ n đ ạ i\nhóa g ắ n v ớ i phát tri ể n kinh t ế tri th ứ c t ừ năm 2006 đ ế n nay nh ằ m đáp ứ ng tr ự c ti ế p yêu c ầ u nào c ủ a\nth ờ i đ ạ i?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Xu th ế toàn c ầ u hóa và s ự phát tri ể n m ạ nh m ẽ c ủ a cu ộ c cách m ạ ng khoa h ọ c - công ngh ệ hi ệ n đ ạ i.",
+        "Kh ắ c ph ụ c h ậ u qu ả n ặ ng n ề c ủ a chi ế n tranh và thoát kh ỏ i tình tr ạ ng thi ế u lương th ự c.",
+        "Phá v ỡ th ế bao vây, c ấ m v ậ n kinh t ế c ủ a các nư ớ c đ ế qu ố c đ ố i v ớ i Vi ệ t Nam.",
+        "Hoàn thành vi ệ c xóa b ỏ cơ ch ế qu ả n lí kinh t ế t ậ p trung quan liêu, bao c ấ p."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Gắn công nghiệp hóa với kinh tế tri thức từ 2006",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "T ừ n ộ i dung đư ờ ng l ố i đ ổ i m ớ i giai đo ạ n 1986 - 1995, bài h ọ c kinh nghi ệ m nào\ncó giá tr ị hàng đ ầ u đ ố i v ớ i s ự nghi ệ p phát tri ể n đ ấ t nư ớ c Vi ệ t Nam hi ệ n nay?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Tôn tr ọ ng quy lu ậ t khách quan, xu ấ t phát t ừ th ự c ti ễ n, l ấ y đ ổ i m ớ i kinh t ế làm tr ọ ng tâm.",
+        "T ậ p trung m ọ i ngu ồ n l ự c đ ể phát tri ể n công nghi ệ p n ặ ng làm n ề n t ả ng cho kinh t ế .",
+        "Đóng c ử a th ị trư ờ ng n ộ i đ ị a đ ể b ả o v ệ các doanh nghi ệ p s ả n xu ấ t trong nư ớ c.",
+        "Thay đ ổ i h ệ th ố ng chính tr ị trư ớ c khi ti ế n hành c ả i cách các chính sách kinh t ế ."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Bài học cốt lõi từ đổi mới kinh tế 1986",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong giai đo ạ n t ừ năm 2006 đ ế n nay, vi ệ c Vi ệ t Nam th ự c hi ệ n chi ế n lư ợ c “h ộ i\nnh ậ p qu ố c t ế toàn di ệ n trên các lĩnh v ự c, trong đó h ộ i nh ậ p kinh t ế là tr ọ ng tâm” mang l ạ i tác đ ộ ng\ntr ự c ti ế p nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "M ở r ộ ng th ị trư ờ ng, thu hút ngu ồ n l ự c bên ngoài, đ ồ ng th ờ i nâng cao v ị th ế , uy tín c ủ a Vi ệ t Nam trên trư ờ ng qu ố c t ế .",
+        "Giúp Vi ệ t Nam gi ả i quy ế t tri ệ t đ ể m ọ i thách th ứ c v ề bi ế n đ ổ i khí h ậ u và ô nhi ễ m môi trư ờ ng.",
+        "Làm cho n ề n kinh t ế Vi ệ t Nam không còn ch ị u tác đ ộ ng b ở i các cu ộ c kh ủ ng ho ả ng kinh t ế toàn c ầ u.",
+        "Đưa Vi ệ t Nam tr ở thành cư ờ ng qu ố c kinh t ế đ ứ ng đ ầ u khu v ự c châu Á - Thái Bình Dương. PH Ầ N II. CÂU TR Ắ C NGHI Ệ M ĐÚNG - SAI (3 CÂU) Thí sinh tr ả l ờ i t ừ câu 1 đ ế n câu 3. Trong m ỗ i ý a), b), c), d) ở m ỗ i câu, thí sinh ch ọ n đúng ho ặ c sai."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Hội nhập quốc tế toàn diện từ 2006 đến nay",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đ ọ c đo ạ n tư li ệ u sau đây:\n“Đ ế n ngày 15 - 8 - 1945, Nh ậ t B ả n tuyên b ố đ ầ u hàng Đ ồ ng minh không đi ề u ki ệ n. Ngay sau khi\nNh ậ t tuyên b ố đ ầ u hàng Đ ồ ng minh, quân Nh ậ t ở Đông Dương r ệ u rã, Chính ph ủ thân Nh ậ t Tr ầ n\nTr ọ ng Kim hoang mang. Đi ề u ki ệ n khách quan thu ậ n l ợ i cho cu ộ c T ổ ng kh ở i nghĩa đã đ ế n.”\n(Sách giáo khoa L ị ch s ử 12, b ộ K ế t n ố i tri th ứ c v ớ i cu ộ c s ố ng, NXB Giáo d ụ c Vi ệ t Nam, 2024, tr. 32)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Ngày 15 - 8 - 1945, phát xít Nh ậ t tuyên b ố đ ầ u hàng Đ ồ ng minh không đi ề u ki ệ n.",
+          "answer": true
+        },
+        {
+          "text": "Sau khi Nh ậ t đ ầ u hàng Đ ồ ng minh, quân Nh ậ t ở Đông Dương v ẫ n gi ữ v ữ ng tinh th ầ n chi ế n đ ấ u.",
+          "answer": false
+        },
+        {
+          "text": "S ự ki ệ n Nh ậ t đ ầ u hàng Đ ồ ng minh đã t ạ o ra đi ề u ki ệ n khách quan thu ậ n l ợ i cho T ổ ng kh ở i nghĩa ở Vi ệ t Nam.",
+          "answer": true
+        },
+        {
+          "text": "Th ắ ng l ợ i c ủ a Cách m ạ ng tháng Tám năm 1945 ch ủ y ế u là k ế t qu ả c ủ a s ự may m ắ n do Nh ậ t đ ầ u hàng Đ ồ ng minh.",
+          "answer": false
+        }
+      ],
+      "source": "ai",
+      "hint": "Nhật đầu hàng tạo thời cơ khách quan cho Cách mạng tháng Tám.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đ ọ c đo ạ n tư li ệ u sau đây:\n“Trong Cách m ạ ng tháng Tám, trư ớ c áp l ự c và ho ạ t đ ộ ng khôn khéo c ủ a l ự c lư ợ ng cách m ạ ng,\nquân Nh ậ t ở Hà N ộ i và các đ ị a phương ph ả i án binh b ấ t đ ộ ng, không can thi ệ p vào ti ế n trình kh ở i\nnghĩa. Nh ờ đó, kh ở i nghĩa di ễ n ra nhanh chóng và ít đ ổ máu.”\n(Sách giáo khoa L ị ch s ử 12, b ộ K ế t n ố i tri th ứ c v ớ i cu ộ c s ố ng, NXB Giáo d ụ c Vi ệ t Nam, 2024, tr. 33)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Trong Cách m ạ ng tháng Tám năm 1945, quân Nh ậ t ở Hà N ộ i và các đ ị a phương ph ả i án binh b ấ t đ ộ ng.",
+          "answer": true
+        },
+        {
+          "text": "Quân Nh ậ t không can thi ệ p vào ti ế n trình kh ở i nghĩa ch ứ ng t ỏ l ự c lư ợ ng cách m ạ ng đã giành đư ợ c th ế ch ủ đ ộ ng.",
+          "answer": true
+        },
+        {
+          "text": "Cách m ạ ng tháng Tám di ễ n ra nhanh chóng, ít đ ổ máu là do tính ch ấ t hòa bình, không s ử d ụ ng b ạ o l ự c cách m ạ ng.",
+          "answer": false
+        },
+        {
+          "text": "Ngh ệ thu ậ t k ế t h ợ p áp l ự c qu ầ n chúng v ớ i đ ấ u tranh ngo ạ i giao, binh v ậ n khôn khéo đã h ạ n ch ế t ố i đa t ổ n th ấ t trong T ổ ng kh ở i nghĩa.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Quân Nhật án binh bất động giúp khởi nghĩa ít đổ máu.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đ ọ c đo ạ n tư li ệ u sau đây:\n“Ch ẳ ng nh ữ ng giai c ấ p lao đ ộ ng và nhân dân Vi ệ t Nam ta có th ể t ự hào, mà giai c ấ p lao đ ộ ng và\nnh ữ ng dân t ộ c b ị áp b ứ c nơi khác cũng có th ể t ự hào r ằ ng: L ầ n này là l ầ n đ ầ u tiên trong l ị ch s ử\ncách m ạ ng c ủ a các dân t ộ c thu ộ c đ ị a và n ử a thu ộ c đ ị a, m ộ t Đ ả ng m ớ i 15 tu ổ i đã lãnh đ ạ o cách\nm ạ ng thành công, đã n ắ m chính quy ề n toàn qu ố c.”\n(H ồ Chí Minh: Toàn t ậ p, T ậ p 7, NXB Chính tr ị qu ố c gia, 2011, tr. 25)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Tư li ệ u trên kh ẳ ng đ ị nh vai trò lãnh đ ạ o c ủ a Đ ả ng C ộ ng s ả n Đông Dương đ ố i v ớ i th ắ ng l ợ i c ủ a Cách m ạ ng tháng Tám năm 1945.",
+          "answer": true
+        },
+        {
+          "text": "Cách m ạ ng tháng Tám năm 1945 là l ầ n đ ầ u tiên m ộ t đ ả ng c ộ ng s ả n ở nư ớ c thu ộ c đ ị a lãnh đ ạ o cách m ạ ng giành chính quy ề n toàn qu ố",
+          "answer": true
+        },
+        {
+          "text": "c) [Hi ể u] Th ắ ng l ợ i c ủ a Cách m ạ ng tháng Tám năm 1945 ch ỉ có ý nghĩa đ ố i v ớ i nhân dân lao đ ộ ng Vi ệ t Nam.",
+          "answer": false
+        },
+        {
+          "text": "Th ự c ti ễ n Cách m ạ ng tháng Tám ch ứ ng minh đư ờ ng l ố i lãnh đ ạ o đúng đ ắ n c ủ a Đ ả ng là nhân t ố hàng đ ầ u quy ế t đ ị nh th ắ ng l ợ i cách m ạ ng.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Vai trò lãnh đạo của Đảng và ý nghĩa quốc tế của Cách mạng tháng Tám.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đ ọ c đo ạ n tư li ệ u sau đây:\n“ Ở Vi ệ t Nam, nhân dân đã giành quy ề n làm ch ủ , bư ớ c đ ầ u đư ợ c hư ở ng nh ữ ng quy ề n l ợ i do ch ế đ ộ\nm ớ i mang l ạ i nên đ ồ ng lòng ủ ng h ộ cách m ạ ng. Tuy nhiên, cách m ạ ng Vi ệ t Nam cũng đ ứ ng trư ớ c\nnh ữ ng th ử thách to l ớ n như: Quân đ ộ i các nư ớ c đ ế qu ố c dư ớ i danh nghĩa Đ ồ ng minh kéo vào Vi ệ t\nNam, các th ế l ự c ph ả n đ ộ ng trong nư ớ c ra s ứ c ch ố ng phá cách m ạ ng, trên đ ấ t nư ớ c v ẫ n còn kho ả ng\nsáu v ạ n quân Nh ậ t ch ờ gi ả i giáp,...”\n(Sách giáo khoa L ị ch s ử 12, b ộ K ế t n ố i tri th ứ c v ớ i cu ộ c s ố ng, NXB Giáo d ụ c Vi ệ t Nam, 2024, tr. 38)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Sau Cách m ạ ng tháng Tám năm 1945, nhân dân Vi ệ t Nam đã giành đư ợ c quy ề n làm ch ủ và đ ồ ng lòng ủ ng h ộ cách m ạ ng.",
+          "answer": true
+        },
+        {
+          "text": "Dư ớ i danh nghĩa Đ ồ ng minh gi ả i giáp quân Nh ậ t, quân đ ộ i các nư ớ c đ ế qu ố c kéo vào Vi ệ t Nam ch ố ng phá cách m ạ ng.",
+          "answer": true
+        },
+        {
+          "text": "Tình th ế c ủ a nư ớ c Vi ệ t Nam Dân ch ủ C ộ ng hòa sau Cách m ạ ng tháng Tám năm 1945 đư ợ c ví như “ngàn cân treo s ợ i tóc”.",
+          "answer": true
+        },
+        {
+          "text": "Trong giai đo ạ n 1945 - 1946, nhi ệ m v ụ tr ọ ng tâm và duy nh ấ t c ủ a Chính ph ủ Vi ệ t Nam là chu ẩ n b ị kháng chi ế n ch ố ng Pháp.",
+          "answer": false
+        }
+      ],
+      "source": "ai",
+      "hint": "Tình hình Việt Nam sau Cách mạng tháng Tám 1945.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đ ọ c đo ạ n tư li ệ u sau đây:\n“... Chúng ta mu ố n hòa bình, chúng ta ph ả i nhân như ợ ng. Nhưng chúng ta càng nhân như ợ ng, th ự c\ndân Pháp càng l ấ n t ớ i, vì chúng quy ế t tâm cư ớ p nư ớ c ta l ầ n n ữ a! Không! Chúng ta thà hi sinh t ấ t\nc ả , ch ứ không ch ị u m ấ t nư ớ c, nh ấ t đ ị nh không ch ị u làm nô l ệ ... B ấ t kì đàn ông, đàn bà, b ấ t kì ngư ờ i\ngià, ngư ờ i tr ẻ , không chia tôn giáo, đ ả ng phái, dân t ộ c. H ễ là ngư ờ i Vi ệ t Nam thì ph ả i đ ứ ng lên\nđánh th ự c dân Pháp đ ể c ứ u T ổ qu ố c.”\n(Trích L ờ i kêu g ọ i toàn qu ố c kháng chi ế n trong H ồ Chí Minh: Toàn t ậ p, T ậ p 4, NXB Chính tr ị qu ố c gia,\n2011, tr. 534)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "L ờ i kêu g ọ i toàn qu ố c kháng chi ế n th ể hi ệ n rõ tính ch ấ t toàn dân c ủ a cu ộ c kháng chi ế n ch ố ng th ự c dân Pháp.",
+          "answer": true
+        },
+        {
+          "text": "Cu ộ c kháng chi ế n toàn qu ố c ch ố ng th ự c dân Pháp bùng n ổ xu ấ t phát t ừ hành đ ộ ng b ộ i ư ớ c, quy ế t tâm xâm lư ợ c c ủ a th ự c dân Pháp.",
+          "answer": true
+        },
+        {
+          "text": "Nhân dân Vi ệ t Nam ti ế n hành kháng chi ế n trong đi ề u ki ệ n đã nh ậ n đư ợ c s ự vi ệ n tr ợ đ ầ y đ ủ v ề v ậ t ch ấ t t ừ bên ngoài.",
+          "answer": false
+        },
+        {
+          "text": "Tinh th ầ n “thà hi sinh t ấ t c ả , ch ứ không ch ị u m ấ t nư ớ c” là đ ộ ng l ự c tinh th ầ n to l ớ n t ạ o nên s ứ c m ạ nh toàn dân t ộ c trong kháng chi ế n.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Ý nghĩa Lời kêu gọi toàn quốc kháng chiến.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đ ọ c đo ạ n tư li ệ u sau đây:\n“L ầ n đ ầ u tiên trong l ị ch s ử , m ộ t nư ớ c thu ộ c đ ị a nh ỏ y ế u đã đánh th ắ ng m ộ t nư ớ c th ự c dân hùng\nm ạ nh. Đó là m ộ t th ắ ng l ợ i v ẻ vang c ủ a nhân dân Vi ệ t Nam, đ ồ ng th ờ i cũng là m ộ t th ắ ng l ợ i c ủ a các\nl ự c lư ợ ng hòa bình, dân ch ủ và xã h ộ i ch ủ nghĩa trên th ế gi ớ i.”\n(H ồ Chí Minh: Toàn t ậ p, T ậ p 12, NXB Chính tr ị qu ố c gia, 2011, tr. 410)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Tư li ệ u trên đ ề c ậ p đ ế n ý nghĩa l ị ch s ử c ủ a cu ộ c kháng chi ế n ch ố ng th ự c dân Pháp (1945 - 1954).",
+          "answer": true
+        },
+        {
+          "text": "Th ắ ng l ợ i c ủ a cu ộ c kháng chi ế n ch ố ng Pháp đã b ả o v ệ và phát tri ể n thành qu ả c ủ a Cách m ạ ng tháng Tám năm 1945.",
+          "answer": true
+        },
+        {
+          "text": "Th ắ ng l ợ i này đã hoàn thành tri ệ t đ ể cu ộ c cách m ạ ng dân t ộ c dân ch ủ nhân dân trên ph ạ m vi c ả nư ớ c Vi ệ t Nam.",
+          "answer": false
+        },
+        {
+          "text": "Cu ộ c kháng chi ế n ch ố ng th ự c dân Pháp c ủ a Vi ệ t Nam mang t ầ m vóc qu ố c t ế và tính th ờ i đ ạ i sâu s ắ c.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Tầm vóc thế giới của chiến thắng chống Pháp.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đ ọ c đo ạ n tư li ệ u sau đây:\n““Chi ế n tranh đ ặ c bi ệ t” là lo ạ i hình chi ế n tranh xâm lư ợ c th ự c dân m ớ i đư ợ c ti ế n hành b ằ ng l ự c\nlư ợ ng quân đ ộ i Sài Gòn dư ớ i s ự ch ỉ huy c ủ a “c ố v ấ n” M ỹ , d ự a vào vũ khí, trang b ị kĩ thu ậ t, phương\nti ệ n chi ế n tranh c ủ a M ỹ nh ằ m ch ố ng l ạ i các l ự c lư ợ ng cách m ạ ng và nhân dân ta. Âm mưu cơ b ả n\nc ủ a chi ế n lư ợ c “Chi ế n tranh đ ặ c bi ệ t” là dùng ngư ờ i Vi ệ t đánh ngư ờ i Vi ệ t.”\n(Sách giáo khoa L ị ch s ử 12, b ộ K ế t n ố i tri th ứ c v ớ i cu ộ c s ố ng, NXB Giáo d ụ c Vi ệ t Nam, 2024, tr. 47)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Trong chi ế n lư ợ c “Chi ế n tranh đ ặ c bi ệ t”, l ự c lư ợ ng quân đ ộ i Sài Gòn gi ữ vai trò ch ủ y ế u dư ớ i s ự ch ỉ huy c ủ a c ố v ấ n M ỹ .",
+          "answer": true
+        },
+        {
+          "text": "Âm mưu cơ b ả n c ủ a M ỹ trong chi ế n lư ợ c “Chi ế n tranh đ ặ c bi ệ t” là dùng ngư ờ i Vi ệ t đánh ngư ờ i Vi ệ t.",
+          "answer": true
+        },
+        {
+          "text": "Chi ế n lư ợ c “Chi ế n tranh đ ặ c bi ệ t” đánh d ấ u s ự chuy ể n hư ớ ng c ủ a M ỹ sang tr ự c ti ế p đưa quân vi ễ n chinh vào mi ề n Nam tham chi ế n.",
+          "answer": false
+        },
+        {
+          "text": "V ớ i chi ế n th ắ ng Ấ p B ắ c (1 - 1963), quân dân mi ề n Nam đã ch ứ ng minh kh ả năng đánh b ạ i các chi ế n thu ậ t m ớ i c ủ a M ỹ trong “Chi ế n tranh đ ặ c bi ệ t”.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Chiến tranh đặc biệt dùng người Việt đánh người Việt dưới sự chỉ huy của cố vấn Mỹ.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đ ọ c đo ạ n tư li ệ u sau đây:\n“Bư ớ c vào đ ầ u năm 1968 (Xuân M ậ u Thân), quân dân ta m ở cu ộ c T ổ ng ti ế n công và n ổ i d ậ y trên\ntoàn mi ề n Nam, tr ọ ng tâm là ở các đô th ị . Cu ộ c T ổ ng ti ế n công và n ổ i d ậ y đã m ở ra bư ớ c ngo ặ t c ủ a\ncu ộ c kháng chi ế n ch ố ng M ỹ , c ứ u nư ớ c: làm lung lay ý chí xâm lư ợ c c ủ a M ỹ , bu ộ c M ỹ ph ả i “phi\nM ỹ hóa” chi ế n tranh xâm lư ợ c (t ứ c th ừ a nh ậ n th ấ t b ạ i c ủ a “Chi ế n tranh c ụ c b ộ ”), ch ấ m d ứ t không\nđi ề u ki ệ n chi ế n tranh phá ho ạ i mi ề n B ắ c, ch ấ p nh ậ n đàm phán ở Pa - ri đ ể bàn v ề ch ấ m d ứ t chi ế n\ntranh.”\n(Sách giáo khoa L ị ch s ử 12, b ộ K ế t n ố i tri th ứ c v ớ i cu ộ c s ố ng, NXB Giáo d ụ c Vi ệ t Nam, 2024, tr. 48 - 49)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Cu ộ c T ổ ng ti ế n công và n ổ i d ậ y Xuân M ậ u Thân năm 1968 di ễ n ra trên toàn mi ề n Nam, tr ọ ng tâm là ở các đô th ị .",
+          "answer": true
+        },
+        {
+          "text": "Cu ộ c T ổ ng ti ế n công và n ổ i d ậ y Xuân M ậ u Thân năm 1968 đã bu ộ c M ỹ ph ả i th ừ a nh ậ n th ấ t b ạ i c ủ a chi ế n lư ợ c “Chi ế n tranh c ụ c b ộ ”.",
+          "answer": true
+        },
+        {
+          "text": "Sau cu ộ c T ổ ng ti ế n công và n ổ i d ậ y Xuân M ậ u Thân năm 1968, M ỹ bu ộ c ph ả i kí Hi ệ p đ ị nh Pa - ri và rút h ế t quân v ề nư ớ c.",
+          "answer": false
+        },
+        {
+          "text": "Th ắ ng l ợ i c ủ a cu ộ c T ổ ng ti ế n công và n ổ i d ậ y Xuân M ậ u Thân năm 1968 đã m ở ra c ụ c di ệ n “v ừ a đánh, v ừ a đàm” trong kháng chi ế n ch ố ng M ỹ .",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Tổng tiến công và nổi dậy Xuân Mậu Thân 1968 mở ra cục diện vừa đánh vừa đàm.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đ ọ c đo ạ n tư li ệ u sau đây:\n“Năm tháng s ẽ trôi qua nhưng th ắ ng l ợ i c ủ a nhân dân ta trong s ự nghi ệ p kháng chi ế n ch ố ng M ỹ ,\nc ứ u nư ớ c mãi mãi đư ợ c ghi vào l ị ch s ử dân t ộ c ta như m ộ t trong nh ữ ng trang chói l ọ i nh ấ t, m ộ t\nbi ể u tư ợ ng sáng ng ờ i v ề s ự toàn th ắ ng c ủ a ch ủ nghĩa anh hùng cách m ạ ng và trí tu ệ con ngư ờ i và đi\nvào l ị ch s ử th ế gi ớ i như m ộ t chi ế n công vĩ đ ạ i c ủ a th ế k ỉ XX, m ộ t s ự ki ệ n có t ầ m quan tr ọ ng qu ố c\nt ế to l ớ n và có tính th ờ i đ ạ i sâu s ắ c.”\n(Đ ả ng C ộ ng s ả n Vi ệ t Nam, Văn ki ệ n Đ ả ng toàn t ậ p, T ậ p 37, NXB Chính tr ị qu ố c gia, 2004, tr. 457)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Tư li ệ u trên đánh giá v ề ý nghĩa l ị ch s ử c ủ a cu ộ c kháng chi ế n ch ố ng M ỹ , c ứ u nư ớ c (1954 - 1975).",
+          "answer": true
+        },
+        {
+          "text": "Th ắ ng l ợ i c ủ a cu ộ c kháng chi ế n ch ố ng M ỹ đã k ế t thúc 30 năm chi ế n tranh cách m ạ ng, m ở ra k ỉ nguyên c ả nư ớ c đ ộ c l ậ p, th ố ng nh ấ t, đi lên ch ủ nghĩa xã h ộ i.",
+          "answer": true
+        },
+        {
+          "text": "Cu ộ c kháng chi ế n ch ố ng M ỹ th ắ ng l ợ i đã góp ph ầ n làm s ụ p đ ổ hoàn toàn h ệ th ố ng thu ộ c đ ị a c ủ a ch ủ nghĩa th ự c dân cũ.",
+          "answer": false
+        },
+        {
+          "text": "Th ắ ng l ợ i c ủ a nhân dân Vi ệ t Nam trong kháng chi ế n ch ố ng M ỹ là k ế t qu ả t ổ ng h ợ p c ủ a s ứ c m ạ nh dân t ộ c và s ứ c m ạ nh th ờ i đ ạ i.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Đánh giá ý nghĩa lịch sử to lớn của cuộc kháng chiến chống Mỹ cứu nước.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đ ọ c đo ạ n tư li ệ u sau đây:\n“Ngày 12 - 5 - 1977, Chính ph ủ nư ớ c C ộ ng hòa xã h ộ i ch ủ nghĩa Vi ệ t Nam ra Tuyên b ố v ề lãnh h ả i,\nvùng ti ế p giáp, vùng đ ặ c quy ề n kinh t ế và th ề m l ụ c đ ị a c ủ a Vi ệ t Nam. Năm 1994, Vi ệ t Nam là qu ố c\ngia th ứ 63 phê chu ẩ n Công ư ớ c c ủ a Liên h ợ p qu ố c v ề Lu ậ t Bi ể n (UNCLOS) năm 1982, trư ớ c khi\nCông ư ớ c chính th ứ c có hi ệ u l ự c vào tháng 12 - 1994... Năm 2012, Qu ố c h ộ i thông qua Lu ậ t Bi ể n\nVi ệ t Nam. Đây là cơ s ở pháp lí đ ể b ả o v ệ v ữ ng ch ắ c ch ủ quy ề n bi ể n đ ả o và phát tri ể n kinh t ế bi ể n.”\n(Sách giáo khoa L ị ch s ử 12, b ộ K ế t n ố i tri th ứ c v ớ i cu ộ c s ố ng, NXB Giáo d ụ c Vi ệ t Nam, 2024, tr. 57)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Năm 1994, Vi ệ t Nam phê chu ẩ n Công ư ớ c c ủ a Liên h ợ p qu ố c v ề Lu ậ t Bi ể n (UNCLOS) năm 1982.",
+          "answer": true
+        },
+        {
+          "text": "Lu ậ t Bi ể n Vi ệ t Nam đư ợ c Qu ố c h ộ i thông qua vào năm 2012.",
+          "answer": true
+        },
+        {
+          "text": "Vi ệ c ban hành Lu ậ t Bi ể n Vi ệ t Nam và phê chu ẩ n UNCLOS 1982 t ạ o cơ s ở pháp lí v ữ ng ch ắ c đ ể Vi ệ t Nam b ả o v ệ ch ủ quy ề n bi ể n đ ả o.",
+          "answer": true
+        },
+        {
+          "text": "Vi ệ t Nam ch ủ trương gi ả i quy ế t các tranh ch ấ p ở Bi ể n Đông d ự a trên cơ s ở lu ậ t pháp qu ố c t ế và b ằ ng bi ệ n pháp quân s ự .",
+          "answer": false
+        }
+      ],
+      "source": "ai",
+      "hint": "Sử dụng mốc thời gian và nội dung Luật Biển Việt Nam, UNCLOS 1982.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đ ọ c đo ạ n tư li ệ u sau đây:\n“Sáng ngày 17 - 2 - 1979, hàng ch ụ c v ạ n quân Trung Qu ố c t ấ n công d ọ c tuy ế n biên gi ớ i phía B ắ c dài\nhơn 1 000 km c ủ a Vi ệ t Nam, t ừ Móng Cái (t ỉ nh Qu ả ng Ninh) đ ế n Phong Th ổ (t ỉ nh Lai Châu). Đ ể\nb ả o v ệ T ổ qu ố c, quân dân Vi ệ t Nam, tr ự c ti ế p là quân dân sáu t ỉ nh biên gi ớ i phía B ắ c đã đ ứ ng lên\nchi ế n đ ấ u. Nhi ề u tr ậ n chi ế n di ễ n ra quy ế t li ệ t ở các t ỉ nh L ạ ng Sơn, Cao B ằ ng, Lào Cai,... đã làm\nth ấ t b ạ i m ụ c tiêu “đánh nhanh, th ắ ng nhanh” c ủ a quân đ ộ i Trung Qu ố c.”\n(Sách giáo khoa L ị ch s ử 12, b ộ K ế t n ố i tri th ứ c v ớ i cu ộ c s ố ng, NXB Giáo d ụ c Vi ệ t Nam, 2024, tr. 56)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Tháng 2 - 1979, quân đ ộ i Trung Qu ố c m ở cu ộ c t ấ n công d ọ c tuy ế n biên gi ớ i phía B ắ c c ủ a Vi ệ t Nam.",
+          "answer": true
+        },
+        {
+          "text": "Cu ộ c chi ế n đ ấ u anh dũng c ủ a quân dân Vi ệ t Nam đã làm th ấ t b ạ i m ụ c tiêu “đánh nhanh, th ắ ng nhanh” c ủ a quân đ ộ i Trung Qu ố",
+          "answer": true
+        },
+        {
+          "text": "c) [Hi ể u] Sau khi Trung Qu ố c tuyên b ố rút quân (3 - 1979), tình hình biên gi ớ i phía B ắ c hoàn toàn hòa bình, ổ n đ ị nh ngay l ậ p t ứ c.",
+          "answer": false
+        },
+        {
+          "text": "Th ắ ng l ợ i c ủ a cu ộ c chi ế n đ ấ u b ả o v ệ biên gi ớ i phía B ắ c kh ẳ ng đ ị nh ý chí đ ộ c l ậ p, t ự ch ủ và s ứ c m ạ nh c ủ a chi ế n tranh nhân dân Vi ệ t Nam.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Sử dụng thông tin cuộc chiến tranh bảo vệ biên giới phía Bắc (1979).",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đ ọ c đo ạ n tư li ệ u sau đây:\n“Các cu ộ c kháng chi ế n b ả o v ệ T ổ qu ố c cũng cho th ấ y c ầ n k ế t h ợ p ch ặ t ch ẽ hai nhi ệ m v ụ chi ế n\nlư ợ c: xây d ự ng và b ả o v ệ T ổ qu ố c. Xây d ự ng đ ấ t nư ớ c v ữ ng m ạ nh, đ ờ i s ố ng c ủ a các t ầ ng l ớ p nhân\ndân ngày càng nâng cao,... là t ạ o đi ề u ki ệ n v ữ ng ch ắ c cho b ả o v ệ T ổ qu ố c. Ngư ợ c l ạ i, tăng cư ờ ng\nqu ố c phòng, an ninh, gi ữ v ữ ng ổ n đ ị nh chính tr ị , an ninh qu ố c gia s ẽ t ạ o s ứ c m ạ nh c ầ n thi ế t cho\ncông cu ộ c xây d ự ng đ ấ t nư ớ c.”\n(Sách giáo khoa L ị ch s ử 12, b ộ K ế t n ố i tri th ứ c v ớ i cu ộ c s ố ng, NXB Giáo d ụ c Vi ệ t Nam, 2024, tr. 59)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Tư li ệ u trên đ ề c ậ p đ ế n bài h ọ c k ế t h ợ p ch ặ t ch ẽ hai nhi ệ m v ụ chi ế n lư ợ c: xây d ự ng và b ả o v ệ T ổ qu ố c.",
+          "answer": true
+        },
+        {
+          "text": "Hai nhi ệ m v ụ chi ế n lư ợ c xây d ự ng và b ả o v ệ T ổ qu ố c có m ố i quan h ệ tác đ ộ ng qua l ạ i, h ỗ tr ợ l ẫ n nhau.",
+          "answer": true
+        },
+        {
+          "text": "Trong th ờ i bình hi ệ n nay, nhi ệ m v ụ xây d ự ng kinh t ế c ầ n đư ợ c đ ặ t lên hàng đ ầ u, có th ể t ạ m gác nhi ệ m v ụ c ủ ng c ố qu ố c phòng - an ninh.",
+          "answer": false
+        },
+        {
+          "text": "Phát tri ể n kinh t ế - xã h ộ i g ắ n li ề n v ớ i tăng cư ờ ng ti ề m l ự c qu ố c phòng, an ninh là quy lu ậ t t ồ n t ạ i và phát tri ể n c ủ a dân t ộ c Vi ệ t Nam.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Nhớ lại mối quan hệ giữa hai nhiệm vụ chiến lược: xây dựng và bảo vệ Tổ quốc.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đ ọ c đo ạ n tư li ệ u sau đây:\n“Công cu ộ c Đ ổ i m ớ i ở Vi ệ t Nam đư ợ c ti ế n hành xu ấ t phát t ừ yêu c ầ u s ố ng còn c ủ a s ự nghi ệ p xây\nd ự ng ch ủ nghĩa xã h ộ i, phát tri ể n đ ấ t nư ớ c, đ ả m b ả o đ ờ i s ố ng nhân dân, đ ồ ng th ờ i cũng phù h ợ p\nv ớ i xu th ế chung c ủ a th ờ i đ ạ i.\nĐư ờ ng l ố i đ ổ i m ớ i toàn di ệ n và đ ồ ng b ộ đ ấ t nư ớ c đư ợ c đ ề ra t ạ i Đ ạ i h ộ i đ ạ i bi ể u toàn qu ố c l ầ n th ứ\nVI (1986), ti ế p t ụ c đư ợ c b ổ sung t ạ i Đ ạ i h ộ i đ ạ i bi ể u toàn qu ố c l ầ n th ứ VII (1991) c ủ a Đ ả ng.”\n(Sách giáo khoa L ị ch s ử 12, b ộ K ế t n ố i tri th ứ c v ớ i cu ộ c s ố ng, NXB Giáo d ụ c Vi ệ t Nam, 2024, tr. 61)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Đư ờ ng l ố i đ ổ i m ớ i toàn di ệ n và đ ồ ng b ộ đ ấ t nư ớ c đư ợ c đ ề ra t ạ i Đ ạ i h ộ i VI (1986) c ủ a Đ ả ng C ộ ng s ả n Vi ệ t Nam.",
+          "answer": true
+        },
+        {
+          "text": "Công cu ộ c Đ ổ i m ớ i ở Vi ệ t Nam xu ấ t phát t ừ yêu c ầ u s ố ng còn c ủ a s ự nghi ệ p xây d ự ng ch ủ nghĩa xã h ộ i và phù h ợ p v ớ i xu th ế th ờ i đ ạ i.",
+          "answer": true
+        },
+        {
+          "text": "Công cu ộ c Đ ổ i m ớ i ở Vi ệ t Nam ch ỉ b ắ t ngu ồ n t ừ tác đ ộ ng c ủ a xu th ế toàn c ầ u hóa bên ngoài.",
+          "answer": false
+        },
+        {
+          "text": "Đ ổ i m ớ i là đòi h ỏ i khách quan, b ứ c thi ế t c ủ a th ự c ti ễ n cách m ạ ng Vi ệ t Nam nh ằ m đưa đ ấ t nư ớ c thoát kh ỏ i kh ủ ng ho ả ng và phát tri ể n.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Đại hội VI (1986) và chủ trương đổi mới toàn diện",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đ ọ c đo ạ n tư li ệ u sau đây:\n“Kiên quy ế t xóa b ỏ cơ ch ế qu ả n lí kinh t ế t ậ p trung quan liêu, bao c ấ p, hình thành cơ ch ế th ị trư ờ ng\ncó s ự qu ả n lí c ủ a Nhà nư ớ c. Phát tri ể n kinh t ế hàng hóa theo đ ị nh hư ớ ng xã h ộ i ch ủ nghĩa. Xây\nd ự ng và t ổ ch ứ c th ự c hi ệ n Ba chương trình kinh t ế l ớ n g ồ m: Lương th ự c - Th ự c ph ẩ m, Hàng tiêu\ndùng và Hàng xu ấ t kh ẩ u. Đ ẩ y lùi và ki ể m soát l ạ m phát, ổ n đ ị nh và nâng cao hi ệ u qu ả c ủ a n ề n kinh\nt ế - xã h ộ i, ph ấ n đ ấ u b ắ t đ ầ u có tích lũy n ộ i b ộ t ừ n ề n kinh t ế , t ừ ng bư ớ c đưa Vi ệ t Nam ra kh ỏ i tình\ntr ạ ng kh ủ ng ho ả ng.”\n(Sách giáo khoa L ị ch s ử 12, b ộ K ế t n ố i tri th ứ c v ớ i cu ộ c s ố ng, NXB Giáo d ụ c Vi ệ t Nam, 2024, tr. 62)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Ba chương trình kinh t ế l ớ n trong giai đo ạ n 1986 - 1995 g ồ m: Lương th ự c - Th ự c ph ẩ m, Hàng tiêu dùng và Hàng xu ấ t kh ẩ u.",
+          "answer": true
+        },
+        {
+          "text": "Đư ờ ng l ố i đ ổ i m ớ i giai đo ạ n 1986 - 1995 ch ủ trương phát tri ể n kinh t ế hàng hóa theo đ ị nh hư ớ ng xã h ộ i ch ủ nghĩa.",
+          "answer": true
+        },
+        {
+          "text": "Đ ể hình thành cơ ch ế th ị trư ờ ng, Đ ả ng ch ủ trương xóa b ỏ hoàn toàn vai trò qu ả n lí c ủ a Nhà nư ớ c đ ố i v ớ i n ề n kinh t ế .",
+          "answer": false
+        },
+        {
+          "text": "Th ự c hi ệ n Ba chương trình kinh t ế l ớ n là bư ớ c đi đúng đ ắ n, phù h ợ p v ớ i th ự c ti ễ n đ ấ t nư ớ c đang kh ủ ng ho ả ng kinh t ế - xã h ộ i tr ầ m tr ọ ng.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Ba chương trình kinh tế lớn giai đoạn 1986 - 1995",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đ ọ c đo ạ n tư li ệ u sau đây:\n“Chuy ể n t ừ “h ộ i nh ậ p kinh t ế qu ố c t ế ” sang “ch ủ đ ộ ng, tích c ự c h ộ i nh ậ p qu ố c t ế toàn di ệ n, sâu\nr ộ ng”, m ở r ộ ng ph ạ m vi, lĩnh v ự c và tính ch ấ t c ủ a h ộ i nh ậ p. Th ự c hi ệ n chi ế n lư ợ c h ộ i nh ậ p qu ố c t ế\ntoàn di ệ n trên các lĩnh v ự c kinh t ế , chính tr ị , an ninh - qu ố c phòng, văn hóa - xã h ộ i, trong đó h ộ i\nnh ậ p kinh t ế là tr ọ ng tâm.”\n(Sách giáo khoa L ị ch s ử 12, b ộ K ế t n ố i tri th ứ c v ớ i cu ộ c s ố ng, NXB Giáo d ụ c Vi ệ t Nam, 2024, tr. 64)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Tư li ệ u trên ph ả n ánh n ộ i dung đư ờ ng l ố i đ ổ i m ớ i v ề đ ố i ngo ạ i c ủ a Đ ả ng trong giai đo ạ n t ừ năm 2006 đ ế n nay.",
+          "answer": true
+        },
+        {
+          "text": "Trong giai đo ạ n t ừ năm 2006 đ ế n nay, Vi ệ t Nam th ự c hi ệ n chi ế n lư ợ c h ộ i nh ậ p qu ố c t ế toàn di ệ n trên nhi ề u lĩnh v ự",
+          "answer": true
+        },
+        {
+          "text": "c) [Hi ể u] Trong chi ế n lư ợ c h ộ i nh ậ p qu ố c t ế toàn di ệ n hi ệ n nay, h ộ i nh ậ p v ề an ninh - qu ố c phòng đư ợ c xác đ ị nh là tr ọ ng tâm.",
+          "answer": false
+        },
+        {
+          "text": "Ch ủ trương h ộ i nh ậ p qu ố c t ế toàn di ệ n, sâu r ộ ng th ể hi ệ n tư duy đ ố i ngo ạ i m ở r ộ ng và nâng t ầ m v ị th ế c ủ a Vi ệ t Nam trong th ờ i kì m ớ i. PH Ầ N C. CÂU H Ỏ I T Ự LU Ậ N Bài 6, Bài 7, Bài 10 C ấ u trúc m ỗ i bài: 01 câu h ỏ i tích h ợ p 3 m ứ c đ ộ nh ậ n th ứ c (Bi ế t – Hi ể u – V ậ n d ụ ng) kèm Hư ớ ng d ẫ n ch ấ m chi ti ế t I. MA TR Ậ N Đ Ặ C T Ả B Ộ CÂU H Ỏ I Bài h ọ c Ý a) M ứ c đ ộ Bi ế t Ý b) M ứ c đ ộ Hi ể u Ý c) M ứ c đ ộ V ậ n d ụ ng Bài 6: Cách m ạ ng tháng Tám năm 1945 Trình bày khái quát b ố i c ả nh l ị ch s ử (đi ề u ki ệ n khách quan và ch ủ quan) d ẫ n t ớ i T ổ ng kh ở i nghĩa tháng Tám năm 1945. Phân tích ý nghĩa l ị ch s ử c ủ a Cách m ạ ng tháng Tám năm 1945 đ ố i v ớ i dân t ộ c Vi ệ t Nam và th ế gi ớ i. V ậ n d ụ ng bài h ọ c kinh nghi ệ m v ề 'n ắ m b ắ t th ờ i cơ' và 'xây d ự ng kh ố i đ ạ i đoàn k ế t dân t ộ c' vào công cu ộ c xây d ự ng, b ả o v ệ T ổ qu ố c hi ệ n nay. Bài 7: Cu ộ c kháng chi ế n ch ố ng th ự c dân Pháp (1945 – 1954) Nêu di ễ n bi ế n chính c ủ a chi ế n d ị ch Đi ệ n Biên Ph ủ (1954) qua 3 đ ợ t ti ế n công. Phân tích nguyên nhân th ắ ng l ợ i (ch ủ quan và khách quan) c ủ a cu ộ c kháng chi ế n ch ố ng th ự c dân Pháp (1945 – 1954). Lí gi ả i vì sao th ắ ng l ợ i c ủ a nhân dân Vi ệ t Nam trong kháng chi ế n ch ố ng Pháp l ạ i c ổ vũ m ạ nh m ẽ phong trào gi ả i phóng dân t ộ c ở châu Á, châu Phi và M ỹ La - tinh. Bài 10: Khái quát v ề công cu ộ c Đ ổ i m ớ i t ừ năm 1986 đ ế n nay Trình bày n ộ i dung cơ b ả n v ề kinh t ế và đ ố i ngo ạ i c ủ a đư ờ ng l ố i Đ ổ i m ớ i trong giai đo ạ n kh ở i đ ầ u (1986 – 1995). So sánh s ự phát tri ể n v ề đư ờ ng l ố i h ộ i nh ậ p qu ố c t ế gi ữ a giai đo ạ n 1996 – 2006 v ớ i giai đo ạ n t ừ năm 2006 đ ế n nay. V ậ n d ụ ng hi ể u bi ế t v ề đư ờ ng l ố i Đ ổ i m ớ i t ừ năm 2006 đ ế n nay đ ể đ ề xu ấ t hành đ ộ ng c ụ th ể c ủ a th ế h ệ tr ẻ trong k ỉ nguyên kinh t ế tri th ứ c và h ộ i nh ậ p. II. N Ộ I DUNG CÂU H Ỏ I T Ự LU Ậ N VÀ HƯ Ớ NG D Ẫ N CH Ấ M",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Hội nhập quốc tế toàn diện từ năm 2006",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đ ọ c đo ạ n tư li ệ u sau và th ự c hi ệ n các yêu c ầ u bên dư ớ i:\n\"Ch ẳ ng nh ữ ng giai c ấ p lao đ ộ ng và nhân dân Vi ệ t Nam ta có th ể t ự hào, mà giai c ấ p lao đ ộ ng\nvà nh ữ ng dân t ộ c b ị áp b ứ c nơi khác cũng có th ể t ự hào r ằ ng: L ầ n này là l ầ n đ ầ u tiên trong\nl ị ch s ử cách m ạ ng c ủ a các dân t ộ c thu ộ c đ ị a và n ử a thu ộ c đ ị a, m ộ t Đ ả ng m ớ i 15 tu ổ i đã lãnh\nđ ạ o cách m ạ ng thành công, đã n ắ m chính quy ề n toàn qu ố c.\"\n( H ồ Chí Minh : Toàn t ậ p, T ậ p 7, NXB Chính tr ị qu ố c gia, 2011, tr. 25)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "(Bi ế t) Trình bày khái quát b ố i c ả nh l ị ch s ử d ẫ n t ớ i cu ộ c T ổ ng kh ở i nghĩa tháng Tám năm 1945 ở Vi ệ t Nam.",
+          "answer": true
+        },
+        {
+          "text": "(Hi ể u) Khai thác đo ạ n tư li ệ u k ế t h ợ p v ớ i ki ế n th ứ c đã h ọ c, hãy phân tích ý nghĩa l ị ch s ử c ủ a Cách m ạ ng tháng Tám năm 1945.",
+          "answer": true
+        },
+        {
+          "text": "(V ậ n d ụ ng) T ừ th ự c ti ễ n th ắ ng l ợ i c ủ a Cách m ạ ng tháng Tám năm 1945, hãy rút ra nh ữ ng bài h ọ c kinh nghi ệ m có th ể v ậ n d ụ ng vào công cu ộ c xây d ự ng và b ả o v ệ T ổ qu ố c Vi ệ t Nam hi ệ n nay.",
+          "answer": true
+        },
+        {
+          "text": "",
+          "answer": null
+        }
+      ],
+      "source": "ai",
+      "hint": "Cách mạng tháng Tám năm 1945 và bài học đại đoàn kết",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đ ọ c đo ạ n tư li ệ u sau và th ự c hi ệ n các yêu c ầ u bên dư ớ i:\n\"L ầ n đ ầ u tiên trong l ị ch s ử , m ộ t nư ớ c thu ộ c đ ị a nh ỏ y ế u đã đánh th ắ ng m ộ t nư ớ c th ự c dân\nhùng m ạ nh. Đó là m ộ t th ắ ng l ợ i v ẻ vang c ủ a nhân dân Vi ệ t Nam, đ ồ ng th ờ i cũng là m ộ t th ắ ng\nl ợ i c ủ a các l ự c lư ợ ng hoà bình, dân ch ủ và xã h ộ i ch ủ nghĩa trên th ế gi ớ i.\"\n(H ồ Chí Minh: Toàn t ậ p, T ậ p 12, NXB Chính tr ị qu ố c gia, 2011, tr. 410)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "(Bi ế t) Trình bày di ễ n bi ế n chính c ủ a chi ế n d ị ch Đi ệ n Biên Ph ủ năm 1954.",
+          "answer": true
+        },
+        {
+          "text": "(Hi ể u) Phân tích nh ữ ng nguyên nhân d ẫ n đ ế n th ắ ng l ợ i c ủ a cu ộ c kháng chi ế n ch ố ng th ự c dân Pháp (1945 – 1954).",
+          "answer": true
+        },
+        {
+          "text": "(V ậ n d ụ ng) D ự a vào đo ạ n tư li ệ u và ki ế n th ứ c đã h ọ c, hãy lí gi ả i vì sao th ắ ng l ợ i c ủ a nhân dân Vi ệ t Nam trong cu ộ c kháng chi ế n ch ố ng th ự c dân Pháp l ạ i c ổ vũ m ạ nh m ẽ phong trào gi ả i phóng dân t ộ c ở châu Á, châu Phi và khu v ự c M ỹ La - tinh?",
+          "answer": true
+        },
+        {
+          "text": "",
+          "answer": null
+        }
+      ],
+      "source": "ai",
+      "hint": "Chiến dịch Điện Biên Phủ và nguyên nhân thắng lợi",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đ ọ c đo ạ n tư li ệ u sau và th ự c hi ệ n các yêu c ầ u bên dư ớ i:\n\"Đ ổ i m ớ i không ph ả i là thay đ ổ i m ụ c tiêu xã h ộ i ch ủ nghĩa mà là làm cho m ụ c tiêu ấ y đư ợ c\nth ự c hi ệ n có hi ệ u qu ả b ằ ng nh ữ ng quan ni ệ m đúng đ ắ n v ề ch ủ nghĩa xã h ộ i, nh ữ ng hình th ứ c,\nbư ớ c đi và bi ệ n pháp thích h ợ p.\"\n(Đ ả ng C ộ ng s ả n Vi ệ t Nam, Văn ki ệ n Đ ả ng toàn t ậ p, T ậ p 49, NXB Chính tr ị qu ố c gia, 2006, tr.\n968)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "(Bi ế t) Trình bày n ộ i dung cơ b ả n v ề kinh t ế và đ ố i ngo ạ i c ủ a đư ờ ng l ố i Đ ổ i m ớ i ở Vi ệ t Nam trong giai đo ạ n kh ở i đ ầ u (1986 – 1995).",
+          "answer": true
+        },
+        {
+          "text": "(Hi ể u) Làm rõ bư ớ c phát tri ể n trong ch ủ trương đ ố i ngo ạ i, h ộ i nh ậ p qu ố c t ế c ủ a Vi ệ t Nam gi ữ a giai đo ạ n 1996 – 2006 v ớ i giai đo ạ n t ừ năm 2006 đ ế n nay.",
+          "answer": true
+        },
+        {
+          "text": "(V ậ n d ụ ng) Trong giai đo ạ n t ừ năm 2006 đ ế n nay, Đ ả ng xác đ ị nh đ ẩ y m ạ nh công nghi ệ p hoá, hi ệ n đ ạ i hoá g ắ n v ớ i phát tri ể n kinh t ế tri th ứ c và h ộ i nh ậ p qu ố c t ế toàn di ệ n, sâu r ộ ng. Là h ọ c sinh trung h ọ c ph ổ thông, em c ầ n chu ẩ n b ị nh ữ ng hành trang gì đ ể đóng góp vào công cu ộ c Đ ổ i m ớ i c ủ a t ỉ nh Lâm Đ ồ ng hi ệ n nay?",
+          "answer": true
+        },
+        {
+          "text": "",
+          "answer": null
+        }
+      ],
+      "source": "ai",
+      "hint": "Đường lối đổi mới kinh tế và đối ngoại từ 1986",
+      "solution": ""
+    }
+  ]
+}
