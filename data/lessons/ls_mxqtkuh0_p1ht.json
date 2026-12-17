@@ -1,0 +1,251 @@
+{
+  "id": "ls_mxqtkuh0_p1ht",
+  "grade": "khoi_12",
+  "title": "Tin hk1",
+  "subject": "Tin học",
+  "icon": "cpu",
+  "color": "cyan",
+  "createdBy": "Lê Thúy My",
+  "createdByClass": "12C3",
+  "targetClass": "12C3",
+  "createdAt": 1797467229125,
+  "updatedAt": 1797467229125,
+  "questionCount": 18,
+  "locked": false,
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "HTML là viết tắt của cụm từ nào sau đây?",
+      "options": [
+        "Hypertext Marking Language",
+        "Hypertext Markup Language",
+        "Hypertext Maker Language",
+        "HighText Markup Link"
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Ghi nhớ tên tiếng Anh đầy đủ của định dạng HTML."
+    },
+    {
+      "type": "mcq",
+      "question": "Trong cấu trúc cây HTML, phần tử nào là phần tử gốc chứa tất cả các phần tử còn lại?",
+      "options": [
+        "<body>",
+        "<head>",
+        "<html>",
+        "<title>"
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Phần tử gốc bao bọc toàn bộ tài liệu HTML."
+    },
+    {
+      "type": "mcq",
+      "question": "Dòng khai báo <!DOCTYPE html> ở đầu tệp văn bản có ý nghĩa gì?",
+      "options": [
+        "Là một phần tử HTML dùng để chứa nội dung trang web.",
+        "Dùng để khai báo tên tác giả của trang web.",
+        "Khai báo kiểu tài liệu HTML5 để trình duyệt xử lí trang theo chế độ tiêu chuẩn.",
+        "Dùng để kết nối với tệp CSS."
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Xác định phiên bản chuẩn của tài liệu HTML."
+    },
+    {
+      "type": "mcq",
+      "question": "Phát biểu nào sau đây là đúng khi nói về phần tử HTML?",
+      "options": [
+        "Phần tử HTML chỉ bao gồm thẻ bắt đầu và thẻ kết thúc, không bao gồm nội dung.",
+        "Phần tử HTML bao gồm thẻ bắt đầu, nội dung và thẻ kết thúc (đối với thẻ đôi).",
+        "Tất cả các thẻ HTML đều bắt buộc phải có thẻ kết thúc.",
+        "Tên thẻ HTML phân biệt chữ hoa và chữ thường."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Cấu trúc chuẩn của một phần tử HTML bao gồm thành phần nào?"
+    },
+    {
+      "type": "mcq",
+      "question": "Đoạn mã nào sau đây mô tả đúng cấu trúc cơ bản của một tệp HTML?",
+      "options": [
+        "<html><head>...</head><body>...</body></html>",
+        "<html><body>...</body><head>...</head></html>",
+        "<head><html>...</html><body>...</body></head>",
+        "<body><html>...</html><head>...</head></body>"
+      ],
+      "answer": 0,
+      "source": "paper",
+      "hint": "Thứ tự sắp xếp của thẻ html, head, body."
+    },
+    {
+      "type": "mcq",
+      "question": "Thẻ nào được sử dụng để định dạng tiêu đề có mức độ quan trọng cao nhất trong HTML?",
+      "options": [
+        "<h6>",
+        "<p>",
+        "<head>",
+        "<h1>"
+      ],
+      "answer": 3,
+      "source": "paper",
+      "hint": "Cấp độ tiêu đề lớn nhất từ h1 đến h6."
+    },
+    {
+      "type": "mcq",
+      "question": "Thẻ <br> trong HTML có tác dụng gì?",
+      "options": [
+        "Tạo một đoạn văn bản mới.",
+        "Ngắt xuống dòng.",
+        "Tạo một đường kẻ ngang.",
+        "In đậm văn bản."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Thẻ ngắt dòng văn bản."
+    },
+    {
+      "type": "mcq",
+      "question": "Để định dạng kiểu chữ đậm và chữ màu đỏ cho tiêu đề \"Lịch sử phát triển của HTML\", em cần viết mã HTML như thế nào?",
+      "options": [
+        "<h1 style=\"color:red\"><em>Lịch sử phát triển của HTML</em></h1>",
+        "<h1 style=\"color:rgb(205, 0, 0)\"><b>Lịch sử phát triển của HTML</b></h1>",
+        "<p style=\"color:red\"><strong>Lịch sử phát triển của HTML</strong></p>",
+        "<h1 style=\"color:red\"><strong>Lịch sử phát triển của HTML</strong></h1>"
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Sử dụng thuộc tính style color kết hợp với thẻ b hoặc strong."
+    },
+    {
+      "type": "mcq",
+      "question": "Để hiển thị công thức hóa học $H_{2}O$ (số 2 viết thấp xuống), em sử dụng thẻ nào cho số 2?",
+      "options": [
+        "<sup>",
+        "<small>",
+        "<sub>",
+        "<del>"
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Sử dụng thẻ subscript trong HTML"
+    },
+    {
+      "type": "mcq",
+      "question": "Đoạn mã HTML để hiển thị công thức $H_{2}SO_{4}$ là gì?",
+      "options": [
+        "<p>H<sup>2</sup>SO<sup>4</sup></p>",
+        "<p>H<small>2</small>SO<small>4</small></p>",
+        "<p>H<sub>2</sub>SO<sub>4</sub></p>",
+        "<p>H<down>2</down>SO<down>4</down></p>"
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Kết hợp thẻ sub cho số chỉ số dưới"
+    },
+    {
+      "type": "mcq",
+      "question": "Thẻ nào được sử dụng để tạo danh sách có thứ tự (đánh số 1, 2, 3...)?",
+      "options": [
+        "<ul>",
+        "<dl>",
+        "<list>",
+        "<ol>"
+      ],
+      "answer": 3,
+      "source": "paper",
+      "hint": "Ordered list viết tắt thành ol"
+    },
+    {
+      "type": "mcq",
+      "question": "Trong bảng (table), thẻ <tr> được dùng để định nghĩa thành phần nào?",
+      "options": [
+        "Một ô dữ liệu.",
+        "Một hàng.",
+        "Một ô tiêu đề.",
+        "Tiêu đề của bảng."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "tr là viết tắt của table row"
+    },
+    {
+      "type": "mcq",
+      "question": "Thuộc tính colspan trong thẻ <td> hoặc <th> có tác dụng gì?",
+      "options": [
+        "Gộp nhiều hàng thành một hàng.",
+        "Gộp nhiều cột thành một cột (mở rộng ô sang các cột bên cạnh).",
+        "Thay đổi màu nền của ô.",
+        "Định dạng đường viền của ô."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Mở rộng ô sang các cột bên cạnh"
+    },
+    {
+      "type": "mcq",
+      "question": "Sự khác nhau cơ bản giữa thẻ <ul> và <ol> là gì?",
+      "options": [
+        "<ul> tạo danh sách đánh số, <ol> tạo danh sách dùng kí hiệu đầu dòng.",
+        "<ul> tạo danh sách không thứ tự (kí hiệu), <ol> tạo danh sách có thứ tự (số/chữ).",
+        "<ul> dùng cho danh sách mô tả, <ol> dùng cho danh sách liệt kê.",
+        "<ul> không cần thẻ <li> bên trong, còn <ol> thì cần."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "ul là unordered, ol là ordered"
+    },
+    {
+      "type": "mcq",
+      "question": "Trong bảng HTML, thẻ nào được sử dụng để tạo tiêu đề cho bảng?",
+      "options": [
+        "<thead>",
+        "<title>",
+        "<caption>",
+        "<th>"
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Thẻ caption đặt ngay sau thẻ table"
+    },
+    {
+      "type": "mcq",
+      "question": "Muốn ô đầu tiên của bảng gộp 2 hàng theo chiều dọc, em dùng thuộc tính nào?",
+      "options": [
+        "<td colspan=\"2\">",
+        "<td rowspan=\"2\">",
+        "<tr rowspan=\"2\">",
+        "<td merge=\"2\">"
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Gộp hàng dùng rowspan"
+    },
+    {
+      "type": "mcq",
+      "question": "Thẻ nào được sử dụng để tạo siêu liên kết trong HTML?",
+      "options": [
+        "<link>",
+        "<href>",
+        "<a>",
+        "<connect>"
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Anchor tag viết tắt thành a"
+    },
+    {
+      "type": "mcq",
+      "question": "Thuộc tính nào của thẻ <a> dùng để chứa địa chỉ (URL) của trang đích cần liên kết tới?",
+      "options": [
+        "src",
+        "link",
+        "href",
+        "target"
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Hypertext reference viết là href"
+    }
+  ]
+}
