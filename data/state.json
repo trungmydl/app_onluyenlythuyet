@@ -1762,7 +1762,7 @@
     {
       "id": "ls_mxr9fgu9_hn11",
       "grade": "khoi_12",
-      "title": "Ôn tập TN Hk1",
+      "title": "Ôn Trắc nghiệm Vật Lý Hk1",
       "subject": "Vật lí",
       "icon": "atom",
       "color": "sky",
@@ -1770,7 +1770,7 @@
       "createdByClass": "12B3",
       "targetClass": "12B3",
       "createdAt": 1797493851972,
-      "updatedAt": 1797513055452,
+      "updatedAt": 1797514194673,
       "questionCount": 54,
       "locked": false
     },
