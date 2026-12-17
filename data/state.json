@@ -1810,7 +1810,14 @@
       "name": "Lê Ý Như",
       "class": "12TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxrpiktf_0x6wnkz",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797520871907,
+          "lastSeen": 1797520871907
+        }
+      ],
       "canCapture": true
     },
     {
