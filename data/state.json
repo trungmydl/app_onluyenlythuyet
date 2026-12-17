@@ -832,20 +832,7 @@
       "name": "Hoàng Thị Ngọc Tuyền",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [
-        {
-          "id": "dev_ios_mxr7cjv3_l6b64jp",
-          "label": "iPhone",
-          "firstSeen": 1797490357033,
-          "lastSeen": 1797490357033
-        },
-        {
-          "id": "dev_ios_mxr8sq4k_5cpb705",
-          "label": "iPhone",
-          "firstSeen": 1797492829716,
-          "lastSeen": 1797492829716
-        }
-      ],
+      "devices": [],
       "canCapture": false
     },
     {
