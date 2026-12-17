@@ -1538,6 +1538,21 @@
   ],
   "lessons": [
     {
+      "id": "ls_mxr0lilq_qqab",
+      "grade": "khoi_12",
+      "title": "Hk1",
+      "subject": "Lịch sử",
+      "icon": "landmark",
+      "color": "amber",
+      "createdBy": "APO",
+      "createdByClass": "12B3",
+      "targetClass": "12B3",
+      "createdAt": 1797479017724,
+      "updatedAt": 1797479017724,
+      "questionCount": 30,
+      "locked": false
+    },
+    {
       "id": "ls_mxqtq8sa_9x0u",
       "grade": "khoi_12",
       "title": "Tin hk1",
