@@ -529,7 +529,14 @@
       "name": "Thái Thị Ngọc Linh",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxr7bfqi_yx1l7ba",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797490305417,
+          "lastSeen": 1797490305417
+        }
+      ],
       "canCapture": false
     },
     {
