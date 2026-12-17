@@ -120,7 +120,6 @@
 
       const imgInputRef = useRef(null);
       const docInputRef = useRef(null);
-      const browseAllRef = useRef(null);
 
       const allSubjects = (() => {
         const list = [...BASE_SUBJECTS];
@@ -158,7 +157,6 @@
           setStatusText('');
           if (imgInputRef.current) imgInputRef.current.value = '';
           if (docInputRef.current) docInputRef.current.value = '';
-          if (browseAllRef.current) browseAllRef.current.value = '';
         }
       };
 
@@ -188,8 +186,9 @@
               icon: subjMeta.icon,
               color: subjMeta.color,
               questions: [
-                ...questions.filter(q => q.type !== 'tf'),
-                ...questions.filter(q => q.type === 'tf')
+                ...questions.filter(q => q.type !== 'tf' && q.type !== 'short'),
+                ...questions.filter(q => q.type === 'tf'),
+                ...questions.filter(q => q.type === 'short')
               ]
             })
           });
@@ -263,15 +262,11 @@
                 <div className="flex flex-wrap gap-2">
                   <input ref={imgInputRef} type="file" accept="image/*" multiple className="hidden" onChange={e => handleFiles(e.target.files, 'image')} />
                   <input ref={docInputRef} type="file" accept=".pdf,.doc,.docx,.txt,.md,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" multiple className="hidden" onChange={e => handleFiles(e.target.files, 'any')} />
-                  <input ref={browseAllRef} type="file" multiple className="hidden" onChange={e => handleFiles(e.target.files, 'any')} />
                   <button type="button" disabled={busy} onClick={() => imgInputRef.current?.click()} className="px-3 py-2 bg-teal-600 hover:bg-teal-500 text-white rounded-xl font-black text-xs uppercase flex items-center gap-1.5">
                     <Icon name="camera" size={14} /> Chọn ảnh
                   </button>
                   <button type="button" disabled={busy} onClick={() => docInputRef.current?.click()} className="px-3 py-2 bg-amber-600 hover:bg-amber-500 text-white rounded-xl font-black text-xs uppercase flex items-center gap-1.5">
                     <Icon name="file-up" size={14} /> Tải PDF/Word
-                  </button>
-                  <button type="button" disabled={busy} onClick={() => browseAllRef.current?.click()} className="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl font-black text-xs uppercase flex items-center gap-1.5">
-                    <Icon name="folder-search" size={14} /> Duyệt tệp
                   </button>
                 </div>
               </div>
@@ -289,7 +284,7 @@
                   {questions.map((q, idx) => (
                     <div key={idx} className="p-3 rounded-xl border border-slate-200 bg-slate-50/70 text-xs space-y-2">
                       <div className="flex justify-between items-center">
-                        <span className="font-black text-indigo-900">Câu {idx + 1} ({q.type === 'tf' ? 'Đúng/Sai' : '4 lựa chọn'})</span>
+                        <span className="font-black text-indigo-900">Câu {idx + 1} ({q.type === 'tf' ? 'Đúng/Sai' : (q.type === 'short' ? 'Trả lời ngắn' : '4 lựa chọn')})</span>
                         <button type="button" onClick={() => setQuestions(prev => prev.filter((_, i) => i !== idx))} className="text-rose-600 font-bold hover:underline">Xóa</button>
                       </div>
                       <p className="font-bold text-slate-800">{q.question}</p>
@@ -301,7 +296,17 @@
                       {sanitizeSvgPreview(q.svg) && (
                         <div className="p-2 bg-white border border-slate-200 rounded-lg text-center [&_svg]:max-h-40 [&_svg]:max-w-full [&_svg]:inline-block" dangerouslySetInnerHTML={{ __html: sanitizeSvgPreview(q.svg) }} />
                       )}
-                      {q.type === 'mcq' ? (
+                      {q.type === 'short' ? (
+                        <div className="flex items-center gap-2 bg-purple-50 p-2 rounded-lg border border-purple-200">
+                          <span className="font-black text-purple-900 shrink-0">Đáp số:</span>
+                          <input
+                            type="text"
+                            value={q.shortAnswer || ''}
+                            onChange={e => setQuestions(prev => prev.map((it, k) => k === idx ? { ...it, shortAnswer: e.target.value, source: 'paper' } : it))}
+                            className="flex-1 bg-white border border-purple-300 rounded px-2 py-1 font-bold text-purple-950 outline-none"
+                          />
+                        </div>
+                      ) : q.type === 'mcq' ? (
                         <div className="grid grid-cols-2 gap-1.5">
                           {(q.options || []).map((o, oi) => (
                             <button
