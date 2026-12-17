@@ -1,0 +1,440 @@
+{
+  "id": "ls_mxr0lilq_qqab",
+  "grade": "khoi_12",
+  "title": "Hk1",
+  "subject": "Lịch sử",
+  "icon": "landmark",
+  "color": "amber",
+  "createdBy": "APO",
+  "createdByClass": "12B3",
+  "targetClass": "12B3",
+  "createdAt": 1797479017724,
+  "updatedAt": 1797479017724,
+  "questionCount": 30,
+  "locked": false,
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "Sự kiện nào sau đây đánh dấu thời cơ cách mạng chín muồi để Đảng Cộng sản Đông Dương phát động Tổng khởi nghĩa tháng Tám năm 1945 trên cả nước?",
+      "options": [
+        "Nhật đảo chính Pháp trên toàn Đông Dương (9-3-1945).",
+        "Mỹ ném hai quả bom nguyên tử xuống Nhật Bản (tháng 8-1945).",
+        "Phát xít Đức đầu hàng Đồng minh vô điều kiện (9-5-1945).",
+        "Phát xít Nhật tuyên bố đầu hàng Đồng minh không điều kiện (15-8-1945)."
+      ],
+      "answer": 3,
+      "source": "paper",
+      "hint": "Nhớ lại hoàn cảnh quốc tế và trong nước tạo ra thời cơ Tổng khởi nghĩa."
+    },
+    {
+      "type": "mcq",
+      "question": "Hội nghị toàn quốc của Đảng Cộng sản Đông Dương họp từ ngày 14 đến ngày 15-8-1945 diễn ra tại địa điểm nào sau đây?",
+      "options": [
+        "Pác Bó (Cao Bằng).",
+        "Tân Trào (Tuyên Quang).",
+        "Bắc Sơn (Lạng Sơn).",
+        "Đình Bảng (Bắc Ninh)."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Địa điểm diễn ra Hội nghị toàn quốc của Đảng ở Tuyên Quang."
+    },
+    {
+      "type": "mcq",
+      "question": "Đại hội Quốc dân họp tại Tân Trào (16, 17-8-1945) đã quyết định cử ra Ủy ban Dân tộc giải phóng Việt Nam do ai làm Chủ tịch?",
+      "options": [
+        "Trường Chinh.",
+        "Phạm Văn Đồng.",
+        "Hồ Chí Minh.",
+        "Võ Nguyên Giáp."
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Nhân vật lãnh đạo cao nhất của Ủy ban Dân tộc giải phóng Việt Nam."
+    },
+    {
+      "type": "mcq",
+      "question": "Chiều ngày 16-8-1945, theo lệnh của Ủy ban Khởi nghĩa toàn quốc, một đơn vị Giải phóng quân do Võ Nguyên Giáp chỉ huy xuất phát từ Tân Trào tiến về giải phóng địa phương nào?",
+      "options": [
+        "Thị xã Cao Bằng.",
+        "Thị xã Thái Nguyên.",
+        "Thị xã Yên Bái.",
+        "Thị xã Tuyên Quang."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Địa phương gần Tân Trào được giải phóng sớm trong Tổng khởi nghĩa."
+    },
+    {
+      "type": "mcq",
+      "question": "Ngày 18-8-1945, bốn tỉnh nào sau đây giành được chính quyền ở tỉnh lị sớm nhất cả nước?",
+      "options": [
+        "Bắc Giang, Thanh Hóa, Tuyên Quang, Quảng Nam.",
+        "Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam.",
+        "Hải Dương, Hà Tĩnh, Hưng Yên, Quảng Bình.",
+        "Bắc Giang, Bắc Ninh, Hòa Bình, Nam Định."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Bắc Giang, Hải Dương, Hà Tĩnh và Quảng Nam giành chính quyền sớm nhất."
+    },
+    {
+      "type": "mcq",
+      "question": "Trong Tổng khởi nghĩa tháng Tám năm 1945, nhân dân Hà Nội giành được chính quyền vào ngày nào?",
+      "options": [
+        "Ngày 18-8-1945.",
+        "Ngày 19-8-1945.",
+        "Ngày 23-8-1945.",
+        "Ngày 25-8-1945."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Ngày khởi nghĩa thắng lợi ở Thủ đô Hà Nội."
+    },
+    {
+      "type": "mcq",
+      "question": "Hai địa phương cuối cùng giành được chính quyền trong Tổng khởi nghĩa tháng Tám năm 1945 (ngày 28-8-1945) là",
+      "options": [
+        "An Giang và Hà Tiên.",
+        "Sài Gòn và Gia Định.",
+        "Cần Thơ và Sóc Trăng.",
+        "Bạc Liêu và Hà Tiên."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Hai tỉnh cuối cùng giành chính quyền ở miền Nam."
+    },
+    {
+      "type": "mcq",
+      "question": "Sự kiện nào sau đây đánh dấu chế độ phong kiến ở Việt Nam hoàn toàn sụp đổ?",
+      "options": [
+        "Khởi nghĩa giành chính quyền ở Huế thắng lợi (23-8-1945).",
+        "Vua Bảo Đại tuyên bố thoái vị (30-8-1945).",
+        "Hồ Chí Minh đọc Tuyên ngôn Độc lập (2-9-1945).",
+        "Tổng khởi nghĩa giành thắng lợi trên cả nước (28-8-1945)."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Nhớ sự kiện vua triều Nguyễn cuối cùng thoái vị."
+    },
+    {
+      "type": "mcq",
+      "question": "Bản Tuyên ngôn Độc lập ngày 2-9-1945 đã tuyên bố với toàn thể quốc dân và thế giới sự ra đời của nhà nước nào?",
+      "options": [
+        "Việt Nam Dân chủ Cộng hòa.",
+        "Cộng hòa xã hội chủ nghĩa Việt Nam.",
+        "Việt Nam Cộng hòa.",
+        "Cộng hòa miền Nam Việt Nam."
+      ],
+      "answer": 0,
+      "source": "paper",
+      "hint": "Nhớ tên quốc hiệu đầu tiên của nước ta sau Cách mạng Tháng Tám."
+    },
+    {
+      "type": "mcq",
+      "question": "Trong Tổng khởi nghĩa tháng Tám năm 1945, nhân dân Việt Nam đã giành chính quyền từ tay kẻ thù nào?",
+      "options": [
+        "Thực dân Pháp.",
+        "Triều đình nhà Nguyễn.",
+        "Chính phủ Trần Trọng Kim.",
+        "Quân phiệt Nhật Bản."
+      ],
+      "answer": 3,
+      "source": "paper",
+      "hint": "Xác định lực lượng phát xít kiểm soát Đông Dương thời điểm đó."
+    },
+    {
+      "type": "mcq",
+      "question": "Phương pháp đấu tranh cơ bản được sử dụng trong Tổng khởi nghĩa tháng Tám năm 1945 ở Việt Nam là",
+      "options": [
+        "đấu tranh chính trị kết hợp với đấu tranh báo chí.",
+        "đấu tranh chính trị kết hợp với đấu tranh vũ trang.",
+        "đấu tranh vũ trang kết hợp với đấu tranh ngoại giao.",
+        "đấu tranh chính trị kết hợp với đấu tranh nghị trường."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Nhớ sự kết hợp giữa các hình thức đấu tranh quần chúng."
+    },
+    {
+      "type": "mcq",
+      "question": "Hành động nào sau đây thể hiện sự nhạy bén, kịp thời của Trung ương Đảng Cộng sản Đông Dương và Tổng bộ Việt Minh ngay khi nhận được thông tin Nhật Bản sắp đầu hàng Đồng minh?",
+      "options": [
+        "Thành lập Ủy ban Dân tộc giải phóng Việt Nam.",
+        "Triệu tập Hội nghị toàn quốc của Đảng ở Tân Trào.",
+        "Triệu tập Đại hội Quốc dân ở Tân Trào.",
+        "Thành lập Ủy ban Khởi nghĩa toàn quốc và ban bố Quân lệnh số 1."
+      ],
+      "answer": 3,
+      "source": "paper",
+      "hint": "Nhớ quyết định thành lập cơ quan lãnh đạo khởi nghĩa toàn quốc."
+    },
+    {
+      "type": "mcq",
+      "question": "Đại hội Quốc dân họp tại Tân Trào (16, 17-8-1945) có ý nghĩa như thế nào đối với tiến trình Cách mạng tháng Tám năm 1945?",
+      "options": [
+        "Thông qua kế hoạch lãnh đạo toàn dân Tổng khởi nghĩa của Đảng.",
+        "Thể hiện ý chí thống nhất đoàn kết và nguyện vọng của toàn dân tộc trước giờ Tổng khởi nghĩa.",
+        "Đánh dấu cuộc Tổng khởi nghĩa giành chính quyền đã bắt đầu bùng nổ trong cả nước.",
+        "Quyết định những chính sách đối nội, đối ngoại quan trọng sau khi giành chính quyền."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Ý nghĩa biểu thị ý chí đoàn kết của toàn dân tộc."
+    },
+    {
+      "type": "mcq",
+      "question": "Nhân dân Việt Nam phải tiến hành Tổng khởi nghĩa trước khi quân Đồng minh vào Đông Dương giải phóng quân Nhật vì",
+      "options": [
+        "lúc đó quân Đồng minh chưa chuẩn bị xong lực lượng để tiến vào Đông Dương.",
+        "kẻ thù cũ đã ngã gục nhưng kẻ thù mới chưa kịp đến, so sánh lực lượng có lợi nhất cho cách mạng.",
+        "quân Nhật đang cấu kết chặt chẽ với chính phủ Trần Trọng Kim để đàn áp cách mạng.",
+        "quân Đồng minh có thái độ thù địch với lực lượng Việt Minh."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Lợi dụng thời cơ ngàn năm có một về lực lượng."
+    },
+    {
+      "type": "mcq",
+      "question": "Trước khi nhận được lệnh Tổng khởi nghĩa của Trung ương (13-8-1945), nhiều cấp bộ Đảng và tổ chức Việt Minh ở địa phương đã chủ động phát động nhân dân khởi nghĩa vì",
+      "options": [
+        "biết tin Hồng quân Liên Xô đã tiêu diệt toàn bộ đạo quân Quan Đông của Nhật.",
+        "quân Nhật ở các địa phương đã đầu hàng lực lượng vũ trang cách mạng.",
+        "vận dụng linh hoạt chỉ thị \"Nhật - Pháp bắn nhau và hành động của chúng ta\".",
+        "nhận được sự hỗ trợ trực tiếp về vũ khí của quân đội Đồng minh."
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Chủ động vận dụng linh hoạt chỉ thị của Đảng."
+    },
+    {
+      "type": "mcq",
+      "question": "Trong Cách mạng tháng Tám năm 1945, thắng lợi của cuộc khởi nghĩa ở các đô thị lớn (Hà Nội, Huế, Sài Gòn) có ý nghĩa quyết định vì đây là nơi",
+      "options": [
+        "tập trung các cơ quan đầu não chính trị, kinh tế của kẻ thù.",
+        "có lực lượng vũ trang cách mạng hùng hậu và trang bị hiện đại nhất.",
+        "đặt cơ quan chỉ huy tối cao của Trung ương Đảng và Tổng bộ Việt Minh.",
+        "quân phiệt Nhật Bản bố trí lực lượng quân sự chốt giữ."
+      ],
+      "answer": 0,
+      "source": "paper",
+      "hint": "Tập trung các cơ quan đầu não."
+    },
+    {
+      "type": "mcq",
+      "question": "Nhận xét nào sau đây là đúng khi đánh giá về vai trò của lực lượng chính trị trong Cách mạng tháng Tám năm 1945 ở Việt Nam?",
+      "options": [
+        "Là lực lượng xung kích, hỗ trợ quần chúng nổi dậy giành chính quyền.",
+        "Là lực lượng cơ bản, quyết định thắng lợi của cuộc Tổng khởi nghĩa.",
+        "Chi chỉ có vai trò tuyên truyền, vận động binh lính địch đầu hàng.",
+        "Hoạt động chủ yếu ở vùng rừng núi và căn cứ địa cách mạng."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Vai trò quyết định thắng lợi Tổng khởi nghĩa."
+    },
+    {
+      "type": "mcq",
+      "question": "Nguyên nhân khách quan nào sau đây tạo điều kiện thuận lợi cho thắng lợi của Cách mạng tháng Tám năm 1945 ở Việt Nam?",
+      "options": [
+        "Truyền thống yêu nước nồng nàn, tinh thần đoàn kết của dân tộc Việt Nam.",
+        "Sự lãnh đạo đúng đắn, sáng suốt của Đảng Cộng sản Đông Dương.",
+        "Quá trình chuẩn bị chu đáo về mọi mặt trong suốt 15 năm của Đảng và nhân dân.",
+        "Chiến thắng của quân Đồng minh và Hồng quân Liên Xô đối với chủ nghĩa phát xít."
+      ],
+      "answer": 3,
+      "source": "paper",
+      "hint": "Thắng lợi của quân Đồng minh chống phát xít."
+    },
+    {
+      "type": "mcq",
+      "question": "Ý nghĩa quốc tế quan trọng của Cách mạng tháng Tám năm 1945 ở Việt Nam là",
+      "options": [
+        "mở ra kỉ nguyên mới trong lịch sử dân tộc: kỉ nguyên độc lập, tự do.",
+        "đưa Đảng Cộng sản Đông Dương từ hoạt động bí mật trở thành đảng cầm quyền.",
+        "góp phần làm tan rã hệ thống thuộc địa của chủ nghĩa thực dân trên thế giới.",
+        "chấm dứt vĩnh viễn chế độ quân chủ chuyên chế tồn tại hơn một nghìn năm."
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Góp phần làm tan rã hệ thống thuộc địa."
+    },
+    {
+      "type": "mcq",
+      "question": "Nhận xét nào sau đây là không đúng về cuộc Cách mạng tháng Tám năm 1945 ở Việt Nam?",
+      "options": [
+        "Đây là cuộc cách mạng giải phóng dân tộc điển hình, mang tính nhân dân sâu sắc.",
+        "Đây là cuộc cách mạng diễn ra nhanh, gọn, ít đổ máu bằng phương pháp hòa bình.",
+        "Đây là cuộc cách mạng có sự kết hợp hài hòa giữa khởi nghĩa ở nông thôn và thành thị.",
+        "Đây là cuộc cách mạng đi từ khởi nghĩa từng phần tiến lên tổng khởi nghĩa."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Phương pháp bạo lực cách mạng ít đổ máu."
+    },
+    {
+      "type": "mcq",
+      "question": "Đoạn trích trong bản Tuyên ngôn Độc lập (2-9-1945): \"Nước Việt Nam có quyền hưởng tự do và độc lập, và sự thật đã thành một nước tự do, độc lập\" khẳng định điều gì?",
+      "options": [
+        "Quyền bình đẳng tuyệt đối giữa các giai cấp trong xã hội Việt Nam mới.",
+        "Chủ quyền của dân tộc Việt Nam trên cả phương diện pháp lí và thực tiễn.",
+        "Sự công nhận chính thức của các cường quốc Đồng minh đối với Việt Nam.",
+        "Việt Nam sẵn sàng liên minh quân sự với các nước chống chủ nghĩa thực dân."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Chủ quyền của dân tộc."
+    },
+    {
+      "type": "mcq",
+      "question": "Yếu tố nào dưới đây đóng vai trò quyết định làm cho cuộc Tổng khởi nghĩa tháng Tám năm 1945 ở Việt Nam diễn ra nhanh chóng và ít đổ máu?",
+      "options": [
+        "Quân phiệt Nhật Bản tự nguyện trao trả độc lập cho chính phủ cách mạng.",
+        "Sự kết hợp giữa nghệ thuật chớp thời cơ với đấu tranh chính trị, binh vận khôn khéo.",
+        "Sự chi viện kịp thời về vũ khí và cố vấn quân sự của phe Đồng minh.",
+        "Chính phủ thân Nhật Trần Trọng Kim chủ động giải tán và giao nộp chính quyền."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Nhớ về nghệ thuật chớp thời cơ và kết hợp đấu tranh."
+    },
+    {
+      "type": "mcq",
+      "question": "Bài học kinh nghiệm nào của Cách mạng tháng Tám năm 1945 có ý nghĩa hàng đầu đối với công cuộc xây dựng và phát triển đất nước Việt Nam hiện nay?",
+      "options": [
+        "Kết hợp chặt chẽ giữa đấu tranh chính trị với đấu tranh vũ trang.",
+        "Xây dựng và phát huy sức mạnh của khối đại đoàn kết toàn dân tộc.",
+        "Đi từ khởi nghĩa từng phần lên tổng khởi nghĩa giành thắng lợi.",
+        "Xây dựng căn cứ địa cách mạng vững chắc ở vùng rừng núi hiểm yếu."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Vai trò của khối đại đoàn kết toàn dân tộc."
+    },
+    {
+      "type": "mcq",
+      "question": "Từ bài học nắm bắt thời cơ trong Cách mạng tháng Tám năm 1945, Đảng và Nhà nước Việt Nam vận dụng như thế nào trong thời kì hội nhập quốc tế hiện nay?",
+      "options": [
+        "Chờ đợi sự giúp đỡ từ bên ngoài để giải quyết các khó khăn trong nước.",
+        "Chủ động dự báo tình hình, tận dụng cơ hội bên ngoài kết hợp phát huy nội lực.",
+        "Chỉ tập trung phát triển quan hệ đối ngoại với các lớn trong khu vực.",
+        "Hạn chế mở cửa thị trường để tránh nguy cơ bị phụ thuộc vào nước ngoài."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Chủ động dự báo tình hình và tận dụng cơ hội."
+    },
+    {
+      "type": "mcq",
+      "question": "Điểm khác biệt cơ bản về hình thái phát triển của Cách mạng tháng Tám năm 1945 ở Việt Nam so với Cách mạng tháng Mười Nga năm 1917 là",
+      "options": [
+        "diễn ra đồng thời và kết hợp hài hòa giữa khởi nghĩa ở nông thôn và thành thị.",
+        "bắt đầu từ các trung tâm đô thị lớn rồi tỏa về các vùng nông thôn.",
+        "lấy nông thôn bao vây thành thị, dùng đấu tranh vũ trang là chủ yếu.",
+        "giành chính quyền thông qua con đường đấu tranh nghị trường hòa bình."
+      ],
+      "answer": 0,
+      "source": "paper",
+      "hint": "Nơi diễn ra khởi nghĩa: nông thôn và thành thị."
+    },
+    {
+      "type": "mcq",
+      "question": "[Biết]. Thực dân Pháp mở đầu cuộc chiến tranh xâm lược Việt Nam lần thứ hai vào đêm 22, rạng sáng 23-9-1945 bằng hành động nào sau đây?",
+      "options": [
+        "Gửi tối hậu thư Chính phủ Việt Nam giải tán lực lượng tự vệ.",
+        "Đánh úp trụ sở Ủy ban hành chính Nam Bộ và cơ quan tự vệ Sài Gòn.",
+        "Mở cuộc tiến công quy mô lớn lên căn cứ địa Việt Bắc.",
+        "Cho quân đổ bộ lên thành phố Hải Phòng và thị xã Lạng Sơn."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Hành động mở đầu tái chiếm Nam Bộ của Pháp."
+    },
+    {
+      "type": "mcq",
+      "question": "[Biết]. Ngày 6-3-1946, Chủ tịch Hồ Chí Minh thay mặt Chính phủ Việt Nam Dân chủ Cộng hòa kí với đại diện Chính phủ Pháp văn kiện nào sau đây?",
+      "options": [
+        "Tạm ước Việt - Pháp.",
+        "Hiệp ước Hoa - Pháp.",
+        "Hiệp định Sơ bộ.",
+        "Hiệp định Giơ-ne-vơ."
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Hiệp định sơ bộ 6/3/1946."
+    },
+    {
+      "type": "tf",
+      "question": "Đọc đoạn tư liệu sau đây: \"Đến ngày 15-8-1945, Nhật Bản tuyên bố đầu hàng Đồng minh không điều kiện. Ngay sau khi Nhật tuyên bố đầu hàng Đồng minh, quân Nhật ở Đông Dương rệu rã, Chính phủ thân Nhật Trần Trọng Kim hoang mang. Điều kiện khách quan thuận lợi cho cuộc Tổng khởi nghĩa đã đến.\" (Sách giáo khoa Lịch sử 12, Bộ Kết nối tri thức với cuộc sống, NXB Giáo dục Việt Nam, 2024, tr. 32)",
+      "statements": [
+        {
+          "text": "Ngày 15-8-1945, phát xít Nhật tuyên bố đầu hàng Đồng minh không điều kiện.",
+          "answer": true
+        },
+        {
+          "text": "Sau khi Nhật đầu hàng Đồng minh, quân Nhật ở Đông Dương vẫn giữ vững tinh thần chiến đấu.",
+          "answer": false
+        },
+        {
+          "text": "Sự kiện Nhật đầu hàng Đồng minh đã tạo ra điều kiện khách quan thuận lợi cho Tổng khởi nghĩa ở Việt Nam.",
+          "answer": true
+        },
+        {
+          "text": "Thắng lợi của Cách mạng tháng Tám năm 1945 chủ yếu là kết quả của sự may mắn do Nhật đầu hàng Đồng minh.",
+          "answer": false
+        }
+      ],
+      "source": "paper",
+      "hint": "Sự kiện Nhật đầu hàng Đồng minh 1945."
+    },
+    {
+      "type": "tf",
+      "question": "Đọc đoạn tư liệu sau đây: \"Trong Cách mạng tháng Tám, trước áp lực và hoạt động khôn khéo của lực lượng cách mạng, quân Nhật ở Hà Nội và các địa phương phải án binh bất động, không can thiệp vào tiến trình khởi nghĩa. Nhờ đó, khởi nghĩa diễn ra nhanh chóng và ít đổ máu.\" (Sách giáo khoa Lịch sử 12, bộ Kết nối tri thức với cuộc sống, NXB Giáo dục Việt Nam, 2024, tr. 33)",
+      "statements": [
+        {
+          "text": "[Biết] Trong Cách mạng tháng Tám năm 1945, quân Nhật ở Hà Nội và các địa phương phải án binh bất động.",
+          "answer": true
+        },
+        {
+          "text": "[Hiểu] Quân Nhật không can thiệp vào tiến trình khởi nghĩa chứng tỏ lực lượng cách mạng đã giành được thế chủ động.",
+          "answer": true
+        },
+        {
+          "text": "[Hiểu] Cách mạng tháng Tám diễn ra nhanh chóng, ít đổ máu là do tính chất hòa bình, không sử dụng bạo lực cách mạng.",
+          "answer": false
+        },
+        {
+          "text": "[Vận dụng] Nghệ thuật kết hợp áp lực quần chúng với đấu tranh ngoại giao, binh vận khôn khéo đã hạn chế tối đa tổn thất trong Tổng khởi nghĩa.",
+          "answer": true
+        }
+      ],
+      "source": "paper",
+      "hint": "Nhớ lại diễn biến Cách mạng tháng Tám tại Hà Nội."
+    },
+    {
+      "type": "tf",
+      "question": "Đọc đoạn tư liệu sau đây: \"Chẳng những giai cấp lao động và nhân dân Việt Nam ta có thể tự hào, mà giai cấp lao động và những dân tộc bị áp bức nơi khác cũng có thể tự hào rằng: Lần này là lần đầu tiên trong lịch sử cách mạng của các dân tộc thuộc địa và nửa thuộc địa, một Đảng mới 15 tuổi đã lãnh đạo cách mạng thành công, đã nắm chính quyền toàn quốc.\" (Hồ Chí Minh: Toàn tập, Tập 7, NXB Chính trị quốc gia, 2011, tr. 25)",
+      "statements": [
+        {
+          "text": "[Biết] Tư liệu trên khẳng định vai trò lãnh đạo của Đảng Cộng sản Đông Dương đối với thắng lợi của Cách mạng tháng Tám 1945.",
+          "answer": true
+        },
+        {
+          "text": "[Hiểu] Cách mạng tháng Tám năm 1945 là lần đầu tiên một đảng cộng sản ở nước thuộc địa lãnh đạo cách mạng giành chính quyền toàn quốc.",
+          "answer": true
+        },
+        {
+          "text": "[Hiểu] Thắng lợi của Cách mạng tháng Tám năm 1945 chỉ có ý nghĩa đối với nhân dân lao động Việt Nam.",
+          "answer": false
+        },
+        {
+          "text": "[Vận dụng] Thực tiễn Cách mạng tháng Tám chứng minh đường lối lãnh đạo đúng đắn của Đảng là nhân tố hàng đầu quyết định thắng lợi cách mạng.",
+          "answer": true
+        }
+      ],
+      "source": "paper",
+      "hint": "Ý nghĩa lịch sử của Cách mạng tháng Tám 1945."
+    }
+  ]
+}
