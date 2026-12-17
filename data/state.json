@@ -30,7 +30,7 @@
       "id": "st_mxpuer1q_sj91b",
       "name": "Trần Nữ Gia Anh",
       "class": "11A1",
-      "maxDevices": 6,
+      "maxDevices": 5,
       "devices": [],
       "canCapture": false
     },
@@ -299,7 +299,14 @@
       "name": "Nguyễn Thị Ngọc Thịnh",
       "class": "11A1",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxr9vl3l_rmzel00",
+          "label": "iPhone",
+          "firstSeen": 1797494604460,
+          "lastSeen": 1797494604460
+        }
+      ],
       "canCapture": false
     },
     {
