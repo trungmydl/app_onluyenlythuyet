@@ -896,6 +896,12 @@
           "label": "Điện thoại Android",
           "firstSeen": 1797500406682,
           "lastSeen": 1797500406682
+        },
+        {
+          "id": "dev_win_mxpny6fl_1rlv66x",
+          "label": "Máy tính Windows",
+          "firstSeen": 1797501866388,
+          "lastSeen": 1797501866388
         }
       ],
       "canCapture": true
