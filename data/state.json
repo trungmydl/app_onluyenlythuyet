@@ -365,7 +365,14 @@
       "name": "Tạ Phương Ngọc",
       "class": "12A",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxr1e1dd_a25x6kd",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797480350006,
+          "lastSeen": 1797480350006
+        }
+      ],
       "canCapture": true
     },
     {
