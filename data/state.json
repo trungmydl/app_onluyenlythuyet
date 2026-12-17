@@ -985,7 +985,14 @@
       "name": "Võ Chí Hùng",
       "class": "12B3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxs7ygy2_dlo6kki",
+          "label": "iPhone",
+          "firstSeen": 1797551862219,
+          "lastSeen": 1797551862219
+        }
+      ],
       "canCapture": false
     },
     {
