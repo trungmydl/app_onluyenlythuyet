@@ -480,7 +480,14 @@
       "name": "Phạm Thế Hiển",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxr8asla_a0ez8va",
+          "label": "iPhone",
+          "firstSeen": 1797491954688,
+          "lastSeen": 1797491954688
+        }
+      ],
       "canCapture": false
     },
     {
