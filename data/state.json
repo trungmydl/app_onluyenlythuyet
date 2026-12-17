@@ -1730,21 +1730,6 @@
   ],
   "lessons": [
     {
-      "id": "ls_mxrl6ksp_rqkl",
-      "grade": "khoi_12",
-      "title": "Ôn tập TN HK1-Sử",
-      "subject": "Lịch sử",
-      "icon": "landmark",
-      "color": "amber",
-      "createdBy": "APO",
-      "createdByClass": "12B3",
-      "targetClass": "12B3",
-      "createdAt": 1797513592648,
-      "updatedAt": 1797513592648,
-      "questionCount": 143,
-      "locked": false
-    },
-    {
       "id": "ls_mxrhfzto_pu0s",
       "grade": "khoi_12",
       "title": "LS 12- BẢN HS- ĐỀ CƯƠNG KTCKI 2026 (1)",
