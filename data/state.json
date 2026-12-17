@@ -1121,7 +1121,14 @@
       "name": "Phan Lê Nhã Quyền",
       "class": "12B3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxraw7p7_35wehif",
+          "label": "iPhone",
+          "firstSeen": 1797496313369,
+          "lastSeen": 1797496313369
+        }
+      ],
       "canCapture": true
     },
     {
