@@ -1455,7 +1455,14 @@
       "name": "Nguyễn Trí Tường",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxquqejg_50n03at",
+          "label": "iPhone",
+          "firstSeen": 1797469168410,
+          "lastSeen": 1797469168410
+        }
+      ],
       "canCapture": false
     },
     {
