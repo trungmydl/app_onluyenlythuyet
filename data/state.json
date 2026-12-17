@@ -35,6 +35,14 @@
       "canCapture": false
     },
     {
+      "id": "st_mxr9q25m_iyobi",
+      "name": "APO",
+      "class": "11A1",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
       "id": "st_mxpuer1r_mt7ui",
       "name": "Trần Lâm Hoài Ân",
       "class": "11A1",
