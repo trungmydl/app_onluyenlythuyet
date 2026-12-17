@@ -1048,7 +1048,14 @@
       "name": "Nguyễn Trần Hải My",
       "class": "12B3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_win_mxrp658c_dmq016x",
+          "label": "Máy tính Windows",
+          "firstSeen": 1797520290911,
+          "lastSeen": 1797520290911
+        }
+      ],
       "canCapture": false
     },
     {
