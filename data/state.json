@@ -1247,7 +1247,14 @@
       "name": "Nguyễn Ánh Tuyết",
       "class": "12B3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxs15riq_q51z3av",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797540429071,
+          "lastSeen": 1797540429071
+        }
+      ],
       "canCapture": false
     },
     {
