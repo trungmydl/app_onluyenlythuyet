@@ -1690,6 +1690,21 @@
   ],
   "lessons": [
     {
+      "id": "ls_mxr9fgu9_hn11",
+      "grade": "khoi_12",
+      "title": "ĐC ÔN TẬP CK1 VL12 (26-27)",
+      "subject": "Lịch sử",
+      "icon": "landmark",
+      "color": "amber",
+      "createdBy": "APO",
+      "createdByClass": "12B3",
+      "targetClass": "12B3",
+      "createdAt": 1797493851972,
+      "updatedAt": 1797493851972,
+      "questionCount": 54,
+      "locked": false
+    },
+    {
       "id": "ls_mxr9born_w60u",
       "grade": "khoi_11",
       "title": "HK1",
