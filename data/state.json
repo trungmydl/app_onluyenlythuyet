@@ -796,7 +796,14 @@
       "name": "Phạm Thị Bích Tuyền",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxr7d1bs_64br7ga",
+          "label": "iPhone",
+          "firstSeen": 1797490379689,
+          "lastSeen": 1797490379689
+        }
+      ],
       "canCapture": false
     },
     {
