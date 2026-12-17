@@ -603,7 +603,14 @@
       "name": "Đào Nguyên Phúc",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxr1v02n_s629e1c",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797481140839,
+          "lastSeen": 1797481140839
+        }
+      ],
       "canCapture": true
     },
     {
