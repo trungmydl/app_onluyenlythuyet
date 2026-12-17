@@ -1263,7 +1263,14 @@
       "name": "Nguyễn Mỹ Uyên",
       "class": "12B3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxrkbz6f_j53vqen",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797512165095,
+          "lastSeen": 1797512165095
+        }
+      ],
       "canCapture": false
     },
     {
