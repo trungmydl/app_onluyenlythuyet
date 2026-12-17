@@ -490,7 +490,14 @@
       "name": "Phạm Gia Khang",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxr7b14k_f2di7s2",
+          "label": "iPhone",
+          "firstSeen": 1797490286088,
+          "lastSeen": 1797490286088
+        }
+      ],
       "canCapture": false
     },
     {
