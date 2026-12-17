@@ -513,7 +513,14 @@
       "name": "Lê Anh Khôi",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxr7bgna_5xbpsoh",
+          "label": "iPhone",
+          "firstSeen": 1797490306419,
+          "lastSeen": 1797490306419
+        }
+      ],
       "canCapture": false
     },
     {
@@ -529,14 +536,7 @@
       "name": "Thái Thị Ngọc Linh",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [
-        {
-          "id": "dev_and_mxr7bfqi_yx1l7ba",
-          "label": "Điện thoại Android",
-          "firstSeen": 1797490305417,
-          "lastSeen": 1797490305417
-        }
-      ],
+      "devices": [],
       "canCapture": false
     },
     {
