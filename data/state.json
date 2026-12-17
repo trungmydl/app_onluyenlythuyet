@@ -910,7 +910,14 @@
       "name": "APO",
       "class": "12B3",
       "maxDevices": 4,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_win_mxrkbx3u_4grww3l",
+          "label": "Máy tính Windows",
+          "firstSeen": 1797512239406,
+          "lastSeen": 1797512239406
+        }
+      ],
       "canCapture": true
     },
     {
