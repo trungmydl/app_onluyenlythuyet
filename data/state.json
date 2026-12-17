@@ -387,7 +387,14 @@
       "name": "Võ Quỳnh An",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxr7db9e_na99fsi",
+          "label": "iPhone",
+          "firstSeen": 1797490392480,
+          "lastSeen": 1797490392480
+        }
+      ],
       "canCapture": false
     },
     {
