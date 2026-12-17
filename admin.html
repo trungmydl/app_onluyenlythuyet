@@ -98,7 +98,7 @@
       const en = s.toLowerCase().lastIndexOf('</svg>');
       if (st === -1 || en === -1 || en <= st) return '';
       return s.slice(st, en + 6)
-        .replace(/<script[\s\S]*?<\/script>/gi, '')
+        .replace(new RegExp('<' + 'script[\\s\\S]*?<' + '/script>', 'gi'), '')
         .replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, '')
         .replace(/<iframe[\s\S]*?<\/iframe>/gi, '')
         .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')

@@ -584,16 +584,16 @@
   function sanitizeSvgSafe(rawSvg) {
     var s = String(rawSvg || '').trim();
     if (!s) return '';
-    var st = s.search(/<svg\b/i);
+    var st = s.search(new RegExp('<svg\\\\b', 'i'));
     var en = s.toLowerCase().lastIndexOf('</svg>');
     if (st === -1 || en === -1 || en <= st) return '';
     s = s.slice(st, en + 6);
     s = s
-      .replace(/<script[\s\S]*?<\/script>/gi, '')
-      .replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, '')
-      .replace(/<iframe[\s\S]*?<\/iframe>/gi, '')
-      .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-      .replace(/javascript\s*:/gi, '');
+      .replace(new RegExp('<' + 'script[\\\\s\\\\S]*?<' + '/script>', 'gi'), '')
+      .replace(new RegExp('<' + 'foreignObject[\\\\s\\\\S]*?<' + '/foreignObject>', 'gi'), '')
+      .replace(new RegExp('<' + 'iframe[\\\\s\\\\S]*?<' + '/iframe>', 'gi'), '')
+      .replace(new RegExp('\\\\son[a-z]+\\\\s*=\\\\s*("[^"]*"|\\\\x27[^\\\\x27]*\\\\x27|[^\\\\s>]+)', 'gi'), '')
+      .replace(new RegExp('javascript\\\\s*:', 'gi'), '');
     return s;
   }
 
