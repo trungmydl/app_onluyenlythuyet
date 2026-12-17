@@ -667,7 +667,14 @@
       "name": "Nguyễn Tường Quyên",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxr7bh9x_38hteyp",
+          "label": "iPhone",
+          "firstSeen": 1797490324272,
+          "lastSeen": 1797490324272
+        }
+      ],
       "canCapture": false
     },
     {
