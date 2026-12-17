@@ -1406,7 +1406,14 @@
       "name": "Dương Minh Tú",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxqtkm57_ev73fkq",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797467219894,
+          "lastSeen": 1797467219894
+        }
+      ],
       "canCapture": false
     },
     {
