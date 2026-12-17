@@ -889,7 +889,14 @@
       "name": "Nguyễn Trần Gia Bảo",
       "class": "12B3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxr9ihzs_spn47av",
+          "label": "iPhone",
+          "firstSeen": 1797493993823,
+          "lastSeen": 1797493993823
+        }
+      ],
       "canCapture": false
     },
     {
