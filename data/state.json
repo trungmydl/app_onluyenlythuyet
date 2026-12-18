@@ -404,6 +404,14 @@
       "canCapture": false
     },
     {
+      "id": "st_mxsncj48_l7fr0",
+      "name": "Apo",
+      "class": "11TM",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
       "id": "st_mxqznh2j_12ytx",
       "name": "Tạ Phương Ngọc",
       "class": "12A",
