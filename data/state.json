@@ -454,7 +454,14 @@
       "name": "Đặng ngô kim yến",
       "class": "11TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxsnr8k7_uw0ktnc",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797578399586,
+          "lastSeen": 1797578399586
+        }
+      ],
       "canCapture": false
     },
     {
