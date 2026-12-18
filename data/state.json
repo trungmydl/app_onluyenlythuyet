@@ -1646,7 +1646,14 @@
       "name": "Bùi Trúc Khánh Ngọc",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxsepuby_cwdprm7",
+          "label": "iPhone",
+          "firstSeen": 1797563200885,
+          "lastSeen": 1797563200885
+        }
+      ],
       "canCapture": false
     },
     {
