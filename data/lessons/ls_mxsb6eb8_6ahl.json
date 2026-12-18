@@ -1,0 +1,942 @@
+{
+  "id": "ls_mxsb6eb8_6ahl",
+  "grade": "khoi_12",
+  "title": "De_cuong_CK1_Tin_hoc_12_2026-2027",
+  "subject": "Tin học",
+  "icon": "cpu",
+  "color": "cyan",
+  "createdBy": "Phan Lê Nhã Quyền",
+  "createdByClass": "12B3",
+  "targetClass": "12B3",
+  "createdAt": 1797557254270,
+  "updatedAt": 1797557254270,
+  "questionCount": 53,
+  "locked": false,
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "HTML là viết tắt của cụm từ nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Hypertext Marking Language",
+        "Hypertext Markup Language",
+        "Hypertext Maker Language",
+        "HighText Markup Link"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "HTML là viết tắt của Hypertext Markup Language.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Dòng khai báo ở đầu tệp văn bản có ý nghĩa gì?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Là một phần tử HTML dùng để chứa nội dung trang web.",
+        "Dùng để khai báo tên tác giả của trang web.",
+        "Khai báo kiểu tài liệu HTML5 để trình duyệt xử lí trang theo chế độ tiêu chuẩn.",
+        "Dùng để kết nối với tệp CSS."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Khai báo <!DOCTYPE html> giúp trình duyệt hiểu phiên bản HTML.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Phát biểu nào sau đây là đúng khi nói về phần tử HTML?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Phần tử HTML chỉ bao gồm thẻ bắt đầu và thẻ kết thúc, không bao gồm nội dung.",
+        "Phần tử HTML bao gồm thẻ bắt đầu, nội dung và thẻ kết thúc (đối với thẻ đôi).",
+        "Tất cả các thẻ HTML đều bắt buộc phải có thẻ kết thúc.",
+        "Tên thẻ HTML phân biệt chữ hoa và chữ thường."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Phần tử HTML gồm thẻ mở, nội dung và thẻ đóng.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đoạn mã nào sau đây mô tả đúng cấu trúc cơ bản của một tệp HTML?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "... ...",
+        "... ...",
+        "... ...",
+        "... ... BÀI 8: ĐỊNH DẠNG VĂN BẢN"
+      ],
+      "answer": 3,
+      "source": "paper",
+      "hint": "Cấu trúc cơ bản gồm html, head, body.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Thẻ trong HTML có tác dụng gì?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Tạo một đoạn văn bản mới.",
+        "Ngắt xuống dòng.",
+        "Tạo một đường kẻ ngang.",
+        "In đậm văn bản."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Thẻ <p> dùng để định nghĩa đoạn văn.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Để định dạng kiểu chữ đậm và chữ màu đỏ cho tiêu đề “Lịch sử phát triển của HTML”, em cần viết mã HTML như thế nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Lịch sử phát triển của HTML.",
+        "Lịch sử phát triển của HTML.",
+        "Lịch sử phát triển của HTML.",
+        "Lịch sử phát triển của HTML."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Sử dụng thẻ <strong> hoặc <b> và thuộc tính style.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đoạn mã HTML để hiển thị công thức $H_{2}SO_{4}$ là gì?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "H2SO4",
+        "H2SO4",
+        "H2SO4",
+        "H2SO4 BÀI 9: TẠO DANH SÁCH, BẢNG"
+      ],
+      "answer": 3,
+      "source": "paper",
+      "hint": "Thẻ <sub> dùng cho chỉ số dưới.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong bảng (table), thẻ được dùng để định nghĩa thành phần nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Một ô dữ liệu.",
+        "Một hàng.",
+        "Một ô tiêu đề.",
+        "Tiêu đề của bảng."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Thẻ <tr> định nghĩa một hàng trong bảng.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Thuộc tính colspan trong thẻ hoặc có tác dụng gì?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Gộp nhiều hàng thành một hàng.",
+        "Gộp nhiều cột thành một cột (mở rộng ô sang các cột bên cạnh).",
+        "Thay đổi màu nền của ô.",
+        "Định dạng đường viền của ô."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Colspan mở rộng ô theo chiều ngang (cột).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Sự khác nhau cơ bản giữa thẻ và là gì?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "tạo danh sách đánh số, tạo danh sách dùng kí hiệu đầu dòng.",
+        "tạo danh sách không thứ tự (kí hiệu), tạo danh sách có thứ tự (số/chữ).",
+        "dùng cho danh sách mô tả, dùng cho danh sách liệt kê.",
+        "không cần thẻ bên trong, còn thì cần."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "<ul> là danh sách không thứ tự, <ol> là danh sách có thứ tự.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Thuộc tính nào của thẻ dùng để chứa địa chỉ (URL) của trang đích cần liên kết tới?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "src",
+        "link",
+        "href",
+        "target"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Thuộc tính href xác định đích đến của liên kết.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đường dẫn tuyệt đối khác đường dẫn tương đối ở điểm nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Đường dẫn tuyệt đối luôn ngắn hơn đường dẫn tương đối.",
+        "URL tuyệt đối thường gồm giao thức và tên miền; đường dẫn tương đối được xác định dựa trên URL của tài liệu hiện tại.",
+        "Đường dẫn tuyệt đối chỉ dùng cho hình ảnh, tương đối dùng cho văn bản.",
+        "Đường dẫn tương đối không thể dùng để liên kết các tệp trong cùng một thư mục."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Tuyệt đối chứa đầy đủ URL, tương đối dựa vào vị trí hiện tại.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Để tạo liên kết đến một vị trí cụ thể (ví dụ: phần \"Thông tin\") trong cùng một trang web, ta cần thực hiện các bước nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Dùng thẻ với thuộc tính href chứa tên tệp HTML.",
+        "Đặt thuộc tính id tại vị trí đích và dùng href=\"#id\" tại thẻ liên kết.",
+        "Dùng thẻ để kết nối hai đoạn văn bản.",
+        "Dùng thuộc tính name tại vị trí đích và href=\"name\" tại thẻ liên kết."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Sử dụng thuộc tính id làm điểm neo và href với dấu #.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Giả sử tệp index.html nằm trong thư mục mẹ, tệp bai1.html nằm trong thư mục con tên là baitap. Mã lệnh nào trong index.html để liên kết tới bai1.html là đúng?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Bài 1",
+        "Bài 1",
+        "Bài 1",
+        "Bài 1"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Thư mục con được truy cập bằng đường dẫn tương đối: tên_thư_mục/tên_tệp.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Em cần viết đoạn mã HTML như thế nào để tạo đường liên kết từ hình ảnh tháp Eiffel được lưu trong tệp có đường dẫn images/eiffel.jpg tới trang info.html?",
+      "image": "",
+      "svg": "",
+      "options": [
+        ".",
+        ".",
+        ".",
+        ". BÀI 11: CHÈN TỆP TIN ĐA PHƯƠNG TIỆN VÀ KHUNG NỘI TUYẾN"
+      ],
+      "answer": 3,
+      "source": "paper",
+      "hint": "Lồng thẻ <img> vào trong thẻ <a>.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Thuộc tính alt trong thẻ có vai trò quan trọng gì?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Hiển thị tiêu đề của ảnh khi di chuột qua.",
+        "Cung cấp văn bản thay thế để hiển thị nếu ảnh bị lỗi hoặc không tải được.",
+        "Quy định đường dẫn tới tệp ảnh.",
+        "Căn chỉnh ảnh ra giữa trang."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Văn bản thay thế khi ảnh không hiển thị.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Khi chèn video bằng thẻ , thuộc tính controls có tác dụng gì?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Tự động phát video khi trang web tải xong.",
+        "Hiển thị các nút điều khiển như phát/tạm dừng, âm lượng.",
+        "Lặp lại video liên tục.",
+        "Tắt tiếng của video."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Thuộc tính này cung cấp giao diện điều khiển trình phát video.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Sự khác biệt giữa type=\"radio\" và type=\"checkbox\" trong thẻ là gì?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Radio cho phép chọn nhiều, Checkbox chỉ chọn một.",
+        "Radio dùng để nhập văn bản, Checkbox dùng để chọn.",
+        "Radio chỉ cho phép chọn 1 giá trị trong nhóm, Checkbox cho phép chọn nhiều giá trị.",
+        "Radio là hình vuông, Checkbox là hình tròn."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Radio là chọn một, Checkbox là chọn nhiều.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Thẻ thường được sử dụng kèm với thẻ thông qua thuộc tính for nhằm mục đích gì?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Để trang trí màu sắc cho ô nhập liệu.",
+        "Để khi nháy chuột vào nhãn, con trỏ sẽ tự động đưa vào ô nhập liệu tương ứng.",
+        "Để gửi dữ liệu về máy chủ.",
+        "Để nhóm các phần tử lại với nhau."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Liên kết nhãn với ô nhập liệu để tăng trải nghiệm người dùng.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Để tạo một danh sách thả xuống (drop-down list) cho người dùng chọn \"Lớp\", em dùng cặp thẻ nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "",
+        "...",
+        "...",
+        "..."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Sử dụng thẻ select kết hợp với các thẻ option.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "CSS là viết tắt của cụm từ nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Computer Style Sheets",
+        "Creative Style System",
+        "Cascading Style Sheets",
+        "Colorful Style Sheets"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Cascading Style Sheets là ngôn ngữ định dạng trang web.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Mẫu định dạng nào dưới đây là CSS nội tuyến?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "p {color: green;}",
+        "",
+        "Text",
+        "h1 {color: green;}"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "CSS nội tuyến dùng thuộc tính style trực tiếp trong thẻ HTML.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ưu điểm chính của việc sử dụng CSS (đặc biệt là CSS ngoài) là gì?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Giúp trang web tải nhanh hơn do không có mã lệnh.",
+        "Giúp tách biệt nội dung HTML và phần định dạng, có thể áp dụng một mẫu cho nhiều trang.",
+        "CSS thay thế hoàn toàn cho HTML để tạo trang web.",
+        "CSS giúp bảo mật thông tin trang web tốt hơn."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Tách biệt nội dung và trình bày giúp quản lý trang web hiệu quả.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Để nhúng CSS trực tiếp vào trong phần của tệp HTML (Internal CSS), ta đặt các mã CSS trong cặp thẻ nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "...",
+        "...",
+        "...",
+        "..."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Thẻ style dùng để chứa các quy tắc CSS trong HTML.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đoạn mã CSS: h1, h2, h3 {color: red;} có ý nghĩa gì?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Chỉ định dạng chữ màu đỏ cho thẻ h1.",
+        "Chỉ định dạng màu đỏ cho thẻ h3.",
+        "Định dạng chữ màu đỏ cho đồng thời các thẻ h1, h2 và h3.",
+        "Đoạn mã bị lỗi cú pháp."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Dấu phẩy trong CSS dùng để liệt kê các bộ chọn (selector) cùng áp dụng một quy tắc.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Để liên kết một tệp CSS bên ngoài có tên styles.css vào trang web, câu lệnh nào sau đây là đúng?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "",
+        "",
+        "CSS",
+        "BÀI 14: ĐỊNH DẠNG VĂN BẢN BẰNG CSS"
+      ],
+      "answer": 3,
+      "source": "paper",
+      "hint": "Sử dụng thẻ link để liên kết tệp CSS bên ngoài.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Phương án nào sau đây là đơn vị đo tương đối?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "pt.",
+        "in.",
+        "ex.",
+        "px."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Đơn vị tương đối thay đổi theo kích thước phần tử cha hoặc phông chữ (ví dụ: em, ex, %).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Thuộc tính nào dùng để thiết lập cỡ chữ trong CSS?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "text-size",
+        "font-style",
+        "font-size",
+        "size"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Thuộc tính CSS chuẩn để thay đổi kích thước chữ là font-size.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Khi thiết lập thuộc tính {font-family: Times, \"Times New Roman\", serif;} trình duyệt sẽ xử lý như thế nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Chỉ sử dụng phông Times.",
+        "Sử dụng cả 3 phông chữ cùng lúc.",
+        "Ưu tiên tìm phông Times trước, nếu không có sẽ tìm Times New Roman, cuối cùng là phông serif bất kì.",
+        "Chọn ngẫu nhiên một trong ba phông."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Trình duyệt ưu tiên phông chữ đầu tiên, nếu không có sẽ tìm phông tiếp theo.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Thuộc tính text-decoration: underline; có tác dụng gì?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "In đậm văn bản.",
+        "Gạch chân dưới văn bản.",
+        "Gạch ngang giữa văn bản.",
+        "Tạo bóng cho văn bản."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Giá trị 'underline' của thuộc tính text-decoration tạo đường gạch chân.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Thuộc tính font-weight không nhận giá trị nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "bold.",
+        "800.",
+        "normal.",
+        "italics."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Thuộc tính font-weight dùng để chỉnh độ đậm, 'italics' là giá trị của font-style.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Mẫu CSS nào trực tiếp đặt phông chữ Courier cho mọi phần tử HTML?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "all {font-style: Courier;}",
+        "* {font-family: Courier;}",
+        "body {font-family: Courier;}",
+        "* {font-weight: Courier;} CÂU HỎI ĐÚNG SAI"
+      ],
+      "answer": 3,
+      "source": "paper",
+      "hint": "Sử dụng bộ chọn toàn cục * để áp dụng cho mọi phần tử.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong cấu trúc cây HTML, phần tử nào là phần tử gốc chứa tất cả các phần tử còn lại?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "<body>",
+        "<head>",
+        "<html>",
+        "<title>"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Nhớ về cấu trúc phân cấp của tài liệu HTML.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Thẻ nào được sử dụng để định dạng tiêu đề có mức độ quan trọng cao nhất trong HTML?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "<h6>",
+        "<p>",
+        "<head>",
+        "<h1>"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Các thẻ tiêu đề trong HTML được đánh số từ 1 đến 6.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Để hiển thị công thức hóa học H$_{2}$O (số 2 viết thấp xuống), em sử dụng thẻ nào cho số 2?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "<sup>",
+        "<small>",
+        "<sub>",
+        "<del>"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Thẻ dùng để tạo chỉ số dưới (subscript).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Thẻ nào được sử dụng để tạo danh sách có thứ tự (đánh số 1, 2, 3...)?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "<ul>",
+        "<dl>",
+        "<list>",
+        "<ol>"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Danh sách có thứ tự (Ordered List) viết tắt là gì?",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong bảng HTML, thẻ nào được sử dụng để tạo tiêu đề cho bảng?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "<thead>",
+        "<title>",
+        "<caption>",
+        "<th>"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Thẻ này thường nằm ngay sau thẻ <table>.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Muốn ô đầu tiên của bảng gộp 2 hàng theo chiều dọc, em dùng thuộc tính nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "<td colspan=\"2\">",
+        "<td rowspan=\"2\">",
+        "<tr rowspan=\"2\">",
+        "<td merge=\"2\">"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Thuộc tính gộp hàng (row) là gì?",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Thẻ nào được sử dụng để tạo siêu liên kết trong HTML?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "<link>",
+        "<href>",
+        "<a>",
+        "<connect>"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Thẻ neo (anchor) dùng để tạo liên kết.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đoạn mã nào sau đây dùng để biến một hình ảnh (sun.png) thành một nút liên kết đến trang thong_tin.html?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "<img src=\"sun.png\" href=\"thong_tin.html\">",
+        "<a src=\"sun.png\"><img href=\"thong_tin.html\"></a>",
+        "<a href=\"thong_tin.html\"><img src=\"sun.png\"></a>",
+        "<img src=\"sun.png\"><a>thong_tin.html</a>"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Đặt thẻ <img> bên trong thẻ <a>.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Thẻ HTML nào được dùng để chèn hình ảnh vào trang web?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "<image>",
+        "<picture>",
+        "<img>",
+        "<src>"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Viết tắt của từ Image.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Thẻ nào được sử dụng để tạo một khung nội tuyến (nhúng một trang web khác vào trang hiện tại)?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "<frame>",
+        "<iframe>",
+        "<window>",
+        "<embed>"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Viết tắt của Inline Frame.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Để chèn một video có tên movie.mp4 với chiều rộng 320px và chiều cao 240px, đoạn mã nào sau đây là đúng?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "<video src=\"movie.mp4\" width=\"320\" height=\"240\" controls></video>",
+        "<img src=\"movie.mp4\" width=\"320\" height=\"240\">",
+        "<video href=\"movie.mp4\" style=\"320x240\"></video>",
+        "<iframe src=\"movie.mp4\" size=\"320,240\"></iframe>"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Sử dụng thẻ <video> với thuộc tính src, width, height và controls.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Bạn muốn nhúng trang web CLB.html vào một khung nội tuyến kích thước 600x400 pixel. Mã lệnh nào là chính xác?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "<a href=\"CLB.html\" target=\"iframe\" width=\"600\" height=\"400\"></a>",
+        "<iframe href=\"CLB.html\" width=\"600\" height=\"400\"></iframe>",
+        "<iframe src=\"CLB.html\" width=\"600\" height=\"400\"></iframe>",
+        "<iframe link=\"CLB.html\" style=\"600x400\"></iframe>"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Sử dụng thẻ <iframe> với thuộc tính src.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Thẻ nào dùng để tạo biểu mẫu HTML, chứa các điều khiển nhập liệu để người dùng gửi dữ liệu?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "<input>",
+        "<form>",
+        "<fieldset>",
+        "<textarea>"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Thẻ này có nghĩa là biểu mẫu.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Muốn tạo một ô nhập mật khẩu (các kí tự nhập vào bị che đi), em sử dụng câu lệnh nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "<input type=\"hidden\">",
+        "<input type=\"password\">",
+        "<input type=\"text\" secure=\"true\">",
+        "<textarea type=\"password\">"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Thuộc tính type của thẻ input cho mật khẩu là gì?",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Các mẫu định dạng CSS được áp dụng theo nguyên tắc kế thừa trong mô hình cây HTML. Em hãy xác định đúng hoặc sai cho các phát biểu sau đây:",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Nếu một mẫu CSS áp dụng cho một phần tử HTML bất kì thì nó sẽ được tự động áp dụng cho tất cả các phần tử là con, cháu của phần tử đó trong mô hình cây HTML (trừ các trường hợp ngoại lệ, ví dụ các phần tử với mẫu định dạng riêng).",
+          "answer": true
+        },
+        {
+          "text": "Nếu có nhiều mẫu định dạng được viết cho cùng một bộ chọn thì mẫu viết đầu tiên sẽ được áp dụng.",
+          "answer": false
+        },
+        {
+          "text": "Mức độ ưu tiên của * là cao nhất.",
+          "answer": false
+        },
+        {
+          "text": "Thuộc tính text-decoration không có tính kế thừa. Đ S S Đ",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Nguyên tắc kế thừa CSS: con cháu nhận thuộc tính từ cha mẹ trừ một số thuộc tính đặc biệt.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Có thể chèn hình ảnh trực tiếp vào nội dung trang web bằng thẻ . Em hãy xác định đúng hoặc sai cho các phát biểu sau đây:",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Thẻ là thẻ đôi.",
+          "answer": false
+        },
+        {
+          "text": "Khi chèn hình ảnh vào trang web, ta cần quan tâm tới dung lượng của tệp hình ảnh.",
+          "answer": true
+        },
+        {
+          "text": "Thuộc tính alt của thẻ được sử dụng để cung cấp văn bản thay thế khi việc hiển thị ảnh bị lỗi.",
+          "answer": true
+        },
+        {
+          "text": "Khi chèn ảnh, nên dùng đường dẫn tuyệt đối để tránh trường hợp tệp ảnh lưu trong máy tính bị lỗi. S Đ Đ S",
+          "answer": false
+        }
+      ],
+      "source": "ai",
+      "hint": "Thẻ img là thẻ đơn, không có thẻ đóng.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Siêu văn bản là loại văn bản mà nội dung của nó không chỉ chứa văn bản mà còn có thể chứa nhiều dạng dữ liệu khác như âm thanh, hình ảnh,… và đặc biệt là chứa các siêu liên kết tới siêu văn bản khác. Em hãy xác định đúng hoặc sai cho các phát biểu sau đây:",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Các tệp có phần mở rộng .txt đều là các siêu văn bản.",
+          "answer": false
+        },
+        {
+          "text": "Trong HTML, người ta sử dụng thẻ để tạo siêu liên kết.",
+          "answer": false
+        },
+        {
+          "text": "Có hai loại đường dẫn chính là đường dẫn tuyệt đối và đường dẫn tương đối.",
+          "answer": true
+        },
+        {
+          "text": "Đường dẫn tương đối được xác định dựa trên vị trí tài liệu hiện tại và không cần ghi giao thức hay tên miền. S S Đ Đ",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Siêu văn bản (hypertext) là văn bản chứa liên kết, không phải mọi tệp .txt đều là siêu văn bản.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Để chèn một hình ảnh có tên hanoi.jpg vào trang web với yêu cầu: chiều rộng của ảnh là 300 pixel và khi ảnh bị lỗi không hiển thị được thì hiện dòng chữ \"Thủ đô Hà Nội\". Em hãy xác định đúng hoặc sai cho các phát biểu sau đây:",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "",
+          "answer": true
+        },
+        {
+          "text": "",
+          "answer": true
+        },
+        {
+          "text": "",
+          "answer": false
+        },
+        {
+          "text": "Đ Đ S Đ",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Cấu trúc thẻ img: <img src='hanoi.jpg' width='300' alt='Thủ đô Hà Nội'>.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Để biểu mẫu thân thiện và dễ nhập liệu hơn, HTML cung cấp các thẻ hỗ trợ như  và . Em hãy xác định đúng hoặc sai cho các phát biểu sau đây:",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Thẻ dùng để gắn nhãn mô tả cho các phần tử nhập liệu trong biểu mẫu.",
+          "answer": true
+        },
+        {
+          "text": "Khi giá trị thuộc tính for của thẻ trùng với giá trị id của thẻ , nháy chuột vào nhãn sẽ tự động kích hoạt ô nhập liệu đó.",
+          "answer": true
+        },
+        {
+          "text": "Thẻ được dùng để tạo vùng nhập văn bản nhiều dòng (ví dụ: ghi chú, ý kiến đóng góp).",
+          "answer": true
+        },
+        {
+          "text": "Thẻ là thẻ đơn, tương tự như thẻ . Đ Đ Đ S",
+          "answer": false
+        }
+      ],
+      "source": "ai",
+      "hint": "Nhớ chức năng thẻ label, textarea và cách liên kết label với input qua id.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Các thuộc tính định dạng dòng và đoạn văn bản giúp tăng tính thẩm mỹ và khả năng đọc của nội dung. Em hãy xác định đúng hoặc sai cho các phát biểu sau đây:",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Thuộc tính text-align dùng để căn lề văn bản với các giá trị phổ biến như left, right, center và justify.",
+          "answer": true
+        },
+        {
+          "text": "Thuộc tính line-height dùng để điều chỉnh chiều cao dòng (khoảng cách giữa các dòng văn bản).",
+          "answer": true
+        },
+        {
+          "text": "Thuộc tính text-decoration: none; thường được dùng cho thẻ để bỏ đường gạch chân mặc định của liên kết.",
+          "answer": true
+        },
+        {
+          "text": "Thuộc tính text-indent dùng để quy định khoảng cách giữa các kí tự trong cùng một từ. Đ Đ Đ S",
+          "answer": false
+        }
+      ],
+      "source": "ai",
+      "hint": "Phân biệt text-indent (thụt đầu dòng) và letter-spacing (khoảng cách ký tự).",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Cho đoạn mã phần  của một tệp HTML sau:\n\n\n\n\nh1, h2 { color: navy; }\n\n\nEm hãy xác định đúng hoặc sai cho các phát biểu sau đây:",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Trang web trên sử dụng đồng thời cả CSS ngoài (External CSS) và CSS cục bộ (Internal CSS).",
+          "answer": true
+        },
+        {
+          "text": "Tệp CSS bên ngoài được liên kết vào trang web có tên là giaodien.css.",
+          "answer": true
+        },
+        {
+          "text": "Mẫu định dạng trong thẻ chỉ áp dụng màu chữ navy cho thẻ h2 mà không áp dụng cho thẻ h1.",
+          "answer": false
+        },
+        {
+          "text": "Thuộc tính rel=\"stylesheet\" trong thẻ cho trình duyệt biết tệp được liên kết là một tệp định dạng kiểu dáng. Đ Đ S Đ",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Xem xét thẻ link và thẻ style trong phần head của HTML.",
+      "solution": ""
+    }
+  ]
+}
