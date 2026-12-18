@@ -1412,7 +1412,14 @@
       "name": "Nguyễn Ngọc Quỳnh Anh",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxsex4wj_0tirtgt",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797563541709,
+          "lastSeen": 1797563541709
+        }
+      ],
       "canCapture": false
     },
     {
