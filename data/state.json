@@ -22,6 +22,94 @@
   ],
   "students": [
     {
+      "id": "st_mxt3c5ql_pclo2",
+      "name": "Đoàn Thị Hằng",
+      "class": "10TM",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxt3c5qm_n0y9q",
+      "name": "Võ Thị Tường Ly",
+      "class": "10TM",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxt3c5qn_sewwc",
+      "name": "Phan Trần Ngọc Minh",
+      "class": "10TM",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxt3c5qn_rhzvm",
+      "name": "Nguyễn Thị Thanh Ngân",
+      "class": "10TM",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxt3c5qo_e8vjs",
+      "name": "Trần Kim Ngân",
+      "class": "10TM",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxt3c5qo_ff29u",
+      "name": "Văn Thị Diễm Phúc",
+      "class": "10TM",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxt3c5qp_tybj9",
+      "name": "Nguyễn Thị Thu Thảo",
+      "class": "10TM",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxt3c5qp_kii0p",
+      "name": "Nguyễn Trường Thịnh",
+      "class": "10TM",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxt3c5qq_zuzr7",
+      "name": "Trần Minh Tú",
+      "class": "10TM",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxt3c5qq_c08dm",
+      "name": "Nguyễn Huỳnh Thanh Tuyền",
+      "class": "10TM",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxt3c5qr_gwd8h",
+      "name": "Nguyễn Ngọc Bích Tuyền",
+      "class": "10TM",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
       "id": "st_mxpuer1q_mul27",
       "name": "Nguyễn Minh An",
       "class": "11A1",
