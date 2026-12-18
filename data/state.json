@@ -51,7 +51,7 @@
       "class": "10TM",
       "maxDevices": 2,
       "devices": [],
-      "canCapture": false
+      "canCapture": true
     },
     {
       "id": "st_mxt3c5qo_e8vjs",
