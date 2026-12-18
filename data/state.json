@@ -751,7 +751,14 @@
       "name": "Nguyễn Trần Thu Nhiên",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxseh98v_8hqkxlx",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797562800412,
+          "lastSeen": 1797562800412
+        }
+      ],
       "canCapture": false
     },
     {
