@@ -1614,7 +1614,14 @@
       "name": "Trần Thị Mỹ Linh",
       "class": "12C3",
       "maxDevices": 3,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxsfggym_g29cb64",
+          "label": "iPhone",
+          "firstSeen": 1797564443052,
+          "lastSeen": 1797564443052
+        }
+      ],
       "canCapture": false
     },
     {
