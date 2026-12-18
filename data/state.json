@@ -1177,7 +1177,14 @@
       "name": "Phạm Ngọc Kiều Thu",
       "class": "12B3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxs8mlj0_avmevff",
+          "label": "iPhone",
+          "firstSeen": 1797552978072,
+          "lastSeen": 1797552978072
+        }
+      ],
       "canCapture": false
     },
     {
