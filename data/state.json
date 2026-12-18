@@ -913,6 +913,12 @@
           "label": "Điện thoại Android",
           "firstSeen": 1797512484066,
           "lastSeen": 1797512484066
+        },
+        {
+          "id": "dev_win_mxsb0hp9_7x3r2ke",
+          "label": "Máy tính Windows",
+          "firstSeen": 1797556978117,
+          "lastSeen": 1797556978117
         }
       ],
       "canCapture": true
