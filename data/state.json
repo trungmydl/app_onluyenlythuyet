@@ -1721,7 +1721,14 @@
       "name": "Ngô Thanh Quàng",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxsewb0t_4on07fm",
+          "label": "iPhone",
+          "firstSeen": 1797563502492,
+          "lastSeen": 1797563502492
+        }
+      ],
       "canCapture": false
     },
     {
