@@ -417,7 +417,7 @@
       "class": "11TM",
       "maxDevices": 2,
       "devices": [],
-      "canCapture": false
+      "canCapture": true
     },
     {
       "id": "st_mxsnd74q_ebg8t",
