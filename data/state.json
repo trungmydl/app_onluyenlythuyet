@@ -1806,7 +1806,14 @@
       "name": "Phạm Ngọc Thái Tài",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxsfc0dm_11el9tq",
+          "label": "iPhone",
+          "firstSeen": 1797564234904,
+          "lastSeen": 1797564234904
+        }
+      ],
       "canCapture": false
     },
     {
