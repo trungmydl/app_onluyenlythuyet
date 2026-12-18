@@ -2216,7 +2216,7 @@
     {
       "id": "ls_mxqtq8sa_9x0u",
       "grade": "khoi_12",
-      "title": "Tin hk1",
+      "title": "Ôn tập Đề cương Tin học",
       "subject": "Tin học",
       "icon": "cpu",
       "color": "cyan",
@@ -2224,7 +2224,7 @@
       "createdByClass": "12C3",
       "targetClass": "12C3",
       "createdAt": 1797467480939,
-      "updatedAt": 1797467480939,
+      "updatedAt": 1797563978118,
       "questionCount": 53,
       "locked": false
     }
