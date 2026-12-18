@@ -454,7 +454,14 @@
       "name": "Võ Thị Anh Thư",
       "class": "11TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxso1q1c_1sk0ryh",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797578871045,
+          "lastSeen": 1797578871045
+        }
+      ],
       "canCapture": false
     },
     {
