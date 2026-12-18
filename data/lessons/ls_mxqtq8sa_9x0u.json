@@ -1,7 +1,7 @@
 {
   "id": "ls_mxqtq8sa_9x0u",
   "grade": "khoi_12",
-  "title": "Tin hk1",
+  "title": "Ôn tập Đề cương Tin học",
   "subject": "Tin học",
   "icon": "cpu",
   "color": "cyan",
@@ -9,7 +9,7 @@
   "createdByClass": "12C3",
   "targetClass": "12C3",
   "createdAt": 1797467480939,
-  "updatedAt": 1797467480939,
+  "updatedAt": 1797563978118,
   "questionCount": 53,
   "locked": false,
   "questions": [
@@ -24,7 +24,8 @@
       ],
       "answer": 1,
       "source": "ai",
-      "hint": "Tìm tên viết tắt chuẩn của ngôn ngữ đánh dấu siêu văn bản."
+      "hint": "Tìm tên viết tắt chuẩn của ngôn ngữ đánh dấu siêu văn bản.",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -37,7 +38,8 @@
       ],
       "answer": 2,
       "source": "ai",
-      "hint": "Phần tử gốc bao bọc toàn bộ mã HTML."
+      "hint": "Phần tử gốc bao bọc toàn bộ mã HTML.",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -50,7 +52,8 @@
       ],
       "answer": 2,
       "source": "ai",
-      "hint": "Khai báo phiên bản HTML chuẩn."
+      "hint": "Khai báo phiên bản HTML chuẩn.",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -63,7 +66,8 @@
       ],
       "answer": 1,
       "source": "ai",
-      "hint": "Cấu trúc cơ bản của một phần tử HTML."
+      "hint": "Cấu trúc cơ bản của một phần tử HTML.",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -76,7 +80,8 @@
       ],
       "answer": 0,
       "source": "ai",
-      "hint": "<html> chứa <head> và <body>."
+      "hint": "<html> chứa <head> và <body>.",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -89,7 +94,8 @@
       ],
       "answer": 3,
       "source": "ai",
-      "hint": "Tiêu đề cấp độ 1 là lớn nhất."
+      "hint": "Tiêu đề cấp độ 1 là lớn nhất.",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -102,7 +108,8 @@
       ],
       "answer": 1,
       "source": "ai",
-      "hint": "Thẻ xuống dòng đơn."
+      "hint": "Thẻ xuống dòng đơn.",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -115,7 +122,8 @@
       ],
       "answer": 3,
       "source": "ai",
-      "hint": "Sử dụng style color:red kết hợp thẻ in đậm chuẩn."
+      "hint": "Sử dụng style color:red kết hợp thẻ in đậm chuẩn.",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -128,7 +136,8 @@
       ],
       "answer": 2,
       "source": "ai",
-      "hint": "Thẻ tạo chỉ số dưới trong toán học/hóa học."
+      "hint": "Thẻ tạo chỉ số dưới trong toán học/hóa học.",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -141,7 +150,8 @@
       ],
       "answer": 2,
       "source": "ai",
-      "hint": "Kết hợp thẻ đoạn văn và chỉ số dưới."
+      "hint": "Kết hợp thẻ đoạn văn và chỉ số dưới.",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -154,7 +164,8 @@
       ],
       "answer": 3,
       "source": "ai",
-      "hint": "Ordered list."
+      "hint": "Ordered list.",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -167,7 +178,8 @@
       ],
       "answer": 1,
       "source": "ai",
-      "hint": "Table row."
+      "hint": "Table row.",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -180,7 +192,8 @@
       ],
       "answer": 1,
       "source": "ai",
-      "hint": "Gộp theo chiều ngang."
+      "hint": "Gộp theo chiều ngang.",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -193,7 +206,8 @@
       ],
       "answer": 1,
       "source": "ai",
-      "hint": "Unordered list và Ordered list."
+      "hint": "Unordered list và Ordered list.",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -206,7 +220,8 @@
       ],
       "answer": 2,
       "source": "ai",
-      "hint": "Thẻ chú thích tiêu đề bảng."
+      "hint": "Thẻ chú thích tiêu đề bảng.",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -219,7 +234,8 @@
       ],
       "answer": 1,
       "source": "ai",
-      "hint": "Row span."
+      "hint": "Row span.",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -232,7 +248,8 @@
       ],
       "answer": 2,
       "source": "ai",
-      "hint": "Anchor tag."
+      "hint": "Anchor tag.",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -245,7 +262,8 @@
       ],
       "answer": 2,
       "source": "ai",
-      "hint": "Hypertext reference."
+      "hint": "Hypertext reference.",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -258,7 +276,8 @@
       ],
       "answer": 1,
       "source": "ai",
-      "hint": "Xem xét về giao thức, tên miền và vị trí tệp."
+      "hint": "Xem xét về giao thức, tên miền và vị trí tệp.",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -271,7 +290,8 @@
       ],
       "answer": 1,
       "source": "ai",
-      "hint": "Sử dụng thuộc tính id kết hợp dấu #."
+      "hint": "Sử dụng thuộc tính id kết hợp dấu #.",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -284,7 +304,8 @@
       ],
       "answer": 2,
       "source": "ai",
-      "hint": "Truy cập thư mục con từ thư mục mẹ."
+      "hint": "Truy cập thư mục con từ thư mục mẹ.",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -297,7 +318,8 @@
       ],
       "answer": 2,
       "source": "ai",
-      "hint": "Dùng thẻ a bọc ngoài thẻ img và dùng thuộc tính href"
+      "hint": "Dùng thẻ a bọc ngoài thẻ img và dùng thuộc tính href",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -310,7 +332,8 @@
       ],
       "answer": 2,
       "source": "ai",
-      "hint": "Kết hợp thẻ liên kết và thẻ hình ảnh"
+      "hint": "Kết hợp thẻ liên kết và thẻ hình ảnh",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -323,7 +346,8 @@
       ],
       "answer": 2,
       "source": "ai",
-      "hint": "Thẻ viết tắt của image"
+      "hint": "Thẻ viết tắt của image",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -336,7 +360,8 @@
       ],
       "answer": 1,
       "source": "ai",
-      "hint": "Khung nội tuyến tiếng Anh là inline frame"
+      "hint": "Khung nội tuyến tiếng Anh là inline frame",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -349,7 +374,8 @@
       ],
       "answer": 1,
       "source": "ai",
-      "hint": "Văn bản thay thế khi ảnh lỗi"
+      "hint": "Văn bản thay thế khi ảnh lỗi",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -362,7 +388,8 @@
       ],
       "answer": 1,
       "source": "ai",
-      "hint": "Hiển thị các nút điều khiển"
+      "hint": "Hiển thị các nút điều khiển",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -375,7 +402,8 @@
       ],
       "answer": 0,
       "source": "ai",
-      "hint": "Sử dụng thuộc tính width, height và controls"
+      "hint": "Sử dụng thuộc tính width, height và controls",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -388,7 +416,8 @@
       ],
       "answer": 2,
       "source": "ai",
-      "hint": "Dùng thẻ iframe với src, width, height"
+      "hint": "Dùng thẻ iframe với src, width, height",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -401,7 +430,8 @@
       ],
       "answer": 1,
       "source": "ai",
-      "hint": "Biểu mẫu tiếng Anh là form"
+      "hint": "Biểu mẫu tiếng Anh là form",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -414,7 +444,8 @@
       ],
       "answer": 2,
       "source": "ai",
-      "hint": "Radio chọn một, checkbox chọn nhiều"
+      "hint": "Radio chọn một, checkbox chọn nhiều",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -427,7 +458,8 @@
       ],
       "answer": 1,
       "source": "ai",
-      "hint": "Tăng trải nghiệm khi nháy chuột vào nhãn"
+      "hint": "Tăng trải nghiệm khi nháy chuột vào nhãn",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -440,7 +472,8 @@
       ],
       "answer": 2,
       "source": "ai",
-      "hint": "Thẻ select kết hợp option"
+      "hint": "Thẻ select kết hợp option",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -453,7 +486,8 @@
       ],
       "answer": 1,
       "source": "ai",
-      "hint": "type bằng password"
+      "hint": "type bằng password",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -466,7 +500,8 @@
       ],
       "answer": 2,
       "source": "ai",
-      "hint": "Cascading Style Sheets"
+      "hint": "Cascading Style Sheets",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -479,7 +514,8 @@
       ],
       "answer": 2,
       "source": "ai",
-      "hint": "Dùng thuộc tính style ngay trong thẻ HTML"
+      "hint": "Dùng thuộc tính style ngay trong thẻ HTML",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -492,7 +528,8 @@
       ],
       "answer": 1,
       "source": "ai",
-      "hint": "Tách biệt nội dung và định dạng"
+      "hint": "Tách biệt nội dung và định dạng",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -505,7 +542,8 @@
       ],
       "answer": 2,
       "source": "ai",
-      "hint": "Thẻ style"
+      "hint": "Thẻ style",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -518,7 +556,8 @@
       ],
       "answer": 2,
       "source": "ai",
-      "hint": "Áp dụng chung cho nhiều bộ chọn"
+      "hint": "Áp dụng chung cho nhiều bộ chọn",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -531,7 +570,8 @@
       ],
       "answer": 1,
       "source": "ai",
-      "hint": "Sử dụng thẻ link với rel stylesheet"
+      "hint": "Sử dụng thẻ link với rel stylesheet",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -544,7 +584,8 @@
       ],
       "answer": 2,
       "source": "ai",
-      "hint": "Đơn vị ex, em, % là tương đối"
+      "hint": "Đơn vị ex, em, % là tương đối",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -557,7 +598,8 @@
       ],
       "answer": 2,
       "source": "ai",
-      "hint": "font và size"
+      "hint": "font và size",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -570,7 +612,8 @@
       ],
       "answer": 2,
       "source": "ai",
-      "hint": "Quy tắc ưu tiên phông chữ CSS"
+      "hint": "Quy tắc ưu tiên phông chữ CSS",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -583,7 +626,8 @@
       ],
       "answer": 1,
       "source": "ai",
-      "hint": "Tác dụng trang trí văn bản underline"
+      "hint": "Tác dụng trang trí văn bản underline",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -596,7 +640,8 @@
       ],
       "answer": 3,
       "source": "ai",
-      "hint": "Giá trị độ đậm chữ CSS"
+      "hint": "Giá trị độ đậm chữ CSS",
+      "solution": ""
     },
     {
       "type": "mcq",
@@ -609,7 +654,8 @@
       ],
       "answer": 1,
       "source": "ai",
-      "hint": "Bộ chọn tất cả các phần tử"
+      "hint": "Bộ chọn tất cả các phần tử",
+      "solution": ""
     },
     {
       "type": "tf",
@@ -633,7 +679,8 @@
         }
       ],
       "source": "paper",
-      "hint": "Nguyên tắc kế thừa trong CSS"
+      "hint": "Nguyên tắc kế thừa trong CSS",
+      "solution": ""
     },
     {
       "type": "tf",
@@ -657,7 +704,8 @@
         }
       ],
       "source": "paper",
-      "hint": "Thẻ chèn hình ảnh HTML"
+      "hint": "Thẻ chèn hình ảnh HTML",
+      "solution": ""
     },
     {
       "type": "tf",
@@ -681,7 +729,8 @@
         }
       ],
       "source": "paper",
-      "hint": "Khái niệm siêu văn bản và liên kết"
+      "hint": "Khái niệm siêu văn bản và liên kết",
+      "solution": ""
     },
     {
       "type": "tf",
@@ -705,7 +754,8 @@
         }
       ],
       "source": "paper",
-      "hint": "Cú pháp chèn ảnh trong HTML"
+      "hint": "Cú pháp chèn ảnh trong HTML",
+      "solution": ""
     },
     {
       "type": "tf",
@@ -729,7 +779,8 @@
         }
       ],
       "source": "paper",
-      "hint": "Thẻ biểu mẫu HTML label và textarea"
+      "hint": "Thẻ biểu mẫu HTML label và textarea",
+      "solution": ""
     },
     {
       "type": "tf",
@@ -753,7 +804,8 @@
         }
       ],
       "source": "paper",
-      "hint": "Thuộc tính định dạng văn bản CSS"
+      "hint": "Thuộc tính định dạng văn bản CSS",
+      "solution": ""
     },
     {
       "type": "tf",
@@ -777,7 +829,8 @@
         }
       ],
       "source": "paper",
-      "hint": "Các cách tích hợp CSS vào trang web"
+      "hint": "Các cách tích hợp CSS vào trang web",
+      "solution": ""
     }
   ]
 }
