@@ -420,6 +420,14 @@
       "canCapture": false
     },
     {
+      "id": "st_mxsnd74q_ebg8t",
+      "name": "Hồ Thủy Trúc",
+      "class": "11TM",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
       "id": "st_mxqznh2j_12ytx",
       "name": "Tạ Phương Ngọc",
       "class": "12A",
