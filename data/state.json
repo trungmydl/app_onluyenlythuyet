@@ -450,6 +450,14 @@
       "canCapture": true
     },
     {
+      "id": "st_mxsnzxu9_anom2",
+      "name": "Võ Thị Anh Thư",
+      "class": "11TM",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
       "id": "st_mxsnd74q_ebg8t",
       "name": "Hồ Thủy Trúc",
       "class": "11TM",
