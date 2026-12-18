@@ -2075,21 +2075,6 @@
       "locked": false
     },
     {
-      "id": "ls_mxr96qb8_3d4m",
-      "grade": "khoi_12",
-      "title": "Ôn Trắc nghiệm Sử Hk1",
-      "subject": "Lịch sử",
-      "icon": "landmark",
-      "color": "amber",
-      "createdBy": "APO",
-      "createdByClass": "12B3",
-      "targetClass": "12B3",
-      "createdAt": 1797493444411,
-      "updatedAt": 1797514137086,
-      "questionCount": 143,
-      "locked": false
-    },
-    {
       "id": "ls_mxqtq8sa_9x0u",
       "grade": "khoi_12",
       "title": "Tin hk1",
