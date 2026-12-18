@@ -1687,7 +1687,14 @@
       "name": "Nguyễn Hiếu Nghĩa",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxsfbs9z_tgq7zc4",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797564224397,
+          "lastSeen": 1797564224397
+        }
+      ],
       "canCapture": false
     },
     {
