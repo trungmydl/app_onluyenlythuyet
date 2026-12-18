@@ -2235,6 +2235,21 @@
   ],
   "lessons": [
     {
+      "id": "ls_mxsy5zfg_wrjf",
+      "grade": "khoi_12",
+      "title": "Tiếng anh",
+      "subject": "Tiếng Anh",
+      "icon": "languages",
+      "color": "rose",
+      "createdBy": "Lê Ý Như",
+      "createdByClass": "12TM",
+      "targetClass": "12TM",
+      "createdAt": 1797595866118,
+      "updatedAt": 1797595866118,
+      "questionCount": 51,
+      "locked": false
+    },
+    {
       "id": "ls_mxsnr6vu_oin9",
       "grade": "khoi_11",
       "title": "ĐỀ CƯƠNG ÔN TẬP LỊCH SỬ LỚP 11 HỌC KÌ I - HS (2026-2027)",
