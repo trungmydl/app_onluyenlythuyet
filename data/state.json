@@ -463,7 +463,14 @@
       "name": "Nguyễn Hữu Bình",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxscrqij_t4l6u0s",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797559928689,
+          "lastSeen": 1797559928689
+        }
+      ],
       "canCapture": false
     },
     {
