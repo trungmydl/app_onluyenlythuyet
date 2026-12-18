@@ -1951,6 +1951,21 @@
   ],
   "lessons": [
     {
+      "id": "ls_mxsan0g5_30nd",
+      "grade": "khoi_12",
+      "title": "HỌC KÌ I MÔN ĐỊA LÍ KHỐI 12",
+      "subject": "Địa lí",
+      "icon": "globe",
+      "color": "emerald",
+      "createdBy": "Phan Lê Nhã Quyền",
+      "createdByClass": "12B3",
+      "targetClass": "12B3",
+      "createdAt": 1797556349807,
+      "updatedAt": 1797556349807,
+      "questionCount": 92,
+      "locked": false
+    },
+    {
       "id": "ls_mxrmfriy_qzqg",
       "grade": "khoi_12",
       "title": "Ôn tập Trắc nghiệm Lý Hk1",
