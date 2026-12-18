@@ -893,7 +893,14 @@
       "name": "Bùi Quốc Anh",
       "class": "12B3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxsb2byl_kng88p6",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797557064939,
+          "lastSeen": 1797557064939
+        }
+      ],
       "canCapture": false
     },
     {
