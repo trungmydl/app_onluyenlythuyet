@@ -1470,7 +1470,14 @@
       "name": "Nguyễn Ngọc Mỹ Chi",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxsexhuu_794c5cc",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797563558650,
+          "lastSeen": 1797563558650
+        }
+      ],
       "canCapture": false
     },
     {
