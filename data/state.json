@@ -2017,6 +2017,21 @@
   ],
   "lessons": [
     {
+      "id": "ls_mxsevhwv_rhdi",
+      "grade": "khoi_12",
+      "title": "Đề Cương Công Nghệ hk1",
+      "subject": "Công nghệ",
+      "icon": "wrench",
+      "color": "slate",
+      "createdBy": "Lê Thúy My",
+      "createdByClass": "12C3",
+      "targetClass": "12C3",
+      "createdAt": 1797563464192,
+      "updatedAt": 1797563464192,
+      "questionCount": 48,
+      "locked": false
+    },
+    {
       "id": "ls_mxsee5e7_8bzu",
       "grade": "khoi_12",
       "title": "Ôn tập trắc nghiệm lịch sử",
