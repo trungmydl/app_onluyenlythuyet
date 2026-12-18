@@ -1515,7 +1515,14 @@
       "name": "Nguyễn Ngọc Si Đô",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxsf7wiz_ugax6r9",
+          "label": "iPhone",
+          "firstSeen": 1797564048530,
+          "lastSeen": 1797564048530
+        }
+      ],
       "canCapture": false
     },
     {
