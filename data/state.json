@@ -2168,6 +2168,21 @@
   ],
   "lessons": [
     {
+      "id": "ls_mxsnr6vu_oin9",
+      "grade": "khoi_11",
+      "title": "ĐỀ CƯƠNG ÔN TẬP LỊCH SỬ LỚP 11 HỌC KÌ I - HS (2026-2027)",
+      "subject": "Lịch sử",
+      "icon": "landmark",
+      "color": "amber",
+      "createdBy": "Hồ Thủy Trúc",
+      "createdByClass": "11TM",
+      "targetClass": "11TM",
+      "createdAt": 1797578379809,
+      "updatedAt": 1797578379809,
+      "questionCount": 86,
+      "locked": false
+    },
+    {
       "id": "ls_mxsf92bi_x2lb",
       "grade": "khoi_12",
       "title": "Ôn ĐỀ CƯƠNG Sử Hk1",
