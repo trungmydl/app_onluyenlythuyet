@@ -1500,7 +1500,14 @@
       "name": "Trần Tuấn Du",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxsf573s_vb77jg6",
+          "label": "iPhone",
+          "firstSeen": 1797563917097,
+          "lastSeen": 1797563917097
+        }
+      ],
       "canCapture": false
     },
     {
