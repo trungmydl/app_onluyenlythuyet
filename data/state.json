@@ -1732,6 +1732,12 @@
           "label": "iPhone",
           "firstSeen": 1797423425686,
           "lastSeen": 1797423425686
+        },
+        {
+          "id": "dev_and_mxsey19h_jurgoyh",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797563584783,
+          "lastSeen": 1797563584783
         }
       ],
       "canCapture": false
