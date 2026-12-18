@@ -416,7 +416,14 @@
       "name": "Nguyễn nhật tùng hân",
       "class": "11TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxsnnzm4_w44u1f1",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797578231189,
+          "lastSeen": 1797578231189
+        }
+      ],
       "canCapture": false
     },
     {
