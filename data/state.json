@@ -2079,6 +2079,21 @@
   ],
   "lessons": [
     {
+      "id": "ls_mxsf6yhv_3ps7",
+      "grade": "khoi_12",
+      "title": "Đề cương lịch sử hk1",
+      "subject": "Lịch sử",
+      "icon": "landmark",
+      "color": "amber",
+      "createdBy": "Lê Thúy My",
+      "createdByClass": "12C3",
+      "targetClass": "12C3",
+      "createdAt": 1797563998872,
+      "updatedAt": 1797563998872,
+      "questionCount": 140,
+      "locked": false
+    },
+    {
       "id": "ls_mxsevhwv_rhdi",
       "grade": "khoi_12",
       "title": "Đề Cương Công Nghệ hk1",
