@@ -1970,6 +1970,21 @@
   ],
   "lessons": [
     {
+      "id": "ls_mxsb6eb8_6ahl",
+      "grade": "khoi_12",
+      "title": "De_cuong_CK1_Tin_hoc_12_2026-2027",
+      "subject": "Tin học",
+      "icon": "cpu",
+      "color": "cyan",
+      "createdBy": "Phan Lê Nhã Quyền",
+      "createdByClass": "12B3",
+      "targetClass": "12B3",
+      "createdAt": 1797557254270,
+      "updatedAt": 1797557254270,
+      "questionCount": 53,
+      "locked": false
+    },
+    {
       "id": "ls_mxsb2tly_wj7n",
       "grade": "khoi_12",
       "title": "Ôn tập trắc nghiệm lịch sử",
