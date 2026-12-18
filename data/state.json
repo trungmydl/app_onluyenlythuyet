@@ -1441,7 +1441,14 @@
       "name": "Phạm Văn Bình",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxsevp14_x7f1o1p",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797563474030,
+          "lastSeen": 1797563474030
+        }
+      ],
       "canCapture": false
     },
     {
