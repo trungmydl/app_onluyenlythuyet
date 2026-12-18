@@ -424,7 +424,14 @@
       "name": "Hồ Thủy Trúc",
       "class": "11TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxsnfd8q_nj0kuld",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797577842018,
+          "lastSeen": 1797577842018
+        }
+      ],
       "canCapture": false
     },
     {
