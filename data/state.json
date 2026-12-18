@@ -2086,6 +2086,21 @@
   ],
   "lessons": [
     {
+      "id": "ls_mxsf92bi_x2lb",
+      "grade": "khoi_12",
+      "title": "Ôn ĐỀ CƯƠNG Sử Hk1",
+      "subject": "Lịch sử",
+      "icon": "landmark",
+      "color": "amber",
+      "createdBy": "Nguyễn Thị Yến Nhi",
+      "createdByClass": "12C3",
+      "targetClass": "12C3",
+      "createdAt": 1797564097172,
+      "updatedAt": 1797564097172,
+      "questionCount": 143,
+      "locked": false
+    },
+    {
       "id": "ls_mxsf6yhv_3ps7",
       "grade": "khoi_12",
       "title": "Đề cương lịch sử hk1",
