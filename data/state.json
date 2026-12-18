@@ -412,6 +412,14 @@
       "canCapture": false
     },
     {
+      "id": "st_mxsnnun5_rsveq",
+      "name": "Nguyễn nhật tùng hân",
+      "class": "11TM",
+      "maxDevices": 2,
+      "devices": [],
+      "canCapture": false
+    },
+    {
       "id": "st_mxsncv2s_ay76u",
       "name": "Nguyễn Thị Kim Ngà",
       "class": "11TM",
@@ -432,6 +440,14 @@
           "lastSeen": 1797577842018
         }
       ],
+      "canCapture": false
+    },
+    {
+      "id": "st_mxsnnun5_yst85",
+      "name": "Đặng ngô kim yến",
+      "class": "11TM",
+      "maxDevices": 2,
+      "devices": [],
       "canCapture": false
     },
     {
