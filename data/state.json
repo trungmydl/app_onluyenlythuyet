@@ -743,7 +743,14 @@
       "name": "Nguyễn Bích Nhi",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxsexc7w_r3tglq1",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797563550692,
+          "lastSeen": 1797563550692
+        }
+      ],
       "canCapture": false
     },
     {
