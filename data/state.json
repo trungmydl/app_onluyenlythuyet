@@ -1890,7 +1890,14 @@
       "name": "Phạm Uy Tường",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxsfcl8e_lroeh8t",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797564262748,
+          "lastSeen": 1797564262748
+        }
+      ],
       "canCapture": false
     },
     {
