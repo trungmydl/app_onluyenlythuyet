@@ -2206,7 +2206,14 @@
       "name": "Lê Phan Trung Trực",
       "class": "12TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxrmcoim_6es0i9d",
+          "label": "iPhone",
+          "firstSeen": 1797583007492,
+          "lastSeen": 1797583007492
+        }
+      ],
       "canCapture": false
     },
     {
