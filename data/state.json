@@ -1929,20 +1929,7 @@
       "name": "Nguyễn Hồng Cẩm Vân",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [
-        {
-          "id": "dev_ios_mxsf4qzy_1zwhuoy",
-          "label": "iPhone",
-          "firstSeen": 1797563896337,
-          "lastSeen": 1797563896337
-        },
-        {
-          "id": "dev_ios_mxsfbioh_zspoqqf",
-          "label": "iPhone",
-          "firstSeen": 1797564212051,
-          "lastSeen": 1797564212051
-        }
-      ],
+      "devices": [],
       "canCapture": false
     },
     {
