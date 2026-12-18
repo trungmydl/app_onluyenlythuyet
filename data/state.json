@@ -462,7 +462,14 @@
       "name": "Võ Thị Bích Trâm",
       "class": "11TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxso1b3c_rnt2x7d",
+          "label": "iPhone",
+          "firstSeen": 1797578852440,
+          "lastSeen": 1797578852440
+        }
+      ],
       "canCapture": false
     },
     {
