@@ -621,7 +621,14 @@
       "name": "Phạm Nguyễn Gia Khuyên",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxse98vg_aj5kddn",
+          "label": "iPhone",
+          "firstSeen": 1797562426422,
+          "lastSeen": 1797562426422
+        }
+      ],
       "canCapture": false
     },
     {
