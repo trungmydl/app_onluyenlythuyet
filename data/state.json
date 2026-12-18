@@ -464,7 +464,14 @@
       "name": "Nguyễn Thanh Cao",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxs9ofi6_l4ol8sy",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797554753112,
+          "lastSeen": 1797554753112
+        }
+      ],
       "canCapture": false
     },
     {
