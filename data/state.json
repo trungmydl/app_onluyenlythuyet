@@ -1970,6 +1970,21 @@
   ],
   "lessons": [
     {
+      "id": "ls_mxsb2tly_wj7n",
+      "grade": "khoi_12",
+      "title": "Ôn tập trắc nghiệm lịch sử",
+      "subject": "Lịch sử",
+      "icon": "landmark",
+      "color": "amber",
+      "createdBy": "Phan Lê Nhã Quyền",
+      "createdByClass": "12B3",
+      "targetClass": "12B3",
+      "createdAt": 1797557087468,
+      "updatedAt": 1797557087468,
+      "questionCount": 143,
+      "locked": false
+    },
+    {
       "id": "ls_mxsan0g5_30nd",
       "grade": "khoi_12",
       "title": "HỌC KÌ I MÔN ĐỊA LÍ KHỐI 12",
