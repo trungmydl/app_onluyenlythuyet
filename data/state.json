@@ -1516,7 +1516,14 @@
       "name": "Nguyễn Thị Hòa",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxsex682_naimyq1",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797563560558,
+          "lastSeen": 1797563560558
+        }
+      ],
       "canCapture": false
     },
     {
