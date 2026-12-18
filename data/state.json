@@ -408,7 +408,14 @@
       "name": "Nguyễn Lâm Khả Ái",
       "class": "11TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxsnnumh_kbnjtib",
+          "label": "iPhone",
+          "firstSeen": 1797578718775,
+          "lastSeen": 1797578718775
+        }
+      ],
       "canCapture": false
     },
     {
