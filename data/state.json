@@ -1658,7 +1658,14 @@
       "name": "Nguyễn Thị Trà My",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxsfjkoq_dsx5u4h",
+          "label": "iPhone",
+          "firstSeen": 1797564587952,
+          "lastSeen": 1797564587952
+        }
+      ],
       "canCapture": false
     },
     {
