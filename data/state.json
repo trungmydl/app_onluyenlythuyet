@@ -2003,6 +2003,21 @@
   ],
   "lessons": [
     {
+      "id": "ls_mxsee5e7_8bzu",
+      "grade": "khoi_12",
+      "title": "Ôn tập trắc nghiệm lịch sử",
+      "subject": "Lịch sử",
+      "icon": "landmark",
+      "color": "amber",
+      "createdBy": "Phạm Nguyễn Gia Khuyên",
+      "createdByClass": "12B2",
+      "targetClass": "12B2",
+      "createdAt": 1797562654811,
+      "updatedAt": 1797562654811,
+      "questionCount": 143,
+      "locked": false
+    },
+    {
       "id": "ls_mxsb2tly_wj7n",
       "grade": "khoi_12",
       "title": "Ôn tập trắc nghiệm lịch sử",
