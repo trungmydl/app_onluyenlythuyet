@@ -57,7 +57,14 @@
       "name": "Nguyễn Thị Thanh Ngân",
       "class": "10TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxttzsfo_8qglxtf",
+          "label": "iPhone",
+          "firstSeen": 1797649325407,
+          "lastSeen": 1797649325407
+        }
+      ],
       "canCapture": false
     },
     {
