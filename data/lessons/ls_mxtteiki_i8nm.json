@@ -1,0 +1,1303 @@
+{
+  "id": "ls_mxtteiki_i8nm",
+  "grade": "khoi_10",
+  "title": "Đề cương CK1 K10 đã chỉnh sửa(HS)",
+  "subject": "Tiếng Anh",
+  "icon": "languages",
+  "color": "rose",
+  "createdBy": "Nguyễn Ngọc Bích Tuyền",
+  "createdByClass": "10TM",
+  "targetClass": "10TM",
+  "createdAt": 1797648332306,
+  "updatedAt": 1797648332306,
+  "questionCount": 83,
+  "locked": false,
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "Choose the word whose underlined part is pronounced differently from that of the others: mean<u>i</u>ngful, f<u>i</u>nance, soc<u>i</u>ety, adv<u>i</u>ce",
+      "image": "",
+      "svg": "",
+      "options": [
+        "mean<u>i</u>ngful",
+        "f<u>i</u>nance",
+        "soc<u>i</u>ety",
+        "adv<u>i</u>ce"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Chú ý phát âm của nguyên âm 'i': /ɪ/ hay /aɪ/.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Choose the word whose underlined part is pronounced differently from that of the others: pr<u>e</u>pare, h<u>e</u>lp, d<u>e</u>vice, d<u>e</u>liver",
+      "image": "",
+      "svg": "",
+      "options": [
+        "pr<u>e</u>pare",
+        "h<u>e</u>lp",
+        "d<u>e</u>vice",
+        "d<u>e</u>liver"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Chú ý phát âm của nguyên âm 'e': /e/ hay /ɪ/.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Choose the word whose underlined part is pronounced differently from that of the others: <u>a</u>pply, ch<u>a</u>racter, practical, inter<u>a</u>ct",
+      "image": "",
+      "svg": "",
+      "options": [
+        "<u>a</u>pply",
+        "ch<u>a</u>racter",
+        "practical",
+        "inter<u>a</u>ct"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Chú ý phát âm của nguyên âm 'a': /ə/ hay /æ/.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Choose the word whose underlined part is pronounced differently from that of the others: don<u>a</u>te, dedic<u>a</u>ted, particip<u>a</u>te, <u>a</u>nnounce",
+      "image": "",
+      "svg": "",
+      "options": [
+        "don<u>a</u>te",
+        "dedic<u>a</u>ted",
+        "particip<u>a</u>te",
+        "<u>a</u>nnounce"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Chú ý phát âm của âm 'a': /eɪ/ hay /ə/.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Choose the word whose underlined part is pronounced differently from that of the others: h<u>o</u>peless, devel<u>o</u>p, d<u>o</u>nate, <u>o</u>pen",
+      "image": "",
+      "svg": "",
+      "options": [
+        "h<u>o</u>peless",
+        "devel<u>o</u>p",
+        "d<u>o</u>nate",
+        "<u>o</u>pen"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Chú ý phát âm của nguyên âm 'o': /əʊ/ hay /ə/.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Choose the word whose stress is placed differently from that of the others.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "invention",
+        "computer",
+        "driverless",
+        "important"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Quy tắc trọng âm đối với từ có đuôi -tion và từ có 3 âm tiết.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Choose the word whose stress is placed differently from that of the others.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "emotion",
+        "recognise",
+        "holiday",
+        "family"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Xác định trọng âm rơi vào âm tiết thứ nhất hay thứ hai.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Choose the word whose stress is placed differently from that of the others.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "suitable",
+        "century",
+        "educate",
+        "develop"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Xem xét quy tắc trọng âm của động từ và danh từ 3 âm tiết.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Choose the word whose stress is placed differently from that of the others.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "advantage",
+        "internet",
+        "suitable",
+        "holiday"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Tìm từ có trọng âm rơi vào âm tiết thứ hai.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Choose the word whose stress is placed differently from that of the others.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "internet",
+        "dangerous",
+        "travelling",
+        "collection"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Hầu hết các từ có trọng âm 1, ngoại trừ từ có hậu tố -ion.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Students are encouraged to __________ charity events to support the community.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "take part in",
+        "take care of",
+        "take after",
+        "take over."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Cụm động từ mang nghĩa 'tham gia vào'.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Our school is planning to __________ a fundraising programme next month.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "do",
+        "make",
+        "launch",
+        "create"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Động từ kết hợp với một chương trình/chiến dịch mang nghĩa 'khởi động, phát động'.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Volunteers often hand out leaflets to __________ awareness.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "raise",
+        "talk",
+        "take",
+        "do"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Cụm cố định đi với 'awareness' mang nghĩa 'nâng cao nhận thức'.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "We should __________ attention to people in need in our community.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "give",
+        "take",
+        "pay",
+        "spend"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Cụm từ cố định mang nghĩa 'chú ý tới ai/cái gì'.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Lending a helping hand to your community helps you _____ experience in many fields such as education, social work and health care.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "gain",
+        "deliver",
+        "help",
+        "donate"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Động từ đi với 'experience' có nghĩa là 'tích lũy/thu nhận kinh nghiệm'.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Scientists are trying to __________ a new device that can detect early diseases.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "invent",
+        "discovers",
+        "organise",
+        "communicate"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Động từ nguyên mẫu có nghĩa là 'phát minh, sáng chế'.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "New technology allows people to __________ access to information quickly.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "study",
+        "get",
+        "take",
+        "make"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Cụm từ mang nghĩa 'tiếp cận được thông tin'.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Can you play any __________ instruments? - Yes. I can play the flute and the guitar.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "musical",
+        "enjoyable",
+        "final",
+        "social"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Cụm danh từ chỉ 'nhạc cụ'.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Tien Quan Ca is the national ________ of the Socialist Republic of Vietnam.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "anthem",
+        "instrument",
+        "composer",
+        "singer"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Cụm danh từ chỉ 'quốc ca'.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "After their massive success in 2004 with Megalith, their record company has released this CD hoping for another big _______",
+      "image": "",
+      "svg": "",
+      "options": [
+        "hit",
+        "leap",
+        "step",
+        "win"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Từ chỉ một tác phẩm hoặc bài hát thành công lớn vang dội.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "The local people were really ______ They supported us all the time we stayed there.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "helpless",
+        "helpful",
+        "endless",
+        "excited"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Tính từ chỉ người hay giúp đỡ, nhiệt tình hỗ trợ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "This clean water project will _________ the people in the village.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "benefit",
+        "develop",
+        "give",
+        "deliver"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Động từ mang nghĩa 'mang lại lợi ích cho ai'.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Volunteers become more concerned and aware of the ________ facing the world.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "service",
+        "community",
+        "problems",
+        "possibilities"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Từ chỉ các 'vấn đề' mà thế giới đang phải đối mặt.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "The company _______ to donate fifty trucks to help the flooded area.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "volunteered",
+        "sponsore",
+        "force",
+        "told"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Động từ quá khứ mang nghĩa 'tình nguyện làm gì' (volunteer to V).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Volunteer programs help address environmental threats and support communities affected by natural ____ such as earthquakes and floods",
+      "image": "",
+      "svg": "",
+      "options": [
+        "service",
+        "shortage",
+        "disasters",
+        "opportunity"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Cụm từ chỉ 'thiên tai'.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "We can surf the ____ to search for news, watch films, or download music.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "e-book",
+        "internet",
+        "laptop",
+        "smartphone"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Cụm từ thường gặp 'lướt mạng / lướt internet'.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "A digital camera is a wonderful ___________.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "education",
+        "invention",
+        "laptop",
+        "inventing"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Cần một danh từ mang nghĩa 'phát minh, sáng chế'.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "We are advised to cut down __________ electricity usage to reduce carbon footprint.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "on",
+        "of",
+        "to",
+        "for"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Cụm giới từ 'cut down on' có nghĩa là 'cắt giảm'.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Students are reminded to pick _________ litter that they see on the ground.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "up",
+        "on",
+        "in",
+        "from"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Cụm động từ 'pick up' mang nghĩa 'nhặt lên'.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "In the UK, poor air quality is responsible ___________ some 40,000 deaths each year.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "on",
+        "of",
+        "to",
+        "for"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Cấu trúc 'responsible for something' nghĩa là 'chịu trách nhiệm / là nguyên nhân cho'.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "The band will perform live _______ the school festival this weekend.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "on",
+        "at",
+        "in",
+        "to"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Cụm từ chỉ địa điểm/sự kiện: at the festival.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "She is really interested _______ classical music.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "in",
+        "with",
+        "about",
+        "to"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Cấu trúc tính từ đi với giới từ: interested in.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Many volunteers take part _______ activities to help the elderly.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "on",
+        "to",
+        "in",
+        "at"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Cụm động từ: take part in (tham gia).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Technology has a huge impact _______ our daily lives.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "on",
+        "in",
+        "for",
+        "with"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Cấu trúc: have an impact on something.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "They agreed _______ us some more money.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "lend",
+        "to lend",
+        "lending",
+        "lent"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Cấu trúc động từ: agree + to-V.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "He wanted _______ to France this summer .",
+      "image": "",
+      "svg": "",
+      "options": [
+        "travel",
+        "to travel",
+        "traveling",
+        "traveled"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Cấu trúc động từ: want + to-V.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "He is expecting _______ a trip to Ha Long Bay.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "make",
+        "to make",
+        "making",
+        "made"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Cấu trúc động từ: expect + to-V.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Students stopped _______ noise when the teacher came in.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "make",
+        "to make",
+        "making",
+        "made"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Stop doing sth: dừng hẳn việc đang làm.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Would you mind _______ me a newspaper?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "buy",
+        "to buy",
+        "buying",
+        "bought"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Cấu trúc: Would you mind + V-ing?",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Have you finished ___________these letters?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "to type",
+        "typing",
+        "type",
+        "being typed"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Cấu trúc động từ: finish + V-ing.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "The students completed the homework yesterday.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "The homework was completed by the students yesterday.",
+        "The homework completed by the students yesterday.",
+        "The homework were completed by the students yesterday.",
+        "The students were completing the homework yesterday."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Câu bị động thì quá khứ đơn: was/were + V3/ed.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "The manager sends the letters every week.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "The manager sent the letters every week.",
+        "The letters are sent by the manager every week.",
+        "The letter is sent by the manager every week.",
+        "The letters were sent by the manager every week."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Câu bị động thì hiện tại đơn với danh từ số nhiều: are + V3/ed.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "They will build a new library next year.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "A new library will built by them next year.",
+        "A new library will be build by them next year.",
+        "A new library will be built by them next year.",
+        "A new library is built by them next year."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Câu bị động thì tương lai đơn: will be + V3/ed.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "He can / take part / teach / poor children.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "He can take part teach poor children.",
+        "He can take part to teach poor children.",
+        "He can take part teaching poor children.",
+        "He can take part in teaching poor children."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Cấu trúc: take part in + V-ing.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "They / plan / build / new playground for children.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "They plan build a new playground for children.",
+        "They plan to build a new playground for children.",
+        "They plan building a new playground for children.",
+        "They plan to building a new playground for children."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Cấu trúc: plan + to-V.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "She / decided / join / volunteering programme.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "She decided join a volunteering programme.",
+        "She decided to join a volunteering programme.",
+        "She decided joining a volunteering programme.",
+        "She decided to joining a volunteering programme."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Cấu trúc: decide + to-V.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "The teacher / suggested / organize / charity event.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "The teacher suggested organize a charity event.",
+        "The teacher suggested to organize a charity event.",
+        "The teacher suggested organizing a charity event.",
+        "The teacher suggested to organizing a charity event."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Cấu trúc: suggest + V-ing.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "with similar interests / These activities/ to meet other teenagers/ provide an opportunity/",
+      "image": "",
+      "svg": "",
+      "options": [
+        "These activities provide an opportunity to meet other teenagers with similar interests.",
+        "Provide an opportunity these activities to meet other teenagers with similar interests.",
+        "These activities with similar interests provide an opportunity to meet other teenagers.",
+        "To meet other teenagers these activities provide an opportunity with similar interests."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Sắp xếp theo cấu trúc: S + V + O + to-V.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "a considerable impact on /Volunteering/ the education system itself/ has/",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Volunteering has a considerable impact on the education system itself.",
+        "Has volunteering a considerable impact on the education system itself.",
+        "The education system itself has volunteering a considerable impact on.",
+        "Volunteering a considerable impact on has the education system itself."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Sắp xếp theo cấu trúc: S + has a considerable impact on + O.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Mark the letter A, B, C or D that is CLOSEST in meaning to the underlined word/phrase: The artist quickly became <b><u>popular</u></b> when her debut album gain Top 40 in a short time.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "famous",
+        "useful",
+        "music",
+        "beautiful"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Tìm từ đồng nghĩa với 'popular' (nổi tiếng, được nhiều người biết đến).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Mark the letter A, B, C or D that is CLOSEST in meaning to the underlined word/phrase: The programme aims to <b><u>improve</u></b> the living conditions of local people.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "reduce",
+        "destroy",
+        "enhance",
+        "limit"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Tìm từ đồng nghĩa với 'improve' (cải thiện, nâng cao).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Mark the letter A, B, C or D that is CLOSEST in meaning to the underlined word/phrase: Volunteers also helped to <b><u>set up</u></b> and arrange two retail stalls, selling the products to visitors.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "establish",
+        "understand",
+        "need",
+        "get"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Cụm động từ 'set up' có nghĩa là thiết lập, dựng lên.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Mark the letter A, B, C or D that is CLOSEST in meaning to the underlined word/phrase: The smartphone is one of the most useful modern <b><u>devices</u></b>.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "tools",
+        "clothes",
+        "vehicles",
+        "buildings"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Tìm từ đồng nghĩa với 'devices' (thiết bị, công cụ).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Mark the letter A, B, C or D that is OPPOSITE in meaning to the underlined word/phrase: Many students take part in <b><u>voluntary</u></b> activities to help the community.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "unpaid",
+        "optional",
+        "compulsory",
+        "free"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Tìm từ trái nghĩa với 'voluntary' (tự nguyện).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Mark the letter A, B, C or D that is OPPOSITE in meaning to the underlined word/phrase: The programme helps <b><u>improve</u></b> the living conditions of poor families.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "worsen",
+        "support",
+        "increase",
+        "raise"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Tìm từ trái nghĩa với 'improve' (cải thiện, làm tốt hơn).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Mark the letter A, B, C or D that is OPPOSITE in meaning to the underlined word/phrase: Robots can perform tasks with <b><u>accuracy</u></b>.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "precision",
+        "clarity",
+        "skill",
+        "inaccuracy"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Tìm từ trái nghĩa với 'accuracy' (sự chính xác).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Mark the letter A, B, C or D that is OPPOSITE in meaning to the underlined word/phrase: New technology makes our work <b><u>easier</u></b> and faster.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "harder",
+        "quicker",
+        "lighter",
+        "simpler"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Tìm từ trái nghĩa với 'easier' (dễ dàng hơn).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Mark the letter A, B, C, or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a meaningful exchange: a/ Anna: We have a day off tomorrow. Why don’t we visit the new museum? b/ Anna: And after the museum, we could take a walk around the park. c/ Ben: That’s a good idea. In the morning, shall we have breakfast together at the café near school?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "a-b",
+        "b-c",
+        "c-b",
+        "b-a"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Xác định lời đề nghị đầu tiên, sau đó là sự đồng ý và bổ sung kế hoạch.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Mark the letter A, B, C, or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a meaningful exchange: a/ Mai: That’s a good idea. And how about doing the presentation slides together at my house? b/ Linh: Sure. See you at 3 p.m. at your house. c/ Linh: We need to prepare for the English project. Why don’t we work on it this afternoon?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "a-b",
+        "b-c",
+        "c-b",
+        "b-a"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Tìm câu mở đầu nêu vấn đề cần làm, tiếp theo là lời đồng ý và hẹn giờ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Mark the letter A, B, C, or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a meaningful exchange: a/ Nam: How do you feel about the school charity event this weekend? b/ Lan: I’m really excited! I love helping other people. c/ Nam: Yeah, I’m happy that our class is doing something meaningful.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "a-b",
+        "b-c",
+        "c-b",
+        "b-a"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Bắt đầu bằng câu hỏi cảm nhận, sau đó là câu trả lời và sự đồng tình.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Mark the letter A, B, C, or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a meaningful exchange: a/ Minh: I’m a bit stressed because we have too many assignments this week. b/ Hoa: You look tired today. How do you feel? c/ Hoa: I understand. I feel the same. But I’m happy that we finished the science project.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "a-c",
+        "b-c",
+        "c-b",
+        "b-a"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Bắt đầu bằng câu hỏi thăm sức khỏe, tiếp theo là lời chia sẻ và sự đồng cảm.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Read the passage and choose the best answer for (1): Mr. Brown and some (1) _____________ are on a very dirty beach now. Today they are ready to (2) ___________ the beach a clean and beautiful place again. After listening to Mr. Brown's instructions, they are divided into three groups. Group 1 needs to walk along the beach. Group 2 should check the sand, (3) _____________ group 3 has to check among the rocks. Garbage must be put into plastic bags, and the bags will be collected by Mr. Brown. He will take the bags to the garbage dump. They all are eager to work (4) _____________ to refresh this area.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "voluntary",
+        "volunteers",
+        "volunteering",
+        "volunteer"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Sau 'some' cần một danh từ số nhiều chỉ người.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Read the passage and choose the best answer for (2): Mr. Brown and some (1) _____________ are on a very dirty beach now. Today they are ready to (2) ___________ the beach a clean and beautiful place again. After listening to Mr. Brown's instructions, they are divided into three groups. Group 1 needs to walk along the beach. Group 2 should check the sand, (3) _____________ group 3 has to check among the rocks. Garbage must be put into plastic bags, and the bags will be collected by Mr. Brown. He will take the bags to the garbage dump. They all are eager to work (4) _____________ to refresh this area.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "make",
+        "get",
+        "do",
+        "change"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Cấu trúc 'make + O + N/Adj' có nghĩa là làm cho cái gì trở nên như thế nào.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Air pollution kills an estimated seven million people worldwide every year. WHO data shows that almost all of the global population (99%) breathe air that exceeds WHO guideline limits containing high levels of (1) _______, with low- and middle-income countries suffering from the highest exposures.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "pollutants",
+        "pollute",
+        "pollution",
+        "polluted"
+      ],
+      "answer": 0,
+      "source": "paper",
+      "hint": "Chọn danh từ phù hợp điền vào chỗ trống.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "WHO is supporting countries to address (2) _______ pollution.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "air",
+        "event",
+        "activity",
+        "report"
+      ],
+      "answer": 0,
+      "source": "paper",
+      "hint": "Xác định từ vựng đi kèm với pollution.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "From smog hanging over cities to smoke inside the home, air pollution poses a major threat to health (3) ________ climate.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "and",
+        "so",
+        "but",
+        "although"
+      ],
+      "answer": 0,
+      "source": "paper",
+      "hint": "Chọn liên từ nối hai danh từ cùng loại.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "The combined effects of ambient and household air pollution cause millions of premature deaths every year, largely as a (4) ________ of increased mortality...",
+      "image": "",
+      "svg": "",
+      "options": [
+        "result",
+        "item",
+        "rubbish",
+        "energy"
+      ],
+      "answer": 0,
+      "source": "paper",
+      "hint": "Thành ngữ: as a result of (như một kết quả của).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "According to the passage, what is the most suitable title?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Environmental impacts",
+        "Environmental issues",
+        "Causes and effects of pollution",
+        "Solutions to pollution"
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Đọc toàn bài để nắm ý chính về nguyên nhân và hậu quả.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "What kind of pollution is considered as the cause of the most death and disease?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Soil pollution",
+        "Climate",
+        "Water pollution",
+        "Air pollution"
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Tìm từ khóa về death and disease trong đoạn nói về nước.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "What does the word \"that\" in paragraph 2 refer to?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Air",
+        "Pesticides",
+        "Chemicals",
+        "Oil spills"
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Đại từ quan hệ thay thế cho danh từ đứng ngay trước nó.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "What kind of pollution may oil spills cause?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Water pollution and Soil pollution",
+        "Noise pollution",
+        "Soil pollution",
+        "Air pollution"
+      ],
+      "answer": 0,
+      "source": "paper",
+      "hint": "Xem đoạn nói về tràn dầu (oil spills) ảnh hưởng đến đất và nước.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "According to the agreement of scientists, what is NOT environmental effect caused by pollution?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Global climate change",
+        "Disappearance of the rainforests",
+        "Animal extinction",
+        "Intensity of weather effects"
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Loại trừ các ý được đề cập trong đoạn cuối bài đọc.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "What is the passage mainly about?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "What can we do for Delhi?",
+        "Street children in Delhi",
+        "Street Children Volunteer Programme in Delhi",
+        "Delhi, a big city in India"
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Đọc kĩ câu chủ đề ở các đoạn đầu và cuối bài.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "What does the word “runaways” in paragraph 1 mean?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "children who left home",
+        "children who study abroad",
+        "children who travel for fun",
+        "children who work in factories"
+      ],
+      "answer": 0,
+      "source": "paper",
+      "hint": "Dựa vào ngữ cảnh trẻ em sống trên đường phố Delhi.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Volunteers may do all of the following activities EXCEPT ___________.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "giving informal lessons to children",
+        "taking children to evening classes",
+        "playing games with children",
+        "teaching children good habits"
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Tìm các hoạt động của tình nguyện viên được nhắc đến trong bài.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "The word \"They\" in the last paragraph refers to ___________.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "volunteers",
+        "organizations",
+        "day care centers",
+        "street children"
+      ],
+      "answer": 0,
+      "source": "paper",
+      "hint": "Xác định danh từ chỉ người thực hiện hành động hỗ trợ, chăm sóc ở đoạn cuối.",
+      "solution": ""
+    },
+    {
+      "type": "short",
+      "question": "Sắp xếp các cụm từ sau thành câu hoàn chỉnh:\nteaching poor children /Peter / taking part in/ is still available for",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "Peter is still available for taking part in teaching poor children.",
+      "source": "ai",
+      "hint": "Cấu trúc: S + be + available for + V-ing.",
+      "solution": "Cấu trúc câu khẳng định với tính từ 'available':\nChủ ngữ ($Peter$) + to be ($is\\ still\\ available\\ for$) + cụm danh động từ ($taking\\ part\\ in\\ teaching\\ poor\\ children$).\nCâu hoàn chỉnh: Peter is still available for taking part in teaching poor children."
+    },
+    {
+      "type": "short",
+      "question": "Rewrite the sentence using WHILE: I was doing my English homework. My younger brother suddenly turned on the television.",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "While I was doing my English homework, my younger brother suddenly turned on the television.",
+      "source": "paper",
+      "hint": "Dùng cấu trúc While + Quá khứ tiếp diễn, Quá khứ đơn.",
+      "solution": "While I was doing my English homework, my younger brother suddenly turned on the television."
+    },
+    {
+      "type": "short",
+      "question": "Rewrite the sentence using WHEN: The students were discussing gender equality. The teacher entered the classroom.",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "When the teacher entered the classroom, the students were discussing gender equality.",
+      "source": "paper",
+      "hint": "Dùng cấu trúc Quá khứ tiếp diễn khi When + Quá khứ đơn.",
+      "solution": "When the teacher entered the classroom, the students were discussing gender equality."
+    },
+    {
+      "type": "short",
+      "question": "Rewrite the sentence using WHILE: Lan was riding her bicycle to school. She saw an accident on the street.",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "While Lan was riding her bicycle to school, she saw an accident on the street.",
+      "source": "paper",
+      "hint": "Dùng cấu trúc While + Quá khứ tiếp diễn, Quá khứ đơn.",
+      "solution": "While Lan was riding her bicycle to school, she saw an accident on the street."
+    },
+    {
+      "type": "short",
+      "question": "Rewrite the sentence using WHILE: My father was repairing the computer. My mother was preparing dinner.",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "While my father was repairing the computer, my mother was preparing dinner.",
+      "source": "paper",
+      "hint": "Dùng While cho hai hành động diễn ra song song ở quá khứ tiếp diễn.",
+      "solution": "While my father was repairing the computer, my mother was preparing dinner."
+    },
+    {
+      "type": "short",
+      "question": "Rewrite the sentence using WHEN: We were cleaning up the school playground. It started to rain heavily.",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "When it started to rain heavily, we were cleaning up the school playground.",
+      "source": "paper",
+      "hint": "Hành động đang xảy ra dùng quá khứ tiếp diễn, hành động xen vào dùng quá khứ đơn với When.",
+      "solution": "When it started to rain heavily, we were cleaning up the school playground."
+    },
+    {
+      "type": "short",
+      "question": "Rewrite the sentence using WHEN: They were watching TV. They saw a thief breaking into their house.",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "When they saw a thief breaking into their house, they were watching TV.",
+      "source": "paper",
+      "hint": "Dùng When kết hợp hành động cắt ngang.",
+      "solution": "When they saw a thief breaking into their house, they were watching TV."
+    }
+  ]
+}
