@@ -1655,7 +1655,14 @@
       "name": "Lê Văn An",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxu7idi5_yn9l1c3",
+          "label": "iPhone",
+          "firstSeen": 1797672051478,
+          "lastSeen": 1797672051478
+        }
+      ],
       "canCapture": false
     },
     {
