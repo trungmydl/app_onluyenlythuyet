@@ -2365,6 +2365,21 @@
   ],
   "lessons": [
     {
+      "id": "ls_mxuazzee_ph47",
+      "grade": "khoi_11",
+      "title": "BTX-ĐỀ CƯƠNG ÔN TẬP KIỂM TRA LỊCH SỬ LỚP 11 HỌC KÌ I - HS (2026-2027) - ĐÃ CHECK",
+      "subject": "Lịch sử",
+      "icon": "landmark",
+      "color": "amber",
+      "createdBy": "Trần Nguyễn Anh Khôi",
+      "createdByClass": "11A1",
+      "targetClass": "11A1",
+      "createdAt": 1797677887359,
+      "updatedAt": 1797677887359,
+      "questionCount": 79,
+      "locked": false
+    },
+    {
       "id": "ls_mxtteiki_i8nm",
       "grade": "khoi_10",
       "title": "Tiếng Anh TN HK1",
