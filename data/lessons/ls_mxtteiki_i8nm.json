@@ -1,7 +1,7 @@
 {
   "id": "ls_mxtteiki_i8nm",
   "grade": "khoi_10",
-  "title": "Tiếng Anh",
+  "title": "Tiếng Anh TN HK1",
   "subject": "Tiếng Anh",
   "icon": "languages",
   "color": "rose",
@@ -9,7 +9,7 @@
   "createdByClass": "10TM",
   "targetClass": "10TM",
   "createdAt": 1797648332306,
-  "updatedAt": 1797648487274,
+  "updatedAt": 1797648530458,
   "questionCount": 83,
   "locked": false,
   "questions": [
