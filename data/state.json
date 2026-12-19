@@ -26,7 +26,14 @@
       "name": "Đoàn Thị Hằng",
       "class": "10TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxttyyqw_ei96fgp",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797649299886,
+          "lastSeen": 1797649299886
+        }
+      ],
       "canCapture": false
     },
     {
