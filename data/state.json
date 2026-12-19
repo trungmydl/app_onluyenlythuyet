@@ -58,7 +58,14 @@
       "name": "Trần Kim Ngân",
       "class": "10TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxttswt9_ut5qjfv",
+          "label": "iPhone",
+          "firstSeen": 1797649016557,
+          "lastSeen": 1797649016557
+        }
+      ],
       "canCapture": false
     },
     {
