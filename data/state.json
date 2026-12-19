@@ -106,7 +106,14 @@
       "name": "Nguyễn Ngọc Bích Tuyền",
       "class": "10TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxts299t_ak5ijyz",
+          "label": "iPhone",
+          "firstSeen": 1797646081070,
+          "lastSeen": 1797646081070
+        }
+      ],
       "canCapture": true
     },
     {
