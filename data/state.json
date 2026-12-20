@@ -126,7 +126,14 @@
       "name": "Nguyễn Huỳnh Thanh Tuyền",
       "class": "10TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxv8lti7_j5a4sa6",
+          "label": "iPhone",
+          "firstSeen": 1797734333839,
+          "lastSeen": 1797734333839
+        }
+      ],
       "canCapture": false
     },
     {
