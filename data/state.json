@@ -1914,7 +1914,14 @@
       "name": "Phan Bảo Luân",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxvbt08f_l8shm0v",
+          "label": "iPhone",
+          "firstSeen": 1797739708022,
+          "lastSeen": 1797739708022
+        }
+      ],
       "canCapture": false
     },
     {
