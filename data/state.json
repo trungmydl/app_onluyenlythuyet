@@ -2393,6 +2393,21 @@
   ],
   "lessons": [
     {
+      "id": "ls_mxv9dej3_fwpb",
+      "grade": "khoi_12",
+      "title": "ÔN TẬP MÔN ĐỊA LÍ KHỐI 12",
+      "subject": "Địa lí",
+      "icon": "globe",
+      "color": "emerald",
+      "createdBy": "Phạm Nguyễn Gia Khuyên",
+      "createdByClass": "12B2",
+      "targetClass": "12B2",
+      "createdAt": 1797735620424,
+      "updatedAt": 1797735620424,
+      "questionCount": 92,
+      "locked": false
+    },
+    {
       "id": "ls_mxv9bhe8_vobh",
       "grade": "khoi_12",
       "title": "ĐỀ CƯƠNG SINH 12 CUỐI KÌ 1",
