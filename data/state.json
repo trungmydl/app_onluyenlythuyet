@@ -118,7 +118,14 @@
       "name": "Trần Minh Tú",
       "class": "10TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_web_mxv8lurh_aaqe0nl",
+          "label": "MacBook",
+          "firstSeen": 1797734367432,
+          "lastSeen": 1797734367432
+        }
+      ],
       "canCapture": true
     },
     {
