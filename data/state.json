@@ -103,7 +103,14 @@
       "name": "Nguyễn Trường Thịnh",
       "class": "10TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxv6y5pe_rwzjedk",
+          "label": "iPhone",
+          "firstSeen": 1797731559156,
+          "lastSeen": 1797731559156
+        }
+      ],
       "canCapture": false
     },
     {
