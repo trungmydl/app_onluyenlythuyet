@@ -1,0 +1,1447 @@
+{
+  "id": "ls_mxv98av4_of1a",
+  "grade": "khoi_12",
+  "title": "Ôn tập trắc nghiệm sinh",
+  "subject": "Sinh học",
+  "icon": "leaf",
+  "color": "green",
+  "createdBy": "Phạm Nguyễn Gia Khuyên",
+  "createdByClass": "12B2",
+  "targetClass": "12B2",
+  "createdAt": 1797735382398,
+  "updatedAt": 1797735382398,
+  "questionCount": 90,
+  "locked": false,
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "Ester đơn chức có công thức chung là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "RCOOR'.",
+        "RCOOH.",
+        "(RCOO)₂R'.",
+        "RCOR'."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Nhóm chức ester gồm liên kết giữa gốc acyl và nhóm -OR'.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Phản ứng thủy phân ester trong môi trường kiềm còn được gọi là phản ứng",
+      "image": "",
+      "svg": "",
+      "options": [
+        "ester hóa.",
+        "xà phòng hóa.",
+        "trung hòa.",
+        "trùng ngưng."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Phản ứng thủy phân ester tạo muối của acid béo dùng làm xà phòng.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Chất nào sau đây thuộc loại monosaccharide?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Glucose.",
+        "Saccharose.",
+        "Maltose.",
+        "Cellulose."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Monosaccharide là carbohydrate đơn giản nhất không bị thủy phân.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Dung dịch glucose không có tính chất hoá học nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Phản ứng với Cu(OH)₂.",
+        "Phản ứng với thuốc thử Tollens.",
+        "Phản ứng với nước bromine.",
+        "Phản ứng thuỷ phân."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Monosaccharide không thể bị phân cắt thành đường nhỏ hơn.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Amine là dẫn xuất của",
+      "image": "",
+      "svg": "",
+      "options": [
+        "methane.",
+        "ammonia.",
+        "ethanol.",
+        "acetic acid."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Thay thế nguyên tử H trong phân tử NH3 bằng gốc hydrocarbon.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Loại liên kết được hình thành giữa các amino acid trong peptide gọi là?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Liên kết ion",
+        "Liên kết hydrogen",
+        "Liên kết peptide",
+        "Liên kết cộng hóa trị"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Liên kết -CO-NH- giữa hai đơn vị α-amino acid.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Polymer nào sau đây thuộc loại polymer tổng hợp?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Tinh bột.",
+        "Tơ tằm.",
+        "Polyethylene.",
+        "Cao su thiên nhiên."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Polymer được điều chế bằng phản ứng trùng hợp từ ethylene.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Poly(methyl methacrylate) (PMMA) choánh sáng truyền qua trên 90% nên được sử dụng làm thuỷ tinh hữu cơ. Thực hiện phản ứng trùng hợp monomer nào sau đây thu được PMMA?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "CH₂=C(CH₃)COOCH₃.",
+        "CH₂=CH-COOCH₃",
+        "CH₂=CHC₆H₅",
+        "CH₂=CHCl"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Monomer tương ứng với gốc methacrylate và methyl.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Phát biểu nào sau đây là đúng khi nói về pin Galvani?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Anode là điện cực dương.",
+        "Cathode là điện cực âm.",
+        "Ở điện cực âm xảy ra quá trình oxi hoá.",
+        "Dòng electron di chuyển từ cathode sang anode."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Trong pin Galvani, anode là cực âm, xảy ra sự oxi hoá.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong số các kim loại: Mg, K, Cu, Fe, kim loại nào có tính khử mạnh nhất ở điều kiện chuẩn?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Mg.",
+        "K.",
+        "Cu.",
+        "Fe."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Kim loại kiềm có tính khử mạnh nhất trong dãy hoạt động.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Khi điện phân NaCl nóng chảy (điện cực trơ), ở cathode xảy ra?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Sự khử ion Cl⁻.",
+        "Sự oxi hóa ion Cl⁻.",
+        "Sự oxi hóa ion Na⁺.",
+        "Sự khử ion Na⁺."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Tại cathode cực âm xảy ra quá trình nhận electron của cation.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Tên gọi của ester C₂H₅COOCH₃ là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "ethyl acetate.",
+        "methyl propionate.",
+        "ethyl propionate.",
+        "methyl acetate"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Tên ester = tên gốc hydrocarbon R' + tên gốc acid RCOO.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ester nào sau đây có mùi chuối chín?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Benzyl acetate.",
+        "Isoamyl acetate.",
+        "Ethyl butyrate.",
+        "Ethyl formate."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Este có gốc isoamyl mang mùi chuối chín đặc trưng.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Chất béo là triester của fatty acid với",
+      "image": "",
+      "svg": "",
+      "options": [
+        "ethyl alcohol.",
+        "methyl alcohol.",
+        "glycerol.",
+        "ethylene glycol."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Chất béo là triglyceride của alcohol có 3 nhóm -OH kề nhau.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Carbohydrate nào sau đây thuộc loại disaccharide?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Glucose.",
+        "Fructose.",
+        "Saccharose.",
+        "Cellulose."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Loại đường đôi tạo bởi một gốc glucose và một gốc fructose.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cellulose trinitrate là chất dễ cháy và nổ mạnh, được điều chế từ cellulose và acid nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "HNO₃.",
+        "CH₃COOH.",
+        "HCl.",
+        "H₂SO₄."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Phản ứng ester hóa cellulose với acid vô cơ chứa nitơ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Dung dịch chất nào sau đây làm quỳ tím chuyển sang màu xanh?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Methylamine.",
+        "Glycine.",
+        "Aniline.",
+        "Phenol."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Alkylamine mạch hở có tính base mạnh hơn amoniac.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Hợp chất nào sau đây thuộc loại amino acid?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "CH₃NH₂.",
+        "H₂NCH₂COOH.",
+        "C₂H₅NH₂.",
+        "CH₃COOC₂H₅."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Phân tử chứa đồng thời nhóm amino và nhóm carboxyl.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Tơ nào sau đây thuộc loại tơ bán tổng hợp (tơ nhân tạo)?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Tơ tằm.",
+        "Tơ visco.",
+        "Tơ nylon-6,6.",
+        "Tơ capron."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Tơ có nguồn gốc từ cellulose được chế biến hóa học.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Monomer dùng để điều chế poly(vinyl chloride) (PVC) là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "CH₂=CH₂.",
+        "CH₂=CH-CH=CH₂.",
+        "CH₂=CHCl.",
+        "CH₂=CHCN."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Vinyl chloride có chứa liên kết đôi và một nguyên tử clo.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Vai trò của cầu muối trong pin điện hóa là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Trung hòa điện tích của hai dung dịch.",
+        "Tăng độ dẫn điện của dây dẫn kim loại.",
+        "Ngăn cản dòng electron chạy qua dây dẫn.",
+        "Cung cấp ion kim loại cho các điện cực."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Cầu muối giúp khép kín mạch điện và duy trì cân bằng điện.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong dãy điện hóa của kim loại, cation nào sau đây có tính oxi hóa mạnh nhất?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Na⁺.",
+        "Mg²⁺.",
+        "Cu²⁺.",
+        "Ag⁺."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Cation kim loại đứng sau cùng trong dãy hoạt động hóa học.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Sản phẩm thu được tại anode khi điện phân dung dịch CuSO₄ (điện cực trơ) là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Cu.",
+        "O₂.",
+        "H₂.",
+        "S."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Nước bị oxi hóa tại cực dương giải phóng khí.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ester CH₃COOC₂H₅ có tên gọi là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "ethyl acetate.",
+        "methyl acetate.",
+        "ethyl formate.",
+        "methyl propionate."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Gốc C2H5 gắn với nhóm CH3COO.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ester benzyl acetate có mùi thơm của hoa nhài. Công thức của benzyl acetate là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "CH₃COOC₆H₅.",
+        "CH₃COOCH₂C₆H₅.",
+        "C₆H₅COOCH₃.",
+        "HCOOC₆H₅."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Gốc benzyl có công thức là -CH2C6H5.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Palmitic acid là một acid béo no thường gặp trong chất béo. Công thức phân tử của palmitic acid là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "C₁₇H₃₅COOH.",
+        "C₁₇H₃₃COOH.",
+        "C₁₅H₃₁COOH.",
+        "C₁₇H₃₁COOH."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Acid béo no có 16 nguyên tử carbon.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Tinh bột thuộc loại carbohydrate nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Monosaccharide.",
+        "Disaccharide.",
+        "Polysaccharide.",
+        "Oligosaccharide."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Gồm nhiều mắt xích alpha-glucose liên kết nhau.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Thủy phân hoàn toàn Saccharose trong môi trường acid, thu được sản phẩm gồm",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Glucose và Galactose.",
+        "Glucose và Fructose.",
+        "Hai phân tử Glucose.",
+        "Hai phân tử Fructose."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Gồm một gốc alpha-glucose và một gốc beta-fructose.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ở điều kiện thường, chất nào sau đây là chất khí, mùi khai, tan nhiều trong nước?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Aniline.",
+        "Glycine.",
+        "Methylamine.",
+        "Phenol."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Amine thể khí có tính base tương tự ammonia.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Glycine là amino acid đơn giản nhất. Công thức cấu tạo của Glycine là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "H₂NCH₂COOH.",
+        "CH₃CH(NH₂)COOH.",
+        "H₂NCH₂CH₂COOH.",
+        "C₆H₅NH₂."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Amino acid có 2 nguyên tử carbon.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Tơ nào sau đây thuộc loại tơ thiên nhiên?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Tơ tằm.",
+        "Tơ visco.",
+        "Tơ nitron.",
+        "Tơ nylon-6."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Sợi protein tự nhiên do tằm nhả ra.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trùng hợp monomer nào sau đây thu được Polyethylene (PE)?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "CH₂=CHCl.",
+        "CH₂=CH₂.",
+        "CF₂=CF₂.",
+        "CH₂=CH-CH=CH₂."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Monomer là hydrocarbon đơn giản nhất có nối đôi.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong pin điện hóa, quá trình xảy ra tại điện cực âm (anode) là quá trình gì?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Quá trình khử.",
+        "Quá trình oxi hóa.",
+        "Quá trình trung hòa.",
+        "Quá trình thủy phân."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Nhớ lại định nghĩa anode trong pin điện hóa.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cho các cặp oxi hóa - khử sau: Mg²⁺/Mg; Fe²⁺/Fe; Cu²⁺/Cu; Ag⁺/Ag. Kim loại nào có tính khử yếu nhất?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Mg.",
+        "Fe.",
+        "Cu.",
+        "Ag."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Dãy hoạt động hóa học của kim loại.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Khi điện phân dung dịch CuSO₄ với anode bằng đồng (Cu), khối lượng anode thay đổi như thế nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Tăng lên.",
+        "Giảm đi.",
+        "Không đổi.",
+        "Tăng rồi giảm."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Hiện tượng tinh luyện đồng khi điện phân.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Tên gọi của ester HCOOC₂H₅ là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "ethyl formate.",
+        "methyl acetate.",
+        "ethyl acetate.",
+        "methyl formate."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Tên gọi ester = Tên gốc hydrocarbon + Tên gốc acid (-ate).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Thủy phân ester nào sau đây trong dung dịch NaOH thu được sodium acetate (CH₃COONa) và aldehyde (CH₃CHO)?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Ethyl acetate.",
+        "Vinyl acetate.",
+        "Methyl acetate.",
+        "Phenyl acetate."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Ester thủy phân ra aldehyde phải có cấu tạo gốc R-CH=CH-O-.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Stearic acid là acid béo no, rắn ở nhiệt độ thường. Công thức của stearic acid là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "C₁₇H₃₅COOH.",
+        "C₁₇H₃₃COOH.",
+        "C₁₅H₃₁COOH.",
+        "C₁₇H₃₁COOH."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Công thức acid béo no stearic acid.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Carbohydrate nào sau đây là thành phần chính của màng tế bào thực vật, tạo nên bộ khung của cây cối?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Tinh bột.",
+        "Glycogen.",
+        "Cellulose.",
+        "Saccharose."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Polysaccharide cấu tạo nên màng tế bào thực vật.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Hydrogen hóa hoàn toàn Glucose (xúc tác Ni, t°) thu được hợp chất hữu cơ đa chức nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Sobitol.",
+        "Fructose.",
+        "Gluconic acid.",
+        "Saccharose."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Khử nhóm carbonyl của glucose thành polyalcohol.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Dung dịch lòng trắng trứng (albumin) phản ứng với Cu(OH)₂ tạo ra dung dịch có màu đặc trưng là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "màu xanh lam.",
+        "màu tím.",
+        "màu vàng.",
+        "màu đỏ gạch."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Phản ứng màu biuret của peptide và protein.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Tên gọi của amino acid HOOC-CH(NH₂)-CH₂-CH₂-COOH là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Lysine.",
+        "Valine.",
+        "Glutamic acid.",
+        "Alanine."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Amino acid có 2 nhóm -COOH và 1 nhóm -NH2.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trùng hợp monomer nào sau đây thu được cao su thiên nhiên (polyisoprene)?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "CH₂=CH-CH=CH₂.",
+        "CH₂=C(CH₃)-CH=CH₂.",
+        "CH₂=CHCl.",
+        "CH₂=CH-CN."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Nhớ công thức của isoprene (2-methylbuta-1,3-diene).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Tơ Nitron (hay Olon) dai, bền với nhiệt và giữ nhiệt tốt, được dùng để dệt vải may quần áo ấm. Monomer tương ứng để điều chế tơ Nitron là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "CH₂=CH-CN.",
+        "CH₂=CH-COOH.",
+        "CH₂=CH-Cl.",
+        "H₂N-[CH₂]₆-COOH."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Tơ nitron được trùng hợp từ acrylonitrile.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Để bảo vệ vỏ tàu biển làm bằng thép (hợp kim của sắt), người ta thường gắn vào vỏ tàu (phần ngâm dưới nước) các tấm kim loại",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Cu (đồng).",
+        "Zn (kẽm).",
+        "Ag (bạc).",
+        "Pb (chì)."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Phương pháp bảo vệ cathode bằng kim loại hoạt động hơn.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Kim loại Al có thể điều chế được bằng phương pháp nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Điện phân dung dịch AlCl₃.",
+        "Điện phân nóng chảy Al₂O₃.",
+        "Nhiệt luyện Al₂O₃ bằng CO.",
+        "Thủy luyện dùng Zn đẩy Al."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Nhôm là kim loại mạnh, điều chế bằng phương pháp điện phân nóng chảy.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong pin điện hóa Zn-Cu, phản ứng nào xảy ra ở cực dương (cathode)?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Zn → Zn²⁺ + 2e.",
+        "Cu → Cu²⁺ + 2e.",
+        "Cu²⁺ + 2e → Cu.",
+        "Zn²⁺ + 2e → Zn."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Cực dương trong pin điện hóa là cathode xảy ra quá trình khử.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Phản ứng nào sau đây chứng minh Glucose có tính chất của polyalcohol (nhiều nhóm -OH kề nhau)?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Phản ứng tráng bạc.",
+        "Phản ứng lên men.",
+        "Phản ứng với Cu(OH)₂ ở điều kiện thường tạo dung dịch xanh lam.",
+        "Phản ứng với nước Bromine."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Polyol phản ứng với Cu(OH)2 ở điều kiện thường tạo phức xanh lam.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "So sánh nhiệt độ sôi của các chất sau: acetic acid (1), ethyl alcohol (2), ethyl acetate (3). Thứ tự sắp xếp nhiệt độ sôi giảm dần là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "(1) > (2) > (3).",
+        "(1) > (3) > (2).",
+        "(2) > (3) > (1).",
+        "(3) > (2) > (1)."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Dựa vào liên kết hydrogen và khối lượng mol để so sánh nhiệt độ sôi.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Omega-3 và Omega-6 là các acid béo không no thiết yếu cho cơ thể. Linoleic acid là một Omega-6 có công thức phân tử là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "C₁₇H₃₅COOH.",
+        "C₁₇H₃₁COOH.",
+        "C₁₇H₃₃COOH.",
+        "C₁₅H₃₁COOH."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Linoleic acid có 2 liên kết đôi trong gốc hydrocarbon.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong hạt gạo, loại carbohydrate nào chiếm tỉ lệ cao nhất (khoảng 80%) và có cấu trúc mạch phân nhánh?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Amylose.",
+        "Cellulose.",
+        "Amylopectin.",
+        "Saccharose."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Thành phần chính của tinh bột gồm amylose và amylopectin (mạch phân nhánh).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Dung dịch chất nào sau đây hòa tan được Cu(OH)₂ tạo thành dung dịch màu xanh lam, nhưng KHÔNG tham gia phản ứng tráng bạc?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Glucose.",
+        "Fructose.",
+        "Saccharose.",
+        "Acetaldehyde."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Disaccharide không có nhóm aldehyde tự do nhưng có nhiều nhóm OH kề nhau.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Để rửa sạch chai lọ đựng Aniline, người ta nên dùng dung dịch nào sau đây để tráng trước khi rửa lại bằng nước?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Dung dịch NaOH.",
+        "Dung dịch HCl.",
+        "Dung dịch NaCl.",
+        "Dung dịch NH₃."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Aniline có tính base yếu, tan trong acid tạo muối.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Dung dịch của amino acid nào sau đây làm quỳ tím chuyển sang màu xanh?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Glycine.",
+        "Valine.",
+        "Glutamic acid.",
+        "Lysine."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Amino acid có số nhóm -NH2 lớn hơn số nhóm -COOH làm quỳ tím hóa xanh.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Tơ Nylon-6,6 được điều chế bằng phản ứng trùng ngưng giữa adipic acid và chất nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Hexamethylenediamine.",
+        "Ethylene glycol.",
+        "Caprolactam.",
+        "Glycerol."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Tơ nylon-6,6 tổng hợp từ adipic acid và amine có 6 carbon.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Polymer nào sau đây được dùng để tráng lên chảo chống dính (Teflon)?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Poly(vinyl chloride).",
+        "Polyethylene.",
+        "Poly(tetrafluoroethylene).",
+        "Poly(methyl methacrylate)."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Teflon là polymer của tetrafluoroethylene.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cho pin điện hóa Mg-Zn. Kí hiệu của pin điện hóa này là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Mg²⁺ | Mg || Zn²⁺ | Zn.",
+        "Mg | Mg²⁺ || Zn²⁺ | Zn.",
+        "Zn | Zn²⁺ || Mg²⁺ | Mg.",
+        "Mg | Mg²⁺ || Zn | Zn²⁺."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Mg có tính khử mạnh hơn Zn, đứng bên trái trong sơ đồ pin.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Để chống ăn mòn đường ống dẫn dầu bằng thép chôn dưới đất, người ta nối đường ống với một khối kim loại nào sau đây (phương pháp điện hóa)?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Cu (Đồng).",
+        "Ag (Bạc).",
+        "Pb (Chì).",
+        "Mg (Magnesium)."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Dùng kim loại mạnh hơn sắt để làm anode hy sinh bảo vệ ống thép.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong công nghiệp sản xuất nhôm (Al) bằng phương pháp điện phân nóng chảy Al₂O₃, người ta hòa tan Al₂O₃ vào Cryolite (Na₃AlF₆) nhằm mục đích chính là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Tăng nhiệt độ nóng chảy của hỗn hợp.",
+        "Giảm nhiệt độ nóng chảy của hỗn hợp, tiết kiệm năng lượng.",
+        "Làm tăng tính dẫn điện của Al.",
+        "Ngăn cản Al bị oxi hóa bởi khí Cl₂."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Cryolite giúp hạ nhiệt độ nóng chảy và tăng dẫn điện.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Vinyl acetate là nguyên liệu để sản xuất keo dán, sơn tường. Công thức của vinyl acetate là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "CH₃COOCH=CH₂.",
+        "CH₂=CHCOOCH₃.",
+        "CH₃COOC₂H₅.",
+        "HCOOCH=CH."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Vinyl acetate gồm gốc acetate và gốc vinyl (-CH=CH2).",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Xét các phát biểu về glucose và fructose:",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Glucose và fructose là đồng phân cấu tạo của nhau.",
+          "answer": true
+        },
+        {
+          "text": "Glucose và fructose là carbohydrate thuộc nhóm monosaccharide.",
+          "answer": true
+        },
+        {
+          "text": "Có thể phân biệt glucose và fructose bằng thuốc thử Tollens.",
+          "answer": false
+        },
+        {
+          "text": "Glucose và fructose đều thuộc loại hợp chất polyhydroxy carbonyl.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Cả hai đều tham gia phản ứng tráng bạc trong môi trường kiềm.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Xét tính chất điện di của amino acid:",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Trong dung dịch, dạng tồn tại chủ yếu của amino acid phụ thuộc vào pH của dung dịch và bản chất của amino acid.",
+          "answer": true
+        },
+        {
+          "text": "Ở pH thấp, amino acid tồn tại chủ yếu ở dạng anion (tích điện âm), di chuyển về điện cực dương trong điện trường.",
+          "answer": false
+        },
+        {
+          "text": "Ở pH cao, amino acid tồn tại chủ yếu ở dạng cation (tích điện dương), di chuyển về điện cực âm trong điện trường.",
+          "answer": false
+        },
+        {
+          "text": "Tính điện di của amino acid là khả năng di chuyển khác nhau trong điện trường tùy thuộc vào pH của môi trường.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "pH thấp môi trường acid nhận H+ thành cation (+), pH cao mất H+ thành anion (-).",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Cho các phát biểu sau về triolein (C₁₇H₃₃COO)₃C₃H₅:",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Triolein là chất béo lỏng ở điều kiện thường.",
+          "answer": true
+        },
+        {
+          "text": "Triolein có phản ứng cộng hydrogen (xúc tác Ni, t°) tạo thành tristearin.",
+          "answer": true
+        },
+        {
+          "text": "Triolein tham gia phản ứng xà phòng hóa với dung dịch NaOH đun nóng.",
+          "answer": true
+        },
+        {
+          "text": "Triolein không làm mất màu nước bromine.",
+          "answer": false
+        }
+      ],
+      "source": "ai",
+      "hint": "Gốc oleic không no chứa liên kết đôi C=C.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Xét các phát biểu về tinh bột và cellulose:",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Tinh bột và cellulose đều là polysaccharide có công thức chung (C₆H₁₀O₅)n.",
+          "answer": true
+        },
+        {
+          "text": "Tinh bột và cellulose là đồng phân cấu tạo của nhau.",
+          "answer": false
+        },
+        {
+          "text": "Thủy phân hoàn toàn tinh bột hoặc cellulose đều thu được glucose.",
+          "answer": true
+        },
+        {
+          "text": "Tinh bột tạo phức màu xanh tím với iodine, còn cellulose thì không.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Hệ số polymer hóa n ở hai chất khác nhau.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Xét các phát biểu về Aniline (C₆H₅NH₂):",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Aniline là chất lỏng, ít tan trong nước lạnh.",
+          "answer": true
+        },
+        {
+          "text": "Dung dịch aniline làm quỳ tím chuyển sang màu xanh.",
+          "answer": false
+        },
+        {
+          "text": "Aniline tác dụng với nước bromine tạo thành kết tủa trắng.",
+          "answer": true
+        },
+        {
+          "text": "Aniline có tính base yếu hơn ammonia.",
+          "answer": false
+        }
+      ],
+      "source": "ai",
+      "hint": "Tính chất vật lý và hóa học của amine.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Tiến hành điện phân dung dịch NaCl bão hòa (có màng ngăn xốp, điện cực trơ):",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Tại cathode (cực âm) xảy ra quá trình khử ion Na⁺ thành kim loại Na.",
+          "answer": false
+        },
+        {
+          "text": "Tại anode (cực dương) xảy ra quá trình oxi hóa ion Cl⁻ thành khí Cl₂.",
+          "answer": true
+        },
+        {
+          "text": "Dung dịch sau điện phân có chứa NaOH.",
+          "answer": true
+        },
+        {
+          "text": "Khí thu được ở cathode là khí O₂.",
+          "answer": false
+        }
+      ],
+      "source": "ai",
+      "hint": "Sự điện phân dung dịch NaCl có màng ngăn.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Cho các phát biểu về ứng dụng và tính chất của Polymer:",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Poly(methyl methacrylate) được dùng làm thủy tinh hữu cơ (Plexiglas) do độ trong suốt cao.",
+          "answer": true
+        },
+        {
+          "text": "Tơ Nylon-6,6 được điều chế bằng phản ứng trùng hợp.",
+          "answer": false
+        },
+        {
+          "text": "Cao su lưu hóa có cấu trúc mạng lưới không gian nên đàn hồi và bền nhiệt hơn cao su thường.",
+          "answer": true
+        },
+        {
+          "text": "Tơ lapsan thuộc loại tơ polyamide.",
+          "answer": false
+        }
+      ],
+      "source": "ai",
+      "hint": "Xem lại phương pháp tổng hợp nylon-6,6 và cấu trúc tơ lapsan.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Tiến hành thí nghiệm điện phân dung dịch CuSO₄ với anode bằng đồng (Cu) và cathode bằng than chì:",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Màu xanh của dung dịch nhạt dần theo thời gian điện phân.",
+          "answer": false
+        },
+        {
+          "text": "Khối lượng anode giảm dần do Cu bị oxi hóa tan vào dung dịch.",
+          "answer": true
+        },
+        {
+          "text": "Tại cathode có kim loại màu đỏ (Cu) bám vào.",
+          "answer": true
+        },
+        {
+          "text": "Nồng độ ion Cu²⁺ trong dung dịch hầu như không đổi trong quá trình điện phân.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Bản chất điện phân dung dịch CuSO4 với anode bằng đồng.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Khi so sánh tính chất của Glucose và Saccharose:",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Cả hai đều là chất rắn, vị ngọt, tan tốt trong nước.",
+          "answer": true
+        },
+        {
+          "text": "Cả hai đều có phản ứng thủy phân trong môi trường acid.",
+          "answer": false
+        },
+        {
+          "text": "Cả hai đều hòa tan Cu(OH)₂ ở điều kiện thường tạo dung dịch xanh lam.",
+          "answer": true
+        },
+        {
+          "text": "Cả hai đều bị oxi hóa bởi dung dịch AgNO₃ trong NH₃ (phản ứng tráng bạc).",
+          "answer": false
+        }
+      ],
+      "source": "ai",
+      "hint": "So sánh cấu tạo, tính chất hóa học của glucose và saccharose.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Cho các phát biểu về vật liệu Polymer:",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Tơ tằm và len lông cừu đều thuộc loại tơ thiên nhiên, có bản chất là protein (polyamide).",
+          "answer": true
+        },
+        {
+          "text": "Cao su Buna-S được điều chế bằng phản ứng đồng trùng hợp giữa buta-1,3-diene và sulfur (lưu huỳnh).",
+          "answer": false
+        },
+        {
+          "text": "Composite là vật liệu hỗn hợp gồm vật liệu nền và vật liệu cốt.",
+          "answer": true
+        },
+        {
+          "text": "Poly(vinyl chloride) (PVC) được dùng làm vật liệu cách điện, ống dẫn nước, vải che mưa.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Xem lại nguồn gốc và tính chất các loại polymer, tơ, cao su.",
+      "solution": ""
+    },
+    {
+      "type": "short",
+      "question": "Đun nóng ethyl alcohol và propionic acid trong H₂SO₄ đặc, thu được ester ethyl propionate (C₂H₅COOC₂H₅) có mùi dứa chín. Phân tử khối của ethyl propionate là bao nhiêu?",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "102",
+      "source": "ai",
+      "hint": "Ethyl propionate có công thức C₂H₅COOC₂H₅.",
+      "solution": "Công thức phân tử của ethyl propionate là $C_5H_{10}O_2$.\\nM₁ = 5 \\times 12 + 10 \\times 1 + 2 \\times 16 = 102$.$"
+    },
+    {
+      "type": "short",
+      "question": "Phần trăm khối lượng của nguyên tố nitrogen trong lysine bằng bao nhiêu? (Kết quả làm tròn đến hàng phần mười).",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "19,2",
+      "source": "ai",
+      "hint": "Lysine có công thức H₂N-(CH₂)_4-CH(NH₂)-COOH.",
+      "solution": "Công thức phân tử lysine là $C_6H_{14}N_2O_2$.\\nM = 6 \\times 12 + 14 \\times 1 + 2 \\times 14 + 2 \\times 16 = 146$ g/mol.\\%N = $\\dfrac{2 \\times 14}{146} \\times 100\\% \\approx 19,2\\%$.$"
+    },
+    {
+      "type": "short",
+      "question": "Thiết lập pin điện hóa ở điều kiện chuẩn gồm hai điện cực tạo bởi các cặp oxi hóa – khử Ni²⁺/Ni (E° = -0,257V) và Cd²⁺/Cd (E° = -0,403V). Sức điện động chuẩn của pin điện hoá trên là bao nhiêu V? (Kết quả làm tròn đến hàng phần nghìn).",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "0,146",
+      "source": "ai",
+      "hint": "Áp dụng công thức tính sức điện động chuẩn: $E^0_{pin} = E^0_{cathode} - E^0_{anode}$.",
+      "solution": "$E^0(Cd^{2+}/Cd) = -0,403V < E^0(Ni^{2+}/Ni) = -0,257V$ nên Cd là cực âm (anode) và Ni là cực dương (cathode).\\n$E^0_{pin} = (-0,257) - (-0,403) = 0,146V$."
+    },
+    {
+      "type": "short",
+      "question": "Phân tử khối của một mắt xích trong polypropylene bằng bao nhiêu?",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "42",
+      "source": "ai",
+      "hint": "Polypropylene (PP) có mắt xích là $-CH_2-CH(CH_3)-$.",
+      "solution": "Mắt xích của polypropylene là $-CH_2-CH(CH_3)-$.\\nM = 3 \\times 12 + 6 \\times 1 = 42$.$"
+    },
+    {
+      "type": "short",
+      "question": "Đun nóng dung dịch chứa 18 gam glucose với lượng dư dung dịch AgNO₃ trong NH₃, đến khi phản ứng xảy ra hoàn toàn thu được m gam Ag. Giá trị củam là bao nhiêu?",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "21,6",
+      "source": "ai",
+      "hint": "Mỗi phân tử glucose cho 2Ag trong phản ứng tráng bạc.",
+      "solution": "$n_{glucose} = \\dfrac{18}{180} = 0,1$ mol.\\n$n_{Ag} = 2n_{glucose} = 0,2$ mol.\\n$m_{Ag} = 0,2 \\times 108 = 21,6$ gam."
+    },
+    {
+      "type": "short",
+      "question": "Phân tử khối của amino acid Valine (CH₃CH(CH₃)CH(NH₂)COOH) là bao nhiêu?",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "117",
+      "source": "ai",
+      "hint": "Tính tổng khối lượng các nguyên tử C, H, N, O trong phân tử Valine.",
+      "solution": "Công thức phân tử Valine là $C_5H_{11}NO_2$.\\nM = 5 \\times 12 + 11 \\times 1 + 14 + 2 \\times 16 = 117$.$"
+    },
+    {
+      "type": "short",
+      "question": "Cho pin điện hóa Zn – Cu ở điều kiện chuẩn. Biết thế điện cực chuẩn E°(Zn²⁺/Zn) = -0,763V và E°(Cu²⁺/Cu) = +0,340V. Sức điện động chuẩn của pin này bằng bao nhiêu V? (Làm tròn đến hàng phần nghìn).",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "1,103",
+      "source": "ai",
+      "hint": "Sức điện động chuẩn pin điện hóa: $E^0_{pin} = E^0_{Cu} - E^0_{Zn}$.",
+      "solution": "$E^0_{pin} = E^0(Cu^{2+}/Cu) - E^0(Zn^{2+}/Zn) = 0,340 - (-0,763) = 1,103V$."
+    },
+    {
+      "type": "short",
+      "question": "Polymer X có công thức cấu tạo là (-CH₂-CH₂-)$_{n}$. Hệ số trùng hợp (n) của một đoạn mạch polymer này có khối lượng phân tử 28000 amu là bao nhiêu?",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "1000",
+      "source": "ai",
+      "hint": "Khối lượng mol của mắt xích $-CH_2-CH_2-$ nhân với n bằng khối lượng phân tử polymer.",
+      "solution": "Khối lượng một mắt xích là $28$ amu.\\n$n = \\dfrac{28000}{28} = 1000$."
+    },
+    {
+      "type": "short",
+      "question": "Xà phòng hóa hoàn toàn tristearin (C₁₇H₃₅COO)₃C₃H₅ trong dung dịch NaOH. Phân tử khối của tristearin bằng bao nhiêu?",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "891",
+      "source": "ai",
+      "hint": "Sử dụng công thức phân tử C57H110O6 và tính tổng nguyên tử khối.",
+      "solution": "Tristearin có công thức phân tử là $C_{57}H_{110}O_6$.\nPhân tử khối = $57 \\times 12 + 110 \\times 1 + 6 \\times 16 = 891$."
+    },
+    {
+      "type": "short",
+      "question": "Phần trăm khối lượng của nguyên tố Nitrogen trong phân tử Glycine (H₂NCH₂COOH) là bao nhiêu? (Làm tròn kết quả đến hàng phần mười).",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "18,7",
+      "source": "ai",
+      "hint": "Glycine có công thức C2H5NO2. Tính %N theo khối lượng phân tử.",
+      "solution": "Glycine ($C_2H_5NO_2$) có M = $2 \\times 12 + 5 \\times 1 + 14 + 2 \\times 16 = 75$.\nPhần trăm khối lượng N = $\\dfrac{14}{75} \\times 100\\% \\approx 18,7\\%$."
+    },
+    {
+      "type": "short",
+      "question": "Thiết lập pin điện hóa ở điều kiện chuẩn gồm hai điện cực Fe²⁺/Fe (E° = -0,440V) và Cu²⁺/Cu (E° = +0,340V). Sức điện động chuẩn của pin này bằng bao nhiêu V? (Làm tròn đến hàng phần nghìn).",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "0,780",
+      "source": "ai",
+      "hint": "Áp dụng công thức tính sức điện động chuẩn: $E^0_{pin} = E^0_{cathode} - E^0_{anode}$.",
+      "solution": "Sức điện động chuẩn của pin:\n$E^0_{pin} = E^0(Cu^{2+}/Cu) - E^0(Fe^{2+}/Fe)$\n$E^0_{pin} = 0,340 - (-0,440) = 0,780$ (V)."
+    },
+    {
+      "type": "short",
+      "question": "Phân tử khối trung bình của Poly(vinyl chloride) (PVC) là 156250. Hệ số trùng hợp (n) của loại polymer này là bao nhiêu?",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "2500",
+      "source": "ai",
+      "hint": "Lấy phân tử khối trung bình chia cho phân tử khối của một mắt xích PVC (-CH2-CHCl-).",
+      "solution": "Mắt xích PVC có công thức $-C_2H_3Cl-$, có phân tử khối = $62,5$.\nHệ số trùng hợp $n = \\dfrac{156250}{62,5} = 2500$."
+    },
+    {
+      "type": "short",
+      "question": "Thủy phân hoàn toàn 7,4 gam ester methyl acetate trong dung dịch NaOH dư. Khối lượng muối thu được là bao nhiêu gam? (Giả sử hiệu suất phản ứng 100%).",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "8,2",
+      "source": "ai",
+      "hint": "Viết phương trình thủy phân ester và tính số mol sản phẩm muối (CH3COONa).",
+      "solution": "Phương trình: $CH_3COOCH_3 + NaOH \\rightarrow CH_3COONa + CH_3OH$\n$n_{ester} = \\dfrac{7,4}{74} = 0,1$ mol.\n$n_{muối} = 0,1$ mol $\\Rightarrow m_{muối} = 0,1 \\times 82 = 8,2$ gam."
+    },
+    {
+      "type": "short",
+      "question": "Cho 15 gam Glycine (H₂NCH₂COOH) tác dụng vừa đủ với dung dịch HCl. Khối lượng muối thu được là bao nhiêu?",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "22,3",
+      "source": "ai",
+      "hint": "Áp dụng định luật bảo toàn khối lượng hoặc tính toán theo số mol HCl tham gia phản ứng.",
+      "solution": "Số mol Glycine = $\\dfrac{15}{75} = 0,2$ mol.\nPhản ứng với HCl tạo muối $ClH_3NCH_2COOH$.\n$m_{muối} = 15 + 0,2 \\times 36,5 = 22,3$ gam."
+    },
+    {
+      "type": "short",
+      "question": "Một pin điện hóa được cấu tạo bởi cặp oxi hóa - khử Mg²⁺/Mg (E° = -2,37V) và Ag⁺/Ag\n(E° = +0,80V). Tính sức điện động chuẩn của pin này (V).",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "3,17",
+      "source": "ai",
+      "hint": "Xác định cực âm (Mg) và cực dương (Ag) để tính sức điện động chuẩn.",
+      "solution": "$E^0_{pin} = E^0_{cathode} - E^0_{anode}$\n$E^0_{pin} = 0,80 - (-2,37) = 3,17$ V."
+    },
+    {
+      "type": "short",
+      "question": "Tính khối lượng (tấn) quặng Hematite chứa 60% Fe₂O₃ cần thiết để sản xuất được 1 tấn gang chứa 95% sắt. Biết hiệu suất của quá trình sản xuất là 80%. (Làm tròn đến hàng phần mười).",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "1,4",
+      "source": "ai",
+      "hint": "Sử dụng bảo toàn nguyên tố Fe và tính toán có kể đến hiệu suất, hàm lượng quặng.",
+      "solution": "$n_{Fe (gang)} = \\dfrac{1 \\times 0,95}{56}$ mol $\\Rightarrow n_{Fe_2O_3} = \\dfrac{1}{2} n_{Fe}$.\nKhối lượng quặng cần dùng = $\\dfrac{m_{Fe_2O_3}}{0,6 \\times 0,8} \\approx 1,4$ tấn."
+    },
+    {
+      "type": "short",
+      "question": "Thủy phân 8,8 gam ethyl acetate bằng dung dịch KOH vừa đủ. Giả sử hiệu suất phản ứng đạt 80%. Khối lượng alcohol thu được sau phản ứng là bao nhiêu gam?",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "3,68",
+      "source": "ai",
+      "hint": "Dùng công thức tính mol ester, hiệu suất phản ứng và khối lượng alcohol thu được.",
+      "solution": "Số mol ethyl acetate: $n = \\dfrac{8,8}{88} = 0,1$ mol.\\nPhương trình thủy phân: $CH_3COOC_2H_5 + KOH \\rightarrow CH_3COOK + C_2H_5OH$.\\nSố mol alcohol lý thuyết là $0,1$ mol, thực tế với H = 80%: $n_{alc} = 0,1 \\times 80\\% = 0,08$ mol.\\nKhối lượng alcohol: $m = 0,08 \\times 46 = 3,68$ gam."
+    },
+    {
+      "type": "short",
+      "question": "Một đoạn mạch peptide có cấu tạo: Gly-Ala-Val. Tính phân tử khối của tripeptide này.",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "245",
+      "source": "ai",
+      "hint": "Cộng khối lượng các gốc amino acid và trừ đi số phân tử nước ngưng tụ.",
+      "solution": "Tripeptide Gly-Ala-Val được tạo từ glycine ($M=75$), alanine ($M=89$), và valine ($M=117$).\\nPhân tử khối = $75 + 89 + 117 - 2 \\times 18 = 281 - 36 = 245$."
+    },
+    {
+      "type": "short",
+      "question": "Cho pin điện hóa tạo bởi hai cặp oxi hóa - khử: Zn²⁺/Zn (E° = -0,763V) và Ag⁺/Ag\n(E° = +0,799V). Giá trị sức điện động chuẩn của pin này là bao nhiêu V? (Làm tròn đến hàng phần nghìn).",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "1,562",
+      "source": "ai",
+      "hint": "Áp dụng công thức tính sức điện động chuẩn: $E^0_{pin} = E^0_{cathode} - E^0_{anode}$.",
+      "solution": "Cực cathode là cặp $Ag^+/Ag$ có thế chuẩn lớn hơn ($+0,799V$).\\nCực anode là cặp $Zn^{2+}/Zn$ ($-0,763V$).\\nSức điện động chuẩn: $E^0_{pin} = 0,799 - (-0,763) = 1,562V$."
+    },
+    {
+      "type": "short",
+      "question": "Điện phân hoàn toàn dung dịch chứa 0,02 mol AgNO₃ với điện cực trơ. Khối lượng kim loại bạc (Ag) thu được tại cathode là bao nhiêu gam?",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "2,16",
+      "source": "ai",
+      "hint": "Áp dụng định luật Faraday và bảo toàn nguyên tố bạc cho quá trình điện phân.",
+      "solution": "Phương trình điện phân dung dịch $AgNO_3$ ở cathode: $Ag^+ + 1e \\rightarrow Ag$.\\nTheo bảo toàn nguyên tố, $n_{Ag} = n_{AgNO_3} = 0,02$ mol.\\nKhối lượng bạc thu được: $m_{Ag} = 0,02 \\times 108 = 2,16$ gam."
+    }
+  ]
+}
