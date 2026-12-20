@@ -2393,6 +2393,21 @@
   ],
   "lessons": [
     {
+      "id": "ls_mxv9bhe8_vobh",
+      "grade": "khoi_12",
+      "title": "ĐỀ CƯƠNG SINH 12 CUỐI KÌ 1",
+      "subject": "Sinh học",
+      "icon": "leaf",
+      "color": "green",
+      "createdBy": "Phạm Nguyễn Gia Khuyên",
+      "createdByClass": "12B2",
+      "targetClass": "12B2",
+      "createdAt": 1797735530832,
+      "updatedAt": 1797735530832,
+      "questionCount": 48,
+      "locked": false
+    },
+    {
       "id": "ls_mxv98av4_of1a",
       "grade": "khoi_12",
       "title": "Ôn tập trắc nghiệm sinh",
