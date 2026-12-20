@@ -41,7 +41,14 @@
       "name": "Võ Thị Tường Ly",
       "class": "10TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxv8nql4_wxvl9vk",
+          "label": "iPhone",
+          "firstSeen": 1797734438262,
+          "lastSeen": 1797734438262
+        }
+      ],
       "canCapture": true
     },
     {
