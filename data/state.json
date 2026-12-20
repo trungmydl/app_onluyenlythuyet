@@ -2393,6 +2393,21 @@
   ],
   "lessons": [
     {
+      "id": "ls_mxv98av4_of1a",
+      "grade": "khoi_12",
+      "title": "Ôn tập trắc nghiệm sinh",
+      "subject": "Sinh học",
+      "icon": "leaf",
+      "color": "green",
+      "createdBy": "Phạm Nguyễn Gia Khuyên",
+      "createdByClass": "12B2",
+      "targetClass": "12B2",
+      "createdAt": 1797735382398,
+      "updatedAt": 1797735382398,
+      "questionCount": 90,
+      "locked": false
+    },
+    {
       "id": "ls_mxuazzee_ph47",
       "grade": "khoi_11",
       "title": "BTX-ĐỀ CƯƠNG ÔN TẬP KIỂM TRA LỊCH SỬ LỚP 11 HỌC KÌ I - HS (2026-2027) - ĐÃ CHECK",
