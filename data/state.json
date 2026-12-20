@@ -1496,7 +1496,14 @@
       "name": "Trần Minh Quân",
       "class": "12B3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxwgcc4v_8aahyos",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797807794239,
+          "lastSeen": 1797807794239
+        }
+      ],
       "canCapture": false
     },
     {
