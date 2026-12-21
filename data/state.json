@@ -978,6 +978,12 @@
           "label": "iPhone",
           "firstSeen": 1797481155359,
           "lastSeen": 1797481155359
+        },
+        {
+          "id": "dev_win_mxx6rfgh_6uzacop",
+          "label": "Máy tính Windows",
+          "firstSeen": 1797852210642,
+          "lastSeen": 1797852210642
         }
       ],
       "canCapture": false
