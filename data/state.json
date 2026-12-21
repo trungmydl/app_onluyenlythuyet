@@ -556,7 +556,14 @@
       "name": "Nguyễn Ngọc Bích Vy",
       "class": "11A1",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_win_mxx9rypw_80wllzn",
+          "label": "Máy tính Windows",
+          "firstSeen": 1797857233295,
+          "lastSeen": 1797857233295
+        }
+      ],
       "canCapture": false
     },
     {
