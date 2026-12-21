@@ -2438,6 +2438,21 @@
   ],
   "lessons": [
     {
+      "id": "ls_mxx9lg0c_uz89",
+      "grade": "khoi_12",
+      "title": "Đề cương tiếng Anh ck1",
+      "subject": "Tiếng Anh",
+      "icon": "languages",
+      "color": "rose",
+      "createdBy": "Nguyễn Thị Yến Nhi",
+      "createdByClass": "12C3",
+      "targetClass": "12C3",
+      "createdAt": 1797856927964,
+      "updatedAt": 1797856927964,
+      "questionCount": 55,
+      "locked": false
+    },
+    {
       "id": "ls_mxv9dej3_fwpb",
       "grade": "khoi_12",
       "title": "ÔN TẬP MÔN ĐỊA LÍ KHỐI 12",
