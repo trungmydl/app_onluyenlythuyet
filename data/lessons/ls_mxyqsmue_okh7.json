@@ -9,8 +9,8 @@
   "createdByClass": "12TM",
   "targetClass": "12TM",
   "createdAt": 1797946283038,
-  "updatedAt": 1797948146018,
-  "questionCount": 143,
+  "updatedAt": 1797948618003,
+  "questionCount": 140,
   "locked": false,
   "questions": [
     {
@@ -2416,87 +2416,6 @@
       ],
       "source": "ai",
       "hint": "Lưu ý trọng tâm của chiến lược hội nhập quốc tế toàn diện là kinh tế.",
-      "solution": ""
-    },
-    {
-      "type": "tf",
-      "question": "Đọc đoạn tư liệu sau và thực hiện các yêu cầu bên dưới:\n\"Chẳng những giai cấp lao động và nhân dân Việt Nam ta có thể tự hào, mà giai cấp lao động\nvà những dân tộc bị áp bức nơi khác cũng có thể tự hào rằng: Lần này là lần đầu tiên trong\nlịch sử cách mạng của các dân tộc thuộc địa và nửa thuộc địa, một Đảng mới 15 tuổi đã lãnh\nđạo cách mạng thành công, đã nắm chính quyền toàn quốc.\"\n(Hồ Chí Minh: Toàn tập, Tập 7, NXB Chính trị quốc gia, 2011, tr. 25)",
-      "image": "",
-      "svg": "",
-      "statements": [
-        {
-          "text": "(Biết) Trình bày khái quát bối cảnh lịch sử dẫn tới cuộc Tổng khởi nghĩa tháng Tám năm 1945 ở Việt Nam.",
-          "answer": true
-        },
-        {
-          "text": "(Hiểu) Khai thác đoạn tư liệu kết hợp với kiến thức đã học, hãy phân tích ý nghĩa lịch sử của Cách mạng tháng Tám năm 1945.",
-          "answer": true
-        },
-        {
-          "text": "(Vận dụng) Từ thực tiễn thắng lợi của Cách mạng tháng Tám năm 1945, hãy rút ra những bài học kinh nghiệm có thể vận dụng vào công cuộc xây dựng và bảo vệ Tổ quốc Việt Nam hiện nay.",
-          "answer": true
-        },
-        {
-          "text": "",
-          "answer": false
-        }
-      ],
-      "source": "ai",
-      "hint": "Liên hệ bối cảnh, ý nghĩa và bài học kinh nghiệm của Cách mạng tháng Tám năm 1945.",
-      "solution": ""
-    },
-    {
-      "type": "tf",
-      "question": "Đọc đoạn tư liệu sau và thực hiện các yêu cầu bên dưới:\n\"Lần đầu tiên trong lịch sử, một nước thuộc địa nhỏ yếu đã đánh thắng một nước thực dân\nhùng mạnh. Đó là một thắng lợi vẻ vang của nhân dân Việt Nam, đồng thời cũng là một thắng\nlợi của các lực lượng hoà bình, dân chủ và xã hội chủ nghĩa trên thế giới.\"\n(Hồ Chí Minh: Toàn tập, Tập 12, NXB Chính trị quốc gia, 2011, tr. 410)",
-      "image": "",
-      "svg": "",
-      "statements": [
-        {
-          "text": "(Biết) Trình bày diễn biến chính của chiến dịch Điện Biên Phủ năm 1954.",
-          "answer": true
-        },
-        {
-          "text": "(Hiểu) Phân tích những nguyên nhân dẫn đến thắng lợi của cuộc kháng chiến chống thực dân Pháp (1945 – 1954).",
-          "answer": true
-        },
-        {
-          "text": "(Vận dụng) Dựa vào đoạn tư liệu và kiến thức đã học, hãy lí giải vì sao thắng lợi của nhân dân Việt Nam trong cuộc kháng chiến chống thực dân Pháp lại cổ vũ mạnh mẽ phong trào giải phóng dân tộc ở châu Á, châu Phi và khu vực Mỹ La-tinh?",
-          "answer": true
-        },
-        {
-          "text": "",
-          "answer": false
-        }
-      ],
-      "source": "ai",
-      "hint": "Nhớ lại diễn biến Điện Biên Phủ 1954 và nguyên nhân thắng lợi kháng chiến chống Pháp.",
-      "solution": ""
-    },
-    {
-      "type": "tf",
-      "question": "Đọc đoạn tư liệu sau và thực hiện các yêu cầu bên dưới:\n\"Đổi mới không phải là thay đổi mục tiêu xã hội chủ nghĩa mà là làm cho mục tiêu ấy được\nthực hiện có hiệu quả bằng những quan niệm đúng đắn về chủ nghĩa xã hội, những hình thức,\nbước đi và biện pháp thích hợp.\"\n(Đảng Cộng sản Việt Nam, Văn kiện Đảng toàn tập, Tập 49, NXB Chính trị quốc gia, 2006, tr.\n968)",
-      "image": "",
-      "svg": "",
-      "statements": [
-        {
-          "text": "(Biết) Trình bày nội dung cơ bản về kinh tế và đối ngoại của đường lối Đổi mới ở Việt Nam trong giai đoạn khởi đầu (1986 – 1995).",
-          "answer": true
-        },
-        {
-          "text": "(Hiểu) Làm rõ bước phát triển trong chủ trương đối ngoại, hội nhập quốc tế của Việt Nam giữa giai đoạn 1996 – 2006 với giai đoạn từ năm 2006 đến nay.",
-          "answer": true
-        },
-        {
-          "text": "(Vận dụng) Trong giai đoạn từ năm 2006 đến nay, Đảng xác định đẩy mạnh công nghiệp hoá, hiện đại hoá gắn với phát triển kinh tế tri thức và hội nhập quốc tế toàn diện, sâu rộng. Là học sinh trung học phổ thông, em cần chuẩn bị những hành trang gì để đóng góp vào công cuộc Đổi mới của tỉnh Lâm Đồng hiện nay?",
-          "answer": true
-        },
-        {
-          "text": "",
-          "answer": false
-        }
-      ],
-      "source": "ai",
-      "hint": "Chú ý đường lối Đổi mới 1986 - 1995 và sự phát triển hội nhập quốc tế.",
       "solution": ""
     }
   ]
