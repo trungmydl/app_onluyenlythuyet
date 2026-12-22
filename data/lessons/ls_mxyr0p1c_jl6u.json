@@ -9,7 +9,7 @@
   "createdByClass": "12TM",
   "targetClass": "12TM",
   "createdAt": 1797946659097,
-  "updatedAt": 1797946659097,
+  "updatedAt": 1797947757303,
   "questionCount": 92,
   "locked": false,
   "questions": [
@@ -425,7 +425,7 @@
         "tận dụng tối đa nguồn lao động phổ thông."
       ],
       "answer": 0,
-      "source": "ai",
+      "source": "paper",
       "hint": "Mục đích ứng dụng nông nghiệp công nghệ cao.",
       "solution": ""
     },
