@@ -1,0 +1,873 @@
+{
+  "id": "ls_mxyr3ste_xo68",
+  "grade": "khoi_12",
+  "title": "HS_ĐỀ CƯƠNG SINH 12 CUỐI KÌ 1 (2)",
+  "subject": "Lịch sử",
+  "icon": "landmark",
+  "color": "amber",
+  "createdBy": "Lê Trương Kiều Trang",
+  "createdByClass": "12TM",
+  "targetClass": "12TM",
+  "createdAt": 1797946803994,
+  "updatedAt": 1797946803994,
+  "questionCount": 48,
+  "locked": false,
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "Lý do quan trọng nhất khiến Mendel chọn cây đậu Hà Lan (Pisum sativum) làm đối tượng nghiên cứu di truyền là gì?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Cây dễ dàng giao phấn tự do trong tự nhiên, có vòng đời dài và tạo ra ít dạng biến dị tổ hợp.",
+        "Cây tự thụ phấn nghiêm ngặt, vòng đời ngắn và có nhiều dòng thuần chủng mang tính trạng tương phản.",
+        "Cây sinh sản vô tính hoàn toàn, dễ phát sinh đột biến nhân tạo và số lượng con cháu thu được rất ít.",
+        "Các nhân tố di truyền của bố mẹ hòa trộn hoàn toàn ở đời con nên rất thuận lợi cho việc quan sát."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Đậu Hà Lan dễ trồng, tự thụ nghiêm ngặt, có nhiều cặp tính trạng tương phản.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong bối cảnh khoa học đương thời chưa biết về tế bào và nhiễm sắc thể, phương pháp tiếp cận độc đáo nào giúp Mendel phát hiện các quy luật di truyền?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Quan sát hình thái tế bào và sự phân chia nhiễm sắc thể dưới kính hiển vi quang học trong phòng thí nghiệm.",
+        "Sử dụng toán xác suất thống kê và nghiên cứu định lượng để phân tích kết quả các phép lai.",
+        "Gây đột biến phóng xạ trên quy mô lớn rồi chọn lọc các dòng thuần chủng mang các đặc tính sinh học ưu việt.",
+        "Phân tích thành phần hóa học của nucleic acid để xác định chính xác cơ chế truyền đạt thông tin di truyền."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Mendel dùng phương pháp phân tích cơ thể lai kết hợp toán xác suất.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Vào năm 1910, bối cảnh trực tiếp dẫn đến các thí nghiệm phát hiện ra quy luật di truyền liên kết với giới tính của Morgan là sự kiện nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Ông chủ động dùng tia X để gây đột biến hàng loạt ở ruồi giấm nhằm tạo ra các thể đột biến mắt màu trắng.",
+        "Ông thu thập được các dòng ruồi giấm thuần chủng hoa tím và hoa trắng từ nhiều vùng địa lý khác nhau trong tự nhiên.",
+        "Ông tình cờ phát hiện một con ruồi đực đột biến mắt trắng xuất hiện giữa các con ruồi mắt đỏ.",
+        "Ông quan sát thấy sự phân chia nhiễm sắc thể giới tính ở tế bào ruồi giấm dưới kính hiển vi điện tử hiện đại."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Phát hiện tình cờ cá thể đột biến mắt trắng trong đàn ruồi mắt đỏ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Bối cảnh khoa học đầu thế kỷ XX khi Morgan bắt đầu nghiên cứu di truyền và lý do ông lựa chọn ruồi giấm (Drosophila melanogaster) làm đối tượng thí nghiệm là gì?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Thuyết nhiễm sắc thể di truyền đã được chứng minh hoàn toàn và ruồi giấm có thời gian thế hệ rất dài thuận lợi cho việc theo dõi.",
+        "Thuyết di truyền Mendel chưa giải thích được nhiều hiện tượng, trong khi ruồi giấm dễ nuôi, sinh sản nhanh và có ít cặp NST.",
+        "Mendel đã từng sử dụng thành công ruồi giấm để chứng minh các quy luật di truyền nhưng chưa kịp công bố kết quả nghiên cứu.",
+        "Ruồi giấm có kích thước cơ thể rất lớn, chỉ sinh sản hữu tính trong tự nhiên và có khả năng chống chịu tuyệt vời với mọi loại hóa chất."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Ruồi giấm có số NST ít, vòng đời ngắn, dễ nuôi và sinh sản nhanh.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Phát biểu nào sau đây nêu đúng khái niệm về nhiễm sắc thể giới tính?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Là loại NST chỉ chứa các gene quy định cấu trúc cơ thể và hoàn toàn không tham gia quy định giới tính.",
+        "Là loại NST chứa các gene quy định giới tính và cả các gene không quy định giới tính của sinh vật.",
+        "Là những cặp NST luôn có kích thước giống hệt nhau ở cả giới đực và giới cái của tất cả các loài sinh vật.",
+        "Là loại NST chỉ tồn tại trong các tế bào sinh dục và tiêu biến hoàn toàn trong các tế bào sinh dưỡng."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "NST giới tính chứa gene quy định giới tính và các gene tính trạng thường.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Khái niệm về di truyền giới tính ở sinh vật được phát biểu đúng như thế nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Là quá trình di truyền các tính trạng do các gene nằm trên nhiễm sắc thể thường quy định qua các thế hệ.",
+        "Là kiểu di truyền mà đặc điểm giới tính của cơ thể sinh vật do các nhiễm sắc thể giới tính quy định.",
+        "Là hiện tượng biểu hiện giới tính phụ thuộc hoàn toàn vào nhiệt độ môi trường mà không do di truyền.",
+        "Là cơ chế truyền đạt các tính trạng chỉ biểu hiện ở đời con cái mà không bao giờ di truyền cho con đực."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Đặc điểm giới tính do nhiễm sắc thể giới tính quyết định.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong công tác chọn giống, việc lập bản đồ di truyền mang lại ý nghĩa thực tiễn quan trọng nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Giúp triệt tiêu hoàn toàn hiện tượng hoán vị gene giữa các cặp nhiễm sắc thể tương đồng.",
+        "Giúp dự đoán tần số các tổ hợp gene mới trong các phép lai để chủ động trong chọn giống.",
+        "Giúp biến đổi trực tiếp các gene lặn có hại thành các allele trội có lợi ở đời con.",
+        "Giúp làm thay đổi trật tự sắp xếp các locus gene cố định trên nhiễm sắc thể theo ý muốn."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Bản đồ di truyền cho biết khoảng cách và tần số hoán vị gene.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong nghiên cứu y học và di truyền học người, ứng dụng quan trọng của việc lập bản đồ di truyền là gì?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Giúp loại bỏ hoàn toàn các đoạn intron ra khỏi cấu trúc gene trước khi phiên mã.",
+        "Giúp xác định vị trí các gene gây bệnh trên nhiễm sắc thể để phục vụ chẩn đoán.",
+        "Giúp thay thế trực tiếp nhiễm sắc thể bị đột biến bằng nhiễm sắc thể bình thường.",
+        "Giúp tăng tốc độ tự nhân đôi của DNA trong các tế bào sinh dưỡng của bệnh nhân."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Xác định vị trí gene liên quan đến bệnh tật trên NST.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Mức phản ứng của một kiểu gene được định nghĩa là tập hợp các kiểu hình như thế nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Các kiểu hình khác nhau của nhiều kiểu gene khác nhau khi cùng sống trong một điều kiện môi trường xác định.",
+        "Các kiểu hình khác nhau của cùng một kiểu gene tương ứng với các điều kiện môi trường khác nhau.",
+        "Các kiểu hình giống hệt nhau của các kiểu gene khác nhau khi thay đổi điều kiện dinh dưỡng và nhiệt độ.",
+        "Các kiểu hình đột biến mới phát sinh do sự tương tác giữa các gene nằm trên các nhiễm sắc thể khác nhau."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Mức phản ứng là tập hợp các kiểu hình của cùng một kiểu gene.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Khi nói về bản chất di truyền của mức phản ứng, phát biểu nào sau đây là đúng?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Mức phản ứng do môi trường quy định hoàn toàn và không có khả năng di truyền cho thế hệ sau.",
+        "Sự di truyền của tính trạng thực chất là di truyền mức phản ứng của kiểu gene với môi trường.",
+        "Tất cả các tính trạng trong cơ thể sinh vật đều có mức phản ứng giống nhau và không phụ thuộc kiểu gene.",
+        "Mức phản ứng chỉ xuất hiện ở sinh vật nhân sơ và không tồn tại ở các loài động vật có vú."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Cái được di truyền qua các thế hệ là mức phản ứng chứ không phải kiểu hình.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Hiện tượng hoa phù dung (Hibiscus mutabilis) có hoa màu trắng vào buổi sáng nhưng chuyển sang màu hồng vào đầu giờ chiều là ví dụ minh họa cho hiện tượng nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Đột biến gene làm thay đổi màu sắc hoa theo từng khoảng thời gian trong ngày.",
+        "Sự tương tác giữa cùng một kiểu gene với điều kiện môi trường tạo ra các kiểu hình khác nhau.",
+        "Di truyền liên kết với giới tính làm cho màu sắc hoa biến đổi giữa buổi sáng và buổi chiều.",
+        "Sự hoán vị gene xảy ra liên tục trong các tế bào cánh hoa dưới tác động của ánh sáng mặt trời."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Màu sắc hoa thay đổi theo điều kiện môi trường (nhiệt độ, ánh sáng).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ở giống thỏ Himalaya, khi nuôi ở nhiệt độ dưới 25°C thì tai, đuôi, mõm và chóp chân có màu đen; nhưng khi nuôi ở nhiệt độ từ 30°C trở lên thì toàn thân có lông màu trắng. Ví dụ này chứng minh cho kết luận nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Nhiệt độ môi trường đã gây ra đột biến lặn làm biến đổi kiểu gene của thỏ.",
+        "Biểu hiện kiểu hình màu lông của thỏ phụ thuộc vào sự tương tác giữa kiểu gene và nhiệt độ môi trường.",
+        "Thỏ Himalaya có hai bộ nhiễm sắc thể khác nhau ứng với mỗi mức nhiệt độ nuôi dưỡng.",
+        "Nhiệt độ cao đã làm phá hủy hoàn toàn nhiễm sắc thể giới tính trong các tế bào da."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Nhiệt độ ảnh hưởng đến sự biểu hiện của gene tổng hợp sắc tố ở thỏ Himalaya.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Giống lúa ST25 nổi tiếng của Việt Nam (được công nhận gạo ngon nhất thế giới năm 2019) được khởi đầu chọn tạo từ nguồn nguyên liệu nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Các giống lúa hoang dại thu thập từ vùng rừng núi Tây Nguyên.",
+        "Cây lúa đột biến có thân màu tím, hạt dài từ giống lúa CD20.",
+        "Các dòng lúa thuần chủng nhập khẩu trực tiếp từ Nhật Bản.",
+        "Phôi lúa nuôi cấy trong ống nghiệm kết hợp kỹ thuật chuyển gene."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Nguồn nguyên liệu chọn giống lúa ST25 từ lúa địa phương và lúa thơm.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ở Việt Nam, các giống cây ăn quả nổi tiếng như nhãn lồng Hưng Yên, bưởi da xanh, cam, táo được tạo ra chủ yếu bằng phương pháp nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Phun hóa chất gây đột biến đa bội thể trên quy mô diện rộng.",
+        "Phương pháp chọn lọc hoặc lai tạo kết hợp với chọn lọc.",
+        "Kỹ thuật chuyển gene hiện đại từ sinh vật nhân sơ vào cây trồng.",
+        "Nuôi cấy hạt phấn trong ống nghiệm để tạo các dòng đơn bội."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Phương pháp truyền thống trong tạo giống cây ăn quả.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Giống gà đặc sản nào của Việt Nam là sản phẩm của quá trình chọn lọc, nhân giống lâu đời và hiện nay được công nhận là giống quốc gia?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Gà Hồ ở Bắc Ninh với tầm vóc cơ thể lớn và thịt thơm ngon đặc biệt.",
+        "Gà Đông Tảo của tỉnh Hưng Yên với cặp chân to đặc trưng.",
+        "Gà Ri thuần chủng được nuôi phổ biến tại các tỉnh đồng bằng Bắc Bộ.",
+        "Gà Chọi được chọn lọc từ các dòng gia cầm hoang dại ở miền Trung."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Giống gà đặc sản nổi tiếng ở huyện Khoái Châu, Hưng Yên.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Giống bò cao sản Blanc-Blue-Belgium (BBB) nổi tiếng thế giới được tạo ra nhờ phương pháp lai tạo nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Gây đột biến nhân tạo bằng hóa chất trên các dòng bò thuần chủng của Anh.",
+        "Lai tạo giữa giống bò thuần chủng Bỉ với giống bò Shorthorn của Anh.",
+        "Nuôi cấy phôi trong ống nghiệm kết hợp kỹ thuật chuyển gene siêu cơ bắp.",
+        "Chọn lọc tự nhiên qua nhiều thế hệ từ các dòng bò hoang dại ở châu Âu."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Giống bò BBB (Blanc-Blue-Belgium) có nguồn gốc từ Bỉ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Phát biểu nào sau đây nêu đúng khái niệm về đột biến nhiễm sắc thể?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Là những biến đổi chỉ xảy ra ở các gene nằm trên nhiễm sắc thể giới tính trong tế bào sinh dục.",
+        "Là những biến đổi liên quan đến cấu trúc hoặc số lượng nhiễm sắc thể của một loài.",
+        "Là những thay đổi trong trình tự nucleotide của phân tử DNA quy định một chuỗi polypeptide.",
+        "Là hiện tượng các nhiễm sắc thể tiếp hợp và trao đổi chéo giữa các đoạn tương đồng trong quá trình giảm phân."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Đột biến nhiễm sắc thể liên quan đến cấu trúc hoặc số lượng.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Dạng đột biến nhiễm sắc thể làm thay đổi số lượng nhiễm sắc thể ở một hoặc một vài cặp nhiễm sắc thể được gọi là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "đột biến đa bội.",
+        "đột biến lệch bội.",
+        "đột biến cấu trúc nhiễm sắc thể.",
+        "đột biến di truyền ngoài nhân."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Thay đổi số lượng ở một hoặc một vài cặp nhiễm sắc thể.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Phát biểu nào sau đây nêu đúng khái niệm về y học tư vấn (tư vấn di truyền)?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Là phương pháp nuôi cấy tế bào gốc nhân tạo nhằm tạo ra các cơ quan thay thế cho bệnh nhân mắc bệnh di truyền.",
+        "Là lĩnh vực cung cấp thông tin về nguyên nhân, cơ chế và rủi ro mắc bệnh di truyền để hỗ trợ phòng ngừa cho thế hệ sau.",
+        "Là kĩ thuật chỉnh sửa trực tiếp bộ gen của hợp tử trong ống nghiệm nhằm điều khiển giới tính và thể chất của thai nhi theo ý muốn gia đình.",
+        "Là chuyên ngành y khoa can thiệp phẫu thuật triệt để nhằm loại bỏ hoàn toàn các allele lặn gây bệnh ra khỏi quần thể người."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Y học tư vấn cung cấp thông tin và rủi ro bệnh di truyền.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Vai trò cốt lõi của y học tư vấn đối với các gia đình có nguy cơ mắc bệnh di truyền là gì?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Triệt tiêu hoàn toàn tất cả các dạng đột biến gene lặn có hại và các rối loạn nhiễm sắc thể tồn tại trong cơ thể của các cặp vợ chồng trước khi kết hôn.",
+        "Thay đổi bộ nhiễm sắc thể của hợp tử nhằm đảm bảo 100% trẻ sinh ra không mang bất kỳ kiểu gene lặn gây bệnh nào.",
+        "Giúp đánh giá nguy cơ di truyền và tư vấn các biện pháp phòng ngừa, hỗ trợ các gia đình đưa ra quyết định sinh sản phù hợp.",
+        "Lựa chọn giới tính thai nhi theo nguyện vọng cá nhân."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Đánh giá nguy cơ và hỗ trợ phòng ngừa di truyền.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ngành khoa học chuyên nghiên cứu về sự di truyền, biến dị ở người và tìm hiểu cơ chế phát sinh bệnh di truyền để đề xuất biện pháp phòng trị được xác định như thế nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Di truyền học người nghiên cứu quy luật lai ở thực vật, còn di truyền y học ứng dụng chọn giống vật nuôi.",
+        "Di truyền học người nghiên cứu sự di truyền và biến dị ở người, di truyền y học nghiên cứu bệnh di truyền.",
+        "Di truyền học người chỉ nghiên cứu các đột biến thể đa bội, di truyền y học nghiên cứu cơ chế di truyền vi khuẩn.",
+        "Di truyền học người nghiên cứu cấu trúc phân tử DNA ở động vật, di truyền y học nghiên cứu hệ gene cây trồng."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Phân biệt di truyền học người và di truyền y học.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Vai trò ứng dụng thực tiễn của di truyền y học đối với sức khỏe con người được thể hiện ở nội dung nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Giúp biến đổi trực tiếp bộ nhiễm sắc thể của người bệnh trở về trạng thái bình thường mà không cần chẩn đoán.",
+        "Giúp xác định nguyên nhân phát sinh bệnh di truyền để đưa ra biện pháp tư vấn, chẩn đoán và phòng ngừa.",
+        "Giúp triệt tiêu hoàn toàn sự phát sinh các đột biến lặn có hại trong tất cả các tế bào sinh dưỡng của thai nhi.",
+        "Giúp thay đổi trật tự các amino acid trong chuỗi polypeptide để làm tăng tối đa chiều cao của cơ thể."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Ứng dụng di truyền y học trong chẩn đoán và phòng ngừa.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Phương pháp nghiên cứu phả hệ ở người thực chất là gì?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Phép lai phân tích nhân tạo được thực hiện giữa các cá thể có cùng huyết thống.",
+        "Sơ đồ ghi lại sự di truyền tính trạng qua các thế hệ trong dòng họ.",
+        "Kỹ thuật tách chiết DNA để phân tích cấu trúc nhiễm sắc thể dưới kính hiển vi.",
+        "Phương pháp nuôi cấy tế bào sinh dưỡng trong môi trường nhân tạo đặc biệt."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Phương pháp phả hệ ghi lại sự di truyền qua các thế hệ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Phương pháp phân tích phả hệ được sử dụng nhằm mục đích chủ yếu nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Xác định chính xác cấu trúc hóa học của phân tử DNA ở từng cá thể.",
+        "Xác định quy luật di truyền và tính chất trội, lặn của tính trạng.",
+        "Đếm số lượng và quan sát hình dạng nhiễm sắc thể trong tế bào sinh dưỡng.",
+        "Chữa trị trực tiếp các bệnh đột biến gene bằng kỹ thuật chuyển gene hiện đại."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Mục đích của phương pháp nghiên cứu phả hệ ở người.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Khi lập sơ đồ phả hệ để theo dõi sự di truyền của một bệnh trong gia đình, quy ước kí hiệu chuẩn về giới tính và trạng thái biểu hiện bệnh của các cá thể được thể hiện như thế nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Nam bình thường là hình tròn màu trắng, nữ bị bệnh là hình vuông màu đen.",
+        "Nam bị bệnh là hình vuông tô đen, nữ bình thường là hình tròn màu trắng.",
+        "Nam bị bệnh là hình tròn tô đen, nữ bị bệnh là hình tam giác màu trắng.",
+        "Nam và nữ bình thường đều là hình vuông màu đen, người bị bệnh là hình tròn màu trắng."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Quy ước phả hệ: Nam là hình vuông, nữ là hình tròn, bị bệnh tô màu.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Khi xây dựng phả hệ di truyền một bệnh trong gia đình, trường hợp bố mẹ bình thường sinh ra con bị bệnh giúp xác định đặc điểm di truyền nào của bệnh?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Gene quy định bệnh là gene trội nằm trên nhiễm sắc thểY.",
+        "Gene quy định bệnh là gene lặn và bố mẹ có kiểu gene dị hợp.",
+        "Bệnh di truyền theo dòng mẹ do gene trong tế bào chất quy định.",
+        "Bố và mẹ đều mang kiểu gene đồng hợp tử trội về gene gây bệnh."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Bố mẹ bình thường sinh con bệnh chứng tỏ gene gây bệnh là gene lặn.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ý nghĩa quan trọng nhất của việc tư vấn di truyền trước khi kết hôn là gì?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Thay đổi hoàn toàn bộ nhiễm sắc thể của hai bên nam nữ trước khi cưới.",
+        "Đánh giá nguy cơ sinh con mắc bệnh di truyền để có quyết định phù hợp.",
+        "Lựa chọn giới tính cho thai nhi theo nguyện vọng cá nhân của gia đình.",
+        "Triệt tiêu hoàn toàn tất cả đột biến gene lặn có hại trong tế bào sinh dưỡng."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Tư vấn di truyền giúp dự đoán xác suất sinh con mắc bệnh di truyền.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Mục đích chủ yếu của việc thực hiện sàng lọc trước sinh ở phụ nữ mang thai là gì?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Xác định chính xác nhóm máu của thai nhi ngay từ những tuần đầu tiên.",
+        "Phát hiện sớm các dị tật bẩm sinh và bệnh di truyền ở thai nhi.",
+        "Điều trị triệt để mọi bệnh nhiễm trùng truyền từ mẹ sang thai nhi.",
+        "Loại bỏ nhiễm sắc thể dư thừa trong tế bào sinh dưỡng của người mẹ."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Sàng lọc trước sinh giúp phát hiện sớm các bất thường di truyền ở thai nhi.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Vận dụng hiểu biết về thường biến, người nông dân áp dụng biện pháp \"thắp đèn ban đêm vào mùa đông\" cho cây hoa cúc nhằm mục đích thực tiễn nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Thay đổi bộ nhiễm sắc thể của cây hoa cúc để tạo ra giống đột biến đa bội cho hoa to hơn.",
+        "Điều chỉnh điều kiện môi trường nhằm điều khiển kiểu hình ra hoa đúng thời điểm mong muốn.",
+        "Biến đổi kiểu gene của cây từ dạng hoa đơn thành dạng hoa kép để tăng giá trị thương phẩm.",
+        "Triệt tiêu hoàn toàn sự hoán vị gene trong quá trình hình thành hạt phấn của cây hoa cúc."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Thắp đèn là biện pháp thay đổi môi trường để điều khiển sự ra hoa (thường biến).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong sản xuất nông nghiệp, việc phối hợp \"Giống tốt + Kỹ thuật chăm sóc chuẩn\" để đạt năng suất tối đa được giải thích như thế nào dựa trên cơ sở khoa học của thường biến?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Kỹ thuật chăm sóc có khả năng làm biến đổi kiểu gene lặn có hại thành kiểu gene trội có lợi.",
+        "Giống quy định mức phản ứng, còn kỹ thuật quyết định năng suất thực tế trong giới hạn đó.",
+        "Kỹ thuật chăm sóc giúp cây trồng và vật nuôi tự tổng hợp thêm các gene mới theo ý muốn.",
+        "Giống chỉ đóng vai trò thứ yếu vì môi trường có thể làm thay đổi hoàn toàn kiểu gene sinh vật."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Kiểu gene quy định giới hạn năng suất, môi trường quyết định năng suất thực tế.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đột biến mất một đoạn vai ngắn của nhiễm sắc thể số 5 ở người gây ra hậu quả lâm sàng nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Gây hội chứng Down với biểu hiện mắt một mí và lưỡi dày.",
+        "Gây hội chứng tiếng mèo kêu, trí tuệ chậm phát triển, đầu nhỏ và khoảng cách giữa hai mắt rộng.",
+        "Tạo ra gene gây ung thư bạch cầu mãn tính ở các tế bào máu soma.",
+        "Làm cơ thể phát triển thành thể đa bội lẻ và mất hoàn toàn khả năng sinh sản hữu tính."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Mất đoạn vai ngắn NST số 5 gây hội chứng tiếng mèo kêu.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Khi phân tích về tác hại của các dạng đột biến số lượng nhiễm sắc thể đối với sinh vật, phát biểu nào sau đây đúng?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Tất cả các trường hợp thai nhi mang đột biến lệch bội ở người đều có thể sống sót bình thường đến khi sinh.",
+        "Đột biến lệch bội thường gây hại hoặc thậm chí gây chết cho sinh vật do làm mất cân bằng hệ gene.",
+        "Các thể đột biến đa bội lẻ (3n) ở thực vật thường có khả năng sinh sản hữu tính bình thường và tạo hạt tốt.",
+        "Đột biến đa bội chẵn (4n) luôn gây hại nghiêm trọng hơn đột biến đa bội lẻ do làm tăng gấp đôi số lượng nhiễm sắc thể."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Lệch bội làm mất cân bằng hệ gene, thường gây hại cho sinh vật.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Vào năm 1909, nhà khoa học Carl Correns đã phát hiện hiện tượng di truyền ngoài nhân khi quan sát đặc điểm nào ở cây hoa bốn giờ (Mirabilis jalapa)?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Các bông hoa trên cùng một cây có màu sắc biến đổi liên tục từ sáng đến chiều.",
+        "Sự tồn tại của ba loại nhánh có màu sắc lá khác nhau trên cùng một cây.",
+        "Sự xuất hiện các đột biến hình thái ở các tế bào sinh dưỡng của cây qua các mùa.",
+        "Các cây hoa bốn giờ chỉ sinh sản vô tính và có năng suất quả rất cao trong tự nhiên."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Correns phát hiện di truyền ngoài nhân qua màu sắc lá cây hoa bốn giờ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Phát biểu nào sau đây nêu đúng về đặc điểm di truyền của các gene nằm ngoài nhân (trong ti thể hoặc lục lạp)?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Kết quả của phép lai thuận và phép lai nghịch luôn cho tỉ lệ kiểu hình giống hệt nhau ở cả hai giới.",
+        "Tính trạng di truyền theo dòng mẹ và con sinh ra luôn mang kiểu hình của cơ thể mẹ.",
+        "Các gene ngoài nhân tồn tại thành từng cặp allele tương đồng và tuân theo nghiêm ngặt quy luật phân li.",
+        "Gene ngoài nhân phân li đều về các tế bào con trong quá trình phân chia tế bào nhờ thoi phân bào."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Gene ngoài nhân (ti thể, lục lạp) di truyền theo dòng mẹ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong sản xuất nông nghiệp, hiện tượng bất thụ đực do gene nằm trong tế bào chất quy định được ứng dụng quan trọng trong công tác nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Gây đột biến nhân tạo bằng tia phóng xạ để tạo ra các giống cây trồng đa bội thể có kích thước lớn.",
+        "Tạo giống lúa lai F1 năng suất cao mà không tốn công khử nhị ở cây mẹ.",
+        "Nhân giống vô tính trong ống nghiệm nhằm duy trì ổn định các đặc tính di truyền quý của cây trồng.",
+        "Lập bản đồ di truyền chi tiết cho tất cả các gene nằm trên nhiễm sắc thể thường của cây lúa."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Bất thụ đực giúp tạo giống lai F1 mà không cần khử nhị thủ công.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Khi lai giữa cây hoa mõm chó (Antirrhinum majus) thuần chủng hoa đỏ với hoa trắng, \\(F_1\\) thu được 100% hoa hồng. Hiện tượng này thuộc kiểu tương tác di truyền nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Tương tác cộng gộp giữa sản phẩm của nhiều gene không allele cùng quy định một tính trạng.",
+        "Trội không hoàn toàn giữa các allele thuộc cùng một gene.",
+        "Tương tác át chế giữa các sản phẩm của các gene thuộc các locus khác nhau.",
+        "Di truyền liên kết hoàn toàn với nhiễm sắc thể giới tính ở các loài thực vật."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "F1 trung gian giữa bố mẹ là hiện tượng trội không hoàn toàn.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trường hợp người có kiểu gene dị hợp \\(I^A I^B\\) biểu hiện cả hai loại kháng nguyên A và B trên bề mặt tế bào hồng cầu (nhóm máu AB) là ví dụ minh họa cho kiểu tương tác di truyền nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Trội hoàn toàn giữa allele trội và allele lặn.",
+        "Đồng trội giữa các allele.",
+        "Tương tác cộng gộp giữa các gene.",
+        "Tương tác át chế lặn."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Hiện tượng cả hai allele cùng biểu hiện kiểu hình.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Phát biểu nào sau đây nêu đúng về bản chất của hiện tượng tương tác gene kiểu cộng gộp?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Một gene duy nhất quy định sự biểu hiện của nhiều tính trạng hình thái khác nhau trên cơ thể sinh vật.",
+        "Mỗi allele trội đóng góp một phần nhỏ như nhau vào sự phát triển của tính trạng.",
+        "Sản phẩm của một gene che lấp hoàn toàn sự biểu hiện của một gene khác không cùng locus tương đồng.",
+        "Các gene cùng nằm trên một nhiễm sắc thể và di truyền cùng nhau qua các thế hệ phân chia tế bào."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Các allele trội đóng góp tích lũy vào tính trạng.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong thí nghiệm lai một cặp tính trạng ở đậu Hà Lan, Mendel đã thực hiện tiến trình nghiên cứu theo trình tự nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Cho giao phấn tự do nhiều thế hệ → Chọn các cây hoa tím →Cho F1 lai phân tích để thu đời F2.",
+        "Tạo các dòng thuần chủng → Lai các dòng thuần chủng tương phản → Cho F1 tự thụ phấn.",
+        "Gây đột biến ở cây bố mẹ → Cho F1 tự thụ phấn → Sử dụng kính hiển vi để kiểm tra nhiễm sắc thể.",
+        "Lai phân tích các giống đậu → Thu thập hạt F1 → Cho F1 giao phấn ngẫu nhiên để tạo ra đời F2."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Quy trình: Dòng thuần -> Lai -> Tự thụ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Để thực hiện phép lai giữa hai dòng đậu Hà Lan thuần chủng (hoa tím và hoa trắng), Mendel đã tiến hành thao tác kĩ thuật nào trên cây làm mẹ?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Cắt bỏ toàn bộ nhụy hoa từ khi hoa chưa nở để ngăn cản hoàn toàn sự tự thụ phấn.",
+        "Cắt bỏ nhị hoa khi chưa chín để tránh tự thụ phấn, rồi thụ phấn nhân tạo.",
+        "Phun hóa chất diệt hạt phấn trên tất cả các cây hoa tím và hoa trắng trong vườn thí nghiệm.",
+        "Trồng các cây ở hai khu vực cách ly hoàn toàn để ngăn gió truyền hạt phấn giữa các cây. II. ĐÚNG/SAI"
+      ],
+      "answer": 3,
+      "source": "paper",
+      "hint": "Thao tác ngăn tự thụ phấn ở cây mẹ.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Khi nghiên cứu về cách bố trí và tiến hành thí nghiệm lai màu mắt ở ruồi giấm của Morgan, các phát biểu sau đây đúng hay sai?",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Morgan tiến hành phép lai thuận bằng cách cho ruồi đực đột biến mắt trắng lai với ruồi cái mắt đỏ thuần chủng, thu được F1 gồm 100% ruồi mắt đỏ.",
+          "answer": true
+        },
+        {
+          "text": "Ở đời F2 của phép lai thuận, tỉ lệ phân li kiểu hình là 3 ruồi mắt đỏ : 1 ruồi mắt trắng, trong đó ruồi mắt trắng xuất hiện ở cả hai giới với số lượng bằng nhau.",
+          "answer": false
+        },
+        {
+          "text": "Trong phép lai nghịch, khi cho ruồi cái mắt trắng lai với ruồi đực mắt đỏ thuần chủng, đời F1 thu được 50% ruồi cái mắt đỏ và 50% ruồi đực mắt trắng.",
+          "answer": true
+        },
+        {
+          "text": "Morgan giải thích kết quả thí nghiệm bằng giả thuyết gene quy định màu mắt nằm trên nhiễm sắc thể Xở vùng không tương đồng với nhiễm sắc thểY.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Morgan, ruồi giấm, di truyền liên kết giới tính.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Từ thí nghiệm của Morgan, các phát biểu sau đây về khái niệm và đặc điểm của di truyền liên kết với giới tính đúng hay sai?",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Di truyền liên kết với giới tính là hiện tượng di truyền các tính trạng không liên quan đến giới tính nhưng do gene nằm trên nhiễm sắc thể giới tính quy định.",
+          "answer": false
+        },
+        {
+          "text": "Đối với các tính trạng di truyền liên kết với giới tính, phép lai thuận và phép lai nghịch luôn cho kết quả tỉ lệ kiểu hình giống hệt nhau ở cả hai giới.",
+          "answer": false
+        },
+        {
+          "text": "Hiện tượng di truyền chéo (tính trạng của mẹ truyền cho con trai) biểu hiện rõ ở phép lai nghịch khi ruồi cái mắt trắng truyền tính trạng mắt trắng cho tất cả ruồi đực con.",
+          "answer": true
+        },
+        {
+          "text": "Gene nằm trên vùng không tương đồng của nhiễm sắc thểY không có allele tương ứng trên X sẽ di truyền thẳng từ bố cho tất cả con trai.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Di truyền liên kết giới tính, di truyền chéo, di truyền thẳng.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Khi xét về nguyên nhân và cơ chế phát sinh đột biến cấu trúc nhiễm sắc thể, các phát biểu sau đây đúng hay sai?",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Các tác nhân vật lí có năng lượng cao (như tia X, tia gamma) có khả năng làm đứt gãy cả hai mạch của phân tử DNA, dẫn đến các đoạn nhiễm sắc thể được nối lại không bình thường.",
+          "answer": true
+        },
+        {
+          "text": "Đột biến cấu trúc nhiễm sắc thể chỉ phát sinh do tác nhân ngoại cảnh tác động trong quá trình nguyên phân mà không thể xảy ra trong quá trình giảm phân.",
+          "answer": false
+        },
+        {
+          "text": "Sự đứt gãy nhiễm sắc thể mà đoạn bị đứt không được nối lại sẽ dẫn đến sự xuất hiện của đột biến mất đoạn nhiễm sắc thể.",
+          "answer": true
+        },
+        {
+          "text": "Quá trình tiếp hợp và trao đổi chéo giữa các nhiễm sắc thể tại các đoạn có trình tự nucleotide tương đồng trong giảm phân có thể làm phát sinh đột biến cấu trúc nhiễm sắc thể.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Đột biến cấu trúc NST, tác nhân, cơ chế.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Khi phân biệt các dạng đột biến cấu trúc nhiễm sắc thể, các phát biểu sau đây đúng hay sai?",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Đột biến lặp đoạn làm gia tăng số lượng bản sao của gene trên nhiễm sắc thể và làm giảm chiều dài của nhiễm sắc thể bị đột biến.",
+          "answer": false
+        },
+        {
+          "text": "Đột biến đảo đoạn thường không làm mất vật chất di truyền nhưng có thể tạo ra gene mới nếu điểm đứt gãy nằm ở giữa các gene.",
+          "answer": false
+        },
+        {
+          "text": "Đột biến chuyển đoạn nhiễm sắc thể có thể xảy ra trên cùng một nhiễm sắc thể hoặc giữa các nhiễm sắc thể khác nhau, làm thay đổi nhóm gene liên kết.",
+          "answer": true
+        },
+        {
+          "text": "Đột biến mất đoạn nhiễm sắc thể chỉ làm mất đi một hoặc vài gene nên luôn làm gia tăng số lượng nhóm gene liên kết của loài.",
+          "answer": false
+        }
+      ],
+      "source": "ai",
+      "hint": "Các dạng đột biến cấu trúc NST.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Khi xét về nguyên nhân và cơ chế phát sinh đột biến lệch bội, các phát biểu sau đây đúng hay sai?",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Đột biến lệch bội là những thay đổi về số lượng nhiễm sắc thể xảy ra ở một hoặc một vài cặp nhiễm sắc thể tương đồng.",
+          "answer": true
+        },
+        {
+          "text": "Cơ chế chính phát sinh đột biến lệch bội là do sự không phân li của một hoặc một vài cặp nhiễm sắc thể trong quá trình giảm phân, tạo ra các giao tử lệch bội \\((n + 1)\\) và \\((n - 1)\\).",
+          "answer": true
+        },
+        {
+          "text": "Ở người, tần suất sinh con mắc hội chứng Down (thừa 1 nhiễm sắc thể số 21) tỉ lệ nghịch với tuổi của người mẹ khi sinh con.",
+          "answer": false
+        },
+        {
+          "text": "Sự thụ tinh giữa giao tử lệch bội \\((n + 1)\\) với giao tử bình thường \\((n)\\) sẽ tạo ra hợp tử mang thể một \\((2n - 1)\\).",
+          "answer": false
+        }
+      ],
+      "source": "ai",
+      "hint": "Đột biến lệch bội, cơ chế, hội chứng Down.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Khi xét về nguyên nhân, cơ chế phát sinh và đặc điểm của đột biến đa bội, các phát biểu sau đây đúng hay sai?",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Đột biến đa bội là sự gia tăng số lượng toàn bộ bộ nhiễm sắc thể đơn bội (n) của loài và lớn hơn (2n).",
+          "answer": true
+        },
+        {
+          "text": "Hóa chất colchicine thường được sử dụng để gây đột biến đa bội do có khả năng ức chế quá trình nhân đôi của phân tử DNA trong kì trung gian.",
+          "answer": false
+        },
+        {
+          "text": "Đột biến dị đa bội (thể song lưỡng bội) được hình thành từ cơ chế lai xa giữa hai loài khác nhau kết hợp với đa bội hóa bộ nhiễm sắc thể.",
+          "answer": true
+        },
+        {
+          "text": "Các cơ thể đa bội lẻ (như (3n, 5n) ở thực vật thường có khả năng sinh sản hữu tính bình thường và tạo ra rất nhiều hạt hữu thụ.",
+          "answer": false
+        }
+      ],
+      "source": "ai",
+      "hint": "Đột biến đa bội, colchicine, dị đa bội.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Khi phân tích về tác hại của các dạng đột biến nhiễm sắc thể đối với sinh vật, các phát biểu sau đây đúng hay sai?",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Tất cả các trường hợp thai nhi mang đột biến lệch bội ở người đều bị tử vong ngay từ giai đoạn sớm của thai kỳ.",
+          "answer": false
+        },
+        {
+          "text": "Sự mất cân bằng hệ gene do thừa hoặc thiếu nhiễm sắc thể là nguyên nhân chính khiến hầu hết các đột biến lệch bội gây hại hoặc gây chết cho sinh vật.",
+          "answer": true
+        },
+        {
+          "text": "Đột biến mất một đoạn vai ngắn của nhiễm sắc thể số 5 ở người gây ra hội chứng tiếng mèo kêu với các biểu hiện chậm phát triển trí tuệ.",
+          "answer": true
+        },
+        {
+          "text": "Đột biến đa bội chẵn (4n) thường gây hại nghiêm trọng hơn đột biến đa bội lẻ (3n) vì làm tăng số lượng nhiễm sắc thể lên quá nhiều lần.",
+          "answer": false
+        }
+      ],
+      "source": "ai",
+      "hint": "Tác hại đột biến NST, hội chứng.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Khi đánh giá vai trò của đột biến nhiễm sắc thể trong chọn giống, tiến hóa và nghiên cứu di truyền, các phát biểu sau đây đúng hay sai?",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Đột biến mất đoạn nhiễm sắc thể nhỏ được các nhà khoa học ứng dụng để xác định vị trí của gene trên nhiễm sắc thể (lập bản đồ gene).",
+          "answer": true
+        },
+        {
+          "text": "Đột biến chuyển đoạn nhiễm sắc thể được ứng dụng để đưa các gene có lợi vào cùng một nhiễm sắc thể nhằm tạo giống mới.",
+          "answer": true
+        },
+        {
+          "text": "Con người ứng dụng dạng đột biến tự đa bội lẻ (3n) để tạo ra các giống cây trồng thu hoạch quả không hạt như dưa hấu, nho tam bội.",
+          "answer": true
+        },
+        {
+          "text": "Đột biến cấu trúc và số lượng nhiễm sắc thể không có vai trò gì trong quá trình hình thành loài mới vì hầu hết đều gây bất thụ. III. TRẢ LỜI NGẮN: TỰ ÔN TẬP IV. TỰ LUẬN 1 Trình bày được cách bố trí và tiến hành thí nghiệm của Mendel. 2. Trình bày 4 ứng dụng về đặc điểm di truyền của gene ngoài nhân. 3. Vận dụng được hiểu biết về thường biến giải thích một số ứng dụng trong thực tiễn (tạo và chọn giống, kĩ thuật chăn nuôi, trồng trọt).",
+          "answer": false
+        }
+      ],
+      "source": "ai",
+      "hint": "Vai trò đột biến NST, chọn giống.",
+      "solution": ""
+    }
+  ]
+}
