@@ -2459,6 +2459,21 @@
   ],
   "lessons": [
     {
+      "id": "ls_mxyqsmue_okh7",
+      "grade": "khoi_12",
+      "title": "Ôn tập sử",
+      "subject": "Lịch sử",
+      "icon": "landmark",
+      "color": "amber",
+      "createdBy": "Lê Trương Kiều Trang",
+      "createdByClass": "12TM",
+      "targetClass": "12TM",
+      "createdAt": 1797946283038,
+      "updatedAt": 1797946283038,
+      "questionCount": 143,
+      "locked": false
+    },
+    {
       "id": "ls_mxy3s9fb_rexa",
       "grade": "khoi_11",
       "title": "Để Tiếng Anh",
