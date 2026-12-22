@@ -2466,6 +2466,21 @@
   ],
   "lessons": [
     {
+      "id": "ls_mxyr3ste_xo68",
+      "grade": "khoi_12",
+      "title": "HS_ĐỀ CƯƠNG SINH 12 CUỐI KÌ 1 (2)",
+      "subject": "Lịch sử",
+      "icon": "landmark",
+      "color": "amber",
+      "createdBy": "Lê Trương Kiều Trang",
+      "createdByClass": "12TM",
+      "targetClass": "12TM",
+      "createdAt": 1797946803994,
+      "updatedAt": 1797946803994,
+      "questionCount": 48,
+      "locked": false
+    },
+    {
       "id": "ls_mxyr0p1c_jl6u",
       "grade": "khoi_12",
       "title": "ôn tập địa",
