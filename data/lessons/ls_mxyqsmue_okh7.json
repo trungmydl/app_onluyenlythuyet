@@ -1,0 +1,2503 @@
+{
+  "id": "ls_mxyqsmue_okh7",
+  "grade": "khoi_12",
+  "title": "Ôn tập sử",
+  "subject": "Lịch sử",
+  "icon": "landmark",
+  "color": "amber",
+  "createdBy": "Lê Trương Kiều Trang",
+  "createdByClass": "12TM",
+  "targetClass": "12TM",
+  "createdAt": 1797946283038,
+  "updatedAt": 1797946283038,
+  "questionCount": 143,
+  "locked": false,
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "Sự kiện nào sau đây đánh dấu thời cơ cách mạng chín muồi để Đảng Cộng sản Đông\nDương phát động Tổng khởi nghĩa tháng Tám năm 1945 trên cả nước?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Nhật đảo chính lật đổ Pháp trên toàn Đông Dương (9-3-1945).",
+        "Mỹ ném hai quả bom nguyên tử xuống Nhật Bản (tháng 8-1945).",
+        "Phát xít Đức đầu hàng Đồng minh vô điều kiện (9-5-1945).",
+        "Phát xít Nhật tuyên bố đầu hàng Đồng minh không điều kiện (15-8-1945)."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Nhớ lại sự kiện quân phiệt Nhật Bản đầu hàng Đồng minh giữa tháng 8-1945.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Hội nghị toàn quốc của Đảng Cộng sản Đông Dương họp từ ngày 14 đến ngày 15-8-\n1945 diễn ra tại địa điểm nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Pác Bó (Cao Bằng).",
+        "Tân Trào (Tuyên Quang).",
+        "Bắc Sơn (Lạng Sơn).",
+        "Đình Bảng (Bắc Ninh)."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Địa danh được mệnh danh là Thủ đô khu giải phóng Việt Bắc năm 1945.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đại hội Quốc dân họp tại Tân Trào (16, 17-8-1945) đã quyết định cử ra Ủy ban Dân tộc\ngiải phóng Việt Nam do ai làm Chủ tịch?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Trường Chinh.",
+        "Phạm Văn Đồng.",
+        "Hồ Chí Minh.",
+        "Võ Nguyên Giáp."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Người đứng đầu Ủy ban Dân tộc giải phóng Việt Nam (Chính phủ lâm thời).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Chiều ngày 16-8-1945, theo lệnh của Ủy ban Khởi nghĩa toàn quốc, một đơn vị Giải\nphóng quân do Võ Nguyên Giáp chỉ huy xuất phát từ Tân Trào tiến về giải phóng địa phương nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Thị xã Cao Bằng.",
+        "Thị xã Thái Nguyên.",
+        "Thị xã Yên Bái.",
+        "Thị xã Tuyên Quang."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Thị xã thuộc vùng Việt Bắc, nơi diễn ra trận đánh mở màn của Giải phóng quân.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ngày 18-8-1945, bốn tỉnh nào sau đây giành được chính quyền ở tỉnh lị sớm nhất cả\nnước?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Bắc Giang, Thanh Hóa, Tuyên Quang, Quảng Nam.",
+        "Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam.",
+        "Hải Dương, Hà Tĩnh, Hưng Yên, Quảng Bình.",
+        "Bắc Giang, Bắc Ninh, Hòa Bình, Nam Định."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Bốn tỉnh tiêu biểu ở Bắc Bộ và Trung Bộ giành chính quyền ngày 18-8-1945.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong Tổng khởi nghĩa tháng Tám năm 1945, nhân dân Hà Nội giành được chính quyền\nvào ngày nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Ngày 18-8-1945.",
+        "Ngày 19-8-1945.",
+        "Ngày 23-8-1945.",
+        "Ngày 25-8-1945."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Mốc thời gian gắn liền với ngày truyền thống Công an nhân dân Việt Nam.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Hai địa phương cuối cùng giành được chính quyền trong Tổng khởi nghĩa tháng Tám\nnăm 1945 (ngày 28-8-1945) là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "An Giang và Hà Tiên.",
+        "An Giang và Vĩnh Long.",
+        "Đồng Nai Thượng và Hà Tiên.",
+        "Bến Tre và Hà Tiên."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Hai tỉnh thuộc khu vực Nam Bộ giành chính quyền muộn nhất cả nước.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Sự kiện nào sau đây đánh dấu chế độ phong kiến ở Việt Nam hoàn toàn sụp đổ?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Khởi nghĩa giành chính quyền ở Huế thắng lợi (23-8-1945).",
+        "Vua Bảo Đại tuyên bố thoái vị (30-8-1945).",
+        "Hồ Chí Minh đọc Tuyên ngôn Độc lập (2-9-1945).",
+        "Tổng khởi nghĩa giành thắng lợi trên cả nước (28-8-1945)."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Sự kiện diễn ra tại Ngọ Môn (Huế) vào cuối tháng 8-1945.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Bản Tuyên ngôn Độc lập ngày 2-9-1945 đã tuyên bố với toàn thể quốc dân và thế giới\nsự ra đời của nhà nước nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Việt Nam Dân chủ Cộng hòa.",
+        "Cộng hòa xã hội chủ nghĩa Việt Nam.",
+        "Việt Nam Cộng hòa.",
+        "Cộng hòa miền Nam Việt Nam."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Tên gọi chính thức của nước ta ngay sau Cách mạng tháng Tám năm 1945.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong Tổng khởi nghĩa tháng Tám năm 1945, nhân dân Việt Nam đã giành chính\nquyền từ tay kẻ thù nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Thực dân Pháp.",
+        "Triều đình nhà Nguyễn.",
+        "Chính phủ Trần Trọng Kim.",
+        "Quân phiệt Nhật Bản."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Kẻ thù trực tiếp đang chiếm đóng Đông Dương sau cuộc đảo chính 9-3-1945.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Phương pháp đấu tranh cơ bản được sử dụng trong Tổng khởi nghĩa tháng Tám năm\n1945 ở Việt Nam là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "đấu tranh chính trị kết hợp với đấu tranh báo chí.",
+        "đấu tranh chính trị kết hợp với đấu tranh vũ trang.",
+        "đấu tranh vũ trang kết hợp với đấu tranh ngoại giao.",
+        "đấu tranh chính trị kết hợp với đấu tranh nghị trường."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Sự kết hợp giữa lực lượng quần chúng đông đảo và lực lượng quân sự.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Hành động nào sau đây thể hiện sự nhạy bén, kịp thời của Trung ương Đảng Cộng sản\nĐông Dương và Tổng bộ Việt Minh ngay khi nhận được thông tin Nhật Bản sắp đầu hàng Đồng minh?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Thành lập Ủy ban Dân tộc giải phóng Việt Nam.",
+        "Triệu tập Hội nghị toàn quốc của Đảng ở Tân Trào.",
+        "Triệu tập Đại hội Quốc dân ở Tân Trào.",
+        "Thành lập Ủy ban Khởi nghĩa toàn quốc và ban bố Quân lệnh số 1."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Quyết định khẩn cấp đêm 13-8-1945 để kịp thời phát động Tổng khởi nghĩa.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đại hội Quốc dân họp tại Tân Trào (16, 17-8-1945) có ý nghĩa như thế nào đối với\ntiến trình Cách mạng tháng Tám năm 1945?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Thông qua kế hoạch lãnh đạo toàn dân Tổng khởi nghĩa của Đảng.",
+        "Thể hiện ý chí thống nhất đoàn kết và nguyện vọng của toàn dân tộc trước giờ Tổng khởi nghĩa.",
+        "Đánh dấu cuộc Tổng khởi nghĩa giành chính quyền đã bắt đầu bùng nổ trong cả nước.",
+        "Quyết định những chính sách đối nội, đối ngoại quan trọng sau khi giành chính quyền."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Nhớ lại vai trò của Đại hội Quốc dân Tân Trào đối với khối đại đoàn kết dân tộc.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nhân dân Việt Nam phải tiến hành Tổng khởi nghĩa giành chính quyền trước khi quân\nĐồng minh vào Đông Dương giải giáp quân Nhật vì",
+      "image": "",
+      "svg": "",
+      "options": [
+        "lúc đó quân Đồng minh chưa chuẩn bị xong lực lượng để tiến vào Đông Dương.",
+        "kẻ thù cũ đã ngã gục nhưng kẻ thù mới chưa kịp đến, so sánh lực lượng có lợi nhất cho cách mạng.",
+        "quân Nhật đang cấu kết chặt chẽ với chính phủ Trần Trọng Kim để đàn áp cách mạng.",
+        "phe Đồng minh đã công nhận nền độc lập và chủ quyền của nhân dân Việt Nam."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Xem xét tương quan lực lượng khi Nhật đầu hàng nhưng Đồng minh chưa kịp vào.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trước khi nhận được lệnh Tổng khởi nghĩa của Trung ương (13-8-1945), nhiều cấp bộ\nĐảng và tổ chức Việt Minh ở địa phương đã chủ động phát động nhân dân khởi nghĩa vì",
+      "image": "",
+      "svg": "",
+      "options": [
+        "biết tin Hồng quân Liên Xô đã tiêu diệt toàn bộ đạo quân Quan Đông của Nhật.",
+        "quân Nhật ở các địa phương đã đầu hàng lực lượng vũ trang cách mạng.",
+        "vận dụng linh hoạt chỉ thị “Nhật - Pháp bắn nhau và hành động của chúng ta”.",
+        "nhận được sự hỗ trợ trực tiếp về vũ khí của quân đội Đồng minh."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Nhớ lại chỉ thị lịch sử ngày 12-3-1945 của Ban Thường vụ Trung ương Đảng.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong Cách mạng tháng Tám năm 1945, thắng lợi của cuộc khởi nghĩa ở các đô thị\nlớn (Hà Nội, Huế, Sài Gòn) có ý nghĩa quyết định vì đây là nơi",
+      "image": "",
+      "svg": "",
+      "options": [
+        "tập trung các cơ quan đầu não chính trị, kinh tế của kẻ thù.",
+        "có lực lượng vũ trang cách mạng hùng hậu và trang bị hiện đại nhất.",
+        "đặt cơ quan chỉ huy tối cao của Trung ương Đảng và Tổng bộ Việt Minh.",
+        "quân phiệt Nhật Bản không bố trí lực lượng quân sự chốt giữ."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Đô thị lớn là nơi đặt trung tâm quyền lực của chính quyền tay sai và quân Nhật.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nhận xét nào sau đây là đúng khi đánh giá về vai trò của lực lượng chính trị trong\nCách mạng tháng Tám năm 1945 ở Việt Nam?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Là lực lượng xung kích, hỗ trợ quần chúng nổi dậy giành chính quyền.",
+        "Là lực lượng cơ bản, quyết định thắng lợi của cuộc Tổng khởi nghĩa.",
+        "Chỉ đóng vai trò tuyên truyền, vận động binh lính địch đầu hàng.",
+        "Hoạt động chủ yếu ở vùng rừng núi và căn cứ địa cách mạng."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Phân biệt vai trò giữa lực lượng chính trị và lực lượng vũ trang trong Tổng khởi nghĩa.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nguyên nhân khách quan nào sau đây tạo điều kiện thuận lợi cho thắng lợi của Cách\nmạng tháng Tám năm 1945 ở Việt Nam?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Truyền thống yêu nước nồng nàn, tinh thần đoàn kết của dân tộc Việt Nam.",
+        "Sự lãnh đạo đúng đắn, sáng tạo của Đảng Cộng sản Đông Dương.",
+        "Quá trình chuẩn bị chu đáo về mọi mặt trong suốt 15 năm của Đảng và nhân dân.",
+        "Chiến thắng của quân Đồng minh và Hồng quân Liên Xô đối với chủ nghĩa phát xít."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Nguyên nhân khách quan là yếu tố tác động từ bối cảnh quốc tế bên ngoài.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ý nghĩa quốc tế quan trọng của Cách mạng tháng Tám năm 1945 ở Việt Nam là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "mở ra kỉ nguyên mới trong lịch sử dân tộc: kỉ nguyên độc lập, tự do.",
+        "đưa Đảng Cộng sản Đông Dương từ hoạt động bí mật trở thành đảng cầm quyền.",
+        "góp phần làm tan rã hệ thống thuộc địa của chủ nghĩa thực dân trên thế giới.",
+        "chấm dứt vĩnh viễn chế độ quân chủ chuyên chế tồn tại hơn một nghìn năm."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Tác động của Cách mạng tháng Tám đối với phong trào giải phóng dân tộc thế giới.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nhận xét nào sau đây là không đúng về cuộc Cách mạng tháng Tám năm 1945 ở Việt\nNam?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Đây là cuộc cách mạng giải phóng dân tộc điển hình, mang tính nhân dân sâu sắc.",
+        "Đây là cuộc cách mạng diễn ra nhanh, gọn, ít đổ máu bằng phương pháp hòa bình.",
+        "Đây là cuộc cách mạng có sự kết hợp hài hòa giữa khởi nghĩa ở nông thôn và thành thị.",
+        "Đây là cuộc cách mạng đi từ khởi nghĩa từng phần tiến lên tổng khởi nghĩa."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Chú ý phương pháp đấu tranh của Cách mạng tháng Tám là bạo lực cách mạng.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đoạn trích trong bản Tuyên ngôn Độc lập (2-9-1945): “Nước Việt Nam có\nquyền hưởng tự do và độc lập, và sự thật đã thành một nước tự do, độc lập” khẳng định điều gì?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Quyền bình đẳng tuyệt đối giữa các giai cấp trong xã hội Việt Nam mới.",
+        "Chủ quyền của dân tộc Việt Nam trên cả phương diện pháp lí và thực tiễn.",
+        "Sự công nhận chính thức của các cường quốc Đồng minh đối với Việt Nam.",
+        "Việt Nam sẵn sàng liên minh quân sự với các nước chống chủ nghĩa thực dân."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Chú ý hai vế “có quyền hưởng” và “sự thật đã thành” trong câu trích.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Yếu tố nào dưới đây đóng vai trò quyết định làm cho cuộc Tổng khởi nghĩa\ntháng Tám năm 1945 ở Việt Nam diễn ra nhanh chóng và ít đổ máu?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Quân phiệt Nhật Bản tự nguyện trao trả độc lập cho chính phủ cách mạng.",
+        "Sự kết hợp giữa nghệ thuật chớp thời cơ với đấu tranh chính trị, binh vận khôn khéo.",
+        "Sự chi viện kịp thời về vũ khí và cố vấn quân sự của phe Đồng minh.",
+        "Chính phủ thân Nhật Trần Trọng Kim chủ động giải tán và giao nộp chính quyền."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Kết hợp yếu tố thời cơ và phương thức đấu tranh mềm dẻo, khôn khéo.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Bài học kinh nghiệm nào của Cách mạng tháng Tám năm 1945 có ý nghĩa hàng\nđầu đối với công cuộc xây dựng và phát triển đất nước Việt Nam hiện nay?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Kết hợp chặt chẽ giữa đấu tranh chính trị với đấu tranh vũ trang.",
+        "Xây dựng và phát huy sức mạnh của khối đại đoàn kết toàn dân tộc.",
+        "Đi từ khởi nghĩa từng phần tiến lên tổng khởi nghĩa giành thắng lợi.",
+        "Xây dựng căn cứ địa cách mạng vững chắc ở vùng rừng núi hiểm yếu."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Bài học mang tính xuyên suốt cho cả thời chiến và thời bình xây dựng đất nước.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Từ bài học nắm bắt thời cơ trong Cách mạng tháng Tám năm 1945, Đảng và Nhà\nnước Việt Nam vận dụng như thế nào trong thời kì hội nhập quốc tế hiện nay?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Chờ đợi sự giúp đỡ từ bên ngoài để giải quyết các khó khăn trong nước.",
+        "Chủ động dự báo tình hình, tận dụng cơ hội bên ngoài kết hợp phát huy nội lực.",
+        "Chỉ tập trung phát triển quan hệ đối ngoại với các nước lớn trong khu vực.",
+        "Hạn chế mở cửa thị trường để tránh nguy cơ bị phụ thuộc vào nước ngoài."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Vận dụng sáng tạo bài học thời cơ gắn với phát huy sức mạnh bên trong và bên ngoài.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Điểm khác biệt cơ bản về hình thái phát triển của Cách mạng tháng Tám năm\n1945 ở Việt Nam so với Cách mạng tháng Mười Nga năm 1917 là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "diễn ra đồng thời và kết hợp hài hòa giữa khởi nghĩa ở nông thôn và thành thị.",
+        "bắt đầu từ các trung tâm đô thị lớn rồi tỏa về các vùng nông thôn.",
+        "lấy nông thôn bao vây thành thị, dùng đấu tranh vũ trang là chủ yếu.",
+        "giành chính quyền thông qua con đường đấu tranh nghị trường hòa bình."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "So sánh địa bàn và sự kết hợp giữa nông thôn với thành thị.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Thực dân Pháp mở đầu cuộc chiến tranh xâm lược Việt Nam lần thứ hai vào đêm 22,\nrạng sáng 23-9-1945 bằng hành động nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Gửi tối hậu thư đòi Chính phủ Việt Nam giải tán lực lượng tự vệ.",
+        "Đánh úp trụ sở Ủy ban hành chính Nam Bộ và cơ quan tự vệ Sài Gòn.",
+        "Mở cuộc tiến công quy mô lớn lên căn cứ địa Việt Bắc.",
+        "Cho quân đổ bộ lên thành phố Hải Phòng và thị xã Lạng Sơn."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Nhớ lại sự kiện mở đầu Nam Bộ kháng chiến tại Sài Gòn.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ngày 6-3-1946, Chủ tịch Hồ Chí Minh thay mặt Chính phủ Việt Nam Dân chủ Cộng\nhòa kí với đại diện Chính phủ Pháp văn kiện nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Tạm ước Việt - Pháp.",
+        "Hiệp ước Hoa - Pháp.",
+        "Hiệp định Sơ bộ.",
+        "Hiệp định Giơ-ne-vơ."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Văn kiện ngoại giao đầu tiên kí với Pháp tháng 3-1946.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trước hành động bội ước và gửi tối hậu thư của thực dân Pháp, ngày 19-12-1946, Chủ\ntịch Hồ Chí Minh đã ra văn kiện nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Chỉ thị Kháng chiến kiến quốc.",
+        "Lời kêu gọi toàn quốc kháng chiến.",
+        "Tác phẩm Kháng chiến nhất định thắng lợi.",
+        "Quân lệnh số 1 phát động tổng tiến công."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Văn kiện phát động cuộc kháng chiến toàn quốc chống Pháp.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Chiến dịch phản công lớn đầu tiên của quân đội nhân dân Việt Nam trong cuộc kháng\nchiến chống thực dân Pháp (1945 - 1954) là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Chiến dịch Việt Bắc thu - đông năm 1947.",
+        "Chiến dịch Biên giới thu - đông năm 1950.",
+        "Chiến dịch Hòa Bình đông - xuân 1951 - 1952.",
+        "Chiến dịch Điện Biên Phủ năm 1954."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Phân biệt chiến dịch phản công năm 1947 và tiến công năm 1950.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong Chiến dịch Biên giới thu - đông năm 1950, quân đội nhân dân Việt Nam chọn cứ\nđiểm nào làm mục tiêu tiến công mở màn?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Cao Bằng.",
+        "Thất Khê.",
+        "Đông Khê.",
+        "Đình Lập."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Cứ điểm nằm trên đường số 4, giữa Cao Bằng và Thất Khê.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đại hội đại biểu toàn quốc lần thứ II của Đảng (2-1951) quyết định đưa Đảng ra hoạt\nđộng công khai ở Việt Nam với tên gọi mới là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Đảng Cộng sản Đông Dương.",
+        "Đảng Lao động Việt Nam.",
+        "Đảng Cộng sản Việt Nam.",
+        "Đông Dương Cộng sản đảng."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Tên gọi mới của Đảng tại Đại hội đại biểu toàn quốc lần thứ II.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Tháng 7-1953, được sự thỏa thuận của Mỹ, thực dân Pháp đề ra kế hoạch quân sự nào\nnhằm giành thắng lợi quyết định trong vòng 18 tháng?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Kế hoạch Rơ-ve.",
+        "Kế hoạch Đờ Lát đơ Tát-xi-nhi.",
+        "Kế hoạch Na-va.",
+        "Kế hoạch Xta-lây - Tay-lo."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Kế hoạch quân sự cuối cùng của Pháp có sự viện trợ của Mỹ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Chiến dịch Điện Biên Phủ năm 1954 diễn ra trong 56 ngày đêm và được chia thành mấy\nđợt tiến công?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "2 đợt.",
+        "3 đợt.",
+        "4 đợt.",
+        "5 đợt."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Nhớ lại diễn biến 56 ngày đêm của Chiến dịch Điện Biên Phủ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Văn bản pháp lí quốc tế nào sau đây được kí kết ngày 21-7-1954 đã chấm dứt cuộc\nchiến tranh xâm lược của thực dân Pháp ở Đông Dương?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Hiệp định Sơ bộ.",
+        "Hiệp định Giơ-ne-vơ.",
+        "Hiệp định Pa-ri.",
+        "Tạm ước Việt - Pháp."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Nhớ tên hội nghị quốc tế bàn về chấm dứt chiến tranh ở Đông Dương năm 1954.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong cuộc Tiến công chiến lược Đông - Xuân 1953 - 1954, quân dân Việt Nam thực\nhiện kế sách quân sự nào để đối phó với Kế hoạch Na-va?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Vây thành, diệt viện.",
+        "Đánh nhanh, thắng nhanh.",
+        "Điều địch để đánh địch.",
+        "Đánh chắc, tiến chắc."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Kế sách nhằm phá vỡ khối quân cơ động tập trung của Pháp ở đồng bằng Bắc Bộ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Sự kiện nào sau đây đánh dấu miền Bắc Việt Nam hoàn toàn được giải phóng sau cuộc\nkháng chiến chống thực dân Pháp (1945 - 1954)?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Chiến thắng Điện Biên Phủ (7-5-1954).",
+        "Hiệp định Giơ-ne-vơ được kí kết (21-7-1954).",
+        "Bộ đội ta tiến vào tiếp quản Thủ đô Hà Nội (10-10-1954).",
+        "Toán lính Pháp cuối cùng rút khỏi đảo Cát Bà, Hải Phòng (16-5-1955)."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Mốc thời gian 16-5-1955 gắn với việc rút quân cuối cùng của Pháp khỏi miền Bắc.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Việc kí kết Hiệp định Sơ bộ (6-3-1946) giữa đại diện Chính phủ Việt Nam Dân chủ\nCộng hòa với đại diện Chính phủ Pháp có tác dụng nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Đuổi nhanh 20 vạn quân Trung Hoa Dân quốc về nước, tránh cùng lúc đối phó nhiều kẻ thù.",
+        "Buộc thực dân Pháp công nhận nền độc lập, thống nhất hoàn toàn của nước Việt Nam.",
+        "Chấm dứt vĩnh viễn mọi hành động xung đột quân sự giữa Việt Nam và thực dân Pháp.",
+        "Tạo điều kiện để Việt Nam tiến hành Tổng tuyển cử bầu Quốc hội khóa I."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Sách lược hòa hoãn với Pháp để gạt bớt kẻ thù ở miền Bắc đầu năm 1946.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cuộc chiến đấu của quân dân Việt Nam ở các đô thị phía Bắc vĩ tuyến 16 (từ 19-12-\n1946 đến 17-2-1947) có ý nghĩa quan trọng là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "tiêu diệt toàn bộ quân viễn chinh Pháp ở khu vực Bắc Bộ.",
+        "làm thất bại một bước kế hoạch “đánh nhanh, thắng nhanh” của Pháp.",
+        "buộc thực dân Pháp phải rút quân khỏi các đô thị lớn ở miền Bắc.",
+        "mở ra giai đoạn phản công chiến lược của quân đội nhân dân Việt Nam."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Giam chân địch trong các đô thị, bảo vệ cơ quan đầu não và lực lượng kháng chiến.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Điểm khác biệt cơ bản của Chiến dịch Biên giới thu - đông năm 1950 so với Chiến\ndịch Việt Bắc thu - đông năm 1947 của quân dân Việt Nam là về",
+      "image": "",
+      "svg": "",
+      "options": [
+        "địa hình tác chiến chủ yếu ở vùng rừng núi.",
+        "loại hình chiến dịch (chủ động tiến công địch).",
+        "đối tượng tác chiến là quân viễn chinh Pháp.",
+        "lực lượng nòng cốt là bộ đội chủ lực Việt Nam."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Phân biệt chiến dịch phản công (1947) và chiến dịch tiến công (1950).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Thắng lợi của Chiến dịch Biên giới thu - đông năm 1950 đã tạo ra bước chuyển biến\nnào cho cuộc kháng chiến chống thực dân Pháp?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Làm phá sản hoàn toàn kế hoạch Na-va của thực dân Pháp và can thiệp Mỹ.",
+        "Quân đội Việt Nam giành được thế chủ động trên chiến trường chính Bắc Bộ.",
+        "Buộc thực dân Pháp phải kí Hiệp định Giơ-ne-vơ chấm dứt chiến tranh.",
+        "Mở đầu thời kì kết hợp đấu tranh quân sự với đấu tranh ngoại giao."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Ý nghĩa chiến lược quan trọng nhất của Chiến dịch Biên giới thu - đông năm 1950.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong giai đoạn 1951 - 1953, việc Quốc hội thông qua Luật Cải cách ruộng đất (12-\n1953) nhằm mục đích trực tiếp nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Xóa bỏ hoàn toàn giai cấp địa chủ phong kiến trên phạm vi cả nước.",
+        "Bồi dưỡng sức dân, nhất là nông dân để đẩy mạnh kháng chiến.",
+        "Hoàn thành triệt để nhiệm vụ cách mạng xã hội chủ nghĩa ở hậu phương.",
+        "Chuyển nền kinh tế kháng chiến sang cơ chế kế hoạch hóa tập trung."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Chính sách ruộng đất nhằm động viên lực lượng đông đảo nhất của cuộc kháng chiến.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cuộc Tiến công chiến lược Đông - Xuân 1953 - 1954 của quân dân Việt Nam kết thúc\nthắng lợi có ý nghĩa",
+      "image": "",
+      "svg": "",
+      "options": [
+        "buộc thực dân Pháp phải kí Hiệp định Giơ-ne-vơ về Đông Dương.",
+        "đập tan hoàn toàn ý chí xâm lược của thực dân Pháp và can thiệp Mỹ.",
+        "bước đầu làm phá sản Kế hoạch Na-va, buộc địch phải phân tán binh lực.",
+        "giải phóng hoàn toàn khu vực Tây Bắc và Thượng Lào."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Tác động trực tiếp của các hướng tiến công Đông - Xuân 1953 - 1954 đến Kế hoạch Na-va.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Chiến thắng Điện Biên Phủ năm 1954 là thắng lợi quân sự lớn nhất của nhân dân Việt\nNam trong cuộc kháng chiến chống Pháp (1945 - 1954) vì đã",
+      "image": "",
+      "svg": "",
+      "options": [
+        "dẫn tới sự sụp đổ hoàn toàn của chủ nghĩa thực dân cũ trên toàn thế giới.",
+        "làm phá sản bước đầu Kế hoạch Na-va của thực dân Pháp có Mỹ giúp đỡ.",
+        "đập tan hoàn toàn Kế hoạch Na-va, tạo cơ sở quyết định cho việc kí Hiệp định Giơ-ne-vơ.",
+        "làm thất bại hoàn toàn âm mưu của Mỹ muốn thay chân Pháp ở Đông Dương."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Chiến thắng quân sự quyết định cục diện chiến tranh và bàn đàm phán Giơ-ne-vơ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nội dung nào sau đây phản ánh đúng tính chất dân chủ của cuộc kháng chiến chống\nthực dân Pháp (1945 - 1954) ở Việt Nam?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Tiến hành kháng chiến chống ngoại xâm kết hợp với từng bước xây dựng chế độ mới.",
+        "Xóa bỏ triệt để mọi giai cấp bóc lột ngay trong những năm đầu kháng chiến.",
+        "Hoàn thành mục tiêu “người cày có ruộng” trên phạm vi cả nước trước năm 1954.",
+        "Chỉ tập trung giải quyết nhiệm vụ đấu tranh giai cấp ở vùng tự do."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Tính chất dân chủ thể hiện qua việc xây dựng chính quyền, kinh tế, văn hóa mới.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nhân tố quyết định hàng đầu đưa cuộc kháng chiến chống thực dân Pháp (1945 -\n1954) của nhân dân Việt Nam đi đến thắng lợi là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "sự viện trợ to lớn của Liên Xô, Trung Quốc và các nước dân chủ nhân dân.",
+        "tinh thần đoàn kết chiến đấu của nhân dân ba nước Đông Dương.",
+        "sự lãnh đạo sáng suốt của Đảng, đứng đầu là Chủ tịch Hồ Chí Minh.",
+        "sự ủng hộ của nhân dân Pháp và phong trào hòa bình thế giới."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Nhân tố chủ quan giữ vai trò lãnh đạo, quyết định đường lối kháng chiến đúng đắn.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nguyên tắc bất di bất dịch của Đảng và Chính phủ Việt Nam Dân chủ Cộng hòa\nkhi thực hiện sách lược nhân nhượng với quân Trung Hoa Dân quốc và Pháp (từ tháng 9-1945 đến\ntrước 19-12-1946) là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "không chấp nhận nằm trong khối Liên hiệp Pháp dưới bất kì hình thức nào.",
+        "giữ vững độc lập, chủ quyền dân tộc và sự lãnh đạo của Đảng.",
+        "tạm gác mọi nhiệm vụ xây dựng chế độ mới để dồn sức cho ngoại giao.",
+        "chỉ nhân nhượng về mặt quân sự, tuyệt đối không nhân nhượng về kinh tế."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Nguyên tắc ngoại giao của Đảng giai đoạn 1945-1946.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Điểm tương đồng về nghệ thuật quân sự giữa Chiến dịch Biên giới thu - đông\n(1950) và Chiến dịch Điện Biên Phủ (1954) là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "tập trung lực lượng, chủ động tiến công vào hệ thống phòng ngự mạnh của địch.",
+        "lấy chiến tranh du kích làm hình thức tác chiến chủ yếu để tiêu hao sinh lực địch.",
+        "kết hợp tiến công quân sự với nổi dậy của quần chúng ở các đô thị lớn.",
+        "thực hiện phương châm “đánh nhanh, thắng nhanh” để giành thắng lợi quyết định."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Điểm chung về nghệ thuật quân sự trong các chiến dịch lớn.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Từ thực tiễn kí kết Hiệp định Sơ bộ (1946) và Hiệp định Giơ-ne-vơ (1954), bài\nhọc kinh nghiệm nào được rút ra cho hoạt động đối ngoại của Việt Nam hiện nay?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Kiên định mục tiêu độc lập, chủ quyền nhưng linh hoạt, mềm dẻo về sách lược.",
+        "Luôn dựa vào sự dàn xếp của các cường quốc để giải quyết các tranh chấp quốc tế.",
+        "Chỉ đàm phán ngoại giao khi đã giành được thắng lợi quân sự hoàn toàn.",
+        "Hạn chế kí kết các thỏa thuận song phương để tránh bị ràng buộc về pháp lí."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Bài học về sự kết hợp giữa nguyên tắc và sách lược.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Điểm khác biệt giữa Chiến dịch Điện Biên Phủ (1954) so với cuộc Tổng khởi\nnghĩa tháng Tám năm 1945 về vai trò của lực lượng vũ trang là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "lực lượng vũ trang giữ vai trò nòng cốt, quyết định thắng lợi quân sự trên chiến trường.",
+        "lực lượng vũ trang chỉ đóng vai trò xung kích, hỗ trợ cho lực lượng chính trị.",
+        "lực lượng vũ trang được tổ chức dưới hình thức các đội tự vệ và du kích địa phương.",
+        "lực lượng vũ trang hoạt động chủ yếu ở vùng đô thị và đồng bằng."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Vai trò của lực lượng vũ trang trong kháng chiến chống Pháp.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Thắng lợi của nhân dân Việt Nam trong cuộc kháng chiến chống thực dân Pháp\n(1945 - 1954) cổ vũ mạnh mẽ phong trào giải phóng dân tộc ở châu Á, châu Phi và Mỹ La-tinh vì",
+      "image": "",
+      "svg": "",
+      "options": [
+        "chứng minh một nước thuộc địa nhỏ yếu hoàn toàn có thể đánh thắng một nước thực dân hùng mạnh.",
+        "trực tiếp cung cấp vũ khí và lực lượng quân sự cho phong trào đấu tranh ở các nước thuộc địa.",
+        "đã xóa bỏ hoàn toàn hệ thống thuộc địa của chủ nghĩa thực dân kiểu cũ trên toàn thế giới.",
+        "buộc các nước đế quốc phải tự nguyện trao trả độc lập cho tất cả các nước thuộc địa."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Tác động quốc tế của chiến thắng Điện Biên Phủ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Âm mưu cơ bản của đế quốc Mỹ đối với miền Nam Việt Nam sau Hiệp định Giơ-ne-vơ\nnăm 1954 là biến miền Nam thành",
+      "image": "",
+      "svg": "",
+      "options": [
+        "khu kinh tế, khoa học trọng điểm ở Đông Nam Á.",
+        "thuộc địa kiểu mới và căn cứ quân sự của Mỹ.",
+        "trung tâm giao thương hàng hải lớn nhất châu Á.",
+        "quốc gia trung lập, không liên kết ở khu vực."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Âm mưu của Mỹ tại miền Nam sau 1954.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Hội nghị Ban Chấp hành Trung ương Đảng Lao động Việt Nam lần thứ 15 (1-1959) xác\nđịnh con đường cơ bản của cách mạng miền Nam là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "đấu tranh chính trị hòa bình đòi thi hành Hiệp định Giơ-ne-vơ.",
+        "sử dụng bạo lực cách mạng để đánh đổ ách thống trị của Mỹ - Diệm.",
+        "đẩy mạnh đấu tranh nghị trường và ngoại giao quốc tế.",
+        "tập trung xây dựng lực lượng vũ trang chính quy hiện đại."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Nghị quyết 15 của Trung ương Đảng.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Thắng lợi của phong trào Đồng khởi (1959 - 1960) ở miền Nam Việt Nam đã dẫn đến sự\nra đời của tổ chức nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Mặt trận Liên hiệp quốc dân Việt Nam.",
+        "Mặt trận Việt Nam Độc lập Đồng minh.",
+        "Mặt trận Dân tộc giải phóng miền Nam Việt Nam.",
+        "Chính phủ Cách mạng lâm thời Cộng hòa miền Nam Việt Nam."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Kết quả của phong trào Đồng khởi.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong những năm 1961 - 1965, đế quốc Mỹ thực hiện chiến lược chiến tranh nào sau\nđây ở miền Nam Việt Nam?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Chiến tranh đơn phương.",
+        "Chiến tranh đặc biệt.",
+        "Chiến tranh cục bộ.",
+        "Việt Nam hóa chiến tranh."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Các chiến lược chiến tranh của Mỹ tại miền Nam.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Chiến thắng nào sau đây của quân dân miền Nam (1-1963) đã mở ra khả năng đánh bại\nchiến thuật “trực thăng vận” và “thiết xa vận” của Mỹ?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Chiến thắng Ấp Bắc (Mỹ Tho).",
+        "Chiến thắng Bình Giã (Bà Rịa).",
+        "Chiến thắng Ba Gia (Quảng Ngãi).",
+        "Chiến thắng Đồng Xoài (Bình Phước)."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Nhớ về trận đánh đầu năm 1963 tại Mỹ Tho.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Chiến lược “Chiến tranh cục bộ” (1965 - 1968) của Mỹ ở miền Nam Việt Nam được\ntiến hành bằng lực lượng chủ yếu nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Quân đội Sài Gòn dưới sự chỉ huy của cố vấn Mỹ.",
+        "Quân đội Mỹ, quân đồng minh của Mỹ và quân đội Sài Gòn.",
+        "Quân đội các nước đồng minh của Mỹ ở khu vực châu Á.",
+        "Lực lượng biệt kích và quân đội tay sai ở Đông Dương."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Chiến lược này Mỹ trực tiếp tham chiến với quân đội Mỹ, đồng minh và Sài Gòn.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Chiến thắng nào sau đây của quân dân miền Nam (8-1965) được coi là “Ấp Bắc” đối với\nquân Mỹ, mở đầu cao trào “Tìm Mỹ mà đánh, lùng ngụy mà diệt”?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Chiến thắng Núi Thành (Quảng Nam).",
+        "Chiến thắng Vạn Tường (Quảng Ngãi).",
+        "Chiến thắng Plây Me (Gia Lai).",
+        "Chiến thắng Bàu Bàng (Bình Dương)."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Trận đánh đầu tiên quân Mỹ trực tiếp tham chiến tại Quảng Ngãi.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân năm 1968 của quân dân Việt Nam tập\ntrung trọng tâm vào địa bàn nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Vùng rừng núi chiến lược.",
+        "Vùng nông thôn đồng bằng.",
+        "Các đô thị ở miền Nam.",
+        "Vùng ven biển miền Trung."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Mục tiêu tấn công chủ yếu là các thành phố, thị xã.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trận “Điện Biên Phủ trên không” cuối năm 1972 của quân dân miền Bắc đã đánh bại\ncuộc tập kích chiến lược bằng máy bay B-52 của Mỹ vào",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Hà Nội, Hải Phòng và một số thành phố.",
+        "Thanh Hóa, Nghệ An và Quảng Bình.",
+        "Thái Nguyên, Việt Trì và Nam Định.",
+        "Vĩnh Linh, Quảng Trị và Thừa Thiên Huế."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Trận chiến diễn ra tại hai thành phố lớn miền Bắc.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Chiến dịch mở màn cho cuộc Tổng tiến công và nổi dậy Xuân 1975 giải phóng hoàn\ntoàn miền Nam Việt Nam là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Chiến dịch Đường 14 - Phước Long.",
+        "Chiến dịch Tây Nguyên.",
+        "Chiến dịch Huế - Đà Nẵng.",
+        "Chiến dịch Hồ Chí Minh."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Chiến dịch diễn ra đầu năm 1975 tại Tây Nguyên.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Lá cờ cách mạng tung bay trên nóc Dinh Độc Lập, báo hiệu sự toàn thắng của Chiến\ndịch Hồ Chí Minh lịch sử vào thời điểm nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "11 giờ 30 phút ngày 30-4-1975.",
+        "17 giờ 30 phút ngày 26-4-1975.",
+        "11 giờ 30 phút ngày 29-3-1975.",
+        "17 giờ 30 phút ngày 2-5-1975."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Thời điểm kết thúc chiến dịch Hồ Chí Minh.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đặc điểm lớn nhất, độc đáo nhất của cách mạng Việt Nam trong thời kì 1954 - 1975 là\nmột Đảng lãnh đạo nhân dân",
+      "image": "",
+      "svg": "",
+      "options": [
+        "hoàn thành cuộc cách mạng dân tộc dân chủ nhân dân trên cả nước.",
+        "tiến hành đồng thời hai chiến lược cách mạng ở hai miền Nam - Bắc.",
+        "đưa cả nước cùng tiến lên xây dựng chủ nghĩa xã hội.",
+        "tập trung toàn lực cho mặt trận đấu tranh ngoại giao."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Đặc điểm hai miền thực hiện hai nhiệm vụ chiến lược khác nhau.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Thắng lợi của phong trào Đồng khởi (1959 - 1960) đã tạo ra bước ngoặt nào đối với\ncách mạng miền Nam Việt Nam?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Chuyển cách mạng miền Nam từ thế giữ gìn lực lượng sang thế tiến công.",
+        "Làm sụp đổ hoàn toàn chính quyền tay sai Ngô Đình Diệm.",
+        "Làm phá sản hoàn toàn chiến lược “Chiến tranh đặc biệt” của Mỹ.",
+        "Buộc Mỹ phải tuyên bố chấm dứt chiến tranh phá hoại miền Bắc."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Sự chuyển biến về thế trận của cách mạng miền Nam.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong thời kì 1954 - 1975, cách mạng xã hội chủ nghĩa ở miền Bắc giữ vai trò quyết\nđịnh nhất đối với sự phát triển của cách mạng cả nước vì miền Bắc",
+      "image": "",
+      "svg": "",
+      "options": [
+        "trực tiếp đánh thắng các chiến lược chiến tranh xâm lược của Mỹ.",
+        "xây dựng hậu phương vững mạnh, chi viện sức người, sức của cho miền Nam.",
+        "giành thắng lợi trong các trận quyết chiến chiến lược kết thúc chiến tranh.",
+        "trực tiếp đàm phán với Mỹ để kí kết Hiệp định Giơ-ne-vơ."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Vai trò của miền Bắc đối với miền Nam trong kháng chiến.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Điểm giống nhau cơ bản giữa chiến lược “Chiến tranh đặc biệt” (1961 - 1965) và\n“Việt Nam hóa chiến tranh” (1969 - 1973) của Mỹ ở miền Nam Việt Nam là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "sử dụng lực lượng quân đội viễn chinh Mỹ làm nòng cốt trên chiến trường.",
+        "mở rộng chiến tranh xâm lược sang toàn bộ bán đảo Đông Dương.",
+        "sử dụng lực lượng quân đội Sài Gòn làm công cụ chủ yếu để tiến hành chiến tranh.",
+        "kết hợp tiến công quân sự ở miền Nam với đánh phá miền Bắc bằng máy bay B-52."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Cả hai chiến lược đều dựa vào quân đội Sài Gòn.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân năm 1968 của quân dân Việt Nam\nđã buộc chính quyền Mỹ phải",
+      "image": "",
+      "svg": "",
+      "options": [
+        "rút toàn bộ quân viễn chinh Mỹ và quân đồng minh về nước.",
+        "tuyên bố “phi Mỹ hóa” chiến tranh xâm lược và chấp nhận đàm phán ở Pa-ri.",
+        "kí Hiệp định Pa-ri về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam.",
+        "ngừng viện trợ kinh tế và quân sự cho chính quyền Sài Gòn."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Hệ quả chính trị sau Mậu Thân 1968.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cuộc Tiến công chiến lược năm 1972 của quân dân miền Nam Việt Nam đã chọc\nthủng ba phòng tuyến mạnh nhất của địch ở",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Quảng Trị, Tây Nguyên và Đông Nam Bộ.",
+        "Thừa Thiên Huế, Đà Nẵng và Tây Nguyên.",
+        "Quảng Trị, Bình Định và Đồng bằng sông Cửu Long.",
+        "Tây Nguyên, Phan Rang và Xuân Lộc."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Nhớ ba hướng tấn công chiến lược năm 1972 của quân ta.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ý nghĩa lịch sử quan trọng nhất của chiến thắng “Điện Biên Phủ trên không” (12-\n1972) của quân dân miền Bắc là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "làm thất bại âm mưu ngăn chặn sự chi viện từ miền Bắc vào miền Nam.",
+        "buộc Mỹ phải tuyên bố ngừng hẳn các hoạt động chống phá miền Bắc.",
+        "buộc Mỹ phải trở lại bàn đàm phán và kí Hiệp định Pa-ri (1973).",
+        "bảo vệ vững chắc công cuộc xây dựng chủ nghĩa xã hội ở miền Bắc."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Chiến thắng này buộc Mỹ phải làm gì tại bàn đàm phán Pa-ri?",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Hội nghị Ban Chấp hành Trung ương Đảng lần thứ 21 (7-1973) nhấn mạnh cách mạng\nmiền Nam phải tiếp tục con đường bạo lực cách mạng vì",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Mỹ chưa rút quân đội viễn chinh về nước theo điều khoản Hiệp định Pa-ri.",
+        "Mỹ và chính quyền Sài Gòn ngang nhiên phá hoại Hiệp định Pa-ri.",
+        "quân đội Sài Gòn đang mở các cuộc hành quân quy mô lớn ra miền Bắc.",
+        "nhân dân miền Nam chưa giành được quyền làm chủ ở vùng nông thôn."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Nguyên nhân chính khiến ta phải tiếp tục con đường bạo lực cách mạng.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Chiến thắng Đường 14 - Phước Long (cuối năm 1974 - đầu năm 1975) có giá trị như\nmột “đòn trinh sát chiến lược” vì đã cho thấy",
+      "image": "",
+      "svg": "",
+      "options": [
+        "quân đội Sài Gòn đã tan rã hoàn toàn và không còn khả năng phòng ngự.",
+        "sự suy yếu của quân đội Sài Gòn và khả năng can thiệp trở lại của Mỹ rất hạn chế.",
+        "Mỹ đã chấm dứt hoàn toàn việc viện trợ kinh tế, quân sự cho chính quyền Sài Gòn.",
+        "thời cơ giải phóng hoàn toàn miền Nam đã chín muồi ngay trong tháng 1-1975."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Chiến thắng này giúp ta đánh giá khả năng can thiệp của Mỹ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Điểm tương đồng trong các chiến lược chiến tranh thực dân mới mà đế quốc Mỹ\nthực hiện ở miền Nam Việt Nam (1954 - 1975) là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "quân đội viễn chinh Mỹ luôn giữ vai trò xung kích, trực tiếp chiến đấu.",
+        "đều nhằm biến miền Nam Việt Nam thành thuộc địa kiểu mới và căn cứ quân sự.",
+        "đều được tiến hành đồng thời với chiến tranh phá hoại miền Bắc bằng không quân.",
+        "đều sử dụng quốc sách lập “ấp chiến lược” làm xương sống của chiến tranh."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Mục tiêu chung của các chiến lược chiến tranh Mỹ tại miền Nam.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nét nổi bật về nghệ thuật chỉ đạo chiến tranh cách mạng của Đảng Lao động\nViệt Nam trong cuộc Tổng tiến công và nổi dậy Xuân 1975 là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "lựa chọn đúng địa bàn chiến lược và chủ động tạo thời cơ, chớp thời cơ tiến công.",
+        "đi từ khởi nghĩa từng phần ở nông thôn tiến lên tổng tiến công ở đô thị.",
+        "kết hợp đánh chắc, tiến chắc với bao vây chia cắt dài ngày.",
+        "lấy đấu tranh ngoại giao làm đòn bẩy quyết định thắng lợi quân sự."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Nghệ thuật tạo và chớp thời cơ trong chiến dịch Hồ Chí Minh.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Điểm khác biệt về cách thức kết thúc cuộc kháng chiến chống Mỹ, cứu nước\n(1954 - 1975) so với cuộc kháng chiến chống thực dân Pháp (1945 - 1954) của nhân dân Việt Nam là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "kết hợp sức mạnh dân tộc với sức mạnh thời đại để giành thắng lợi.",
+        "kết thúc bằng một thắng lợi quân sự quyết định, đánh đổ hoàn toàn chính quyền tay sai.",
+        "huy động tối đa sức mạnh của hậu phương miền Bắc cho tiền tuyến.",
+        "có sự phối hợp chiến đấu của nhân dân ba nước Đông Dương."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "So sánh cách kết thúc chiến tranh chống Pháp và chống Mỹ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Thực tiễn qua hai cuộc kháng chiến chống Pháp (1945 - 1954) và chống Mỹ\n(1954 - 1975) của nhân dân Việt Nam cho thấy, đấu tranh ngoại giao muốn giành được thắng lợi quyết\nđịnh cần phải",
+      "image": "",
+      "svg": "",
+      "options": [
+        "dựa trên cơ sở thực lực và những thắng lợi quân sự trên chiến trường.",
+        "chờ đợi sự dàn xếp và đồng thuận của các cường quốc trên thế giới.",
+        "đặt đấu tranh ngoại giao lên trên đấu tranh quân sự và chính trị.",
+        "nhân nhượng tối đa các yêu sách của đối phương để giữ vững hòa bình."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Mối quan hệ giữa đấu tranh quân sự và ngoại giao.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Thắng lợi của cuộc kháng chiến chống Mỹ, cứu nước (1954 - 1975) của nhân\ndân Việt Nam có ý nghĩa thời đại sâu sắc vì đã",
+      "image": "",
+      "svg": "",
+      "options": [
+        "giáng đòn mạnh mẽ vào tham vọng bá chủ toàn cầu và chủ nghĩa thực dân mới của Mỹ.",
+        "làm sụp đổ hoàn toàn hệ thống thuộc địa của chủ nghĩa thực dân cũ ở châu Á.",
+        "chấm dứt tình trạng đối đầu Đông - Tây và cuộc Chiến tranh lạnh trên thế giới.",
+        "mở đầu phong trào đấu tranh giải phóng dân tộc của nhân dân các nước Mỹ La-tinh."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Tác động của thắng lợi này đối với tham vọng của Mỹ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Từ tháng 5-1975, chính quyền Pôn Pốt ở Cam-pu-chia đã có hành động khiêu khích,\nxâm phạm vùng biển đảo nào sau đây của Việt Nam?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Đảo Cát Bà và đảo Bạch Long Vĩ.",
+        "Đảo Phú Quốc và đảo Thổ Chu.",
+        "Đảo Cồn Cỏ và đảo Lý Sơn.",
+        "Đảo Côn Sơn và đảo Phú Quý."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Nhớ lại các địa danh biên giới Tây Nam bị Pôn Pốt tấn công năm 1975.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cuộc chiến đấu bảo vệ Tổ quốc ở vùng biên giới Tây Nam của quân dân Việt Nam diễn\nra trong khoảng thời gian nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Từ năm 1975 đến năm 1979.",
+        "Từ năm 1979 đến năm 1989.",
+        "Từ năm 1975 đến năm 1985.",
+        "Từ năm 1977 đến năm 1988."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Xác định thời điểm bắt đầu và kết thúc chiến tranh biên giới Tây Nam.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đáp lại lời kêu gọi của Mặt trận Đoàn kết dân tộc cứu nước Cam-pu-chia, quân tình\nnguyện Việt Nam đã phối hợp với quân dân Cam-pu-chia giải phóng Thủ đô Phôm Pênh vào ngày\nnào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Ngày 22-12-1978.",
+        "Ngày 7-1-1979.",
+        "Ngày 17-2-1979.",
+        "Ngày 5-3-1979."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Sự kiện giải phóng Phôm Pênh gắn liền với ngày tháng năm nào?",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Sáng ngày 17-2-1979, quân đội Trung Quốc đã huy động hàng chục vạn quân tấn công\ndọc tuyến biên giới phía Bắc Việt Nam từ",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Móng Cái (Quảng Ninh) đến Phong Thổ (Lai Châu).",
+        "Đồng Đăng (Lạng Sơn) đến Bát Xát (Lào Cai).",
+        "Trùng Khánh (Cao Bằng) đến Mường Khương (Lào Cai).",
+        "Bình Liêu (Quảng Ninh) đến Vị Xuyên (Hà Tuyên)."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Tuyến biên giới phía Bắc trải dài từ tỉnh nào đến tỉnh nào?",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong cuộc chiến đấu bảo vệ Tổ quốc ở biên giới phía Bắc (1979 - 1989), mặt trận nào\nsau đây là địa bàn trọng điểm diễn ra các trận chiến ác liệt kéo dài đến năm 1989?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Móng Cái (Quảng Ninh).",
+        "Vị Xuyên (Hà Tuyên).",
+        "Đồng Đăng (Lạng Sơn).",
+        "Trà Lĩnh (Cao Bằng)."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Địa danh nào ở Hà Tuyên là điểm nóng chiến sự biên giới phía Bắc?",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Năm 1982, Chính phủ nước Cộng hòa xã hội chủ nghĩa Việt Nam quyết định thành lập\nhuyện đảo Hoàng Sa trực thuộc tỉnh/thành phố nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Tỉnh Khánh Hòa.",
+        "Tỉnh Quảng Nam - Đà Nẵng.",
+        "Tỉnh Thừa Thiên Huế.",
+        "Tỉnh Quảng Ngãi."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Huyện đảo Hoàng Sa được thành lập trực thuộc tỉnh nào vào năm 1982?",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Năm 1994, Việt Nam là quốc gia thứ 63 phê chuẩn văn kiện pháp lí quốc tế quan trọng\nnào sau đây để bảo vệ chủ quyền biển đảo?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Hiến chương Liên hợp quốc.",
+        "Công ước của Liên hợp quốc về Luật Biển (UNCLOS) năm 1982.",
+        "Tuyên bố về ứng xử của các bên ở Biển Đông (DOC).",
+        "Hiệp ước Thân thiện và Hợp tác ở Đông Nam Á (TAC)."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Văn kiện pháp lý quốc tế về Luật Biển năm 1982 là gì?",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Tháng 3-1988, quân đội Trung Quốc huy động lực lượng lớn tấn công các đảo nào thuộc\nquần đảo Trường Sa của Việt Nam?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Song Tử Tây, Sinh Tồn, Nam Yết.",
+        "Gạc Ma, Cô Lin, Len Đao.",
+        "Trường Sa Lớn, Sơn Ca, Phan Vinh.",
+        "Đá Lát, Đá Tây, Đá Lớn."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Sự kiện Gạc Ma năm 1988 liên quan đến các đảo nào?",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Năm 2012, Quốc hội nước Cộng hòa xã hội chủ nghĩa Việt Nam đã thông qua văn bản\npháp lí nào để bảo vệ vững chắc chủ quyền biển đảo và phát triển kinh tế biển?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Luật Biên giới quốc gia.",
+        "Luật Biển Việt Nam.",
+        "Luật Tài nguyên, môi trường biển và hải đảo.",
+        "Luật Cảnh sát biển Việt Nam."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Luật nào được Quốc hội thông qua năm 2012 về biển?",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Một trong những bài học lịch sử xuyên suốt của các cuộc kháng chiến bảo vệ Tổ quốc\ntừ năm 1945 đến nay là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "củng cố, tăng cường khối đại đoàn kết toàn dân.",
+        "chủ động liên minh quân sự chặt chẽ với các nước lớn.",
+        "ưu tiên phát triển công nghiệp nặng để tăng tiềm lực quốc phòng.",
+        "lấy đấu tranh ngoại giao làm nhân tố quyết định mọi thắng lợi."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Bài học cốt lõi trong các cuộc kháng chiến của Việt Nam là gì?",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong giai đoạn 1975 - 1979, Quân đội nhân dân Việt Nam đã phải trực tiếp chiến đấu\nbảo vệ chủ quyền lãnh thổ ở biên giới Tây Nam chống lại lực lượng nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Quân viễn chinh Pháp.",
+        "Quân xâm lược Mỹ.",
+        "Quân Khơ-me Đỏ (Pôn Pốt).",
+        "Quân đội Trung Hoa Dân quốc."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Lực lượng nào gây chiến ở biên giới Tây Nam sau năm 1975?",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Sau thắng lợi của cuộc kháng chiến chống Mỹ, cứu nước (4-1975), nhân dân Việt\nNam tiến hành cuộc đấu tranh bảo vệ Tổ quốc trong bối cảnh thuận lợi cơ bản nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Đất nước đã hoàn toàn độc lập, thống nhất về mặt lãnh thổ và Nhà nước.",
+        "Hậu quả của chiến tranh để lại trên cả nước đã được khắc phục hoàn toàn.",
+        "Việt Nam đã bình thường hóa quan hệ ngoại giao với tất cả các nước lớn.",
+        "Mỹ đã dỡ bỏ hoàn toàn chính sách bao vây, cấm vận kinh tế đối với Việt Nam."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Bối cảnh đất nước sau 1975 có đặc điểm chính trị gì?",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cuộc chiến đấu bảo vệ biên giới Tây Nam (1975 - 1979) và biên giới phía Bắc (1979 -\n1989) của nhân dân Việt Nam mang tính chất là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "cuộc chiến tranh giải phóng dân tộc chống chủ nghĩa thực dân mới.",
+        "cuộc chiến tranh tự vệ chính đáng để bảo vệ độc lập, chủ quyền lãnh thổ.",
+        "cuộc xung đột biên giới cục bộ nhằm mở rộng phạm vi ảnh hưởng.",
+        "cuộc chiến tranh ủy nhiệm chịu sự chi phối trực tiếp của Trật tự hai cực I-an-ta."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Xác định tính chất của cuộc chiến tranh bảo vệ biên giới sau 1975.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Điểm khác biệt nổi bật của cuộc chiến đấu bảo vệ biên giới Tây Nam (1975 - 1979) so\nvới cuộc chiến đấu bảo vệ biên giới phía Bắc (1979 - 1989) của quân dân Việt Nam là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "có sự phối hợp với lực lượng cách mạng và nhân dân nước bạn đánh đổ chế độ diệt chủng.",
+        "diễn ra dưới sự lãnh đạo sáng suốt, linh hoạt của Đảng Cộng sản Việt Nam.",
+        "huy động sức mạnh của toàn quân, toàn dân để bảo vệ vững chắc chủ quyền Tổ quốc.",
+        "làm thất bại âm mưu “đánh nhanh, thắng nhanh” của các thế lực xâm lược."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Điểm khác biệt về đối tượng và mục tiêu ở biên giới Tây Nam.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Chủ trương nhất quán của Đảng và Nhà nước Việt Nam trong việc giải quyết các\ntranh chấp chủ quyền biển đảo ở Biển Đông hiện nay là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "kiên quyết, kiên trì đấu tranh bằng các biện pháp hòa bình phù hợp với luật pháp quốc tế.",
+        "sẵn sàng sử dụng biện pháp quân sự để giải quyết dứt điểm mọi tranh chấp.",
+        "chỉ giải quyết tranh chấp thông qua đàm phán song phương, không đưa ra diễn đàn quốc tế.",
+        "tham gia các liên minh quân sự khu vực để tạo thế răn đe đối với bên ngoài."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Chủ trương của Việt Nam về tranh chấp biển đảo theo luật pháp quốc tế.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cuộc đấu tranh bảo vệ Tổ quốc của nhân dân Việt Nam từ sau tháng 4-1975 đến nay\ncó ý nghĩa quốc tế quan trọng nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Góp phần làm sụp đổ hoàn toàn hệ thống thuộc địa của chủ nghĩa đế quốc.",
+        "Góp phần bảo vệ hòa bình, ổn định ở khu vực Đông Nam Á và trên thế giới.",
+        "Đánh dấu sự sụp đổ của Trật tự thế giới hai cực I-an-ta và Chiến tranh lạnh.",
+        "Mở đầu phong trào đấu tranh giải phóng dân tộc ở các nước châu Á."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Tác động của việc bảo vệ Tổ quốc đối với khu vực.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Điểm khác biệt lớn nhất của cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4-1975 đến\nnay so với các cuộc kháng chiến trong giai đoạn 1945 - 1975 là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "được tiến hành trong điều kiện đất nước đã thống nhất, độc lập, đi lên chủ nghĩa xã hội.",
+        "luôn kết hợp chặt chẽ giữa đấu tranh quân sự với đấu tranh chính trị và ngoại giao.",
+        "phát huy cao độ tinh thần yêu nước và sức mạnh của khối đại đoàn kết toàn dân.",
+        "kết hợp sức mạnh của dân tộc với sức mạnh của thời đại để giành thắng lợi."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "So sánh bối cảnh lịch sử trước và sau tháng 4-1975.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nội dung nào sau đây không phản ánh đúng ý nghĩa lịch sử của cuộc đấu tranh bảo vệ\nTổ quốc Việt Nam từ sau tháng 4-1975 đến nay?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Bảo vệ vững chắc độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ của Tổ quốc.",
+        "Tạo điều kiện thuận lợi cho công cuộc xây dựng chủ nghĩa xã hội trên cả nước.",
+        "Khẳng định ý chí độc lập, tự chủ và tinh thần đoàn kết quốc tế trong sáng của Việt Nam.",
+        "Hoàn thành cuộc cách mạng dân tộc dân chủ nhân dân trên phạm vi cả nước."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Xác định mốc hoàn thành cách mạng dân tộc dân chủ nhân dân.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong các cuộc kháng chiến bảo vệ Tổ quốc từ năm 1945 đến nay, bài học “kết hợp\nsức mạnh dân tộc với sức mạnh thời đại” được hiểu là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "coi sức mạnh thời đại là nhân tố quyết định, sức mạnh dân tộc là điều kiện hỗ trợ.",
+        "phát huy nội lực của dân tộc làm nhân tố quyết định, đồng thời tranh thủ sự ủng hộ quốc tế.",
+        "chỉ dựa vào sức mạnh nội tại của dân tộc, không cần sự giúp đỡ từ bên ngoài.",
+        "hòa nhập hoàn toàn vào các liên minh chính trị - quân sự của khu vực và thế giới."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Vai trò của nội lực và ngoại lực trong bài học lịch sử.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nội dung nào sau đây phản ánh không đúng bài học kinh nghiệm của các cuộc kháng\nchiến bảo vệ Tổ quốc từ năm 1945 đến nay?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Không ngừng phát huy tinh thần yêu nước của các tầng lớp nhân dân.",
+        "Củng cố, tăng cường khối đại đoàn kết toàn dân tộc.",
+        "Phát triển sáng tạo nghệ thuật chiến tranh nhân dân, xây dựng nền quốc phòng toàn dân.",
+        "Luôn ưu tiên giải quyết các tranh chấp quốc tế bằng biện pháp bạo lực quân sự."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Chính sách đối ngoại và quốc phòng của Việt Nam là hòa bình.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Sự kiện Việt Nam phê chuẩn Công ước của Liên hợp quốc về Luật Biển\n(UNCLOS 1982) vào năm 1994 và ban hành Luật Biển Việt Nam (2012) thể hiện điều gì?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Việt Nam hoàn tất việc phân định toàn bộ ranh giới trên biển với các nước láng giềng.",
+        "Cơ sở pháp lí vững chắc để Việt Nam khẳng định và bảo vệ chủ quyền, quyền chủ quyền biển đảo.",
+        "Việt Nam từ bỏ việc giải quyết các tranh chấp ở Biển Đông thông qua đàm phán hòa bình.",
+        "Biển Đông trở thành vùng biển thuộc chủ quyền riêng biệt của quốc gia Việt Nam."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Ý nghĩa của UNCLOS 1982 và Luật Biển Việt Nam.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Hoạt động nào sau đây của Việt Nam hiện nay thể hiện sự vận dụng sáng tạo bài\nhọc kết hợp giữa xây dựng kinh tế với củng cố quốc phòng - an ninh trong bảo vệ chủ quyền biển đảo?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Phát triển kinh tế biển bền vững gắn với tăng cường thế trận quốc phòng toàn dân trên biển.",
+        "Tập trung toàn bộ ngân sách nhà nước cho việc mua sắm vũ khí, khí tài hải quân.",
+        "Hạn chế hợp tác kinh tế biển với nước ngoài để đảm bảo bí mật an ninh quốc gia.",
+        "Chỉ chú trọng khai thác tài nguyên dầu khí mà không quan tâm đến bảo vệ môi trường biển."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Kết hợp kinh tế và quốc phòng an ninh trên biển.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong bối cảnh cuộc cách mạng khoa học - công nghệ phát triển mạnh mẽ hiện\nnay, bài học “phát triển sáng tạo nghệ thuật chiến tranh nhân dân, xây dựng nền quốc phòng toàn dân”\nđòi hỏi Việt Nam phải",
+      "image": "",
+      "svg": "",
+      "options": [
+        "xây dựng thế trận quốc phòng toàn dân hiện đại, có chiến lược bảo vệ Tổ quốc từ sớm, từ xa.",
+        "duy trì lực lượng quân đội thường trực với quy mô lớn nhất khu vực Đông Nam Á.",
+        "tập trung phát triển các loại hình chiến tranh du kích truyền thống ở vùng rừng núi.",
+        "giảm đầu tư cho phát triển kinh tế để dồn nguồn lực cho công nghiệp quốc phòng."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Yêu cầu của quốc phòng trong thời đại công nghệ mới.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Từ thực tiễn cuộc đấu tranh bảo vệ biên giới Tây Nam và biên giới phía Bắc\n(1975 - 1989), bài học nào có giá trị thực tiễn sâu sắc đối với chính sách đối ngoại của Việt Nam hiện\nnay?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Duy trì đường lối đối ngoại độc lập, tự chủ, hòa bình, hữu nghị, hợp tác với các nước láng giềng.",
+        "Đóng cửa biên giới, hạn chế giao lưu kinh tế và văn hóa với các quốc gia có chung đường biên.",
+        "Dựa vào sự bảo trợ an ninh của các cường quốc ngoài khu vực để giữ vững biên giới.",
+        "Chỉ thiết lập quan hệ ngoại giao với các nước có cùng chế độ chính trị - xã hội."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Chính sách đối ngoại hòa bình, hữu nghị của Việt Nam.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Thế hệ trẻ Việt Nam hiện nay có thể vận dụng bài học “không ngừng phát huy\ntinh thần yêu nước” từ các cuộc kháng chiến bảo vệ Tổ quốc (từ năm 1945 đến nay) thông qua hành\nđộng thiết thực nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Ra sức học tập, rèn luyện, làm chủ khoa học - công nghệ và tích cực đấu tranh phản bác các luận điệu xuyên tạc chủ quyền đất nước.",
+        "Chỉ tập trung phát triển kinh tế cá nhân, không cần quan tâm đến các vấn đề chính trị - xã hội của đất nước.",
+        "Tẩy chay toàn bộ các sản phẩm văn hóa và hàng hóa đến từ các quốc gia phát triển trên thế giới.",
+        "Chỉ tham gia các hoạt động bảo vệ Tổ quốc khi đất nước xảy ra chiến tranh xâm lược."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Hành động thiết thực của thế hệ trẻ trong thời đại mới.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đại hội đại biểu toàn quốc nào của Đảng Cộng sản Việt Nam (12-1986) đã mở đầu cho\ncông cuộc Đổi mới toàn diện đất nước?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Đại hội lần thứ V (1982).",
+        "Đại hội lần thứ VI (1986).",
+        "Đại hội lần thứ VII (1991).",
+        "Đại hội lần thứ VIII (1996)."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Đại hội đánh dấu bước ngoặt Đổi mới năm 1986.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nội dung cơ bản của đường lối Đổi mới do Đảng Cộng sản Việt Nam đề ra trong giai\nđoạn 1986 - 1995 xác định trọng tâm là đổi mới trên lĩnh vực nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Chính trị.",
+        "Kinh tế.",
+        "Văn hóa.",
+        "Đối ngoại."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Lĩnh vực được ưu tiên hàng đầu trong công cuộc Đổi mới.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong giai đoạn 1986 - 1995, về kinh tế, Đảng Cộng sản Việt Nam chủ trương kiên\nquyết xóa bỏ cơ chế quản lí nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Kinh tế thị trường định hướng xã hội chủ nghĩa.",
+        "Tập trung quan liêu, bao cấp.",
+        "Kinh tế hàng hóa nhiều thành phần.",
+        "Hợp tác hóa nông nghiệp và tiểu thủ công nghiệp."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Cơ chế quản lý cũ cần xóa bỏ để phát triển kinh tế.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ba chương trình kinh tế lớn được đề ra trong đường lối Đổi mới của Đảng Cộng sản\nViệt Nam giai đoạn 1986 - 1995 gồm",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Lương thực - Thực phẩm, Công nghiệp nhẹ và Thủy hải sản.",
+        "Lương thực - Thực phẩm, Công nghiệp nặng và Hàng xuất khẩu.",
+        "Lương thực - Thực phẩm, Hàng tiêu dùng và Hàng xuất khẩu.",
+        "Công nghiệp nặng, Nông nghiệp và Dịch vụ du lịch."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Ba chương trình kinh tế trọng điểm giai đoạn 1986-1995.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong giai đoạn 1986 - 1995, đường lối đổi mới của Đảng xác định lĩnh vực nào sau đây\nlà “quốc sách hàng đầu”?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Công nghiệp nặng và giao thông vận tải.",
+        "Khoa học và công nghệ, giáo dục và đào tạo.",
+        "Thương mại điện tử và kinh tế đối ngoại.",
+        "Quốc phòng - an ninh và đối ngoại đa phương."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Lĩnh vực được xác định là quốc sách hàng đầu.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đại hội đại biểu toàn quốc lần thứ VIII của Đảng Cộng sản Việt Nam (1996) xác định\nđất nước chuyển sang thời kì đẩy mạnh",
+      "image": "",
+      "svg": "",
+      "options": [
+        "hợp tác hóa nông nghiệp và cải tạo công thương nghiệp.",
+        "công nghiệp hóa, hiện đại hóa đất nước.",
+        "khắc phục hậu quả chiến tranh và ổn định đời sống.",
+        "phát triển kinh tế tri thức và chuyển đổi số."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Mục tiêu chiến lược được xác định tại Đại hội VIII.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Về đối ngoại, đường lối đổi mới của Đảng Cộng sản Việt Nam giai đoạn 1996 - 2006\nđặt trọng tâm vào chủ trương nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Phá thế bao vây, cấm vận của các thế lực thù địch.",
+        "Hội nhập kinh tế quốc tế và khu vực.",
+        "Hội nhập quốc tế toàn diện, sâu rộng trên mọi lĩnh vực.",
+        "Ưu tiên hợp tác toàn diện với các nước xã hội chủ nghĩa."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Chủ trương đối ngoại giai đoạn 1996-2006.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Đại hội đại biểu toàn quốc nào của Đảng Cộng sản Việt Nam (2006) chủ trương đẩy\nmạnh toàn diện công cuộc Đổi mới, sớm đưa nước ta ra khỏi tình trạng kém phát triển?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Đại hội lần thứ VII (1991).",
+        "Đại hội lần thứ VIII (1996).",
+        "Đại hội lần thứ IX (2001).",
+        "Đại hội lần thứ X (2006)."
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Đại hội năm 2006 với mục tiêu thoát khỏi tình trạng kém phát triển.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Chủ trương đổi mới về kinh tế của Đảng Cộng sản Việt Nam trong giai đoạn từ năm\n2006 đến nay là đẩy mạnh công nghiệp hóa, hiện đại hóa gắn với phát triển",
+      "image": "",
+      "svg": "",
+      "options": [
+        "kinh tế bao cấp.",
+        "kinh tế tri thức.",
+        "kinh tế tự cung tự cấp.",
+        "kinh tế kế hoạch hóa."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Đại hội X (2006) nhấn mạnh phát triển kinh tế dựa trên tri thức và công nghệ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Về văn hóa, đường lối đổi mới của Đảng Cộng sản Việt Nam giai đoạn 1996 - 2006\nxác định xây dựng và phát triển nền văn hóa",
+      "image": "",
+      "svg": "",
+      "options": [
+        "tiên tiến, đậm đà bản sắc dân tộc.",
+        "mang tính chất dân tộc, khoa học, đại chúng.",
+        "thống nhất theo khuôn mẫu văn hóa khu vực.",
+        "hiện đại, tiếp thu toàn bộ văn hóa phương Tây."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Nghị quyết Trung ương 5 (khóa VIII) xác định nền văn hóa Việt Nam.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Về chính trị, trong giai đoạn 1996 - 2006, Đảng Cộng sản Việt Nam chủ trương đẩy\nmạnh cải cách tổ chức và hoạt động của",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Nhà nước pháp quyền xã hội chủ nghĩa.",
+        "Hội đồng tương trợ kinh tế.",
+        "các tập đoàn kinh tế tư nhân.",
+        "hệ thống quản lí hành chính bao cấp."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Đại hội VIII (1996) nhấn mạnh xây dựng Nhà nước pháp quyền XHCN.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Công cuộc Đổi mới ở Việt Nam (từ năm 1986 đến nay) được tiến hành xuất phát từ\nyêu cầu nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Yêu cầu sống còn của sự nghiệp xây dựng chủ nghĩa xã hội và phù hợp với xu thế thời đại.",
+        "Tình hình kinh tế - xã hội trong nước đang phát triển ổn định, cần mở rộng quy mô.",
+        "Sức ép và yêu cầu bắt buộc từ các tổ chức tài chính quốc tế và các nước phương Tây.",
+        "Sự viện trợ to lớn của Liên Xô và các nước Đông Âu dành cho Việt Nam."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Đổi mới là yêu cầu khách quan để thoát khỏi khủng hoảng và phát triển.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Quan điểm cốt lõi của Đảng Cộng sản Việt Nam về mục tiêu của công cuộc Đổi mới\nđược đề ra từ Đại hội VI (1986) là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "thay đổi mục tiêu chủ nghĩa xã hội để chuyển sang con đường tư bản chủ nghĩa.",
+        "không thay đổi mục tiêu chủ nghĩa xã hội mà thực hiện mục tiêu đó có hiệu quả hơn.",
+        "ưu tiên đổi mới hệ thống chính trị trước rồi mới tiến hành đổi mới kinh tế.",
+        "xóa bỏ hoàn toàn vai trò quản lí của Nhà nước đối với nền kinh tế thị trường."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Đổi mới không phải là thay đổi mục tiêu XHCN mà là cách làm.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong giai đoạn đầu của công cuộc Đổi mới (1986 - 1995), Đảng Cộng sản Việt Nam\ntập trung thực hiện Ba chương trình kinh tế lớn nhằm mục đích trực tiếp nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Đưa Việt Nam trở thành nước công nghiệp phát triển theo hướng hiện đại.",
+        "Giải quyết những nhu cầu cấp bách về đời sống nhân dân, đẩy lùi lạm phát, thoát khỏi khủng hoảng.",
+        "Hoàn thành việc xây dựng cơ sở vật chất - kĩ thuật của chủ nghĩa xã hội.",
+        "Cạnh tranh trực tiếp về xuất khẩu công nghệ cao với các nước phát triển."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Ba chương trình kinh tế lớn: Lương thực - thực phẩm, Hàng tiêu dùng, Hàng xuất khẩu.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ý nghĩa quan trọng nhất của công cuộc Đổi mới giai đoạn khởi đầu (1986 - 1995) đối\nvới sự phát triển của Việt Nam là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "đưa Việt Nam trở thành nước có thu nhập trung bình cao trên thế giới.",
+        "từng bước đưa đất nước ra khỏi khủng hoảng, tạo cơ sở bước vào giai đoạn đổi mới toàn diện hơn.",
+        "hoàn thành sự nghiệp công nghiệp hóa, hiện đại hóa đất nước.",
+        "gia nhập Tổ chức Thương mại Thế giới (WTO) và hội nhập sâu rộng toàn cầu."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Giai đoạn 1986-1995 là bước đầu thoát khỏi khủng hoảng kinh tế - xã hội.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ý nghĩa của công cuộc Đổi mới đất nước trong giai đoạn 1996 - 2006 là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "mở đầu thời kì đổi mới toàn diện và đồng bộ trên cả nước.",
+        "tạo nền tảng để Việt Nam đẩy mạnh công nghiệp hóa, hiện đại hóa và hội nhập quốc tế sâu rộng.",
+        "chính thức xóa bỏ hoàn toàn chế độ tem phiếu và cơ chế bao cấp.",
+        "đưa Việt Nam trở thành nước công nghiệp theo hướng hiện đại."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Giai đoạn 1996-2006 đẩy mạnh công nghiệp hóa và hội nhập quốc tế.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Điểm phát triển mới trong chủ trương đối ngoại của Đảng Cộng sản Việt Nam giai\nđoạn từ năm 2006 đến nay so với giai đoạn 1996 - 2006 là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "bắt đầu thực hiện đa phương hóa, đa dạng hóa quan hệ đối ngoại.",
+        "chuyển từ “hội nhập kinh tế quốc tế” sang “chủ động, tích cực hội nhập quốc tế toàn diện, sâu rộng”.",
+        "chú trọng phá thế bao vây, cấm vận của các thế lực thù địch bên ngoài.",
+        "chỉ tập trung thiết lập quan hệ đối tác với các nước trong khu vực Đông Nam Á."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Từ 2006, Việt Nam chuyển sang hội nhập toàn diện, sâu rộng.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong đường lối đổi mới giai đoạn từ năm 2006 đến nay, Đảng Cộng sản Việt Nam\nxác định vai trò của văn hóa là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "lĩnh vực phụ trợ cho sự tăng trưởng kinh tế và mở rộng đối ngoại.",
+        "sức mạnh nội sinh, động lực phát triển đất nước và bảo vệ Tổ quốc.",
+        "yếu tố quyết định trực tiếp đến tốc độ công nghiệp hóa đất nước.",
+        "công cụ duy nhất để giải quyết các vấn đề bất bình đẳng xã hội."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Văn hóa được coi là nền tảng tinh thần, sức mạnh nội sinh.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Điểm khác biệt cơ bản của nền kinh tế Việt Nam sau năm 1986 so với thời kì trước\nnăm 1986 là",
+      "image": "",
+      "svg": "",
+      "options": [
+        "chuyển từ nền kinh tế tập trung, bao cấp sang nền kinh tế thị trường định hướng xã hội chủ nghĩa.",
+        "chuyển từ nền kinh tế thị trường tự do sang nền kinh tế kế hoạch hóa tập trung.",
+        "xóa bỏ hoàn toàn sở hữu nhà nước để phát triển kinh tế tư bản tư nhân.",
+        "chỉ tập trung phát triển sản xuất nông nghiệp để đảm bảo an ninh lương thực."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Sự thay đổi cơ chế quản lý kinh tế là điểm cốt lõi sau 1986.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Nội dung nào sau đây phản ánh đúng mối quan hệ giữa đổi mới kinh tế và đổi mới\nchính trị trong đường lối của Đảng Cộng sản Việt Nam (từ năm 1986 đến nay)?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Đổi mới kinh tế là trọng tâm, đồng thời từng bước đổi mới chính trị tích cực, vững chắc.",
+        "Đổi mới chính trị là trọng tâm, đi trước một bước để mở đường cho đổi mới kinh tế.",
+        "Chỉ tập trung đổi mới kinh tế, giữ nguyên hoàn toàn cơ cấu và phương thức hoạt động chính trị.",
+        "Tiến hành đồng loạt, triệt để đa nguyên chính trị song song với tự do hóa kinh tế."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Đảng xác định đổi mới kinh tế là trọng tâm, chính trị từng bước.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Phương châm đối ngoại “Việt Nam muốn là bạn với tất cả các nước trong cộng\nđồng thế giới, phấn đấu vì hòa bình, độc lập và phát triển” được đề ra trong giai đoạn 1986 - 1995 cho\nthấy sự chuyển biến nào trong tư duy đối ngoại của Đảng?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Chuyển từ đối đầu sang đối thoại, hợp tác đa phương hóa, đa dạng hóa vì lợi ích quốc gia - dân tộc.",
+        "Chuyển từ hợp tác với các nước xã hội chủ nghĩa sang liên minh với các nước tư bản phương Tây.",
+        "Từ bỏ nguyên tắc độc lập, tự chủ để tranh thủ nguồn vốn đầu tư từ bên ngoài.",
+        "Chỉ thiết lập quan hệ ngoại giao với các nước có tiềm lực kinh tế lớn."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Nhớ về chủ trương đa phương hóa, đa dạng hóa quan hệ quốc tế của Đảng.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Sự phát triển trong tư duy lí luận của Đảng Cộng sản Việt Nam qua ba giai đoạn\nĐổi mới (1986 - 1995, 1996 - 2006, 2006 đến nay) được thể hiện rõ nhất ở điểm nào?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Đường lối đổi mới ngày càng toàn diện, đồng bộ, đi vào chiều sâu và phù hợp với thực tiễn đất nước, thời đại.",
+        "Mục tiêu độc lập dân tộc và chủ nghĩa xã hội được điều chỉnh thay đổi qua từng kì Đại hội.",
+        "Trọng tâm của công cuộc Đổi mới chuyển dần từ lĩnh vực kinh tế sang lĩnh vực quân sự.",
+        "Vai trò quản lí của Nhà nước đối với nền kinh tế thị trường ngày càng được thu hẹp hoàn toàn."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Đổi mới là quá trình liên tục, toàn diện và ngày càng sâu sắc.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Việc Đảng Cộng sản Việt Nam chủ trương đẩy mạnh công nghiệp hóa, hiện đại\nhóa gắn với phát triển kinh tế tri thức từ năm 2006 đến nay nhằm đáp ứng trực tiếp yêu cầu nào của\nthời đại?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Xu thế toàn cầu hóa và sự phát triển mạnh mẽ của cuộc cách mạng khoa học - công nghệ hiện đại.",
+        "Khắc phục hậu quả nặng nề của chiến tranh và thoát khỏi tình trạng thiếu lương thực.",
+        "Phá vỡ thế bao vây, cấm vận kinh tế của các nước đế quốc đối với Việt Nam.",
+        "Hoàn thành việc xóa bỏ cơ chế quản lí kinh tế tập trung quan liêu, bao cấp."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Liên hệ bối cảnh thời đại: Cách mạng công nghiệp 4.0 và toàn cầu hóa.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Từ nội dung đường lối đổi mới giai đoạn 1986 - 1995, bài học kinh nghiệm nào\ncó giá trị hàng đầu đối với sự nghiệp phát triển đất nước Việt Nam hiện nay?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Tôn trọng quy luật khách quan, xuất phát từ thực tiễn, lấy đổi mới kinh tế làm trọng tâm.",
+        "Tập trung mọi nguồn lực để phát triển công nghiệp nặng làm nền tảng cho kinh tế.",
+        "Đóng cửa thị trường nội địa để bảo vệ các doanh nghiệp sản xuất trong nước.",
+        "Thay đổi hệ thống chính trị trước khi tiến hành cải cách các chính sách kinh tế."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Đại hội VI xác định đổi mới kinh tế là trọng tâm.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Trong giai đoạn từ năm 2006 đến nay, việc Việt Nam thực hiện chiến lược “hội\nnhập quốc tế toàn diện trên các lĩnh vực, trong đó hội nhập kinh tế là trọng tâm” mang lại tác động\ntrực tiếp nào sau đây?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Mở rộng thị trường, thu hút nguồn lực bên ngoài, đồng thời nâng cao vị thế, uy tín của Việt Nam trên trường quốc tế.",
+        "Giúp Việt Nam giải quyết triệt để mọi thách thức về biến đổi khí hậu và ô nhiễm môi trường.",
+        "Làm cho nền kinh tế Việt Nam không còn chịu tác động bởi các cuộc khủng hoảng kinh tế toàn cầu.",
+        "Đưa Việt Nam trở thành cường quốc kinh tế đứng đầu khu vực châu Á - Thái Bình Dương."
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Hội nhập kinh tế giúp mở rộng thị trường và thu hút vốn đầu tư.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đọc đoạn tư liệu sau đây:\n“Đến ngày 15-8-1945, Nhật Bản tuyên bố đầu hàng Đồng minh không điều kiện. Ngay sau khi\nNhật tuyên bố đầu hàng Đồng minh, quân Nhật ở Đông Dương rệu rã, Chính phủ thân Nhật Trần\nTrọng Kim hoang mang. Điều kiện khách quan thuận lợi cho cuộc Tổng khởi nghĩa đã đến.”\n(Sách giáo khoa Lịch sử 12, bộ Kết nối tri thức với cuộc sống, NXB Giáo dục Việt Nam, 2024, tr. 32)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Ngày 15-8-1945, phát xít Nhật tuyên bố đầu hàng Đồng minh không điều kiện.",
+          "answer": true
+        },
+        {
+          "text": "Sau khi Nhật đầu hàng Đồng minh, quân Nhật ở Đông Dương vẫn giữ vững tinh thần chiến đấu.",
+          "answer": false
+        },
+        {
+          "text": "Sự kiện Nhật đầu hàng Đồng minh đã tạo ra điều kiện khách quan thuận lợi cho Tổng khởi nghĩa ở Việt Nam.",
+          "answer": true
+        },
+        {
+          "text": "Thắng lợi của Cách mạng tháng Tám năm 1945 chủ yếu là kết quả của sự may mắn do Nhật đầu hàng Đồng minh.",
+          "answer": false
+        }
+      ],
+      "source": "ai",
+      "hint": "Đọc kỹ tư liệu và đánh giá đúng nguyên nhân thắng lợi của Tổng khởi nghĩa.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đọc đoạn tư liệu sau đây:\n“Trong Cách mạng tháng Tám, trước áp lực và hoạt động khôn khéo của lực lượng cách mạng,\nquân Nhật ở Hà Nội và các địa phương phải án binh bất động, không can thiệp vào tiến trình khởi\nnghĩa. Nhờ đó, khởi nghĩa diễn ra nhanh chóng và ít đổ máu.”\n(Sách giáo khoa Lịch sử 12, bộ Kết nối tri thức với cuộc sống, NXB Giáo dục Việt Nam, 2024, tr. 33)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Trong Cách mạng tháng Tám năm 1945, quân Nhật ở Hà Nội và các địa phương phải án binh bất động.",
+          "answer": true
+        },
+        {
+          "text": "Quân Nhật không can thiệp vào tiến trình khởi nghĩa chứng tỏ lực lượng cách mạng đã giành được thế chủ động.",
+          "answer": true
+        },
+        {
+          "text": "Cách mạng tháng Tám diễn ra nhanh chóng, ít đổ máu là do tính chất hòa bình, không sử dụng bạo lực cách mạng.",
+          "answer": false
+        },
+        {
+          "text": "Nghệ thuật kết hợp áp lực quần chúng với đấu tranh ngoại giao, binh vận khôn khéo đã hạn chế tối đa tổn thất trong Tổng khởi nghĩa.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Chú ý vai trò của bạo lực cách mạng và nghệ thuật binh vận, ngoại giao.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đọc đoạn tư liệu sau đây:\n“Chẳng những giai cấp lao động và nhân dân Việt Nam ta có thể tự hào, mà giai cấp lao động và\nnhững dân tộc bị áp bức nơi khác cũng có thể tự hào rằng: Lần này là lần đầu tiên trong lịch sử\ncách mạng của các dân tộc thuộc địa và nửa thuộc địa, một Đảng mới 15 tuổi đã lãnh đạo cách\nmạng thành công, đã nắm chính quyền toàn quốc.”\n(Hồ Chí Minh: Toàn tập, Tập 7, NXB Chính trị quốc gia, 2011, tr. 25)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Tư liệu trên khẳng định vai trò lãnh đạo của Đảng Cộng sản Đông Dương đối với thắng lợi của Cách mạng tháng Tám năm 1945.",
+          "answer": true
+        },
+        {
+          "text": "Cách mạng tháng Tám năm 1945 là lần đầu tiên một đảng cộng sản ở nước thuộc địa lãnh đạo cách mạng giành chính quyền toàn quốc.",
+          "answer": true
+        },
+        {
+          "text": "Thắng lợi của Cách mạng tháng Tám năm 1945 chỉ có ý nghĩa đối với nhân dân lao động Việt Nam.",
+          "answer": false
+        },
+        {
+          "text": "Thực tiễn Cách mạng tháng Tám chứng minh đường lối lãnh đạo đúng đắn của Đảng là nhân tố hàng đầu quyết định thắng lợi cách mạng.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Xác định vai trò của Đảng và ý nghĩa quốc tế từ trích dẫn của Hồ Chí Minh.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đọc đoạn tư liệu sau đây:\n“Ở Việt Nam, nhân dân đã giành quyền làm chủ, bước đầu được hưởng những quyền lợi do chế độ\nmới mang lại nên đồng lòng ủng hộ cách mạng. Tuy nhiên, cách mạng Việt Nam cũng đứng trước\nnhững thử thách to lớn như: Quân đội các nước đế quốc dưới danh nghĩa Đồng minh kéo vào Việt\nNam, các thế lực phản động trong nước ra sức chống phá cách mạng, trên đất nước vẫn còn khoảng\nsáu vạn quân Nhật chờ giải giáp,...”\n(Sách giáo khoa Lịch sử 12, bộ Kết nối tri thức với cuộc sống, NXB Giáo dục Việt Nam, 2024, tr. 38)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Sau Cách mạng tháng Tám năm 1945, nhân dân Việt Nam đã giành được quyền làm chủ và đồng lòng ủng hộ cách mạng.",
+          "answer": true
+        },
+        {
+          "text": "Dưới danh nghĩa Đồng minh giải giáp quân Nhật, quân đội các nước đế quốc kéo vào Việt Nam chống phá cách mạng.",
+          "answer": true
+        },
+        {
+          "text": "Tình thế của nước Việt Nam Dân chủ Cộng hòa sau Cách mạng tháng Tám năm 1945 được ví như “ngàn cân treo sợi tóc”.",
+          "answer": true
+        },
+        {
+          "text": "Trong giai đoạn 1945 - 1946, nhiệm vụ trọng tâm và duy nhất của Chính phủ Việt Nam là chuẩn bị kháng chiến chống Pháp.",
+          "answer": false
+        }
+      ],
+      "source": "ai",
+      "hint": "Tình hình Việt Nam sau Cách mạng tháng Tám 1945.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đọc đoạn tư liệu sau đây:\n“... Chúng ta muốn hòa bình, chúng ta phải nhân nhượng. Nhưng chúng ta càng nhân nhượng, thực\ndân Pháp càng lấn tới, vì chúng quyết tâm cướp nước ta lần nữa! Không! Chúng ta thà hi sinh tất\ncả, chứ không chịu mất nước, nhất định không chịu làm nô lệ... Bất kì đàn ông, đàn bà, bất kì người\ngià, người trẻ, không chia tôn giáo, đảng phái, dân tộc. Hễ là người Việt Nam thì phải đứng lên\nđánh thực dân Pháp để cứu Tổ quốc.”\n(Trích Lời kêu gọi toàn quốc kháng chiến trong Hồ Chí Minh: Toàn tập, Tập 4, NXB Chính trị quốc gia,\n2011, tr. 534)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Lời kêu gọi toàn quốc kháng chiến thể hiện rõ tính chất toàn dân của cuộc kháng chiến chống thực dân Pháp.",
+          "answer": true
+        },
+        {
+          "text": "Cuộc kháng chiến toàn quốc chống thực dân Pháp bùng nổ xuất phát từ hành động bội ước, quyết tâm xâm lược của thực dân Pháp.",
+          "answer": true
+        },
+        {
+          "text": "Nhân dân Việt Nam tiến hành kháng chiến trong điều kiện đã nhận được sự viện trợ đầy đủ về vật chất từ bên ngoài.",
+          "answer": false
+        },
+        {
+          "text": "Tinh thần “thà hi sinh tất cả, chứ không chịu mất nước” là động lực tinh thần to lớn tạo nên sức mạnh toàn dân tộc trong kháng chiến.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Nội dung Lời kêu gọi toàn quốc kháng chiến.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đọc đoạn tư liệu sau đây:\n“Lần đầu tiên trong lịch sử, một nước thuộc địa nhỏ yếu đã đánh thắng một nước thực dân hùng\nmạnh. Đó là một thắng lợi vẻ vang của nhân dân Việt Nam, đồng thời cũng là một thắng lợi của các\nlực lượng hòa bình, dân chủ và xã hội chủ nghĩa trên thế giới.”\n(Hồ Chí Minh: Toàn tập, Tập 12, NXB Chính trị quốc gia, 2011, tr. 410)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Tư liệu trên đề cập đến ý nghĩa lịch sử của cuộc kháng chiến chống thực dân Pháp (1945 - 1954).",
+          "answer": true
+        },
+        {
+          "text": "Thắng lợi của cuộc kháng chiến chống Pháp đã bảo vệ và phát triển thành quả của Cách mạng tháng Tám năm 1945.",
+          "answer": true
+        },
+        {
+          "text": "Thắng lợi này đã hoàn thành triệt để cuộc cách mạng dân tộc dân chủ nhân dân trên phạm vi cả nước Việt Nam.",
+          "answer": false
+        },
+        {
+          "text": "Cuộc kháng chiến chống thực dân Pháp của Việt Nam mang tầm vóc quốc tế và tính thời đại sâu sắc.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Ý nghĩa lịch sử của kháng chiến chống Pháp.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đọc đoạn tư liệu sau đây:\n““Chiến tranh đặc biệt” là loại hình chiến tranh xâm lược thực dân mới được tiến hành bằng lực\nlượng quân đội Sài Gòn dưới sự chỉ huy của “cố vấn” Mỹ, dựa vào vũ khí, trang bị kĩ thuật, phương\ntiện chiến tranh của Mỹ nhằm chống lại các lực lượng cách mạng và nhân dân ta. Âm mưu cơ bản\ncủa chiến lược “Chiến tranh đặc biệt” là dùng người Việt đánh người Việt.”\n(Sách giáo khoa Lịch sử 12, bộ Kết nối tri thức với cuộc sống, NXB Giáo dục Việt Nam, 2024, tr. 47)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Trong chiến lược “Chiến tranh đặc biệt”, lực lượng quân đội Sài Gòn giữ vai trò chủ yếu dưới sự chỉ huy của cố vấn Mỹ.",
+          "answer": true
+        },
+        {
+          "text": "Âm mưu cơ bản của Mỹ trong chiến lược “Chiến tranh đặc biệt” là dùng người Việt đánh người Việt.",
+          "answer": true
+        },
+        {
+          "text": "Chiến lược “Chiến tranh đặc biệt” đánh dấu sự chuyển hướng của Mỹ sang trực tiếp đưa quân viễn chinh vào miền Nam tham chiến.",
+          "answer": false
+        },
+        {
+          "text": "Với chiến thắng Ấp Bắc (1-1963), quân dân miền Nam đã chứng minh khả năng đánh bại các chiến thuật mới của Mỹ trong “Chiến tranh đặc biệt”.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Đặc điểm và âm mưu của chiến lược Chiến tranh đặc biệt.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đọc đoạn tư liệu sau đây:\n“Bước vào đầu năm 1968 (Xuân Mậu Thân), quân dân ta mở cuộc Tổng tiến công và nổi dậy trên\ntoàn miền Nam, trọng tâm là ở các đô thị. Cuộc Tổng tiến công và nổi dậy đã mở ra bước ngoặt của\ncuộc kháng chiến chống Mỹ, cứu nước: làm lung lay ý chí xâm lược của Mỹ, buộc Mỹ phải “phi\nMỹ hóa” chiến tranh xâm lược (tức thừa nhận thất bại của “Chiến tranh cục bộ”), chấm dứt không\nđiều kiện chiến tranh phá hoại miền Bắc, chấp nhận đàm phán ở Pa-ri để bàn về chấm dứt chiến\ntranh.”\n(Sách giáo khoa Lịch sử 12, bộ Kết nối tri thức với cuộc sống, NXB Giáo dục Việt Nam, 2024, tr. 48-49)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân năm 1968 diễn ra trên toàn miền Nam, trọng tâm là ở các đô thị.",
+          "answer": true
+        },
+        {
+          "text": "Cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân năm 1968 đã buộc Mỹ phải thừa nhận thất bại của chiến lược “Chiến tranh cục bộ”.",
+          "answer": true
+        },
+        {
+          "text": "Sau cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân năm 1968, Mỹ buộc phải kí Hiệp định Pa-ri và rút hết quân về nước.",
+          "answer": false
+        },
+        {
+          "text": "Thắng lợi của cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân năm 1968 đã mở ra cục diện “vừa đánh, vừa đàm” trong kháng chiến chống Mỹ.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Ý nghĩa và tác động của cuộc Tổng tiến công Xuân Mậu Thân 1968.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đọc đoạn tư liệu sau đây:\n“Năm tháng sẽ trôi qua nhưng thắng lợi của nhân dân ta trong sự nghiệp kháng chiến chống Mỹ,\ncứu nước mãi mãi được ghi vào lịch sử dân tộc ta như một trong những trang chói lọi nhất, một\nbiểu tượng sáng ngời về sự toàn thắng của chủ nghĩa anh hùng cách mạng và trí tuệ con người và đi\nvào lịch sử thế giới như một chiến công vĩ đại của thế kỉ XX, một sự kiện có tầm quan trọng quốc\ntế to lớn và có tính thời đại sâu sắc.”\n(Đảng Cộng sản Việt Nam, Văn kiện Đảng toàn tập, Tập 37, NXB Chính trị quốc gia, 2004, tr. 457)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Tư liệu trên đánh giá về ý nghĩa lịch sử của cuộc kháng chiến chống Mỹ, cứu nước (1954 - 1975).",
+          "answer": true
+        },
+        {
+          "text": "Thắng lợi của cuộc kháng chiến chống Mỹ đã kết thúc 30 năm chiến tranh cách mạng, mở ra kỉ nguyên cả nước độc lập, thống nhất, đi lên chủ nghĩa xã hội.",
+          "answer": true
+        },
+        {
+          "text": "Cuộc kháng chiến chống Mỹ thắng lợi đã góp phần làm sụp đổ hoàn toàn hệ thống thuộc địa của chủ nghĩa thực dân cũ.",
+          "answer": false
+        },
+        {
+          "text": "Thắng lợi của nhân dân Việt Nam trong kháng chiến chống Mỹ là kết quả tổng hợp của sức mạnh dân tộc và sức mạnh thời đại.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Ý nghĩa lịch sử và bài học từ cuộc kháng chiến chống Mỹ.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đọc đoạn tư liệu sau đây:\n“Ngày 12-5-1977, Chính phủ nước Cộng hòa xã hội chủ nghĩa Việt Nam ra Tuyên bố về lãnh hải,\nvùng tiếp giáp, vùng đặc quyền kinh tế và thềm lục địa của Việt Nam. Năm 1994, Việt Nam là quốc\ngia thứ 63 phê chuẩn Công ước của Liên hợp quốc về Luật Biển (UNCLOS) năm 1982, trước khi\nCông ước chính thức có hiệu lực vào tháng 12-1994... Năm 2012, Quốc hội thông qua Luật Biển\nViệt Nam. Đây là cơ sở pháp lí để bảo vệ vững chắc chủ quyền biển đảo và phát triển kinh tế biển.”\n(Sách giáo khoa Lịch sử 12, bộ Kết nối tri thức với cuộc sống, NXB Giáo dục Việt Nam, 2024, tr. 57)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Năm 1994, Việt Nam phê chuẩn Công ước của Liên hợp quốc về Luật Biển (UNCLOS) năm 1982.",
+          "answer": true
+        },
+        {
+          "text": "Luật Biển Việt Nam được Quốc hội thông qua vào năm 2012.",
+          "answer": true
+        },
+        {
+          "text": "Việc ban hành Luật Biển Việt Nam và phê chuẩn UNCLOS 1982 tạo cơ sở pháp lí vững chắc để Việt Nam bảo vệ chủ quyền biển đảo.",
+          "answer": true
+        },
+        {
+          "text": "Việt Nam chủ trương giải quyết các tranh chấp ở Biển Đông dựa trên cơ sở luật pháp quốc tế và bằng biện pháp quân sự.",
+          "answer": false
+        }
+      ],
+      "source": "ai",
+      "hint": "Xem xét các mốc thời gian và chủ trương giải quyết tranh chấp.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đọc đoạn tư liệu sau đây:\n“Sáng ngày 17-2-1979, hàng chục vạn quân Trung Quốc tấn công dọc tuyến biên giới phía Bắc dài\nhơn 1 000 km của Việt Nam, từ Móng Cái (tỉnh Quảng Ninh) đến Phong Thổ (tỉnh Lai Châu). Để\nbảo vệ Tổ quốc, quân dân Việt Nam, trực tiếp là quân dân sáu tỉnh biên giới phía Bắc đã đứng lên\nchiến đấu. Nhiều trận chiến diễn ra quyết liệt ở các tỉnh Lạng Sơn, Cao Bằng, Lào Cai,... đã làm\nthất bại mục tiêu “đánh nhanh, thắng nhanh” của quân đội Trung Quốc.”\n(Sách giáo khoa Lịch sử 12, bộ Kết nối tri thức với cuộc sống, NXB Giáo dục Việt Nam, 2024, tr. 56)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Tháng 2-1979, quân đội Trung Quốc mở cuộc tấn công dọc tuyến biên giới phía Bắc của Việt Nam.",
+          "answer": true
+        },
+        {
+          "text": "Cuộc chiến đấu anh dũng của quân dân Việt Nam đã làm thất bại mục tiêu “đánh nhanh, thắng nhanh” của quân đội Trung Quốc.",
+          "answer": true
+        },
+        {
+          "text": "Sau khi Trung Quốc tuyên bố rút quân (3-1979), tình hình biên giới phía Bắc hoàn toàn hòa bình, ổn định ngay lập tức.",
+          "answer": false
+        },
+        {
+          "text": "Thắng lợi của cuộc chiến đấu bảo vệ biên giới phía Bắc khẳng định ý chí độc lập, tự chủ và sức mạnh của chiến tranh nhân dân Việt Nam.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Kiểm tra tính chính xác của các sự kiện lịch sử năm 1979.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đọc đoạn tư liệu sau đây:\n“Các cuộc kháng chiến bảo vệ Tổ quốc cũng cho thấy cần kết hợp chặt chẽ hai nhiệm vụ chiến\nlược: xây dựng và bảo vệ Tổ quốc. Xây dựng đất nước vững mạnh, đời sống của các tầng lớp nhân\ndân ngày càng nâng cao,... là tạo điều kiện vững chắc cho bảo vệ Tổ quốc. Ngược lại, tăng cường\nquốc phòng, an ninh, giữ vững ổn định chính trị, an ninh quốc gia sẽ tạo sức mạnh cần thiết cho\ncông cuộc xây dựng đất nước.”\n(Sách giáo khoa Lịch sử 12, bộ Kết nối tri thức với cuộc sống, NXB Giáo dục Việt Nam, 2024, tr. 59)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Tư liệu trên đề cập đến bài học kết hợp chặt chẽ hai nhiệm vụ chiến lược: xây dựng và bảo vệ Tổ quốc.",
+          "answer": true
+        },
+        {
+          "text": "Hai nhiệm vụ chiến lược xây dựng và bảo vệ Tổ quốc có mối quan hệ tác động qua lại, hỗ trợ lẫn nhau.",
+          "answer": true
+        },
+        {
+          "text": "Trong thời bình hiện nay, nhiệm vụ xây dựng kinh tế cần được đặt lên hàng đầu, có thể tạm gác nhiệm vụ củng cố quốc phòng - an ninh.",
+          "answer": false
+        },
+        {
+          "text": "Phát triển kinh tế - xã hội gắn liền với tăng cường tiềm lực quốc phòng, an ninh là quy luật tồn tại và phát triển của dân tộc Việt Nam.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Mối quan hệ giữa xây dựng và bảo vệ Tổ quốc.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đọc đoạn tư liệu sau đây:\n“Công cuộc Đổi mới ở Việt Nam được tiến hành xuất phát từ yêu cầu sống còn của sự nghiệp xây\ndựng chủ nghĩa xã hội, phát triển đất nước, đảm bảo đời sống nhân dân, đồng thời cũng phù hợp\nvới xu thế chung của thời đại.\nĐường lối đổi mới toàn diện và đồng bộ đất nước được đề ra tại Đại hội đại biểu toàn quốc lần thứ\nVI (1986), tiếp tục được bổ sung tại Đại hội đại biểu toàn quốc lần thứ VII (1991) của Đảng.”\n(Sách giáo khoa Lịch sử 12, bộ Kết nối tri thức với cuộc sống, NXB Giáo dục Việt Nam, 2024, tr. 61)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Đường lối đổi mới toàn diện và đồng bộ đất nước được đề ra tại Đại hội VI (1986) của Đảng Cộng sản Việt Nam.",
+          "answer": true
+        },
+        {
+          "text": "Công cuộc Đổi mới ở Việt Nam xuất phát từ yêu cầu sống còn của sự nghiệp xây dựng chủ nghĩa xã hội và phù hợp với xu thế thời đại.",
+          "answer": true
+        },
+        {
+          "text": "Công cuộc Đổi mới ở Việt Nam chỉ bắt nguồn từ tác động của xu thế toàn cầu hóa bên ngoài.",
+          "answer": false
+        },
+        {
+          "text": "Đổi mới là đòi hỏi khách quan, bức thiết của thực tiễn cách mạng Việt Nam nhằm đưa đất nước thoát khỏi khủng hoảng và phát triển.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Đổi mới xuất phát từ cả yêu cầu nội tại và xu thế thời đại.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đọc đoạn tư liệu sau đây:\n“Kiên quyết xóa bỏ cơ chế quản lí kinh tế tập trung quan liêu, bao cấp, hình thành cơ chế thị trường\ncó sự quản lí của Nhà nước. Phát triển kinh tế hàng hóa theo định hướng xã hội chủ nghĩa. Xây\ndựng và tổ chức thực hiện Ba chương trình kinh tế lớn gồm: Lương thực - Thực phẩm, Hàng tiêu\ndùng và Hàng xuất khẩu. Đẩy lùi và kiểm soát lạm phát, ổn định và nâng cao hiệu quả của nền kinh\ntế - xã hội, phấn đấu bắt đầu có tích lũy nội bộ từ nền kinh tế, từng bước đưa Việt Nam ra khỏi tình\ntrạng khủng hoảng.”\n(Sách giáo khoa Lịch sử 12, bộ Kết nối tri thức với cuộc sống, NXB Giáo dục Việt Nam, 2024, tr. 62)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Ba chương trình kinh tế lớn trong giai đoạn 1986 - 1995 gồm: Lương thực - Thực phẩm, Hàng tiêu dùng và Hàng xuất khẩu.",
+          "answer": true
+        },
+        {
+          "text": "Đường lối đổi mới giai đoạn 1986 - 1995 chủ trương phát triển kinh tế hàng hóa theo định hướng xã hội chủ nghĩa.",
+          "answer": true
+        },
+        {
+          "text": "Để hình thành cơ chế thị trường, Đảng chủ trương xóa bỏ hoàn toàn vai trò quản lí của Nhà nước đối với nền kinh tế.",
+          "answer": false
+        },
+        {
+          "text": "Thực hiện Ba chương trình kinh tế lớn là bước đi đúng đắn, phù hợp với thực tiễn đất nước đang khủng hoảng kinh tế - xã hội trầm trọng.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Chú ý cơ chế thị trường có sự quản lí của Nhà nước và Ba chương trình kinh tế lớn.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đọc đoạn tư liệu sau đây:\n“Chuyển từ “hội nhập kinh tế quốc tế” sang “chủ động, tích cực hội nhập quốc tế toàn diện, sâu\nrộng”, mở rộng phạm vi, lĩnh vực và tính chất của hội nhập. Thực hiện chiến lược hội nhập quốc tế\ntoàn diện trên các lĩnh vực kinh tế, chính trị, an ninh - quốc phòng, văn hóa - xã hội, trong đó hội\nnhập kinh tế là trọng tâm.”\n(Sách giáo khoa Lịch sử 12, bộ Kết nối tri thức với cuộc sống, NXB Giáo dục Việt Nam, 2024, tr. 64)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "Tư liệu trên phản ánh nội dung đường lối đổi mới về đối ngoại của Đảng trong giai đoạn từ năm 2006 đến nay.",
+          "answer": true
+        },
+        {
+          "text": "Trong giai đoạn từ năm 2006 đến nay, Việt Nam thực hiện chiến lược hội nhập quốc tế toàn diện trên nhiều lĩnh vực.",
+          "answer": true
+        },
+        {
+          "text": "Trong chiến lược hội nhập quốc tế toàn diện hiện nay, hội nhập về an ninh - quốc phòng được xác định là trọng tâm.",
+          "answer": false
+        },
+        {
+          "text": "Chủ trương hội nhập quốc tế toàn diện, sâu rộng thể hiện tư duy đối ngoại mở rộng và nâng tầm vị thế của Việt Nam trong thời kì mới.",
+          "answer": true
+        }
+      ],
+      "source": "ai",
+      "hint": "Lưu ý trọng tâm của chiến lược hội nhập quốc tế toàn diện là kinh tế.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đọc đoạn tư liệu sau và thực hiện các yêu cầu bên dưới:\n\"Chẳng những giai cấp lao động và nhân dân Việt Nam ta có thể tự hào, mà giai cấp lao động\nvà những dân tộc bị áp bức nơi khác cũng có thể tự hào rằng: Lần này là lần đầu tiên trong\nlịch sử cách mạng của các dân tộc thuộc địa và nửa thuộc địa, một Đảng mới 15 tuổi đã lãnh\nđạo cách mạng thành công, đã nắm chính quyền toàn quốc.\"\n(Hồ Chí Minh: Toàn tập, Tập 7, NXB Chính trị quốc gia, 2011, tr. 25)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "(Biết) Trình bày khái quát bối cảnh lịch sử dẫn tới cuộc Tổng khởi nghĩa tháng Tám năm 1945 ở Việt Nam.",
+          "answer": true
+        },
+        {
+          "text": "(Hiểu) Khai thác đoạn tư liệu kết hợp với kiến thức đã học, hãy phân tích ý nghĩa lịch sử của Cách mạng tháng Tám năm 1945.",
+          "answer": true
+        },
+        {
+          "text": "(Vận dụng) Từ thực tiễn thắng lợi của Cách mạng tháng Tám năm 1945, hãy rút ra những bài học kinh nghiệm có thể vận dụng vào công cuộc xây dựng và bảo vệ Tổ quốc Việt Nam hiện nay.",
+          "answer": true
+        },
+        {
+          "text": "",
+          "answer": false
+        }
+      ],
+      "source": "ai",
+      "hint": "Liên hệ bối cảnh, ý nghĩa và bài học kinh nghiệm của Cách mạng tháng Tám năm 1945.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đọc đoạn tư liệu sau và thực hiện các yêu cầu bên dưới:\n\"Lần đầu tiên trong lịch sử, một nước thuộc địa nhỏ yếu đã đánh thắng một nước thực dân\nhùng mạnh. Đó là một thắng lợi vẻ vang của nhân dân Việt Nam, đồng thời cũng là một thắng\nlợi của các lực lượng hoà bình, dân chủ và xã hội chủ nghĩa trên thế giới.\"\n(Hồ Chí Minh: Toàn tập, Tập 12, NXB Chính trị quốc gia, 2011, tr. 410)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "(Biết) Trình bày diễn biến chính của chiến dịch Điện Biên Phủ năm 1954.",
+          "answer": true
+        },
+        {
+          "text": "(Hiểu) Phân tích những nguyên nhân dẫn đến thắng lợi của cuộc kháng chiến chống thực dân Pháp (1945 – 1954).",
+          "answer": true
+        },
+        {
+          "text": "(Vận dụng) Dựa vào đoạn tư liệu và kiến thức đã học, hãy lí giải vì sao thắng lợi của nhân dân Việt Nam trong cuộc kháng chiến chống thực dân Pháp lại cổ vũ mạnh mẽ phong trào giải phóng dân tộc ở châu Á, châu Phi và khu vực Mỹ La-tinh?",
+          "answer": true
+        },
+        {
+          "text": "",
+          "answer": false
+        }
+      ],
+      "source": "ai",
+      "hint": "Nhớ lại diễn biến Điện Biên Phủ 1954 và nguyên nhân thắng lợi kháng chiến chống Pháp.",
+      "solution": ""
+    },
+    {
+      "type": "tf",
+      "question": "Đọc đoạn tư liệu sau và thực hiện các yêu cầu bên dưới:\n\"Đổi mới không phải là thay đổi mục tiêu xã hội chủ nghĩa mà là làm cho mục tiêu ấy được\nthực hiện có hiệu quả bằng những quan niệm đúng đắn về chủ nghĩa xã hội, những hình thức,\nbước đi và biện pháp thích hợp.\"\n(Đảng Cộng sản Việt Nam, Văn kiện Đảng toàn tập, Tập 49, NXB Chính trị quốc gia, 2006, tr.\n968)",
+      "image": "",
+      "svg": "",
+      "statements": [
+        {
+          "text": "(Biết) Trình bày nội dung cơ bản về kinh tế và đối ngoại của đường lối Đổi mới ở Việt Nam trong giai đoạn khởi đầu (1986 – 1995).",
+          "answer": true
+        },
+        {
+          "text": "(Hiểu) Làm rõ bước phát triển trong chủ trương đối ngoại, hội nhập quốc tế của Việt Nam giữa giai đoạn 1996 – 2006 với giai đoạn từ năm 2006 đến nay.",
+          "answer": true
+        },
+        {
+          "text": "(Vận dụng) Trong giai đoạn từ năm 2006 đến nay, Đảng xác định đẩy mạnh công nghiệp hoá, hiện đại hoá gắn với phát triển kinh tế tri thức và hội nhập quốc tế toàn diện, sâu rộng. Là học sinh trung học phổ thông, em cần chuẩn bị những hành trang gì để đóng góp vào công cuộc Đổi mới của tỉnh Lâm Đồng hiện nay?",
+          "answer": true
+        },
+        {
+          "text": "",
+          "answer": false
+        }
+      ],
+      "source": "ai",
+      "hint": "Chú ý đường lối Đổi mới 1986 - 1995 và sự phát triển hội nhập quốc tế.",
+      "solution": ""
+    }
+  ]
+}
