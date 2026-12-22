@@ -9,7 +9,7 @@
   "createdByClass": "12TM",
   "targetClass": "12TM",
   "createdAt": 1797946283038,
-  "updatedAt": 1797946283038,
+  "updatedAt": 1797948146018,
   "questionCount": 143,
   "locked": false,
   "questions": [
@@ -968,8 +968,8 @@
         "Chiến dịch Huế - Đà Nẵng.",
         "Chiến dịch Hồ Chí Minh."
       ],
-      "answer": 0,
-      "source": "ai",
+      "answer": 1,
+      "source": "paper",
       "hint": "Chiến dịch diễn ra đầu năm 1975 tại Tây Nguyên.",
       "solution": ""
     },
