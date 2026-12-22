@@ -2481,21 +2481,6 @@
       "locked": false
     },
     {
-      "id": "ls_mxyr0p1c_jl6u",
-      "grade": "khoi_12",
-      "title": "ôn tập địa",
-      "subject": "Địa lí",
-      "icon": "globe",
-      "color": "emerald",
-      "createdBy": "Lê Trương Kiều Trang",
-      "createdByClass": "12TM",
-      "targetClass": "12TM",
-      "createdAt": 1797946659097,
-      "updatedAt": 1797947757303,
-      "questionCount": 92,
-      "locked": false
-    },
-    {
       "id": "ls_mxyqsmue_okh7",
       "grade": "khoi_12",
       "title": "Ôn tập sử",
