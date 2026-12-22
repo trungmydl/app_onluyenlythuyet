@@ -2266,7 +2266,14 @@
       "name": "Nguyễn Hồng Cẩm Vân",
       "class": "12C3",
       "maxDevices": 3,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxydgngw_3658m4v",
+          "label": "iPhone",
+          "firstSeen": 1797923889348,
+          "lastSeen": 1797923889348
+        }
+      ],
       "canCapture": false
     },
     {
