@@ -1205,7 +1205,14 @@
       "name": "Hoàng Thị Ngọc Tuyền",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_web_mxyvtfho_24kivcf",
+          "label": "MacBook",
+          "firstSeen": 1797954718694,
+          "lastSeen": 1797954718694
+        }
+      ],
       "canCapture": false
     },
     {
