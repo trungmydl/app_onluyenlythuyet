@@ -2445,6 +2445,21 @@
   ],
   "lessons": [
     {
+      "id": "ls_mxy3s9fb_rexa",
+      "grade": "khoi_11",
+      "title": "Để Tiếng Anh",
+      "subject": "Tiếng Anh",
+      "icon": "languages",
+      "color": "rose",
+      "createdBy": "Hồ Thủy Trúc",
+      "createdByClass": "11TM",
+      "targetClass": "11TM",
+      "createdAt": 1797907634505,
+      "updatedAt": 1797907634505,
+      "questionCount": 65,
+      "locked": false
+    },
+    {
       "id": "ls_mxx9lg0c_uz89",
       "grade": "khoi_12",
       "title": "Đề cương tiếng Anh ck1",
