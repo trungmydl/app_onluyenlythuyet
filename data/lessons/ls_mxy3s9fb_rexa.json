@@ -1,0 +1,1009 @@
+{
+  "id": "ls_mxy3s9fb_rexa",
+  "grade": "khoi_11",
+  "title": "Để Tiếng Anh",
+  "subject": "Tiếng Anh",
+  "icon": "languages",
+  "color": "rose",
+  "createdBy": "Hồ Thủy Trúc",
+  "createdByClass": "11TM",
+  "targetClass": "11TM",
+  "createdAt": 1797907634505,
+  "updatedAt": 1797907634505,
+  "questionCount": 65,
+  "locked": false,
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "Mark the letter A, B, C, or D to indicate the word whose underlined part differs from the other three in pronunciation: A. energy  B. greenhouse  C. negative  D. gases",
+      "image": "",
+      "svg": "",
+      "options": [
+        "energy",
+        "greenhouse",
+        "negative",
+        "gases"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Chú ý cách phát âm của chữ cái 'g' trong các từ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Mark the letter A, B, C, or D to indicate the word whose underlined part differs from the other three in pronunciation: A. progress  B. polar  C. ocean  D. pollutant",
+      "image": "",
+      "svg": "",
+      "options": [
+        "progress",
+        "polar",
+        "ocean",
+        "pollutant"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Chú ý cách phát âm của nguyên âm 'o' trong âm tiết.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Mark the letter A, B, C, or D to indicate the word whose underlined part differs from the other three in pronunciation: A. produce  B. substance  C. carbon  D. certain",
+      "image": "",
+      "svg": "",
+      "options": [
+        "produce",
+        "substance",
+        "carbon",
+        "certain"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Chú ý cách phát âm của chữ cái 'c' đứng trước các nguyên âm khác nhau.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Mark the letter A, B, C, or D to indicate the word whose underlined part differs from the other three in pronunciation: A. aware  B. behave  C. relate  D. exchange",
+      "image": "",
+      "svg": "",
+      "options": [
+        "aware",
+        "behave",
+        "relate",
+        "exchange"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Chú ý cách phát âm của nguyên âm 'a' trong các từ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Mark the letter A, B, C, or D to indicate the word whose underlined part differs from the other three in pronunciation: A. destroyed  B. started  C. formed  D. removed",
+      "image": "",
+      "svg": "",
+      "options": [
+        "destroyed",
+        "started",
+        "formed",
+        "removed"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Áp dụng quy tắc phát âm đuôi '-ed' (/ɪd/, /t/, /d/).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Mark the letter A, B, C, or D to indicate the word that differs from the other three in the position of primary stress: A. volunteer  B. develop  C. experience  D. pollution",
+      "image": "",
+      "svg": "",
+      "options": [
+        "volunteer",
+        "develop",
+        "experience",
+        "pollution"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Xác định trọng âm của các từ có 3-4 âm tiết.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Mark the letter A, B, C, or D to indicate the word that differs from the other three in the position of primary stress: A. program  B. discuss  C. balance  D. hobby",
+      "image": "",
+      "svg": "",
+      "options": [
+        "program",
+        "discuss",
+        "balance",
+        "hobby"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Phân biệt trọng âm giữa danh từ và động từ hai âm tiết.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Mark the letter A, B, C, or D to indicate the word that differs from the other three in the position of primary stress: A. energy  B. negative  C. dangerous  D. activity",
+      "image": "",
+      "svg": "",
+      "options": [
+        "energy",
+        "negative",
+        "dangerous",
+        "activity"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Chú ý hậu tố '-ity' thường làm trọng âm rơi vào âm tiết ngay trước nó.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Mark the letter A, B, C, or D to indicate the word that differs from the other three in the position of primary stress: A. interview  B. temperature  C. relation  D. serious",
+      "image": "",
+      "svg": "",
+      "options": [
+        "interview",
+        "temperature",
+        "relation",
+        "serious"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Từ có đuôi '-tion' thường có trọng âm rơi vào âm tiết trước nó.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Mark the letter A, B, C, or D to indicate the word that differs from the other three in the position of primary stress: A. prepare  B. offer  C. promote  D. attend",
+      "image": "",
+      "svg": "",
+      "options": [
+        "prepare",
+        "offer",
+        "promote",
+        "attend"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Xác định trọng âm của các động từ có hai âm tiết.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cultural _________ is the best way for young people to understand other countries’ values and ideas.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "change",
+        "shock",
+        "values",
+        "exchange"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Cụm danh từ mang nghĩa 'giao lưu văn hóa'.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Students with good _________ skills usually communicate well and manage teamwork effectively.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "leadership",
+        "critical thinking",
+        "problem-solving",
+        "analytical"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Kỹ năng liên quan đến giao tiếp và quản lý làm việc nhóm.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Carbon footprint is the amount of carbon dioxide _________ into the atmosphere.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "contributed",
+        "released",
+        "added",
+        "trapped"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Động từ mang nghĩa 'thải ra, giải phóng vào' khí quyển.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Widespread _________ causes flood and land erosion seriously.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "construction",
+        "production",
+        "solution",
+        "deforestation"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Danh từ chỉ hiện tượng gây ra lũ lụt và xói mòn đất.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Volcanoes and hot springs can emit methane into the _________.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "atmosphere",
+        "temperature",
+        "disaster",
+        "greenhouse"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Danh từ chỉ bầu khí quyển xung quanh Trái Đất.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "In Singapore, people try to _________ 80% of all waste.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "reprocess",
+        "reclaim",
+        "recycle",
+        "reuse"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Động từ mang nghĩa 'tái chế' rác thải.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "All _________ were asked to discuss the current issues such as climate change and pollution.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "participating",
+        "participates",
+        "participations",
+        "participants"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Cần một danh từ số nhiều chỉ người tham gia.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "To become a volunteer, you must be _________ for the program.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "qualify",
+        "qualified",
+        "unqualified",
+        "disqualified"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Cấu trúc 'be + tính từ + for': đủ điều kiện cho việc gì.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Participating in this international music festival was an _________ experience for her.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "forgetful",
+        "forgettable",
+        "forgetfully",
+        "unforgettable"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Cần tính từ đứng trước danh từ 'experience' mang nghĩa 'khó quên'.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Even where parents no longer live together, they each continue to be _________ for their children.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "respond",
+        "responsible",
+        "responsibility",
+        "responsibly"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Cấu trúc 'be responsible for': chịu trách nhiệm về.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "The students also took part in a variety of cultural activities such as singing traditional songs and _________ ASEAN posters.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "making",
+        "taking",
+        "having",
+        "sending"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Cụm từ cố định đi với 'posters' (làm áp phích).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "He uses chemicals to remove dirt _________ his shoes every day.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "on",
+        "of",
+        "from",
+        "in"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Cấu trúc 'remove something from something': loại bỏ cái gì khỏi cái gì.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "The burning of fossil fuels and gas has led _________ an increase in the amount of carbon dioxide in the atmosphere.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "with",
+        "for",
+        "under",
+        "to"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Cụm động từ 'lead to': dẫn đến.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "US consumers throw _________ around 100 billion plastic bags annually.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "away",
+        "on",
+        "in",
+        "from"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Cụm động từ 'throw away': vứt bỏ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "_________ an umbrella, I got wet.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Took",
+        "Taking",
+        "Not taking",
+        "Taken"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Rút gọn mệnh đề trạng ngữ chỉ nguyên nhân ở dạng phủ định chủ động.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "_________ in, he hung the coat on the wall.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "To come",
+        "Came",
+        "Come",
+        "Coming"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Dùng hiện tại phân từ (V-ing) diễn tả hai hành động xảy ra nối tiếp.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Do you know the lady just _________ the house?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "entering",
+        "entered",
+        "to enter",
+        "being entered"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Rút gọn mệnh đề quan hệ dạng chủ động bằng hiện tại phân từ (V-ing).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "affects / human / life / seriously / Global warming.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Global warming affects seriously human life.",
+        "Global warming seriously affects human life.",
+        "Global affects warming seriously human life.",
+        "Seriously global warming affects human life."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Sắp xếp từ theo cấu trúc Chủ ngữ + Trạng từ + Động từ + Tân ngữ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "When it is given enough support, the project will succeed.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Being given enough support, the project will be succeeded.",
+        "Given enough support, the project will succeed.",
+        "Giving enough support, the project will succeed.",
+        "Being given enough support, the project will succeed."
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Rút gọn mệnh đề trạng ngữ khi hai mệnh đề cùng chủ ngữ.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "The stadium was badly damaged, so it was rebuilt.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Badly damaged, so the stadium rebuilt.",
+        "Badly damaging, the stadium was rebuilt.",
+        "Badly damaged, the stadium was rebuilt.",
+        "Bad damaged, the stadium was rebuilt."
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Rút gọn mệnh đề phân từ ở dạng bị động.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "We need to cut down on the emission of carbon dioxide into the atmosphere.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "intake",
+        "destruction",
+        "trap",
+        "discharge"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Tìm từ đồng nghĩa với từ 'emission' (sự phát thải).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Releasing too much carbon dioxide into the atmosphere can lead to global warming.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "result in",
+        "come from",
+        "use up",
+        "speed up"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Tìm cụm từ đồng nghĩa với 'lead to' (dẫn đến).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "It was impossible to remove the stain from the tablecloth.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "decline",
+        "cut down",
+        "get rid of",
+        "throw away"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Tìm cụm từ đồng nghĩa với 'remove' (loại bỏ).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Many people are dumping waste illegally, which pollutes the natural environment.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "fossil fuels",
+        "rubbish",
+        "materials",
+        "substance"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Tìm từ đồng nghĩa với 'waste' (rác thải).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Cutting down on energy use is the best way to help reduce global warming.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "rising",
+        "declining",
+        "decreasing",
+        "increasing"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Tìm từ trái nghĩa với 'cutting down on' (cắt giảm).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "The negative effect of global warming on our environment is becoming more and more serious.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "frequent",
+        "positive",
+        "important",
+        "powerful"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Tìm từ trái nghĩa với 'negative' (tiêu cực).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "The country's continued prosperity is dependent on the opportunities and achievements of all its residents.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "poverty",
+        "insecurity",
+        "inflation",
+        "wealth"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Tìm từ trái nghĩa với 'prosperity' (sự thịnh vượng).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "The proposal will be beneficial to both local students and guests because it helps to make friends and create bonds with people.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "useful",
+        "valuable",
+        "positive",
+        "useless"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Tìm từ trái nghĩa với 'beneficial' (có lợi).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Question 1 (Sentence arrangement).",
+      "image": "",
+      "svg": "",
+      "options": [
+        "a-b-c-e",
+        "a-c-b-e",
+        "a-e-c-b",
+        "e-c-a-b"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Sắp xếp các câu tạo thành bức thư/đoạn văn đề xuất sự kiện hợp lý.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Question 2 (Sentence arrangement).",
+      "image": "",
+      "svg": "",
+      "options": [
+        "a-d-c",
+        "b-c-d",
+        "d-a-c",
+        "c-b-a"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Sắp xếp đoạn hội thoại hỏi đáp về ASEAN.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "a. Secondly, we should use buses or bicycles instead of private cars.\nb. Finally, planting more trees can help reduce the amount of carbon dioxide in the air.\nc. There are many simple ways to help reduce global warming.\nd. In conclusion, everyone should take action to protect our planet.\ne. First of all, we should turn off lights and electrical devices when we don't use them.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "e-a-b-d",
+        "e-c-a-b-d",
+        "a-e-d-b",
+        "c-e-a-b"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Xác định câu chủ đề mở đầu và các câu phát triển ý theo thứ tự logic.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "a. Besides, they are ready to attack those who reach the house.\nb. Today, I am writing to complain about the noise that the geese in my next-door house have made.\nc. I am looking forward to hearing from you and seeing your resolution to shutting the geese up.\nd. They sound the whole day, so we cannot relax or sleep.\ne. My neighbors and I feel cross with such noisy geese.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "e-d-a-b-c",
+        "a-d-e-c",
+        "e-a-d-c-b",
+        "d-a-e-c"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Tìm câu mở đầu bức thư phàn nàn và các câu giải thích tiếp theo.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "The Association of Southeast Asian Nations (ASEAN) is an organization (1) _________ consists of ten Southeast Asian countries",
+      "image": "",
+      "svg": "",
+      "options": [
+        "who",
+        "which",
+        "whose",
+        "whom"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Dùng đại từ quan hệ thay thế cho danh từ chỉ vật 'organization'.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Brunei, Cambodia, Indonesia, Laos, Malaysia, Myanmar, (2) _________ Philippines, Singapore, Thailand and Vietnam.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "the",
+        "a",
+        "an",
+        "Ø"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Quy tắc dùng mạo từ trước tên quốc gia có dạng số nhiều.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Although ASEAN works for peace and stability (3) _________ Southeast Asia, it is not a defense organization.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "at",
+        "on",
+        "in",
+        "from"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Giới từ đi với tên khu vực, châu lục.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "The members of ASEAN cooperate in such fields as population control, prevention of drug abuse, (4) _________ research and combating terrorism.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "scientific",
+        "science",
+        "scientist",
+        "scientifically"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Cần một tính từ đứng trước danh từ 'research'.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "It works to (5) _________ trade barriers among the members.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "increase",
+        "prevent",
+        "develop",
+        "reduce"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Ý nghĩa của việc hợp tác kinh tế đối với rào cản thương mại.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Since 1979, the ice cap at the Arctic Circle (1) _________ the polar bears live has reduced in size by about 30 per cent.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "whom",
+        "which",
+        "who",
+        "where"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Trạng từ quan hệ chỉ địa điểm.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "The temperature in the Arctic has slowly been rising and this is (2) _________ the sea ice to melt, endangering the polar bears' home.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "turning",
+        "causing",
+        "resulting",
+        "making"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Cấu trúc với động từ gây nguyên nhân.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "The polar bears' main sources of food are the (3) _________ types of seals found in the Arctic.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "different",
+        "difference",
+        "differently",
+        "differ"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Cần tính từ bổ nghĩa cho danh từ 'types'.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "(4) _________ the bears are very strong swimmers, they could never catch seals in water.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Despite",
+        "Therefore",
+        "Although",
+        "As"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Liên từ chỉ sự đối lập giữa hai mệnh đề.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "A. have drowned B. drowned C. has drowned D. had drowned",
+      "image": "",
+      "svg": "",
+      "options": [
+        "have drowned",
+        "drowned",
+        "has drowned",
+        "had drowned"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Check the sequence of tenses and time markers in the context.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "What is the main focus of the passage regarding Singapore?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Singapore's strategic location",
+        "Singapore's economic competitiveness",
+        "Singapore's recovery after a financial crisis",
+        "Singapore's role in ASEAN"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Look at the overall theme discussed in all paragraphs about Singapore's growth.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "What does the word \\u201cit\\u201d in paragraph 1 refer to?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "the world",
+        "the World Economic Forum",
+        "Singapore",
+        "the country"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Read the sentence containing 'it' and find the main subject being described.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "What sector is mentioned as a key component of Singapore's prosperity and economic health?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Agriculture",
+        "Tourism",
+        "Information Technology",
+        "Shipping"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Scan paragraph 2 for terms related to shipping and port activities.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "What is the government currently doing to restructure Singapore's economy?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Promoting tourism",
+        "Encouraging agriculture",
+        "Focusing on knowledge-based activities",
+        "Restricting foreign investment"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Look at the third paragraph regarding government actions and restructuring.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "The word \\u201cpromoting\\u201d in paragraph 3 could be best replaced by _________.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "normalizing",
+        "decreasing",
+        "enhancing",
+        "declining"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Find a synonym that means to encourage or increase the value of something.",
+      "solution": ""
+    },
+    {
+      "type": "short",
+      "question": "Because factories release too much carbon dioxide, they contribute heavily to global warming. (Rewrite using participle clauses)",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "Releasing too much carbon dioxide, factories contribute heavily to global warming.",
+      "source": "ai",
+      "hint": "Use a present participle clause for the cause with 'Because'.",
+      "solution": "Releasing too much carbon dioxide, factories contribute heavily to global warming."
+    },
+    {
+      "type": "short",
+      "question": "The coastal village was hit by severe storms, so many houses were damaged. (Rewrite using participle clauses)",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "Hit by severe storms, the coastal village had many houses damaged.",
+      "source": "ai",
+      "hint": "Use a past participle clause since the first clause has a passive meaning.",
+      "solution": "Hit by severe storms, the coastal village had many houses damaged."
+    },
+    {
+      "type": "short",
+      "question": "Since people cut down tropical forests, they destroy habitats for many endangered animals. (Rewrite using participle clauses)",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "Cutting down tropical forests, people destroy habitats for many endangered animals.",
+      "source": "ai",
+      "hint": "Use a present participle clause to replace the 'Since' clause.",
+      "solution": "Cutting down tropical forests, people destroy habitats for many endangered animals."
+    },
+    {
+      "type": "short",
+      "question": "The coral reefs were bleached by rising sea temperatures and lost their vibrant colours. (Rewrite using participle clauses)",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "Bleached by rising sea temperatures, the coral reefs lost their vibrant colours.",
+      "source": "ai",
+      "hint": "Reduce the passive clause using a past participle.",
+      "solution": "Bleached by rising sea temperatures, the coral reefs lost their vibrant colours."
+    },
+    {
+      "type": "short",
+      "question": "Rewrite the sentence using suitable grammar: Because local residents were worried about air pollution, they started planting more trees around the town.",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "Worried about air pollution, local residents started planting more trees around the town.",
+      "source": "ai",
+      "hint": "Use participle clauses or conjunctions to rewrite the cause-effect sentence.",
+      "solution": "Worried about air pollution, local residents started planting more trees around the town."
+    },
+    {
+      "type": "short",
+      "question": "Rewrite the sentence using suitable grammar: Students walked to school every day and reduced carbon emissions from motorbikes.",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "Students walked to school every day, reducing carbon emissions from motorbikes.",
+      "source": "ai",
+      "hint": "Use present participle to combine actions.",
+      "solution": "Students walked to school every day, reducing carbon emissions from motorbikes."
+    },
+    {
+      "type": "short",
+      "question": "Rewrite the sentence using suitable grammar: If coal power plants are replaced by solar energy, they will cut greenhouse gas emissions significantly.",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "Replacing coal power plants with solar energy will cut greenhouse gas emissions significantly.",
+      "source": "ai",
+      "hint": "Use conditional sentence structure or rewrite using modal verbs.",
+      "solution": "Replacing coal power plants with solar energy will cut greenhouse gas emissions significantly."
+    },
+    {
+      "type": "short",
+      "question": "Rewrite the sentence using suitable grammar: Because the farmers understood the harm of burning crop waste, they stopped doing it.",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "Having understood the harm of burning crop waste, the farmers stopped doing it.",
+      "source": "ai",
+      "hint": "Use perfect participle clause for the prior action.",
+      "solution": "Having understood the harm of burning crop waste, the farmers stopped doing it."
+    }
+  ]
+}
