@@ -2367,7 +2367,14 @@
       "name": "Trần Ngọc Phú",
       "class": "12TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_mxyqvgif_d7vgnje",
+          "label": "iPhone",
+          "firstSeen": 1797946415160,
+          "lastSeen": 1797946415160
+        }
+      ],
       "canCapture": false
     },
     {
