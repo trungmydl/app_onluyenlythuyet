@@ -2,14 +2,14 @@
   "id": "ls_mxyr3ste_xo68",
   "grade": "khoi_12",
   "title": "HS_ĐỀ CƯƠNG SINH 12 CUỐI KÌ 1 (2)",
-  "subject": "Lịch sử",
-  "icon": "landmark",
-  "color": "amber",
+  "subject": "Sinh học",
+  "icon": "leaf",
+  "color": "green",
   "createdBy": "Lê Trương Kiều Trang",
   "createdByClass": "12TM",
   "targetClass": "12TM",
   "createdAt": 1797946803994,
-  "updatedAt": 1797946803994,
+  "updatedAt": 1797947455716,
   "questionCount": 48,
   "locked": false,
   "questions": [
@@ -688,7 +688,7 @@
       "statements": [
         {
           "text": "Di truyền liên kết với giới tính là hiện tượng di truyền các tính trạng không liên quan đến giới tính nhưng do gene nằm trên nhiễm sắc thể giới tính quy định.",
-          "answer": false
+          "answer": true
         },
         {
           "text": "Đối với các tính trạng di truyền liên kết với giới tính, phép lai thuận và phép lai nghịch luôn cho kết quả tỉ lệ kiểu hình giống hệt nhau ở cả hai giới.",
@@ -703,7 +703,7 @@
           "answer": true
         }
       ],
-      "source": "ai",
+      "source": "paper",
       "hint": "Di truyền liên kết giới tính, di truyền chéo, di truyền thẳng.",
       "solution": ""
     },
@@ -746,7 +746,7 @@
         },
         {
           "text": "Đột biến đảo đoạn thường không làm mất vật chất di truyền nhưng có thể tạo ra gene mới nếu điểm đứt gãy nằm ở giữa các gene.",
-          "answer": false
+          "answer": true
         },
         {
           "text": "Đột biến chuyển đoạn nhiễm sắc thể có thể xảy ra trên cùng một nhiễm sắc thể hoặc giữa các nhiễm sắc thể khác nhau, làm thay đổi nhóm gene liên kết.",
@@ -757,7 +757,7 @@
           "answer": false
         }
       ],
-      "source": "ai",
+      "source": "paper",
       "hint": "Các dạng đột biến cấu trúc NST.",
       "solution": ""
     },
