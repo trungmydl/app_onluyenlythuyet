@@ -2399,7 +2399,14 @@
       "name": "Lê Trương Kiều Trang",
       "class": "12TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_mxyq3uo5_izrjc38",
+          "label": "Điện thoại Android",
+          "firstSeen": 1797945865876,
+          "lastSeen": 1797945865876
+        }
+      ],
       "canCapture": true
     },
     {
