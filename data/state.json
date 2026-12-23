@@ -389,7 +389,14 @@
       "name": "Nguyễn Thị Kim Phụng",
       "class": "11A1",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_my03qkmo_4re0xep",
+          "label": "iPhone",
+          "firstSeen": 1798028488475,
+          "lastSeen": 1798028488475
+        }
+      ],
       "canCapture": false
     },
     {
