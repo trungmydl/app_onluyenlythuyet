@@ -2469,7 +2469,14 @@
       "name": "Nguyễn Tuyết Trinh",
       "class": "12TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_my0ym552_ivh4sbq",
+          "label": "Điện thoại Android",
+          "firstSeen": 1798080349943,
+          "lastSeen": 1798080349943
+        }
+      ],
       "canCapture": false
     },
     {
