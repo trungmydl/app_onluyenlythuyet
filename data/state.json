@@ -1250,7 +1250,14 @@
       "name": "Phan Khả Ái",
       "class": "12B3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_my0uyfwp_hvo2651",
+          "label": "iPhone",
+          "firstSeen": 1798074205118,
+          "lastSeen": 1798074205118
+        }
+      ],
       "canCapture": false
     },
     {
