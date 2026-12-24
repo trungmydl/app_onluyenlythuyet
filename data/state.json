@@ -444,7 +444,14 @@
       "name": "Võ Nguyễn Minh Sơn",
       "class": "11A1",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_my18mdke_y4nl0h4",
+          "label": "Điện thoại Android",
+          "firstSeen": 1798097156196,
+          "lastSeen": 1798097156196
+        }
+      ],
       "canCapture": false
     },
     {
