@@ -340,7 +340,14 @@
       "name": "Trần Khánh Ngân",
       "class": "11A1",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_my2yh4zf_v4se6jq",
+          "label": "iPhone",
+          "firstSeen": 1798201048595,
+          "lastSeen": 1798201048595
+        }
+      ],
       "canCapture": false
     },
     {
