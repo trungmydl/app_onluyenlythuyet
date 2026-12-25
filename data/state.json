@@ -424,7 +424,14 @@
       "name": "Đỗ Vũ Kim Phượng",
       "class": "11A1",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_my2cadx5_ny43dd4",
+          "label": "Điện thoại Android",
+          "firstSeen": 1798163795908,
+          "lastSeen": 1798163795908
+        }
+      ],
       "canCapture": false
     },
     {
