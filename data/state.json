@@ -1478,6 +1478,12 @@
           "label": "iPhone",
           "firstSeen": 1797551862219,
           "lastSeen": 1797551862219
+        },
+        {
+          "id": "dev_win_my2rr8pl_w9d5ozj",
+          "label": "Máy tính Windows",
+          "firstSeen": 1798189763173,
+          "lastSeen": 1798189763173
         }
       ],
       "canCapture": false
