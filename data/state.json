@@ -548,7 +548,14 @@
       "name": "Phạm Thị Thùy Trang",
       "class": "11A1",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_my2dzmj7_oqrh6gk",
+          "label": "Điện thoại Android",
+          "firstSeen": 1798166668785,
+          "lastSeen": 1798166668785
+        }
+      ],
       "canCapture": false
     },
     {
