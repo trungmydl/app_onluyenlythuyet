@@ -593,7 +593,14 @@
       "name": "Lê Phương Uyên",
       "class": "11A1",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_my2fuz94_x82kldx",
+          "label": "Điện thoại Android",
+          "firstSeen": 1798169784153,
+          "lastSeen": 1798169784153
+        }
+      ],
       "canCapture": false
     },
     {
