@@ -1758,7 +1758,14 @@
       "name": "Huỳnh Thị Ngọc Trinh",
       "class": "12B3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_win_my3xy1vc_enh07rq",
+          "label": "Máy tính Windows",
+          "firstSeen": 1798260616057,
+          "lastSeen": 1798260616057
+        }
+      ],
       "canCapture": false
     },
     {
