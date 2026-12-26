@@ -317,7 +317,14 @@
       "name": "Trương Quỳnh Mai",
       "class": "11A1",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_my4mw7jk_i8h05nf",
+          "label": "Điện thoại Android",
+          "firstSeen": 1798302528763,
+          "lastSeen": 1798302528763
+        }
+      ],
       "canCapture": false
     },
     {
