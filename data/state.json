@@ -917,6 +917,12 @@
           "label": "Điện thoại Android",
           "firstSeen": 1797554753112,
           "lastSeen": 1797554753112
+        },
+        {
+          "id": "dev_win_my5xn640_ytmbdqd",
+          "label": "Máy tính Windows",
+          "firstSeen": 1798381122897,
+          "lastSeen": 1798381122897
         }
       ],
       "canCapture": false
