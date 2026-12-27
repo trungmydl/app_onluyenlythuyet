@@ -2651,7 +2651,14 @@
       "name": "Nguyễn Vĩnh Nhã Uyên",
       "class": "12TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_web_my59stpt_gnlpbgv",
+          "label": "MacBook",
+          "firstSeen": 1798341362973,
+          "lastSeen": 1798341362973
+        }
+      ],
       "canCapture": false
     },
     {
