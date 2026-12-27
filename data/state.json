@@ -2235,6 +2235,12 @@
           "label": "Điện thoại Android",
           "firstSeen": 1797469009656,
           "lastSeen": 1797469009656
+        },
+        {
+          "id": "dev_ios_my5m3z1b_qdfp2x8",
+          "label": "iPhone",
+          "firstSeen": 1798361698983,
+          "lastSeen": 1798361698983
         }
       ],
       "canCapture": false
