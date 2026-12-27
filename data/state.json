@@ -2672,6 +2672,21 @@
   ],
   "lessons": [
     {
+      "id": "ls_my5bex8t_qhux",
+      "grade": "khoi_12",
+      "title": "ĐÈ CƯƠNG CUỐI KÌ 1. CN 12",
+      "subject": "Công nghệ",
+      "icon": "wrench",
+      "color": "slate",
+      "createdBy": "Lê Ý Như",
+      "createdByClass": "12TM",
+      "targetClass": "12TM",
+      "createdAt": 1798343712311,
+      "updatedAt": 1798343712311,
+      "questionCount": 46,
+      "locked": false
+    },
+    {
       "id": "ls_mxyr3ste_xo68",
       "grade": "khoi_12",
       "title": "HS_ĐỀ CƯƠNG SINH 12 CUỐI KÌ 1 (2)",
