@@ -2503,7 +2503,14 @@
       "name": "Đỗ Hải Yến",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_my6fdhcd_7wibuy0",
+          "label": "iPhone",
+          "firstSeen": 1798410829972,
+          "lastSeen": 1798410829972
+        }
+      ],
       "canCapture": false
     },
     {
