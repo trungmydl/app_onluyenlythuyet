@@ -555,7 +555,14 @@
       "name": "Trần Lê Bảo Quỳnh",
       "class": "11A1",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_my7gunlt_et6v273",
+          "label": "Điện thoại Android",
+          "firstSeen": 1798473777350,
+          "lastSeen": 1798473777350
+        }
+      ],
       "canCapture": false
     },
     {
