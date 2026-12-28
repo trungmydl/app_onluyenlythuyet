@@ -2757,7 +2757,14 @@
       "name": "Hồ Trần Anh Thư",
       "class": "12TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_my7a1ows_6xi177t",
+          "label": "Điện thoại Android",
+          "firstSeen": 1798462348319,
+          "lastSeen": 1798462348319
+        }
+      ],
       "canCapture": false
     },
     {
