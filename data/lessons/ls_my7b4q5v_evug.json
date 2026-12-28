@@ -1,0 +1,965 @@
+{
+  "id": "ls_my7b4q5v_evug",
+  "grade": "khoi_12",
+  "title": "De_cuong_on_tap_KTCK1_Tieng_Anh_12_2026-2027",
+  "subject": "Tiếng Anh",
+  "icon": "languages",
+  "color": "rose",
+  "createdBy": "Nguyễn Thị Yến Nhi",
+  "createdByClass": "12C3",
+  "targetClass": "12C3",
+  "createdAt": 1798464168929,
+  "updatedAt": 1798464168929,
+  "questionCount": 63,
+  "locked": false,
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "Not many people can _________ to buy a flat, let alone a house in a big city.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "afford",
+        "affect",
+        "increase",
+        "expand"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Động từ đi với 'to V' mang nghĩa có đủ khả năng tài chính.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Many young people leave their home towns and _________ better jobs in big cities.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "leave",
+        "decrease",
+        "seek",
+        "change"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Động từ mang nghĩa tìm kiếm việc làm.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "As too many people have moved to the city, _________ has become a big concern.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "healthy lifestyle",
+        "life expectancy",
+        "population",
+        "unemployment"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Danh từ chỉ vấn đề xã hội thường gặp khi dân số đô thị tăng nhanh.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "_________ of the village are complaining about the increasing number of tourists in the area.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Residents",
+        "Buildings",
+        "Travellers",
+        "Supermarkets"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Danh từ chỉ người dân sinh sống tại một địa phương.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "The government has spent $10 million to _________ and improve the railway network in the area.$",
+      "image": "",
+      "svg": "",
+      "options": [
+        "build",
+        "increase",
+        "modernise",
+        "change"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Động từ mang nghĩa hiện đại hóa cơ sở hạ tầng.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Local residents expressed _________ about the increasing air pollution in the areas near the construction site.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "interest",
+        "effect",
+        "duty",
+        "concern"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Cụm từ 'express ... about' mang nghĩa bày tỏ sự lo ngại.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Working as a babysitter could be a _________ experience if you enjoy working with children.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "difficult",
+        "tiring",
+        "rewarding",
+        "boring"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Tính từ mang nghĩa đáng làm, bổ ích.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Over the past ten years, my town has _________ rapidly into a city as more areas have been urbanised.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "gone down",
+        "decreased",
+        "remained stable",
+        "expanded"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Động từ mang nghĩa mở rộng, phát triển về quy mô.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ton That Tung was a famous surgeon who _________ great contributions to the medicine in Viet Nam.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "saved",
+        "taken",
+        "caused",
+        "made"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Cụm cố định '... contributions to' (đóng góp cho).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "We need someone to _________ care of a two-year-old child every morning from Monday to Friday.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "take",
+        "give",
+        "have",
+        "make"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Cụm động từ '... care of' mang nghĩa chăm sóc.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "The company hopes to fill a _________ for the head of the development team.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "bonus",
+        "vacancy",
+        "wage",
+        "review"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Cụm từ 'fill a ...' mang nghĩa lấp đầy vị trí tuyển dụng còn trống.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "My father’s company currently _________ 50 workers in total.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "employee",
+        "employer",
+        "employs",
+        "employment"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Cần một động từ chia ở thì hiện tại đơn theo chủ ngữ số ít.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Ms Smith devoted her entire life to social work because she knew that it was a _________ career.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "rewarding",
+        "difficult",
+        "relevant",
+        "boring"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Tính từ tích cực miêu tả công việc mang lại giá trị và sự hài lòng.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Many companies offer benefits to their workers, such as _________ working hours and bonuses.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "flexible",
+        "convenient",
+        "competitive",
+        "boring"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Tính từ đi với 'working hours' chỉ giờ làm việc linh hoạt.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "I usually do _________ work to earn some pocket money during summer holidays.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "casual",
+        "formal",
+        "permanent",
+        "urgent"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Tính từ chỉ công việc thời vụ, không cố định.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "The company will offer _________ training for those who don’t have relevant experiences.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "within-the-job",
+        "in-the-job",
+        "out-of-job",
+        "on-the-job"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Tính từ ghép chỉ việc đào tạo tại chỗ, ngay trong quá trình làm việc.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "If you are interested in the job, please write your _________ letter and send it to me.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "application",
+        "apply",
+        "applicant",
+        "applicable"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Danh từ ghép chỉ thư xin việc.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "My sister spent her summer holiday _________ tables in the local restaurant.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "working",
+        "employing",
+        "waiting for",
+        "waiting on"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Cụm động từ mang nghĩa phục vụ bàn tại nhà hàng.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "In the fast-paced world of technology, software developers must constantly learn new skills to _________ the latest industry trends.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "get on with",
+        "come up with",
+        "keep up with",
+        "put up with"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Cụm động từ mang nghĩa theo kịp, bắt kịp xu hướng.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "After retiring, Mr. Anderson decided to _________ most of his time to volunteering at the local animal shelter.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "spend",
+        "devote",
+        "waste",
+        "provide"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Cấu trúc '... time to V-ing' mang nghĩa cống hiến thời gian cho việc gì.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Sắp xếp các câu sau thành một đoạn hội thoại hợp lý:\na. Ms Hoa: Good morning, class. I'd like you to meet Mr Paul Smith.\nb. Class: Good morning, Mr Smith. It's nice to meet you too!\nc. Mr Smith: Hello, everyone. It's nice to meet you all.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "b - c",
+        "c - b",
+        "a - b",
+        "b - a"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Chú ý thứ tự lời chào của giáo viên, khách mời và học sinh.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Sắp xếp các câu sau thành một đoạn hội thoại hợp lý:\na. Ms Lan: I'm sorry to have to say this, but there is always loud music coming from your flat very late at night.\nb. Mai: Oh, I'm sorry Ms Lan. I promise this will never happen again.\nc. Mai: Hi, Ms Lan. What can I do for you?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "b - c",
+        "c - b",
+        "b - a",
+        "a - b"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Bắt đầu bằng lời hỏi thăm của Mai khi cô Lan tới gặp.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Sắp xếp các câu sau thành một bức thư xin việc hoàn chỉnh:\nDear Sir or Madam,\na. I am a friendly, hard-working, and caring person with a love for people and good food.\nb. I would be delighted to meet you in person to discuss my application.\nc. I look forward to hearing from you soon.\nd. I am writing to apply for the position of a part-time server, which you advertised on your website on 10 October.\nYours faithfully,",
+      "image": "",
+      "svg": "",
+      "options": [
+        "a - b - c",
+        "d - c - b",
+        "c - b - a",
+        "d - b - c"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Bắt đầu bằng lý do viết thư (dừng ở xin việc), sau đó giới thiệu bản thân.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Sắp xếp các câu sau thành một bức thư xin việc hoàn chỉnh:\nDear Sir or Madam,\na. I am writing to apply for the position of sales assistant at your store.\nb. I have two years of experience in retail, and I enjoy helping customers and working in a team.\nc. I look forward to hearing from you soon. Thank you for considering my application.\nd. I believe I have the skills and enthusiasm needed for this role.\ne. I am available for an interview at your convenience.\nWrite back soon,\nAlex",
+      "image": "",
+      "svg": "",
+      "options": [
+        "d - b - e - c",
+        "b - d - e - c",
+        "a - e - d - c",
+        "a - d - c - e"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Bắt đầu với mục đích viết thư (a), tiếp theo là kinh nghiệm (b) và kỹ năng (d).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Sắp xếp các câu sau thành một đoạn văn mô tả xu hướng dân số hợp lý:\na. In 1960, most Vietnamese people lived in rural areas.\nb. However, from 1960 to 1980, the percentage of the rural population fell slightly to 81 per cent.\nc. In 2020, the rural population was only 63 per cent of the total population of Viet Nam.\nd. Then the figure remained stable for the next ten years.\ne. From 1990 to 2010, the proportion of the population living in rural areas continued to decrease gradually.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "b - d - e - c",
+        "a - e - d - c",
+        "a - d - e - c",
+        "b - c - e - d"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Sắp xếp theo thứ tự mốc thời gian từ 1960 đến 2020.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Sắp xếp các câu sau thành một đoạn mở đầu bài báo cáo biểu đồ hợp lý:\na. Overall, the urban population has increased while the rural population has decreased.\nb. In 1960, most Vietnamese people lived in rural areas.\nc. However, from 1960 to 1980, the percentage of rural population fell slightly to 81 per cent.\nd. The line graph shows population trends in Viet Nam from 1960 to 2020.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "a - b - c",
+        "d - c - b",
+        "c - b - a",
+        "d - b - c"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Mở đầu báo cáo biểu đồ bằng câu giới thiệu tổng quan (d), tiếp theo là nhận xét chung (a).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Sắp xếp các câu sau thành một báo cáo giải pháp môi trường trường học hợp lý:\na. We propose two solutions. First, teachers should encourage us to use more technology in the classroom.\nb. A greener school environment will benefit everyone in our school. It will also help to promote a green lifestyle among young people.\nc. This report describes the problem of paper pollution in our school and suggests two main solutions to it.\nd. Second, all sheets of paper printed on one side should be collected after class by the teacher and reused next time as scrap paper.\ne. It is estimated that 50 kilogrammes of paper are thrown away each month in our school, which is clearly damaging to the environment and a waste of money.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "a - b - c - e",
+        "e - a - d - b",
+        "a - e - c - d",
+        "e - c - d - b - a"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Mở đầu bằng mục đích báo cáo (c), tiếp theo là thực trạng (e), các giải pháp (a, d) và kết luận (b).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Sắp xếp các câu sau để tạo thành đoạn văn hoàn chỉnh về giải pháp giảm thiểu ô nhiễm giao thông tại cổng trường:\na. Second, students who live near school should be invited to join the school Cycling-to-school programme.\nb. This report describes the problem of traffic jams, noise, and air pollution at the school gate and suggests two solutions to the problem.\nc. Using public transport and cycling to school will lead to a greener school environment and help promote a green lifestyle among young people.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "a - c",
+        "b - c",
+        "b - a",
+        "c - a"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Mở đầu bằng mục đích báo cáo (b), trình bày giải pháp (a), kết thúc bằng ý nghĩa/lợi ích (c).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Passage 1: Question 1. One effective way to protect the environment is to reduce waste and use resources more (1) _________.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "efficient",
+        "efficiently",
+        "efficiency",
+        "inefficient"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Chọn trạng từ bổ nghĩa cho động từ use.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Passage 1: Question 2. In addition, individuals are encouraged to take responsibility (2) _________ their daily habits.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "for",
+        "on",
+        "with",
+        "to"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Cấu trúc take responsibility for sth.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Passage 1: Question 3. By making small changes, everyone can make a positive (3) _________ to the planet.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "effect",
+        "contribution",
+        "result",
+        "influence"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Cụm từ make a positive contribution to.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Passage 2: Question 1. As part of our green living campaign, students are encouraged to bring reusable bottles to reduce plastic (1) _________.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "pollution",
+        "consumption",
+        "waste",
+        "damage"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Danh từ đi với plastic chỉ rác thải nhựa.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Passage 2: Question 2. The school also asks everyone to take (2) _________ in environmental activities.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "part",
+        "place",
+        "role",
+        "action"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Cụm từ take part in.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Passage 2: Question 3. By working together, we can help create a more (3) _________ school environment.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "comfortable",
+        "natural",
+        "sustainable",
+        "convenient"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Tính từ phù hợp với bối cảnh phát triển bền vững.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Passage 3: Question 1. Students are encouraged to use resources more (1) _________ by saving water and electricity.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "efficient",
+        "efficiency",
+        "inefficient",
+        "efficiently"
+      ],
+      "answer": 3,
+      "source": "ai",
+      "hint": "Chọn trạng từ bổ nghĩa cho động từ use.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Passage 3: Question 2. Everyone should take responsibility (2) _________ keeping the school clean.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "with",
+        "for",
+        "on",
+        "to"
+      ],
+      "answer": 1,
+      "source": "ai",
+      "hint": "Cấu trúc take responsibility for.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Passage 3: Question 3. These actions will help make a positive (3) _________ to our environment.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "effect",
+        "change",
+        "difference",
+        "result"
+      ],
+      "answer": 2,
+      "source": "ai",
+      "hint": "Cụm từ make a difference.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Passage 4: Question 1. Participants will have opportunities to develop (1) _________ skills such as teamwork, time management, and problem-solving.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "soft",
+        "basic",
+        "technical",
+        "hard"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Các kĩ năng mềm trong công việc.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Passage 4: Question 2. In addition, the program helps learners become familiar (2) _________ real working environments.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "with",
+        "to",
+        "for",
+        "about"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Cấu trúc become familiar with.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Passage 4: Question 3. These valuable experiences allow students to make informed career choices and increase their chances of long-term career (3) _________.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "success",
+        "unemployment",
+        "congestion",
+        "failure"
+      ],
+      "answer": 0,
+      "source": "ai",
+      "hint": "Danh từ chỉ sự thành công trong sự nghiệp.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Participants will learn how to communicate (1) _________, work effectively in teams",
+      "image": "",
+      "svg": "",
+      "options": [
+        "profession",
+        "professional",
+        "professionally",
+        "professionalism"
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Cần trạng từ bổ nghĩa cho động từ communicate.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "students can gain valuable (2) _________ experience and improve their chances",
+      "image": "",
+      "svg": "",
+      "options": [
+        "academic",
+        "practical",
+        "theoretical",
+        "personal"
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Cần tính từ bổ nghĩa cho danh từ experience mang nghĩa thực tế.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Don’t miss this opportunity to prepare (3) _________ a successful career.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "with",
+        "on",
+        "to",
+        "for"
+      ],
+      "answer": 3,
+      "source": "paper",
+      "hint": "Cấu trúc prepare for something.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "What is the main idea of the passage?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "The cost of eco-friendly products",
+        "The difficulties of modern life",
+        "The importance and benefits of green living",
+        "The development of renewable energy"
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Đọc đoạn 1 và phần tổng kết để xác định chủ đề chính.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "The word “conserve” in paragraph 2 is closest in meaning to _________.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "protect",
+        "damage",
+        "replace",
+        "consume"
+      ],
+      "answer": 0,
+      "source": "paper",
+      "hint": "Tìm từ đồng nghĩa với conserve (bảo tồn, bảo vệ).",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Which of the following is NOT mentioned as a green living practice?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "saving energy",
+        "reducing waste",
+        "using public transportation",
+        "planting trees"
+      ],
+      "answer": 3,
+      "source": "paper",
+      "hint": "Rà soát các hành động sống xanh được liệt kê trong đoạn 1.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "The word “These” in paragraph 1 refers to _________.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "environmental problems",
+        "lifestyle choices",
+        "daily decisions",
+        "environmentally friendly products"
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Xem danh từ số nhiều đứng ngay trước đó trong câu.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "What can be inferred from the passage?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Green living is only suitable for wealthy people.",
+        "Small individual actions can create positive environmental change.",
+        "Governments are mainly responsible for environmental protection.",
+        "Green living has no effect on personal health."
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Suy luận dựa trên thông tin về tác động của những thay đổi nhỏ trong thói quen.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "What is the main idea of the passage?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "The most popular jobs among high school students",
+        "Reasons and effects of part-time jobs for high school students",
+        "The role of parents in students' working life",
+        "The disadvantages of part-time jobs for teenagers"
+      ],
+      "answer": 1,
+      "source": "paper",
+      "hint": "Identify the overall focus covering both benefits and challenges of part-time jobs.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "The word “valuable” in paragraph 2 is closest in meaning to _________.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "useful",
+        "difficult",
+        "rare",
+        "expensive"
+      ],
+      "answer": 0,
+      "source": "paper",
+      "hint": "Think about what helpful or beneficial qualities mean in career development.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "According to the passage, what skill do students learn from part-time jobs?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Leadership at a high level",
+        "Academic knowledge",
+        "Advanced technical skills",
+        "Time management"
+      ],
+      "answer": 3,
+      "source": "paper",
+      "hint": "Look for soft skills mentioned in the second paragraph.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "Which of the following is NOT TRUE according to the passage?",
+      "image": "",
+      "svg": "",
+      "options": [
+        "Part-time jobs help students earn extra money.",
+        "Working too many hours may affect students' studies.",
+        "All part-time jobs require long working hours.",
+        "Parents and schools can support students in balancing work and study."
+      ],
+      "answer": 2,
+      "source": "paper",
+      "hint": "Find the statement that contradicts the advice about flexible schedules.",
+      "solution": ""
+    },
+    {
+      "type": "mcq",
+      "question": "The word “They” in the last paragraph refers to _________.",
+      "image": "",
+      "svg": "",
+      "options": [
+        "real-life situations",
+        "workplace rules",
+        "high school students",
+        "part-time jobs"
+      ],
+      "answer": 3,
+      "source": "paper",
+      "hint": "Identify the main subject performing the action of preparing high school students.",
+      "solution": ""
+    },
+    {
+      "type": "short",
+      "question": "Rewrite the sentence using Present Perfect:\nI have never received such useful advice about choosing a career in my life.\n→ This is the most...",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "useful advice about choosing a career I have ever received in my life.",
+      "source": "ai",
+      "hint": "Use structure: This is the most + adj + noun + I have ever + past participle.",
+      "solution": "Cấu trúc so sánh nhất kết hợp Thì Hiện tại hoàn thành:\nThis is the most useful advice about choosing a career I have ever received in my life."
+    },
+    {
+      "type": "short",
+      "question": "Rewrite the sentence using Present Perfect:\nI have never read a more inspiring career story than this one.\n→ This is the most...",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "inspiring career story I have ever read.",
+      "source": "ai",
+      "hint": "Use structure: This is the most + adj + noun + I have ever read.",
+      "solution": "Cấu trúc so sánh nhất kết hợp Thì Hiện tại hoàn thành:\nThis is the most inspiring career story I have ever read."
+    },
+    {
+      "type": "short",
+      "question": "Rewrite the sentence using Present Perfect:\nI have never spoken in front of such a large audience before.\n→ This is the first...",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "time I have spoken in front of such a large audience.",
+      "source": "ai",
+      "hint": "Use structure: This is the first time + S + have/has + past participle.",
+      "solution": "Cấu trúc trải nghiệm lần đầu tiên:\nThis is the first time I have spoken in front of such a large audience."
+    },
+    {
+      "type": "short",
+      "question": "Rewrite the sentence using Present Perfect:\nWe last discussed future career plans two years ago.\n→ We haven’t...",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "discussed future career plans for two years.",
+      "source": "ai",
+      "hint": "Convert 'S + last + V2/ed + ... ago' into 'S + haven't/hasn't + V3/ed + for...'",
+      "solution": "Chuyển từ quá khứ đơn sang hiện tại hoàn thành phủ định:\nWe haven’t discussed future career plans for two years."
+    },
+    {
+      "type": "short",
+      "question": "Rewrite the sentence using Present Perfect:\nShe last updated her CV five months ago.\n→ She hasn’t...",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "updated her CV for five months.",
+      "source": "ai",
+      "hint": "Convert 'S + last + V2/ed + ... ago' into 'S + haven't/hasn't + V3/ed + for...'",
+      "solution": "Chuyển từ quá khứ đơn sang hiện tại hoàn thành phủ định:\nShe hasn’t updated her CV for five months."
+    },
+    {
+      "type": "short",
+      "question": "Rewrite the sentence using Double Comparative:\nIf you get more work experience, you will have a greater chance of employment.\n→ The more...",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "work experience you get, the greater chance of employment you will have.",
+      "source": "ai",
+      "hint": "Use structure: The + comparative + S + V, the + comparative + S + V.",
+      "solution": "Cấu trúc so sánh kép (The more... the greater...):\nThe more work experience you get, the greater chance of employment you will have."
+    },
+    {
+      "type": "short",
+      "question": "Rewrite the sentence using Double Comparative:\nIf you practise English more, you will become more confident.\n→ The more...",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "you practise English, the more confident you will become.",
+      "source": "ai",
+      "hint": "Use structure: The more + S + V, the more + adj + S + V.",
+      "solution": "Cấu trúc so sánh kép:\nThe more you practise English, the more confident you will become."
+    },
+    {
+      "type": "short",
+      "question": "Rewrite the sentence using double comparative structure:\nWhen people save more energy, they reduce their electricity bills more.\n→ The more ........................................................................................................................................",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "energy people save, the more they reduce their electricity bills.",
+      "source": "paper",
+      "hint": "Sử dụng cấu trúc so sánh kép: The + comparative + S + V, the + comparative + S + V.",
+      "solution": "Áp dụng cấu trúc so sánh kép:\nThe more energy people save, the more they reduce their electricity bills."
+    },
+    {
+      "type": "short",
+      "question": "Rewrite the sentence using double comparative structure:\nIf you work harder, you will achieve greater success.\n→ The harder ......................................................................................................................................",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "you work, the greater success you will achieve.",
+      "source": "paper",
+      "hint": "Sử dụng cấu trúc so sánh kép: The + comparative + S + V, the + comparative + S + V.",
+      "solution": "Áp dụng cấu trúc so sánh kép:\nThe harder you work, the greater success you will achieve."
+    },
+    {
+      "type": "short",
+      "question": "Rewrite the sentence using double comparative structure:\nMore people live in big cities, so houses become more expensive.\n→ The more ........................................................................................................................................",
+      "image": "",
+      "svg": "",
+      "shortAnswer": "people live in big cities, the more expensive houses become.",
+      "source": "paper",
+      "hint": "Sử dụng cấu trúc so sánh kép: The + comparative + S + V, the + comparative + S + V.",
+      "solution": "Áp dụng cấu trúc so sánh kép:\nThe more people live in big cities, the more expensive houses become."
+    }
+  ]
+}
