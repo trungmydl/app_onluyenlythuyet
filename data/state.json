@@ -461,6 +461,12 @@
           "label": "Điện thoại Android",
           "firstSeen": 1798453524789,
           "lastSeen": 1798453524789
+        },
+        {
+          "id": "dev_win_my77gjtv_otbte5d",
+          "label": "Máy tính Windows",
+          "firstSeen": 1798458049387,
+          "lastSeen": 1798458049387
         }
       ],
       "canCapture": false
