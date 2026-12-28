@@ -184,7 +184,14 @@
       "name": "Trần Nữ Gia Anh",
       "class": "11A1",
       "maxDevices": 8,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_win_my75fcxg_tht0c0v",
+          "label": "Máy tính Windows",
+          "firstSeen": 1798454589251,
+          "lastSeen": 1798454589251
+        }
+      ],
       "canCapture": false
     },
     {
