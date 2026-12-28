@@ -374,6 +374,12 @@
           "label": "iPhone",
           "firstSeen": 1797463128346,
           "lastSeen": 1797463128346
+        },
+        {
+          "id": "dev_web_my72oh9l_rhgboog",
+          "label": "MacBook",
+          "firstSeen": 1798449974303,
+          "lastSeen": 1798449974303
         }
       ],
       "canCapture": true
