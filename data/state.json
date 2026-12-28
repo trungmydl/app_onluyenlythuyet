@@ -621,7 +621,14 @@
       "name": "Nguyễn Võ Cát Tiên",
       "class": "11A1",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_my77rkrv_otpheul",
+          "label": "iPhone",
+          "firstSeen": 1798458527467,
+          "lastSeen": 1798458527467
+        }
+      ],
       "canCapture": false
     },
     {
