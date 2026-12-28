@@ -2497,7 +2497,14 @@
       "name": "Võ Minh Trí",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_my7ainfa_tb7gmap",
+          "label": "iPhone",
+          "firstSeen": 1798463139268,
+          "lastSeen": 1798463139268
+        }
+      ],
       "canCapture": false
     },
     {
