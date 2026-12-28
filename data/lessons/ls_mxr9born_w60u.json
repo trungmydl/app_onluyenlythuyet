@@ -9,8 +9,8 @@
   "createdByClass": "11A1",
   "targetClass": "11A1",
   "createdAt": 1797493675698,
-  "updatedAt": 1797494423955,
-  "questionCount": 83,
+  "updatedAt": 1798451832940,
+  "questionCount": 79,
   "locked": false,
   "questions": [
     {
@@ -72,9 +72,9 @@
         "Phụ thuộc nhiều vào vốn và thị trường bên ngoài.",
         "Thiếu nguồn vốn, nguyên liệu và công nghệ sản xuất."
       ],
-      "answer": 0,
-      "source": "ai",
-      "hint": "Đời sống nhân dân gặp khó khăn không phải là hạn chế trực tiếp của chiến lược sản xuất này.",
+      "answer": 2,
+      "source": "paper",
+      "hint": "",
       "solution": ""
     },
     {
@@ -473,7 +473,7 @@
         "nơi này có địa thế hiểm trở, phù hợp cho bố trí trận địa mai phục."
       ],
       "answer": 3,
-      "source": "ai",
+      "source": "paper",
       "hint": "Xem xét địa hình và chiến thuật quân sự của Nguyễn Huệ tại Rạch Gầm - Xoài Mút.",
       "solution": ""
     },
@@ -489,7 +489,7 @@
         "Nhà Hồ."
       ],
       "answer": 2,
-      "source": "ai",
+      "source": "paper",
       "hint": "Nhớ lại triều đại của Quang Trung - Nguyễn Huệ.",
       "solution": ""
     },
@@ -598,10 +598,10 @@
         "Quân giặc gặp nhiều khó khăn trong quá trình xâm lược.",
         "Tinh thần yêu nước, đoàn kết, ý chí bất khuất của người Việt.",
         "Các cuộc chiến tranh xâm lược của ngoại bang mang tính phi nghĩa.",
-        ""
+        "Quân giặc không quen địa hình và điều kiện tự nhiên của Đại Việt"
       ],
       "answer": 1,
-      "source": "ai",
+      "source": "paper",
       "hint": "Nguyên nhân chủ quan xuất phát từ nội lực dân tộc.",
       "solution": ""
     },
@@ -725,8 +725,8 @@
       "options": [
         "Nhà Đông Hán đặt ách cai trị nặng nề lên đất nước ta.",
         "Một số vùng lãnh thổ của nước ta đã được giải phóng.",
-        "",
-        ""
+        "Chính quyền Đông Hán có những dấu hiệu suy yếu.",
+        "Nhiều cuộc khởi nghĩa diễn ra trước đó đã thất bại."
       ],
       "answer": 0,
       "source": "ai",
@@ -895,7 +895,7 @@
     },
     {
       "type": "mcq",
-      "question": "Ai là tác giả của câu nói nổi tiếng: “Tôi muốn cưỡi cơn gió mạnh, đạp luồng sóng dữ, chém cá kình ở bể Đông, chứ không thèm bắt chước người đời cúi đầu cong lưng để làm tì thiếp người ta”?",
+      "question": "Ai là tác giả của câu nói nổi tiếng: “Tôi muốn cưỡi cơn gió mạnh, đạp luồng sóng dữ, chém cá kình ở biển Đông, chứ không thèm bắt chước người đời cúi đầu cong lưng để làm tì thiếp người ta”?",
       "image": "",
       "svg": "",
       "options": [
@@ -936,9 +936,9 @@
         "Khởi nghĩa Bà Triệu",
         "Khởi nghĩa Phùng Hưng"
       ],
-      "answer": 2,
+      "answer": 0,
       "source": "paper",
-      "hint": "Nhớ về lời thề của nữ tướng trong cuộc khởi nghĩa chống quân Ngô.",
+      "hint": "Nhớ về lời thề của nữ tướng Trưng Trắc trong cuộc khởi nghĩa chống quân Nam Hán.",
       "solution": ""
     },
     {
@@ -968,9 +968,9 @@
         "đánh tan quân xâm lược, bảo vệ nền độc lập dân tộc",
         "ngăn chặn được nguy cơ Pháp xâm lược Việt Nam"
       ],
-      "answer": 1,
+      "answer": 2,
       "source": "paper",
-      "hint": "Phong trào Tây Sơn có vai trò quan trọng trong việc xóa bỏ chia cắt Đàng Trong - Đàng Ngoài.",
+      "hint": "",
       "solution": ""
     },
     {
@@ -1048,7 +1048,7 @@
         "Lực lượng vũ trang của ta lớn mạnh",
         "Nhân dân Việt Nam đã bị đồng hóa"
       ],
-      "answer": 0,
+      "answer": 1,
       "source": "paper",
       "hint": "Thời cơ thuận lợi nhất để các cuộc khởi nghĩa nổ ra là khi nào?",
       "solution": ""
@@ -1080,9 +1080,9 @@
         "Kế sách “vườn không nhà trống”",
         "Kế sách “đánh nhanh thắng nhanh”"
       ],
-      "answer": 0,
+      "answer": 2,
       "source": "paper",
-      "hint": "Lý Thường Kiệt đã chủ động tấn công sang đất Tống để chặn thế mạnh của địch.",
+      "hint": "",
       "solution": ""
     },
     {
@@ -1167,33 +1167,6 @@
       "svg": "",
       "statements": [
         {
-          "text": "Đoạn tư liệu trên mô tả chiến thuật của Ngô Quyền trong trận Bạch Đằng năm 938.",
-          "answer": true
-        },
-        {
-          "text": "Chiến thuật chủ chốt được nhắc đến là việc sử dụng bãi cọc ngầm để tiêu diệt địch khi nước triều rút.",
-          "answer": true
-        },
-        {
-          "text": "Quân của Hoằng Tháo đã chủ động rút lui khi nhận ra bãi cọc ngầm.",
-          "answer": false
-        },
-        {
-          "text": "Chiến thắng này đã chấm dứt hoàn toàn ách đô hộ của phong kiến phương Bắc, mở ra thời kì độc lập lâu dài.",
-          "answer": true
-        }
-      ],
-      "source": "ai",
-      "hint": "Đoạn tư liệu mô tả chiến thuật của Ngô Quyền trong trận Bạch Đằng năm 938.",
-      "solution": ""
-    },
-    {
-      "type": "tf",
-      "question": "Cho đoạn tư liệu sau, chọn đúng hoặc sai ở mỗi ý a) b) c) d) (Ngô Sĩ Liên và các sử thần triều Hậu Lê, Đại Việt sử kí toàn thư, Tập 1, NXB Khoa học xã hội, Hà Nội, 1998, tr.203)",
-      "image": "",
-      "svg": "",
-      "statements": [
-        {
           "text": "Đoạn trích cung cấp thông tin về diễn biến của cuộc kháng chiến chống quân Nam Hán do Ngô Quyền lãnh đạo.",
           "answer": true
         },
@@ -1210,8 +1183,8 @@
           "answer": false
         }
       ],
-      "source": "ai",
-      "hint": "Dựa vào kiến thức lịch sử về chiến thắng Bạch Đằng năm 938 của Ngô Quyền.",
+      "source": "paper",
+      "hint": "Đoạn tư liệu mô tả chiến thuật của Ngô Quyền trong trận Bạch Đằng năm 938.",
       "solution": ""
     },
     {
@@ -1243,13 +1216,13 @@
     },
     {
       "type": "tf",
-      "question": "Cho đoạn tư liệu sau, chọn đúng hoặc sai ở mỗi ý a) b) c) d) (Trương Hữu Quýnh, “Tác dụng của kháng chiến chống ngoại xâm đối với sự hình thành của dân tộc Việt Nam”, Tạp chí Nghiên cứu Lịch sử, số 5, 1981, tr.23). “Trong kháng chiến chống ngoại xâm, nhất là đối với một kẻ thù hung bạo và có tiềm lực mạnh, tổ tiên chúng ta còn phải chú ý đặc biệt đến việc củng cố nội bộ lãnh thổ. Phải xây dựng đường sá, cầu cống, vét sông, khơi nguồn thường xuyên để có thể nhanh chóng chuyển quân rút lui chiến lược hay tổng phản công nhanh chóng,…”",
+      "question": "Cho đoạn tư liệu sau, chọn đúng hoặc sai ở mỗi ý a) b) c) d) \n“Trong kháng chiến chống ngoại xâm, nhất là đối với một kẻ thù hung bạo và có tiềm lực mạnh, tổ tiên chúng ta còn phải chú ý đặc biệt đến việc củng cố nội bộ lãnh thổ. Phải xây dựng đường sá, cầu cống, vét sông, khơi nguồn thường xuyên để có thể nhanh chóng chuyển quân rút lui chiến lược hay tổng phản công nhanh chóng,…”",
       "image": "",
       "svg": "",
       "statements": [
         {
           "text": "Đoạn trích cung cấp thông tin về ý nghĩa của chiến tranh bảo vệ Tổ quốc trong việc hình thành nên truyền thống dân tộc.",
-          "answer": false
+          "answer": true
         },
         {
           "text": "Kháng chiến chống ngoại xâm có tác động lớn đến chính sách quản lý đất nước của các vương triều trong lịch sử.",
@@ -1264,13 +1237,13 @@
           "answer": true
         }
       ],
-      "source": "ai",
+      "source": "paper",
       "hint": "Phân tích mối quan hệ giữa công tác hậu cần, hạ tầng và chiến lược quân sự.",
       "solution": ""
     },
     {
       "type": "tf",
-      "question": "Cho đoạn tư liệu sau: “Lịch sử chống ngoại xâm vừa thử thách, vừa tôi luyện dân tộc ta. Những cuộc chiến tranh yêu nước đã tạo nên cho dân tộc ta một bản lĩnh kiên cường, một sức sống bền bỉ, mãnh liệt, đã hun đúc nên nhiều truyền thống tốt đẹp, tiêu biểu là: lòng yêu nước tha thiết, ý chí độc lập tự chủ mạnh mẽ, tinh thần đoàn kết keo sơn, chí quật cường bất khuất, trí thông minh sáng tạo,…” (Theo Phan Huy Lê, …, Một số trận quyết chiến chiến lược trong lịch sử dân tộc, NXB Hồng Đức, 2019, tr.15). Chọn đúng hoặc sai ở mỗi ý a) b) c) d):",
+      "question": "Cho đoạn tư liệu sau: “Lịch sử chống ngoại xâm vừa thử thách, vừa tôi luyện dân tộc ta. Những cuộc chiến tranh yêu nước đã tạo nên cho dân tộc ta một bản lĩnh kiên cường, một sức sống bền bỉ, mãnh liệt, đã hun đúc nên nhiều truyền thống tốt đẹp, tiêu biểu là: lòng yêu nước tha thiết, ý chí độc lập tự chủ mạnh mẽ, tinh thần đoàn kết keo sơn, chí quật cường bất khuất, trí thông minh sáng tạo,…” ",
       "image": "",
       "svg": "",
       "statements": [
@@ -1297,7 +1270,7 @@
     },
     {
       "type": "tf",
-      "question": "Cho đoạn tư liệu sau: “Cuộc khởi nghĩa Tây Sơn là cuộc nông dân khởi nghĩa duy nhất trong thời phong kiến Việt Nam đã đánh bại kẻ thù trong và ngoài nước (…). Phong trào đã lật đổ nền thống trị của các tập đoàn phong kiến phản động, kết thúc tình trạng phân chia đất nước kéo dài trên hai thế kỷ, đánh tan quân xâm lược Xiêm và Thanh, đặt cơ sở cho công cuộc khôi phục quốc gia thống nhất sau này”. (Phan Huy Lê, Tìm hiểu thêm về phong trào nông dân Tây Sơn, NXB Giáo dục, Hà Nội, 1961, tr.37). Chọn đúng hoặc sai ở mỗi ý a) b) c) d):",
+      "question": "Cho đoạn tư liệu sau: “Cuộc khởi nghĩa Tây Sơn là cuộc nông dân khởi nghĩa duy nhất trong thời phong kiến Việt Nam đã đánh bại kẻ thù trong và ngoài nước (…). Phong trào đã lật đổ nền thống trị của các tập đoàn phong kiến phản động, kết thúc tình trạng phân chia đất nước kéo dài trên hai thế kỷ, đánh tan quân xâm lược Xiêm và Thanh, đặt cơ sở cho công cuộc khôi phục quốc gia thống nhất sau này”.",
       "image": "",
       "svg": "",
       "statements": [
@@ -1311,20 +1284,20 @@
         },
         {
           "text": "Một trong những công lao to lớn của phong trào Tây Sơn là lật đổ các tập đoàn phong kiến phản động, thống nhất hoàn toàn quốc gia.",
-          "answer": true
+          "answer": false
         },
         {
           "text": "Khởi nghĩa Tây Sơn đã đánh tan quân xâm lược đến từ phương Tây, bảo vệ vững chắc độc lập dân tộc.",
           "answer": false
         }
       ],
-      "source": "ai",
+      "source": "paper",
       "hint": "Nắm vững vai trò và ý nghĩa lịch sử của phong trào Tây Sơn.",
       "solution": ""
     },
     {
       "type": "tf",
-      "question": "Cho đoạn tư liệu sau: “Ninh Kiều máu chảy thành sông, hôi tanh muôn dặm / Tốt Động thây phơi đầy nội, thổi để nghìn thu / Tâm phúc giặc, Trần Hiệp phải bêu đầu / Sâu một dân, Lý Lượng cũng bỏ mạng / Vương Thông gỡ rối mà lửa lại càng bừng / Mã Anh cứu nguy mà giận càng thêm dữ” (Trích “Bình Ngô đại cáo” - Nguyễn Trãi). Chọn đúng hoặc sai ở mỗi ý a) b) c) d):",
+      "question": "Cho đoạn tư liệu sau: “Ninh Kiều máu chảy thành sông, hôi tanh muôn dặm / Tốt Động thây phơi đầy nội, thổi để nghìn thu / Tâm phúc giặc, Trần Hiệp phải bêu đầu / Sâu một dân, Lý Lượng cũng bỏ mạng / Vương Thông gỡ rối mà lửa lại càng bừng / Mã Anh cứu nguy mà giận càng thêm dữ” (Trích “Bình Ngô đại cáo” - Nguyễn Trãi).",
       "image": "",
       "svg": "",
       "statements": [
@@ -1351,7 +1324,7 @@
     },
     {
       "type": "tf",
-      "question": "Dựa vào đoạn tư liệu về cuộc kháng chiến chống quân Thanh, hãy chọn đúng hoặc sai ở mỗi ý sau:",
+      "question": "Dựa vào đoạn tư liệu về cuộc kháng chiến chống quân Thanh, hãy chọn đúng hoặc sai ở mỗi ý sau:\n\"Vào sáng ngày mồng 5 Tết, tiếng súng nổ liên hồi ở mạn tây nam làm Tôn Sĩ Nghị tỉnh giấc. Đồn Ngọc Hồi\nđã bị tấn công. Đang lo lắng hướng về phía đó đợi tin, Tôn Sĩ Nghị bỗng thấy lửa rực cháy ở phía Đống Đa và\ntiếng quân ta hò reo ngày càng gần. Y hốt hoảng, không còn biết xử trí sao nữa, đành nhảy lên “ngựa không\nkịp đóng yên, người không kịp mặc áo giáp” cùng một số tùy tùng chạy qua cầu phao, vượt sông Hồng lên\nmạn bắc. Quân sĩ thấy tướng đã chạy, bèn hùa nhau chạy theo chen chúc vượt qua cầu”\n.",
       "image": "",
       "svg": "",
       "statements": [
@@ -1372,13 +1345,13 @@
           "answer": false
         }
       ],
-      "source": "ai",
+      "source": "paper",
       "hint": "Nhớ lại kiến thức về cuộc kháng chiến chống Thanh của vua Quang Trung.",
       "solution": ""
     },
     {
       "type": "tf",
-      "question": "Cho đoạn tư liệu về Tiền Lý và Phùng Hưng, hãy chọn đúng hoặc sai ở mỗi ý sau:",
+      "question": "Cho đoạn tư liệu sau, chọn đúng hoặc sai ở mỗi ý a) b) c) d)\nTư liệu 1: “Nam đế nhà (Tiền) Lý dẫu sức không địch nổi giặc Lương đến nỗi công cuộc không thành, nhưng\nđã biết nhân thời cơ vùng dậy, tự làm chủ lấy nước mình, đủ làm thanh thế mở đường cho nhà Đinh, nhà Lý sau\nnày...\n”.\n(Quốc Sử quán Triều Nguyễn, Khâm định Việt sử Thông giám cương mục, tập 1, NXB Giáo dục, Hà Nội,\n1998, trang 164, 165)\nTư liệu 2: “Vị thế của người anh hùng Phùng Hưng không chỉ ở chỗ là người khởi xướng và lãnh đạo một cuộc\nkhởi nghĩa chống chế độ đô hộ nhà Đường, mà còn ở chỗ là người mở đầu cho xu thế Việt trong lãnh đạo đất\nnước, là một vị “vua cha mẹ”.",
       "image": "",
       "svg": "",
       "statements": [
@@ -1402,36 +1375,6 @@
       "source": "ai",
       "hint": "Đối chiếu các nhân vật lịch sử với triều đại đô hộ tương ứng.",
       "solution": ""
-    },
-    {
-      "type": "short",
-      "question": "Phân tích những nguyên nhân dẫn đến bùng nổ cuộc khởi nghĩa Lam Sơn (1418 – 1427).",
-      "image": "",
-      "svg": "",
-      "shortAnswer": "Chính sách cai trị tàn bạo của nhà Minh và tinh thần yêu nước của nhân dân Đại Việt.",
-      "source": "ai",
-      "hint": "Xem xét chính sách cai trị của nhà Minh và tinh thần yêu nước của nhân dân Đại Việt.",
-      "solution": "Nguyên nhân chính:\n1. Chính sách cai trị tàn bạo, bóc lột nặng nề của nhà Minh khiến đời sống nhân dân cực khổ.\n2. Mâu thuẫn dân tộc sâu sắc giữa nhân dân Đại Việt và quân xâm lược Minh.\n3. Tinh thần yêu nước, ý chí độc lập tự chủ của nhân dân ta luôn sục sôi."
-    },
-    {
-      "type": "short",
-      "question": "Tại sao phong trào Tây Sơn từ một cuộc khởi nghĩa nông dân địa phương lại phát triển thành phong trào giải phóng dân tộc rộng lớn?",
-      "image": "",
-      "svg": "",
-      "shortAnswer": "Nhờ khẩu hiệu hợp lòng dân, mục tiêu thống nhất đất nước và nhiệm vụ bảo vệ độc lập dân tộc.",
-      "source": "ai",
-      "hint": "Liên hệ mục tiêu của phong trào Tây Sơn với lợi ích của nhân dân và dân tộc.",
-      "solution": "Phong trào phát triển nhờ:\n1. Đề ra khẩu hiệu 'Lấy của nhà giàu chia cho người nghèo' phù hợp nguyện vọng nông dân.\n2. Đánh đổ các tập đoàn phong kiến thối nát (Nguyễn, Trịnh) thống nhất đất nước.\n3. Đánh bại quân xâm lược (Xiêm, Thanh) bảo vệ độc lập dân tộc."
-    },
-    {
-      "type": "short",
-      "question": "Bài học về nghệ thuật quân sự 'đánh nhanh, thắng nhanh' và 'chủ động tạo thời cơ' của Quang Trung gợi mở giải pháp gì cho học sinh trong việc giải quyết thách thức học tập và công việc?",
-      "image": "",
-      "svg": "",
-      "shortAnswer": "Rèn luyện kỹ năng giải quyết vấn đề dứt khoát và luôn chủ động chuẩn bị để nắm bắt cơ hội.",
-      "source": "ai",
-      "hint": "Liên hệ tư duy chiến lược của Quang Trung với kỹ năng quản lý thời gian và lập kế hoạch.",
-      "solution": "Bài học vận dụng:\n1. 'Đánh nhanh, thắng nhanh': Rèn luyện kỹ năng giải quyết vấn đề dứt khoát, tập trung nguồn lực vào mục tiêu trọng tâm.\n2. 'Chủ động tạo thời cơ': Luôn chuẩn bị kiến thức, kỹ năng sẵn sàng để nắm bắt cơ hội khi xuất hiện."
     }
   ]
 }
