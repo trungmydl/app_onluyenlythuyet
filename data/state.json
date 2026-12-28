@@ -2873,6 +2873,21 @@
   ],
   "lessons": [
     {
+      "id": "ls_my7b4q5v_evug",
+      "grade": "khoi_12",
+      "title": "De_cuong_on_tap_KTCK1_Tieng_Anh_12_2026-2027",
+      "subject": "Tiếng Anh",
+      "icon": "languages",
+      "color": "rose",
+      "createdBy": "Nguyễn Thị Yến Nhi",
+      "createdByClass": "12C3",
+      "targetClass": "12C3",
+      "createdAt": 1798464168929,
+      "updatedAt": 1798464168929,
+      "questionCount": 63,
+      "locked": false
+    },
+    {
       "id": "ls_my5bex8t_qhux",
       "grade": "khoi_12",
       "title": "ĐÈ CƯƠNG CUỐI KÌ 1. CN 12",
