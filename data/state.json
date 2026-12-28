@@ -2667,7 +2667,14 @@
       "name": "Phan Châu Đạt",
       "class": "12TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_my79jqiv_tzoogqq",
+          "label": "iPhone",
+          "firstSeen": 1798461510352,
+          "lastSeen": 1798461510352
+        }
+      ],
       "canCapture": false
     },
     {
