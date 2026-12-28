@@ -2197,6 +2197,12 @@
           "label": "iPhone",
           "firstSeen": 1797739708022,
           "lastSeen": 1797739708022
+        },
+        {
+          "id": "dev_and_my770we9_sxfrsmw",
+          "label": "Điện thoại Android",
+          "firstSeen": 1798457273865,
+          "lastSeen": 1798457273865
         }
       ],
       "canCapture": false
