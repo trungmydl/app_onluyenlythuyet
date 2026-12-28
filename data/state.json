@@ -2853,7 +2853,14 @@
       "name": "Nguyễn Thị Uyên Vy",
       "class": "12TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_my7a86iv_bylnp46",
+          "label": "iPhone",
+          "firstSeen": 1798462650807,
+          "lastSeen": 1798462650807
+        }
+      ],
       "canCapture": false
     }
   ],
