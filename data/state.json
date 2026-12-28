@@ -848,7 +848,14 @@
       "name": "Nguyễn Thị Kim Ngà",
       "class": "11TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_my7dzcc3_7kcihmk",
+          "label": "iPhone",
+          "firstSeen": 1798469204305,
+          "lastSeen": 1798469204305
+        }
+      ],
       "canCapture": true
     },
     {
