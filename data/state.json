@@ -2622,7 +2622,14 @@
       "name": "Võ Thái Kim Anh",
       "class": "12TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_my799qti_bn2rlpy",
+          "label": "iPhone",
+          "firstSeen": 1798461044695,
+          "lastSeen": 1798461044695
+        }
+      ],
       "canCapture": false
     },
     {
