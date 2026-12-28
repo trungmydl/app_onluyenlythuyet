@@ -698,7 +698,14 @@
       "name": "Trần Phạm Thanh Trúc",
       "class": "11A1",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_win_my7qrurb_zy7xs75",
+          "label": "Máy tính Windows",
+          "firstSeen": 1798490443155,
+          "lastSeen": 1798490443155
+        }
+      ],
       "canCapture": false
     },
     {
