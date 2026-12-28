@@ -2614,7 +2614,14 @@
       "name": "Phạm Việt Anh",
       "class": "12TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_my79e6xp_zggfiqu",
+          "label": "iPhone",
+          "firstSeen": 1798461251676,
+          "lastSeen": 1798461251676
+        }
+      ],
       "canCapture": false
     },
     {
