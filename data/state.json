@@ -2642,7 +2642,14 @@
       "name": "Nguyễn Thị Bắc Kinh",
       "class": "12TM",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_my78qcgc_vdyo3uc",
+          "label": "iPhone",
+          "firstSeen": 1798460193910,
+          "lastSeen": 1798460193910
+        }
+      ],
       "canCapture": false
     },
     {
