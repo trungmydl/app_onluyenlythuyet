@@ -646,6 +646,12 @@
           "label": "Điện thoại Android",
           "firstSeen": 1798169784153,
           "lastSeen": 1798169784153
+        },
+        {
+          "id": "dev_win_my70sk3u_8z33hgw",
+          "label": "Máy tính Windows",
+          "firstSeen": 1798446850546,
+          "lastSeen": 1798446850546
         }
       ],
       "canCapture": false
