@@ -2608,6 +2608,12 @@
           "label": "Điện thoại Android",
           "firstSeen": 1797564262748,
           "lastSeen": 1797564262748
+        },
+        {
+          "id": "dev_ios_my7unq9q_pp9oszr",
+          "label": "iPhone",
+          "firstSeen": 1798496987078,
+          "lastSeen": 1798496987078
         }
       ],
       "canCapture": false
