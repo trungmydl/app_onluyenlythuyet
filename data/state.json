@@ -2243,7 +2243,14 @@
       "name": "Đỗ Trịnh Minh Khôi",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_ios_my8n2o5r_pgamnfq",
+          "label": "iPhone",
+          "firstSeen": 1798544694930,
+          "lastSeen": 1798544694930
+        }
+      ],
       "canCapture": false
     },
     {
