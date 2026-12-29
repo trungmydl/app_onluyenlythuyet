@@ -9,7 +9,7 @@
   "createdByClass": "11A1",
   "targetClass": "11A1",
   "createdAt": 1798554351566,
-  "updatedAt": 1798554351566,
+  "updatedAt": 1798554389616,
   "questionCount": 50,
   "locked": false,
   "questions": [
@@ -698,7 +698,7 @@
       "question": "Câu 5: Khi giải thích nguyên nhân vì sao nguy cơ mắc bệnh ở người rất lớn nhưng xác suất bị bệnh lại rất nhỏ, có bao nhiêu phát biểu sau đây đúng?\n(1) Con người luôn sống trong môi trường chứa vô số các tác nhân gây bệnh sinh học như vi khuẩn, virus, nấm và kí sinh trùng.\n(2) Hệ miễn dịch của cơ thể có các phòng tuyến bảo vệ đa dạng bao gồm miễn dịch không đặc hiệu và miễn dịch đặc hiệu.\n(3) Hàng rào bảo vệ vật lý và hoá học (da, niêm mạc, lysozyme, acid dịch vị...) ngăn chặn và tiêu diệt phần lớn mầm bệnh ngay từ cổng vào.\n(4) Mầm bệnh khi xâm nhập vào cơ thể đều lập tức gây tổn thương và biểu hiện triệu chứng bệnh lý mà cơ thể không thể chống lại",
       "image": "",
       "svg": "",
-      "shortAnswer": "",
+      "shortAnswer": "3",
       "source": "paper",
       "hint": "",
       "solution": "(4) sai"
