@@ -1061,7 +1061,14 @@
       "name": "Bùi Thị Thùy Dung",
       "class": "12B2",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_my8w2knx_1qz5vs5",
+          "label": "Điện thoại Android",
+          "firstSeen": 1798559831103,
+          "lastSeen": 1798559831103
+        }
+      ],
       "canCapture": false
     },
     {
