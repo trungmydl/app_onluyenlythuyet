@@ -2456,7 +2456,14 @@
       "name": "Lê Đình Phong",
       "class": "12C3",
       "maxDevices": 2,
-      "devices": [],
+      "devices": [
+        {
+          "id": "dev_and_my5ynodc_csx0s1s",
+          "label": "Điện thoại Android",
+          "firstSeen": 1798554815976,
+          "lastSeen": 1798554815976
+        }
+      ],
       "canCapture": false
     },
     {
