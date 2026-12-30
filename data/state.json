@@ -3098,21 +3098,6 @@
       "locked": false
     },
     {
-      "id": "ls_mxv98av4_of1a",
-      "grade": "khoi_12",
-      "title": "Ôn tập trắc nghiệm sinh",
-      "subject": "Sinh học",
-      "icon": "leaf",
-      "color": "green",
-      "createdBy": "Phạm Nguyễn Gia Khuyên",
-      "createdByClass": "12B2",
-      "targetClass": "12B2",
-      "createdAt": 1797735382398,
-      "updatedAt": 1797735382398,
-      "questionCount": 90,
-      "locked": false
-    },
-    {
       "id": "ls_mxtteiki_i8nm",
       "grade": "khoi_10",
       "title": "Tiếng Anh TN HK1",
